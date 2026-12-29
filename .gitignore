@@ -10,6 +10,7 @@ __pycache__/
 *.key
 *.xml
 !tests/fixtures/*.xml
+!cartera/data/ejemplo.xml
 !tests/fixtures/degiro/*.csv
 .pytest_cache/
 .mypy_cache/

@@ -41,5 +41,14 @@ def copies_dir() -> Path | None:
     return Path(name) if name else None
 
 
+# El invitado de una instalación en el propio ordenador. Nunca es el dueño de la instalación.
+GUEST = "prueba@example.com"
+
+
+def own_computer() -> bool:
+    """Instalada en el ordenador de quien la usa, con Docker o en Windows. Nunca en un servidor."""
+    return os.environ.get("OWN_COMPUTER") == "1" and not https_only()
+
+
 def https_only() -> bool:
     return os.environ.get("INSECURE_HTTP") != "1"

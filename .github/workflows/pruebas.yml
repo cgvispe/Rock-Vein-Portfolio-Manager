@@ -32,7 +32,8 @@ jobs:
       - run: alembic upgrade head && alembic check
         env:
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
-      - run: docker build -q .
+      # El ejemplo del invitado es un .xml, y .dockerignore excluye los de la raíz.
+      - run: docker run --rm "$(docker build -q .)" test -s cartera/data/ejemplo.xml
       - name: Vulnerabilidades conocidas
         run: pip-audit
 

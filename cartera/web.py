@@ -60,6 +60,7 @@ from . import (
     keys,
     links,
     live,
+    local,
     manual,
     market,
     metals,
@@ -290,6 +291,7 @@ def current_user(request: Request, session: Session = Depends(get_session)) -> U
     user = session.get(User, request.session.get("user_id") or 0)
     if user is None:
         raise LoginRequired
+    local.check(user, request.method, request.url.path)
     return user
 
 
@@ -361,10 +363,17 @@ def create_app() -> FastAPI:
     async def to_login(request: Request, exc: LoginRequired) -> Response:
         return RedirectResponse("/bienvenida" if request.url.path == "/" else "/entrar", 303)
 
+    @app.exception_handler(local.GuestOnly)
+    async def guest_stays_out(request: Request, exc: local.GuestOnly) -> Response:
+        message = "Estás de invitado: puedes mirarlo todo, pero para guardar o conectar algo " \
+            "necesitas tu cuenta."
+        return back(request, "/", message, False)
+
     def page(request: Request, name: str, **context) -> HTMLResponse:
         flash = request.session.pop("flash", None)
         user = context.get("user")
         if user and (session := object_session(user)):
+            context["guest"] = local.is_guest(user)
             context["unread"] = alerts.unread(session, user)
             context["tabs"] = tabs.menu(user)
             context["help_at"] = help_at(request.url.path)
@@ -479,8 +488,36 @@ def create_app() -> FastAPI:
         return page(request, "bienvenida.html")
 
     @app.get("/entrar")
-    def login_form(request: Request):
-        return page(request, "login.html")
+    def login_form(request: Request, session: Session = Depends(get_session)):
+        first = config.own_computer() and not local.has_owner(session)
+        return page(request, "login.html", first=first, own=config.own_computer())
+
+    def enter(request: Request, user: User) -> Response:
+        request.session.clear()
+        request.session["user_id"] = user.id
+        request.session["language"] = user.interface
+        return RedirectResponse("/", 303)
+
+    @app.post("/cuenta")
+    def create_account(
+        request: Request, email: str = Form(max_length=254), password: str = Form(max_length=200),
+        again: str = Form(max_length=200), session: Session = Depends(get_session),
+    ):
+        """La primera cuenta, en el propio ordenador."""
+        if not config.own_computer():
+            raise HTTPException(404)
+        try:
+            user = local.create_owner(session, email, password, again, i18n.language())
+        except local.AccountError as exc:
+            return back(request, "/entrar", str(exc), False)
+        return enter(request, user)
+
+    @app.post("/invitado")
+    def enter_as_guest(request: Request, session: Session = Depends(get_session)):
+        """Una cartera inventada para mirar la aplicación."""
+        if not config.own_computer():
+            raise HTTPException(404)
+        return enter(request, local.guest(session, i18n.language()))
 
     @app.post("/entrar")
     def login(
@@ -492,10 +529,7 @@ def create_app() -> FastAPI:
         error = wrong_password(email, user, password, "Correo o contraseña incorrectos.")
         if user is None or error:
             return back(request, "/entrar", error or "", False)
-        request.session.clear()
-        request.session["user_id"] = user.id
-        request.session["language"] = user.interface
-        return RedirectResponse("/", 303)
+        return enter(request, user)
 
     @app.post("/salir")
     def logout(request: Request):

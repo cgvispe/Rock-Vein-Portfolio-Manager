@@ -38,6 +38,7 @@
 <p class="toast" id="toast" role="status" hidden></p>
 {% endif %}
 <main id="contenido" tabindex="-1"{% block wide %}{% endblock %}>
+  {% if guest %}<form class="note guest" method="post" action="/salir"><span>Estás de invitado, con una cartera inventada. Aquí no se guarda nada.</span> <button class="quiet">Salir y usar mi cuenta</button></form>{% endif %}
   {% if flash %}<p class="note flash {{ 'good' if flash.ok else 'bad' }}" role="status">{{ flash.text }}</p>{% endif %}
   {% block body %}{% endblock %}
 </main>

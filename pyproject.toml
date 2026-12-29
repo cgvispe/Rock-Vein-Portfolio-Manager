@@ -28,7 +28,7 @@ packages = ["cartera"]
 include-package-data = false
 
 [tool.setuptools.package-data]
-cartera = ["templates/*.html", "static/*", "static/fonts/*", "data/*.json", "data/*.md", "data/idiomas/*.json"]
+cartera = ["templates/*.html", "static/*", "static/fonts/*", "data/*.json", "data/*.md", "data/ejemplo.xml", "data/idiomas/*.json"]
 
 [tool.uv]
 # Margen para que se detecte y retire un paquete manipulado antes de que llegue aquí.

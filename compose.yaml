@@ -30,6 +30,9 @@ services:
     environment: &entorno
       DATABASE_URL: postgresql://rock:solo-local@db:5432/rock
       INSECURE_HTTP: "1"
+      # Deja crear la primera cuenta en pantalla y mirar de invitado. No lo pongas en un servidor:
+      # la crearía quien llegase antes.
+      OWN_COMPUTER: "1"
       SETTINGS_FILE: /ajustes/claves.json
       COPIES_DIR: /copias
     # Las claves se escriben en «Ajustes» y se guardan en el volumen «ajustes». Las de .env siguen

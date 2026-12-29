@@ -10,6 +10,18 @@
 <header><a class="brand" href="/bienvenida">{% include "_logo.html" %}<span>The Rock</span></a></header>
 <main>
   <svg class="rock" aria-hidden="true" viewBox="60 20 1000 940">{% include "_roca.html" %}</svg>
+  <div class="ways">
+  {% if first %}
+  <form method="post" action="/cuenta">
+    <h1>Crea tu cuenta</h1>
+    {% if flash %}<p class="flash" role="status">{{ flash.text }}</p>{% endif %}
+    <p>La cuenta y tus datos se quedan en este equipo. Guarda bien la contraseña: todavía no se puede recuperar.</p>
+    <label>Correo <input type="email" name="email" maxlength="254" autocomplete="username" required></label>
+    <label>Contraseña, de 12 caracteres o más <input type="password" name="password" minlength="12" maxlength="200" autocomplete="new-password" required></label>
+    <label>Repite la contraseña <input type="password" name="again" minlength="12" maxlength="200" autocomplete="new-password" required></label>
+    <button>Crear mi cuenta</button>
+  </form>
+  {% else %}
   <form method="post" action="/entrar">
     <h1>Tu cartera te espera</h1>
     {% if flash %}<p class="flash" role="status">{{ flash.text }}</p>{% endif %}
@@ -17,6 +29,14 @@
     <label>Contraseña <input type="password" name="password" autocomplete="current-password" required></label>
     <button>Entrar</button>
   </form>
+  {% endif %}
+  {% if own %}
+  <form method="post" action="/invitado">
+    <button class="plain">Mirar con una cartera inventada</button>
+  </form>
+  {% endif %}
+  <a class="return" href="/bienvenida">Volver a la presentación</a>
+  </div>
 </main>
 </body>
 </html>

@@ -1,0 +1,111 @@
+name: escritorio
+# Monta la aplicación para Windows y la prueba allí. No va en cada subida porque tarda y gasta más
+# minutos: se lanza sola al tocar el escritorio y a mano («Run workflow») para sacar una versión.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - escritorio/**
+      - requirements-escritorio.*
+      - cartera/local.py
+      - migrations/**
+      - .github/workflows/escritorio.yml
+permissions:
+  contents: read
+env:
+  PY: "3.14.11"
+  PY_HASH: 52B9775FE08EB7344068FB2EA161482CD78FDCCBBE921603271CD60AAAEC5964
+  PG: "16.16"
+  PG_HASH: 5C0D06F3D26A929ECB36DD931409F1E51A4181355794A259B90AAE8BFFC57A9F
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: rock
+        ports: ["5432:5432"]
+        options: --name base --health-cmd pg_isready --health-interval 5s --health-retries 10
+    env:
+      PYTHONPATH: .
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/rock
+      INSECURE_HTTP: "1"
+      NEW_USER_PASSWORD: roca-de-prueba
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.14"
+      - run: "pip install --require-hashes --only-binary :all: -r requirements-dev.txt"
+      # Docker lleva Python 3.13 y Windows 3.14: las pruebas deben pasar en los dos.
+      - run: docker exec base createdb -U postgres rock_test && pytest -q
+        env:
+          TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/rock_test
+      - run: pip-audit --disable-pip --require-hashes -r requirements-escritorio.txt
+      - run: alembic upgrade head && python -m cartera.jobs create-user dueno-docker@example.com
+      - name: Cargar el ejemplo ficticio
+        run: |
+          python - <<'P'
+          from pathlib import Path
+          from sqlalchemy.orm import Session
+          from cartera import flex, importing
+          from cartera.db import engine
+          with Session(engine()) as s:
+              importing.import_statements(
+                  s, 1, flex.parse(Path("tests/fixtures/flex.xml").read_bytes()), "archivo")
+              s.commit()
+          P
+      - run: docker exec base pg_dump -U postgres --format=custom --no-owner rock > diaria.dump
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: copia-linux
+          path: diaria.dump
+          retention-days: 1
+
+  ventana:
+    needs: linux
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.14"
+      - run: escritorio\montar.ps1
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: copia-linux
+          path: copia-linux
+      - run: pip install playwright
+      - name: Marcar los archivos como descargados de Internet, como hace Windows
+        run: |
+          Get-ChildItem -Recurse -File salida | ForEach-Object {
+            Set-Content -LiteralPath $_.FullName -Stream Zone.Identifier -Value "[ZoneTransfer]`nZoneId=3" }
+          $out = & "salida\The Rock\python\python.exe" -c "import clr" 2>&1 | Out-String
+          Write-Host "Sin corregir: $out"
+          if ($out -notmatch "Python.Runtime.Loader.Initialize") { throw "No se reproduce el fallo" }
+          exit 0
+      - name: Probar en una carpeta con tildes y espacios
+        run: |
+          $env:LOCALAPPDATA = "$env:RUNNER_TEMP\José Peña"
+          New-Item -ItemType Directory $env:LOCALAPPDATA | Out-Null
+          python escritorio\probar.py
+        env:
+          PYTHONUTF8: "1"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: capturas
+          path: capturas
+          retention-days: 5
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: The-Rock-Windows
+          path: salida
+          retention-days: 14

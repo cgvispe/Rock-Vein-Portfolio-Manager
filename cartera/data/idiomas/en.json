@@ -323,7 +323,9 @@
    "Tu pregunta": "Your question",
    "Saltar al contenido": "Skip to content",
    "Datos": "Data",
-   "Todos los ajustes": "All settings"
+   "Todos los ajustes": "All settings",
+   "Estás de invitado, con una cartera inventada. Aquí no se guarda nada.": "You are browsing as a guest, with a made-up portfolio. Nothing is saved here.",
+   "Salir y usar mi cuenta": "Leave and use my account"
   },
   "cartera.html": {
    "Cartera": "Portfolio",
@@ -694,7 +696,14 @@
    "Correo": "Email",
    "Contraseña": "Password",
    "Entrar · The Rock": "Sign in · The Rock",
-   "Tu cartera te espera": "Your portfolio awaits"
+   "Tu cartera te espera": "Your portfolio awaits",
+   "Crea tu cuenta": "Create your account",
+   "La cuenta y tus datos se quedan en este equipo. Guarda bien la contraseña: todavía no se puede recuperar.": "Your account and your data stay on this computer. Keep the password safe: it can't be recovered yet.",
+   "Contraseña, de 12 caracteres o más": "Password, 12 characters or more",
+   "Repite la contraseña": "Repeat the password",
+   "Crear mi cuenta": "Create my account",
+   "Mirar con una cartera inventada": "Look around with a made-up portfolio",
+   "Volver a la presentación": "Back to the introduction"
   },
   "mercado.html": {
    "Pulso del mercado": "Market pulse",
@@ -2539,7 +2548,12 @@
   "Tu conclusión": "Your conclusion",
   "Tu postura": "Your stance",
   "Tu valor por acción": "Your value per share",
-  "Qué me haría cambiar de opinión": "What would change my mind"
+  "Qué me haría cambiar de opinión": "What would change my mind",
+  "Ya hay una cuenta en este equipo. Entra con ella.": "There is already an account on this computer. Sign in with it.",
+  "Escribe un correo válido.": "Enter a valid email.",
+  "Las dos contraseñas no coinciden.": "The two passwords don't match.",
+  "La contraseña debe tener al menos 12 caracteres.": "The password must have at least 12 characters.",
+  "Estás de invitado: puedes mirarlo todo, pero para guardar o conectar algo necesitas tu cuenta.": "You are browsing as a guest: you can look at everything, but to save or connect something you need your own account."
  },
  "trozos": {
   "Una nota de prensa reciente parece anunciar un problema": "A recent press release seems to announce a problem",

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Datos ficticios. -->
+<FlexQueryResponse queryName="Cartera" type="AF">
+<FlexStatements count="1">
+<FlexStatement accountId="U0000001" fromDate="20260101" toDate="20261223" period="" whenGenerated="20261224;060000">
+<Trades>
+<Trade accountId="U0000001" currency="CAD" assetCategory="STK" symbol="ORO.F" description="ORO FICTICIO CORP" conid="1001" isin="CA0000000011" listingExchange="VENTURE" multiplier="1" transactionID="501" tradeDate="20260210" quantity="1000" tradePrice="1.5" proceeds="-1500" taxes="0" ibCommission="-5" ibCommissionCurrency="CAD" buySell="BUY" levelOfDetail="EXECUTION" />
+<Trade accountId="U0000001" currency="CAD" assetCategory="STK" symbol="ORO.F" description="ORO FICTICIO CORP" conid="1001" isin="CA0000000011" listingExchange="VENTURE" multiplier="1" transactionID="502" tradeDate="20260610" quantity="-400" tradePrice="2" proceeds="800" taxes="0" ibCommission="-5" ibCommissionCurrency="CAD" buySell="SELL" levelOfDetail="EXECUTION" />
+<Trade accountId="U0000001" currency="CAD" assetCategory="STK" symbol="ORO.F" conid="1001" transactionID="" tradeDate="20260610" quantity="-400" tradePrice="2" proceeds="800" ibCommission="-5" buySell="SELL" levelOfDetail="ORDER" />
+<Trade accountId="U0000001" currency="USD" assetCategory="STK" symbol="COBF" description="COBRE FICTICIO INC" conid="1002" isin="US0000000022" listingExchange="NYSE" multiplier="1" transactionID="503" tradeDate="20260301" quantity="50" tradePrice="40" proceeds="-2000" taxes="0" ibCommission="-1" ibCommissionCurrency="USD" buySell="BUY" levelOfDetail="EXECUTION" />
+<Trade accountId="U0000001" currency="CAD" assetCategory="CASH" symbol="EUR.CAD" description="EUR.CAD" conid="1099" multiplier="1" transactionID="504" tradeDate="20260209" quantity="-1000" tradePrice="1.6" proceeds="1600" taxes="0" ibCommission="-2" ibCommissionCurrency="EUR" buySell="SELL" levelOfDetail="EXECUTION" />
+</Trades>
+<CashTransactions>
+<CashTransaction accountId="U0000001" currency="USD" assetCategory="STK" symbol="COBF" description="COBF DIVIDENDO" conid="1002" isin="US0000000022" listingExchange="NYSE" multiplier="1" dateTime="20260915;202000" amount="20" type="Dividends" transactionID="601" levelOfDetail="DETAIL" />
+<CashTransaction accountId="U0000001" currency="USD" assetCategory="STK" symbol="COBF" description="COBF RETENCION US" conid="1002" isin="US0000000022" listingExchange="NYSE" multiplier="1" dateTime="20260915;202000" amount="-3" type="Withholding Tax" transactionID="602" levelOfDetail="DETAIL" />
+<CashTransaction accountId="U0000001" currency="USD" symbol="COBF" conid="1002" dateTime="20260915" amount="20" type="Dividends" transactionID="" levelOfDetail="SUMMARY" />
+<CashTransaction accountId="U0000001" currency="EUR" description="TRANSFERENCIA" conid="" dateTime="20260105" amount="5000" type="Deposits/Withdrawals" transactionID="603" levelOfDetail="DETAIL" />
+</CashTransactions>
+<CorporateActions>
+<CorporateAction accountId="U0000001" currency="USD" assetCategory="STK" symbol="COBF" description="COBF SPLIT 2 FOR 1" conid="1002" isin="US0000000022" listingExchange="NYSE" multiplier="1" dateTime="20261001;202500" quantity="50" proceeds="0" type="FS" transactionID="701" levelOfDetail="DETAIL" />
+</CorporateActions>
+<OpenPositions>
+<OpenPosition accountId="U0000001" currency="CAD" assetCategory="STK" symbol="ORO.F" description="ORO FICTICIO CORP" conid="1001" isin="CA0000000011" listingExchange="VENTURE" multiplier="1" position="600" markPrice="2.5" costBasisMoney="903" levelOfDetail="SUMMARY" />
+<OpenPosition accountId="U0000001" currency="CAD" assetCategory="STK" symbol="ORO.F" conid="1001" position="600" markPrice="2.5" costBasisMoney="903" levelOfDetail="LOT" />
+<OpenPosition accountId="U0000001" currency="USD" assetCategory="STK" symbol="COBF" description="COBRE FICTICIO INC" conid="1002" isin="US0000000022" listingExchange="NYSE" multiplier="1" position="100" markPrice="22" costBasisMoney="2001" levelOfDetail="SUMMARY" />
+</OpenPositions>
+<CashReport>
+<CashReportCurrency accountId="U0000001" currency="BASE_SUMMARY" endingCash="4100" />
+<CashReportCurrency accountId="U0000001" currency="EUR" endingCash="3998" />
+<CashReportCurrency accountId="U0000001" currency="USD" endingCash="-1984" />
+</CashReport>
+</FlexStatement>
+</FlexStatements>
+</FlexQueryResponse>

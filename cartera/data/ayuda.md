@@ -35,7 +35,11 @@ instalación. Fiscalidad sale al final, como «Próximamente», si el país no e
 
 ### Antes de entrar
 Lo primero que se ve es la presentación: qué hace cada parte, con compañías y cifras inventadas. «Entrar» lleva a la
-pantalla de acceso. Desde ella, el nombre de la aplicación vuelve a la presentación.
+pantalla de acceso. Desde ella, «Volver a la presentación» lleva otra vez al principio.
+
+En tu ordenador, con Docker o en Windows, la primera vez esa pantalla crea tu cuenta, que se queda en tu equipo. Si ya
+tienes una, pide entrar. «Mirar con una cartera inventada» entra de invitado, sin contraseña: se puede ver todo menos los ajustes, y no
+se guarda nada.
 
 ## Cartera (/)
 Valor en euros, evolución, exposición por metal, país, fase y divisa, mapa de proyectos y tabla de posiciones.
@@ -313,6 +317,8 @@ Idioma de las pantallas y de lo que escribe la IA, claves de las conexiones y co
 - Están en la carpeta **copias**, junto a la aplicación. Llevan la cartera sin cifrar, pero no las claves.
 - En el mismo ordenador no protegen de una avería o un robo: llévalas de vez en cuando a un disco externo cifrado.
 - Para volver a una, abre el archivo **Restaurar.cmd**. Antes de cambiar nada guarda otra copia de lo que hay.
+- En la aplicación para Windows están en `%LOCALAPPDATA%\The Rock\copias`. Para volver a una, o para traer una de Docker,
+  cierra la aplicación y arrastra el archivo sobre **Restaurar copia.cmd**. Las claves hay que escribirlas otra vez.
 
 ### Conectar un servicio
 1. Abre el servicio en «Conexiones y claves». «Dónde se consigue» explica cómo pedir la clave.
@@ -348,7 +354,7 @@ cartera, los importes, los impuestos ni los demás análisis, y no puede cambiar
 - **El precio de un fondo es antiguo.** Nadie lo actualiza por ti: ponlo en Valores con «Añadir precio».
 - **Falta el precio o los insiders de una compañía.** Puede que solo cotice o publique en Canadá, Australia o Reino
   Unido, donde no hay una fuente gratuita. Una raya quiere decir que no hay dato, no que sea cero.
-- **No llegan alertas.** Solo se revisan con la aplicación encendida, y nunca son más recientes que los datos.
+- **No llegan alertas.** Solo se revisan con la aplicación encendida, y en Windows con la ventana abierta, y nunca son más recientes que los datos.
 - **La cartera no se actualiza sola.** Con la clave Flex guardada, se actualiza al arrancar y cada día a partir de las
   8:00, hora de Madrid. La aplicación tiene que estar encendida.
 - **«Actualizar» falla.** La clave Flex caduca como mucho al año. Crea otra en la web de Interactive Brokers y

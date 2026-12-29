@@ -47,7 +47,7 @@ entera del catálogo, no la de una búsqueda. Las fuentes estudiadas para notici
 [fuentes-noticias.md](fuentes-noticias.md).
 
 La presentación (`/bienvenida`) y la entrada son las únicas pantallas que se ven sin contraseña. No leen la base de
-datos, y las compañías y cifras que enseñan son inventadas.
+datos, salvo la entrada en el propio ordenador, que mira si ya hay una cuenta, y las compañías y cifras que enseñan son inventadas.
 
 El panel se dibuja en el navegador con `static/panel.js`, sin bibliotecas. Los datos van dentro de la
 propia página y las letras y el mapa se sirven desde `static/`: no se pide nada a otro servidor.
@@ -89,6 +89,31 @@ de datos: una copia de la base no lleva claves.
 - El servicio que las hace solo llega a la base de datos: no tiene Internet ni ve las claves.
 - La aplicación ve la carpeta sin permiso de escritura, y solo mira los nombres para decir de cuándo es la última.
 - Borrar un análisis u otro dato no lo borra de las copias anteriores, que duran hasta un año.
+
+## Primera cuenta e invitado
+
+`OWN_COMPUTER=1` deja crear la primera cuenta en pantalla y entrar de invitado. Lo ponen `compose.yaml` y el lanzador de
+Windows, que solo escuchan en `127.0.0.1`. Está apagado si falta, y sin `INSECURE_HTTP=1` no tiene efecto: en un servidor
+las dos rutas dan 404, porque la primera cuenta sería de quien llegase antes.
+
+- Con una cuenta ya creada no se puede crear otra en pantalla.
+- El invitado solo ve una cartera inventada. No puede enviar nada ni abrir «Ajustes», no cuenta como primera cuenta y su
+  contraseña es al azar en cada entrada.
+
+## Aplicación de escritorio
+
+Es la misma aplicación sin Docker, con un PostgreSQL propio (`escritorio/`). Todo queda en `%LOCALAPPDATA%\The Rock`, que
+Windows reserva al usuario.
+
+- PostgreSQL y la aplicación solo escuchan en `127.0.0.1`, en puertos libres que cambian cada vez. La contraseña de la
+  base se crea al azar en cada equipo. Docker aísla además la base de Internet y limita los permisos del programa; aquí
+  corre con los del usuario, así que otro programa suyo podría leer sus archivos.
+- PostgreSQL no anota los errores de las consultas, porque citan los valores.
+- Lleva `pywebview`, aprobada por el responsable el 29/12/2026, y seis paquetes que necesita: `bottle`, `cffi`,
+  `clr-loader`, `proxy-tools`, `pycparser` y `pythonnet`. Docker no los instala. La ventana la dibuja WebView2, de Windows.
+- `proxy-tools` solo se publica como código fuente: es la única que ejecuta su instalador, y lo hace en GitHub al montar.
+- Python viene firmado por la Python Software Foundation y PostgreSQL se descarga de EDB. Los dos van fijados con huella.
+- El paquete no está firmado. Se descarga solo desde GitHub.
 
 ## Requisitos para un recurso nuevo
 

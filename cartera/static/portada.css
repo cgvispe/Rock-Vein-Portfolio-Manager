@@ -74,6 +74,8 @@ footer { display:flex; flex-wrap:wrap; justify-content:space-between; align-item
 .door { min-height:100vh; display:flex; flex-direction:column; background:var(--sky); } .door header { padding:24px clamp(20px, 4vw, 56px); }
 .door main { flex:1; display:grid; gap:32px 7vw; align-items:center; padding:0 clamp(20px, 6vw, 96px) 56px; }
 .door .rock { max-width:760px; max-height:74vh; margin:0 auto; } .door form { display:grid; gap:18px; width:100%; max-width:400px; margin:0 auto; } .door h1 { margin-bottom:6px; font-size:clamp(36px, 4.2vw, 58px); }
+.door .ways { display:grid; gap:14px; width:100%; max-width:400px; margin:0 auto; } .door .plain { width:100%; border:1px solid var(--ink); background:transparent; color:var(--ink); } .door .plain:hover { background:var(--snow); }
+.door .return { justify-self:center; display:inline-flex; align-items:center; min-height:44px; font-weight:600; }
 label { display:grid; gap:6px; font-weight:600; } input { width:100%; min-height:50px; padding:0 14px; border:1px solid var(--slate); border-radius:4px; background:#fff; color:var(--ink); font:17px Inter, system-ui, sans-serif; } .door button { min-height:52px; }
 .flash { padding:12px 14px; border-radius:4px; background:#fff; color:#9b2218; font-weight:600; }
 

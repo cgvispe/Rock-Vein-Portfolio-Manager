@@ -47,11 +47,12 @@ terminal en esta carpeta:
 
 ```sh
 docker compose up -d --build
-docker compose exec app python -m cartera.jobs create-user correo@example.com
 ```
 
-La segunda orden pide una contraseña nueva, de 12 caracteres o más, que no se ve al escribirla.
-Después abre <http://localhost:8000>, pulsa «Entrar» en la presentación e importa el informe Flex en XML desde «Importar».
+Después abre <http://localhost:8000> y pulsa «Entrar» en la presentación. La primera vez se crea ahí la cuenta, con una
+contraseña de 12 caracteres o más; también se puede mirar de invitado, con una cartera inventada. Luego importa el informe
+Flex en XML desde «Importar». Otra cuenta en la misma instalación se crea desde la terminal, que pide la contraseña:
+`docker compose exec app python -m cartera.jobs create-user correo@example.com`.
 
 - Parar: `docker compose down`. Los datos y las claves se conservan. Con `-v` se borran.
 - Descarga automática de Interactive Brokers (opcional): en «Ajustes», abre «Interactive Brokers» y escribe
@@ -60,6 +61,19 @@ Después abre <http://localhost:8000>, pulsa «Entrar» en la presentación e im
 - La cartera, las divisas y los datos públicos se actualizan al arrancar y cada día a partir de las 8:00, hora de
   Madrid, mientras la aplicación está encendida (`jobs.keep_daily`).
 - Si Docker Desktop se abre al iniciar sesión, la aplicación arranca con él, salvo que la hayas parado.
+
+### Sin Docker, como aplicación de Windows
+
+`escritorio/` monta una carpeta que se abre con doble clic, con su propio PostgreSQL y una ventana de Windows (WebView2).
+El código es el mismo que en Docker.
+
+- Para obtenerla: en GitHub, *Actions → escritorio → Run workflow*. Al acabar, descarga `The-Rock-Windows`. Las
+  instrucciones van dentro, en `LEEME.txt`.
+- Para traer los datos de Docker, arrastra la última copia de la carpeta `copias` sobre `Restaurar copia.cmd`.
+- Con la ventana cerrada no hay alertas, copias ni actualización diaria.
+- Se actualiza cambiando la carpeta por la nueva. No está firmada, así que Windows avisa la primera vez.
+- Solo Windows de 64 bits. Lleva Python 3.14, porque de 3.13 ya no se publica versión para Windows; las pruebas pasan en
+  los dos.
 
 ### Copias de seguridad
 
@@ -122,6 +136,7 @@ nuevo solo necesita su grupo y esos textos. Donde falta un conector, la pantalla
 | `FINNHUB_KEY` | Cotización en EE. UU. para «Ideas»; opcional, ver [docs/ideas.md](docs/ideas.md#cotización) |
 | `COPIES_DIR` | Carpeta de las copias de seguridad, para decir en «Ajustes» de cuándo es la última. `compose.yaml` ya lo pone |
 | `ALLOWED_HOSTS` | Dominio de la aplicación; obligatorio fuera de local |
+| `OWN_COMPUTER=1` | En tu ordenador: crear la primera cuenta en pantalla e invitado. La ponen `compose.yaml` y el lanzador de Windows; apagado si falta, y sin `INSECURE_HTTP=1` no tiene efecto |
 | `INSECURE_HTTP=1` | Solo para desarrollo sin HTTPS |
 
 En un alojamiento, las claves van en su gestor de secretos, nunca en el repositorio.
@@ -144,6 +159,7 @@ Para cambiar o actualizar dependencias, edita `pyproject.toml` y ejecuta con
 ```sh
 uv pip compile --universal --python-version 3.12 --generate-hashes pyproject.toml -o requirements.txt
 uv pip compile --universal --python-version 3.12 --generate-hashes --extra dev -c requirements.txt pyproject.toml -o requirements-dev.txt
+uv pip compile --python-platform windows --python-version 3.14 --generate-hashes -c requirements.txt pyproject.toml requirements-escritorio.in -o requirements-escritorio.txt
 ```
 
 ## Catálogo de compañías
@@ -234,6 +250,9 @@ flowchart LR
   app --> internet
 ```
 
+La aplicación para Windows (`escritorio/`) cambia Docker por un lanzador que arranca la misma `app` y un PostgreSQL
+incluido, hace las copias y abre la ventana.
+
 Las páginas se generan en el servidor con Jinja2, y unos pocos archivos JavaScript sin bibliotecas las actualizan. Hay
 otro contenedor, `actualizar`, que solo se lanza a mano para repetir la tarea diaria.
 
@@ -252,7 +271,7 @@ módulos están juntos en `cartera/`.
 
 ```mermaid
 flowchart TD
-  entrada["<b>Entrada, acceso y ajustes</b><br>web, asgi, jobs, auth,<br>tabs, i18n, links,<br>connections, keys,<br>config, copies, handbook"]
+  entrada["<b>Entrada, acceso y ajustes</b><br>web, asgi, jobs, auth,<br>local, tabs, i18n, links,<br>connections, keys,<br>config, copies, handbook"]
   fiscal["<b>Fiscalidad</b><br>tax, tax_es, tax_zones,<br>tax_report, xlsx"]
   ideas["<b>Ideas y alertas</b><br>ideas, screener, watch,<br>alerts"]
   informe["<b>Informe del análisis</b><br>report, report_company,<br>chapters, remarks"]
@@ -419,6 +438,9 @@ flowchart LR
   app --> internet
 ```
 
+The Windows app (`escritorio/`) replaces Docker with a launcher that starts the same `app` and a bundled PostgreSQL,
+makes the backups and opens the window.
+
 Pages are rendered on the server with Jinja2, and a few library-free JavaScript files keep them up to date. There is one more
 container, `actualizar`, which is only started by hand to repeat the daily task.
 
@@ -437,7 +459,7 @@ together in `cartera/`.
 
 ```mermaid
 flowchart TD
-  entrada["<b>Entry, access and settings</b><br>web, asgi, jobs, auth,<br>tabs, i18n, links,<br>connections, keys,<br>config, copies, handbook"]
+  entrada["<b>Entry, access and settings</b><br>web, asgi, jobs, auth,<br>local, tabs, i18n, links,<br>connections, keys,<br>config, copies, handbook"]
   fiscal["<b>Tax</b><br>tax, tax_es, tax_zones,<br>tax_report, xlsx"]
   ideas["<b>Ideas and alerts</b><br>ideas, screener, watch,<br>alerts"]
   informe["<b>Analysis report</b><br>report, report_company,<br>chapters, remarks"]

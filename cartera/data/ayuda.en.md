@@ -36,7 +36,11 @@ person who manages the installation sees it. Tax goes last, as “Coming soon”
 
 ### Before signing in
 The first thing you see is the presentation: what each part does, with made-up companies and figures. “Sign in” leads to
-the sign-in screen. From there, the name of the app takes you back to the presentation.
+the sign-in screen. From there, “Back to the introduction” takes you to the beginning again.
+
+On your own computer, with Docker or on Windows, the first time that screen creates your account, which stays on your
+computer. If you already have one, it asks you to sign in. “Look around with a made-up portfolio” signs you in as a guest, without a password: everything can be seen
+except the settings, and nothing is saved.
 
 ## Portfolio (/)
 Value in euros, how it has evolved, exposure by metal, country, stage and currency, a map of projects and a table of
@@ -308,6 +312,8 @@ Language of the screens and of what the AI writes, connection keys and AI usage.
 - They are in the **copias** folder, next to the app. They hold the portfolio unencrypted, but not the keys.
 - On the same computer they do not protect against a breakdown or theft: take them to an encrypted external drive now and then.
 - To go back to one, open the file **Restaurar.cmd**. Before changing anything it saves another backup of what there is.
+- In the Windows app they are in `%LOCALAPPDATA%\The Rock\copias`. To go back to one, or to bring one from Docker, close the
+  app and drag the file onto **Restaurar copia.cmd**. The keys have to be typed again.
 
 ### Connecting a service
 1. Open the service in “Connections and keys”. “Where to get it” explains how to request the key.
@@ -344,7 +350,7 @@ the amounts, the taxes or the other analyses, and it cannot change anything or s
 - **The price of a fund is old.** Nobody updates it for you: enter it in Securities with “Add price”.
 - **A company has no price or insiders.** It may only be listed or publish in Canada, Australia or the United Kingdom, where
   there is no free source. A dash means there is no figure, not that it is zero.
-- **Alerts do not arrive.** They are only checked while the app is running, and are never more recent than the data.
+- **Alerts do not arrive.** They are only checked while the app is running, on Windows with the window open, and are never more recent than the data.
 - **The portfolio does not update by itself.** With the Flex key saved, it updates when starting and every day from 8:00,
   Madrid time. The app has to be running.
 - **“Update” fails.** The Flex key expires after a year at most. Create another one on the Interactive Brokers website and

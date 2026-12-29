@@ -19,7 +19,7 @@ una dependencia, un servicio externo o un dato personal nuevo.
   `tests/test_i18n.py` dice cuáles faltan; las reglas están en `docs/idioma.md`.
 - La ayuda es `cartera/data/ayuda.md` y su inglés, `ayuda.en.md`: se enseña en `/guia` y es lo único que sabe
   el asistente. Si cambias lo que hace una pantalla o una conexión, cambia su apartado en los dos.
-- Las dependencias van fijadas con huella. Tras cambiar `pyproject.toml`, regenera los dos archivos
+- Las dependencias van fijadas con huella. Tras cambiar `pyproject.toml`, regenera los tres archivos
   con las órdenes del README.
 
 La rama de trabajo es `main`: las ramas salen de ella y los PR van a ella. `Actualizar.cmd` instala lo

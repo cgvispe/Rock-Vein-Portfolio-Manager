@@ -12,7 +12,7 @@ from typing import Any
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from . import ai, keys, prices, refresh, sec
+from . import ai, config, keys, prices, refresh, sec
 from .models import Analysis, User
 
 MAX_LENGTH = 300
@@ -215,7 +215,10 @@ def mark(service: Service) -> str:
 
 
 def manages(session: Session, user: User) -> bool:
-    return user.id == session.scalar(select(func.min(User.id)))
+    first = select(func.min(User.id))
+    if config.own_computer():  # el invitado puede haber entrado antes de que haya cuenta
+        first = first.where(User.email != config.GUEST)
+    return user.id == session.scalar(first)
 
 
 def other_email(user: User, service: str) -> bool:
