@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% from "_partes.html" import metals, follow_table, unlock with context %}
+{% block title %}Cartera{% endblock %}
+{% block wide %} class="full"{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/panel.css"><script src="/static/vivo.js" defer></script><script src="/static/panel.js" defer></script>
+{% if r.running %}<meta http-equiv="refresh" content="5">
+{% endif %}{% endblock %}
+{% block body %}
+{% set cur = "€" if user.base_currency == "EUR" else user.base_currency %}
+<h1 class="sr">Cartera</h1>
+<section class="refresh" aria-label="Actualización">
+{% if r.configured %}
+  <form method="post" action="/actualizar"><button {{ "disabled" if r.running }}>{{ "Actualizando…" if r.running else "Actualizar" }}</button></form>
+{% endif %}
+  <div>
+  {% if r.running %}
+    <p role="status">Descargando el informe de Interactive Brokers. Puede tardar más de un minuto; esta página se recarga sola.</p>
+  {% elif r.ibkr and r.ibkr.ok %}
+    <p>Última actualización: {{ r.ibkr.created_at|moment }}. {{ r.ibkr.summary.new }} apuntes nuevos{% if r.ibkr.summary.review + r.ibkr.summary.changed %} y {{ r.ibkr.summary.review + r.ibkr.summary.changed }} <a href="/operaciones">por revisar</a>{% endif %}.</p>
+  {% elif r.ibkr %}
+    <p class="bad">La actualización del {{ r.ibkr.created_at|moment }} falló. {{ r.ibkr.summary.error }}</p>
+  {% elif r.configured %}
+    <p>Todavía no se ha descargado nada de Interactive Brokers.</p>
+  {% else %}
+    <p class="hint">Esta cartera no se actualiza sola. Sube un informe desde <a href="/importar">Importar</a>.</p>
+  {% endif %}
+  {% if r.ecb and not r.ecb.ok and not r.running %}
+    <p class="bad">No se actualizaron los tipos de cambio del Banco Central Europeo. {{ r.ecb.summary.error }}</p>
+  {% endif %}
+  {% if r.report %}
+    <details class="hint"><summary>De cuándo son los datos</summary><p>Posiciones de Interactive Brokers a {{ r.report.report_date|day }}{% if r.report.from_date %}; el último informe trae operaciones desde el {{ r.report.from_date|day }}{% endif %}. El bróker publica los datos una vez al día, tras el cierre. Los años anteriores se traen desde <a href="/cuadre">Cuadre</a>.</p></details>
+  {% endif %}
+  </div>
+</section>
+{% if not r.configured and offer("ibkr").manages %}{{ unlock("ibkr", p.total > 0) }}{% endif %}
+{% set news %}{% if alerts %}<section class="card" aria-label="Alertas nuevas"><div class="between"><h2>Alertas nuevas</h2><a href="/alertas">{{ "Ver las " ~ unread if unread > 1 else "Ver alertas" }}</a></div>
+<ul class="alerts brief">{% for a in alerts %}{% set t = tell(a) %}{% set sign = tickers.of(a.subject) %}<li><i class="mark {{ t.tone }}"></i><div>{{ t.title }}{% if sign %} <small class="ticker">{{ sign }}</small>{% endif %}</div></li>{% endfor %}</ul></section>{% endif %}{% endset %}
+{% if not p.rows and not p.cash %}
+{{ news }}
+<p>Todavía no hay posiciones. <a href="/importar">Importa un informe de Interactive Brokers</a> o crea una cuenta manual.</p>
+<p><a href="/guia#inicio">Lee los primeros pasos</a></p>
+{% else %}
+{% if p.warnings %}
+<details class="note warn" {{ "open" if p.warnings|length < 4 }}><summary>{{ p.warnings|length }} {{ "aviso" if p.warnings|length == 1 else "avisos" }}</summary><ul>{% for w in p.warnings %}<li>{{ w }}</li>{% endfor %}</ul></details>
+{% endif %}
+<script type="application/json" id="datos">{{ chart|tojson }}</script>
+<div class="tools" id="tools" hidden>
+  <div class="seg" id="periods" role="group" aria-label="Periodo"></div>
+  <button class="quiet" id="clear" hidden></button>
+</div>
+
+<div class="panels">
+<section class="card big">
+  <div class="between"><p class="label" id="hero-label">Valor de la cartera</p><div class="seg" id="modes" role="group" aria-label="Qué muestra el gráfico"></div></div>
+  <p class="hero" id="hero">{{ p.total|money(0) }} {{ cur }}</p>
+  <p id="summary" class="lead"></p>
+  <div class="chart" id="evolution"></div>
+  <dl class="facts">
+    {% for kind, label in [("STK", "Acciones"), ("FUND", "Fondos"), ("PRIV", "Cartera privada")] %}{% set values = held|selectattr("instrument.asset_class", "equalto", kind)|map(attribute="value_base")|reject("none")|list %}{% if values %}<div><dt>{{ label }}</dt><dd>{{ values|sum|money(0) }} {{ cur }}</dd></div>{% endif %}{% endfor %}
+    {% if p.cash %}<div><dt>Efectivo</dt><dd>{{ p.cash|map(attribute="amount_base")|reject("none")|sum|money(0)|replace("-", "−") }} {{ cur }}</dd></div>{% endif %}
+  </dl>
+</section>
+<section class="card side">
+  <h2>Qué ha movido la cartera</h2>
+  <p class="hint" id="moves-note"></p>
+  <div id="moves" class="moves"></div>
+</section>
+</div>
+{{ news }}
+
+{% if p.total > 0 %}
+<div class="panels">
+<section class="card side">
+  <h2>Exposición</h2>
+  <div class="seg" id="dims" role="group" aria-label="Agrupar por"></div>
+  <div id="exposure" class="exposure"></div>
+  <p class="hint push"><i class="key"></i> Solo esa etiqueta. <i class="key soft"></i> La combinan con otras. Esas compañías cuentan enteras en cada una, así que la suma puede pasar del 100 %. Los datos salen de <a href="/valores">Valores</a>.</p>
+</section>
+<section class="card big">
+  <h2>Mapa de posiciones</h2>
+  <div class="between"><span id="tree-note"></span><span class="scale">Baja <i></i> Sube</span></div>
+  <div id="tree" class="tree"></div>
+</section>
+</div>
+
+{% if chart.companies|selectattr("projects")|list %}
+<div class="panels">
+<section class="card big">
+  <h2>Dónde están los proyectos</h2>
+  <p id="map-note" class="lead" aria-live="polite"></p>
+  <div id="map" class="map"></div>
+</section>
+<section class="card side">
+  <h2>Proyectos</h2>
+  <p class="hint" id="projects-note"></p>
+  <div id="projects" class="projects"></div>
+</section>
+</div>
+{% endif %}
+{% endif %}
+
+{% if held %}
+<section class="card">
+<h2>Compañías y otros valores</h2>
+<div class="scroll"><table id="companies" class="companies sortable">
+<thead><tr><th>Nombre</th><th>Metales</th><th class="n">Precio</th><th class="n" id="period-head">Desde tu compra</th><th class="n">Valor</th><th class="n">Sin vender</th><th class="n">Resultado total ({{ cur }})</th></tr></thead>
+<tbody>
+{% for x in held %}{% set profile = x.rows[0].profile %}
+<tr data-id="{{ x.instrument.id }}">
+  <td><a href="/compania/{{ x.instrument.id }}"><strong>{{ x.name }}</strong></a><small class="ticker">{{ ticker(x.instrument) }}</small>{% if profile and profile.countries %}<small>{{ profile.countries[:4]|join(", ") }}{% if profile.countries|length > 4 %} y {{ profile.countries|length - 4 }} más{% endif %}</small>{% endif %}</td>
+  <td>{% if x.rows[0].metals %}{{ metals(x.rows[0].metals) }}{% else %}<small>Sin clasificar</small>{% endif %}</td>
+  <td class="n">{{ x.rows[0].price|num(3) }} {{ x.instrument.currency }}<small>{{ x.rows[0].price_date|day }}</small>{% set q = live.get(profile.key) if profile %}{% if q %}<small data-vivo="{{ profile.key }}">En EE. UU., <span data-campo="precio">{{ q.precio }}</span> <span class="{{ q.tono }}" data-campo="cambio">{{ q.cambio }}</span></small>{% endif %}</td>
+  <td class="n change {{ x.gain_pct|tone }}">{{ x.gain_pct|pct }}</td>
+  <td class="n" data-v="{{ (x.weight or 0)|round(4) }}"><strong>{{ x.value_base|money(0) }} {{ cur if x.value_base is not none }}</strong><small>{{ x.weight|pct }}</small></td>
+  <td class="n {{ x.gain|tone }}" data-v="{{ x.gain_pct|round(4) if x.gain_pct is not none }}">{{ x.gain|signed_money }} {{ x.instrument.currency if x.gain is not none }}<small>{{ x.gain_pct|pct }}</small></td>
+  {% set total = totals.get(x.instrument.id) %}<td class="n {{ total|tone }}">{{ total|signed_money }}</td>
+</tr>
+{% endfor %}
+</tbody></table></div>
+<p class="hint">«Sin vender» está en la divisa de cada valor y no incluye dividendos. «Resultado total» suma ventas, dividendos y efecto de la divisa; sale vacío si faltan operaciones, que se completan en <a href="/cuadre">Cuadre</a>.</p>
+</section>
+{% endif %}
+{% if p.cash %}
+<section class="card">
+<h2>Efectivo</h2>
+<div class="scroll"><table>
+<thead><tr><th>Cuenta</th><th>Divisa</th><th class="n">Importe</th><th class="n">En {{ user.base_currency }}</th></tr></thead>
+{% for c in p.cash %}<tr><td>{{ c.account.name }}</td><td>{{ c.currency }}</td><td class="n">{{ c.amount|money }}</td><td class="n">{{ c.amount_base|money }}</td></tr>{% endfor %}
+</table></div>
+</section>
+{% endif %}
+{% endif %}
+<section class="card">
+<div class="between"><h2>En seguimiento</h2><a href="/seguimiento">Añadir o quitar compañías</a></div>
+{% if followed %}{{ follow_table(followed, rows) }}
+{% else %}<p>Las compañías que sigas sin tenerlas en cartera aparecerán aquí.</p>{% endif %}
+</section>
+{% endblock %}

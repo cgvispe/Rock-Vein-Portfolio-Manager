@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% from "_partes.html" import metals, follow_table, list_choice, news_list, trades_table, sec_state with context %}
+{% block title %}Seguimiento{% endblock %}
+{% block wide %} class="full"{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/panel.css"><script src="/static/vivo.js" defer></script>{% if sec.running %}<meta http-equiv="refresh" content="15">{% endif %}{% endblock %}
+{% block body %}
+<h1>Seguimiento</h1>
+<section class="refresh" aria-label="Noticias e insiders">
+{% if sec.configured %}<form method="post" action="/noticias/actualizar"><button {{ "disabled" if sec.running }}>{{ "Actualizando…" if sec.running else "Actualizar noticias" }}</button></form>{% endif %}
+<div>{{ sec_state(sec) }}{% if sec.last and not sec.last.error and not sec.running %}<p>Última descarga de la SEC: {{ sec.last.created_at|moment }}.</p>{% endif %}
+{% if sec.configured %}<p class="hint">Se bajan los documentos de todas las compañías del catálogo, para no revelar cuáles te interesan.</p>{% endif %}</div>
+</section>
+<nav class="lists" aria-label="Carteras de seguimiento">
+  {% if lists %}<a href="/seguimiento" {% if not chosen %}aria-current="page"{% endif %}>Todas <b>{{ followed }}</b></a>{% for x in lists %}<a href="/seguimiento?cartera={{ x.id }}" {% if x == chosen %}aria-current="page"{% endif %}>{{ x.name|e }} <b>{{ sizes[x.id] }}</b></a>{% endfor %}{% endif %}
+  <details><summary>Nueva cartera</summary><form method="post" action="/seguimiento/carteras" class="row"><label>Nombre <input name="nombre" maxlength="60" required></label><button>Crear</button></form></details>
+</nav>
+<section class="card">
+  <h2>Añadir una compañía</h2>
+  <form method="get" action="/seguimiento" class="row">{% if chosen %}<input type="hidden" name="cartera" value="{{ chosen.id }}">{% endif %}<label class="grow">Nombre, símbolo, metal o país <input name="buscar" maxlength="80" value="{{ text }}" required></label><button>Buscar</button></form>
+  <p class="hint">Se busca en el catálogo de {{ total }} mineras y petroleras que viene con la aplicación. Nada sale de tu equipo.</p>
+  {% if text %}
+  {% if results %}<p class="lead">{{ results|length }} {{ "compañía" if results|length == 1 else "compañías" }}</p>
+  <div class="scroll results"><table>{% for c in results %}<tr>
+    <td><strong>{{ c.company.name }}</strong><small class="ticker">{{ tickers.all(c.company.listings) }}</small></td>
+    <td>{{ metals(c.metals) }}</td><td>{{ c.countries|join(", ") }}</td>
+    <td class="actions">{% if c.key in following %}<span class="soft">{% if chosen %}Ya está aquí{% else %}La sigues{% endif %}</span>{% else %}<form method="post" action="/seguimiento"><input type="hidden" name="clave" value="{{ c.key }}">{% if chosen %}<input type="hidden" name="cartera" value="{{ chosen.id }}">{% else %}{{ list_choice() }}{% endif %}<button class="quiet" aria-label="Seguir {{ c.company.name }}">Seguir</button></form>{% endif %}</td>
+  </tr>{% endfor %}</table></div>
+  {% else %}<p>No hay ninguna con «{{ text }}» en el catálogo. Puedes añadirla a mano.</p>{% endif %}
+  {% endif %}
+  <details {{ "open" if text and not results }}><summary>Añadir una que no está en el catálogo</summary>
+  <form method="post" action="/seguimiento" class="row">
+    <label>Nombre <input name="nombre" maxlength="200" required></label>
+    <label>Símbolo <input name="simbolo" maxlength="40" required></label>
+    <label>Mercado <select name="mercado">{% for key, label in markets.items() %}<option value="{{ key }}">{{ label }}</option>{% endfor %}</select></label>
+    {% if chosen %}<input type="hidden" name="cartera" value="{{ chosen.id }}">{% else %}{{ list_choice() }}{% endif %}<button>Seguir</button>
+  </form></details>
+</section>
+<section class="card">
+  <h2>{% if chosen %}{{ chosen.name|e }}{% else %}Las que sigues{% endif %}</h2>
+  {% if items %}{{ follow_table(items, rows, chosen or lists|length > 1, lists|length > 1 and not chosen) }}
+  {% set others = lists|reject("equalto", chosen)|list %}
+  {% if chosen or others|length > 1 %}<form id="marcadas" method="post" action="/seguimiento/marcadas" class="row">{% if chosen %}<input type="hidden" name="cartera" value="{{ chosen.id }}">{% endif %}
+    {% if others %}<label>Con las marcadas <select name="destino">{% for x in others %}<option value="{{ x.id }}">{{ x.name|e }}</option>{% endfor %}</select></label>
+    {% if chosen %}<button class="quiet" name="accion" value="mover">Mover a esa cartera</button>{% endif %}
+    <button class="quiet" name="accion" value="copiar">Añadir a esa cartera</button>{% endif %}
+    {% if chosen %}<button class="quiet" name="accion" value="quitar">Quitar de esta cartera</button>{% endif %}
+  </form>
+  {% if chosen %}<p class="hint">Una compañía puede estar en varias carteras, con la misma nota. Si la quitas de la única en la que está, dejas de seguirla y se borra su nota.</p>{% endif %}{% endif %}
+  {% elif chosen %}<p>Esta cartera está vacía. Busca una compañía aquí arriba{% if followed %} o marca las que quieras en «Todas» o en otra cartera{% endif %}.</p>
+  {% else %}<p>Todavía no sigues ninguna. Las de tu cartera se añaden desde su ficha.</p>{% endif %}
+  {% if chosen %}<details><summary>Cambiar el nombre o borrar esta cartera</summary>
+    <form method="post" action="/seguimiento/carteras/{{ chosen.id }}/nombre" class="row"><label>Nombre <input name="nombre" maxlength="60" value="{{ chosen.name|e }}" required></label><button class="quiet">Guardar nombre</button></form>
+    {% if lists|length > 1 %}{% set heir = lists|reject("equalto", chosen)|first %}<form method="post" action="/seguimiento/carteras/{{ chosen.id }}/borrar" class="row" data-confirma="Se borrará esta cartera de seguimiento y no se puede recuperar."><label class="check"><input type="checkbox" name="dejar" value="true"> Dejar de seguir también las que solo están aquí, y borrar sus notas</label><button class="quiet">Borrar cartera</button></form>
+    <p class="hint">Si no marcas la casilla, las que solo están aquí pasan a «{{ heir.name|e }}».</p>{% endif %}
+  </details>{% endif %}
+</section>
+{% if news or trades %}<div class="panels">
+<section class="card big"><h2>Compras y ventas de insiders</h2><p class="hint">{% if chosen %}Solo operaciones en mercado de las compañías de «{{ chosen.name|e }}».{% else %}Solo operaciones en mercado de tus compañías, en cartera o en seguimiento.{% endif %}</p>{% if trades %}{{ trades_table(trades, names) }}{% else %}<p>Ninguna reciente.</p>{% endif %}</section>
+<section class="card side fit"><h2>Notas de prensa</h2>{% if news %}{{ news_list(news, names) }}{% else %}<p>Ninguna reciente.</p>{% endif %}</section>
+</div>{% endif %}
+{% endblock %}

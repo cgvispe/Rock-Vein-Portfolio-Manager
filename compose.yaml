@@ -1,0 +1,106 @@
+# Uso en tu propio ordenador. Solo se puede abrir desde él, no desde la red.
+name: the-rock
+
+services:
+  db:
+    image: postgres:16@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    networks: [interna]
+    environment:
+      POSTGRES_USER: rock
+      POSTGRES_PASSWORD: solo-local
+      POSTGRES_DB: rock
+    volumes:
+      - datos:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rock -h 127.0.0.1"]
+      interval: 2s
+      retries: 30
+
+  app:
+    build: .
+    image: the-rock
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [interna, default]
+    environment: &entorno
+      DATABASE_URL: postgresql://rock:solo-local@db:5432/rock
+      INSECURE_HTTP: "1"
+      SETTINGS_FILE: /ajustes/claves.json
+      COPIES_DIR: /copias
+    # Las claves se escriben en «Ajustes» y se guardan en el volumen «ajustes». Las de .env siguen
+    # valiendo mientras esa conexión no se guarde en «Ajustes».
+    env_file: &claves
+      - path: .env
+        required: false
+    volumes:
+      - ajustes:/ajustes
+      # Solo para decir en «Ajustes» de cuándo es la última copia.
+      - ./copias:/copias:ro
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/salud')"]
+      interval: 3s
+      retries: 20
+
+  # Una copia de la base al día, en la carpeta «copias». No tiene salida a Internet ni las claves.
+  copias:
+    image: postgres:16@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [interna]
+    entrypoint: ["sh", "/copias.sh"]
+    command: ["cada-dia"]
+    environment:
+      PGHOST: db
+      PGUSER: rock
+      PGPASSWORD: solo-local
+      PGDATABASE: rock
+      TZ: Europe/Madrid
+    volumes:
+      - ./copias:/copias
+      - ./copias.sh:/copias.sh:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # La aplicación ya se actualiza sola al arrancar y cada día. Esto es para hacerlo a mano:
+  # docker compose run --rm actualizar
+  actualizar:
+    profiles: [a-mano]
+    image: the-rock
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [interna, default]
+    # La construye el servicio app; no existe en ningún registro público.
+    pull_policy: never
+    command: python -m cartera.jobs daily
+    environment: *entorno
+    env_file: *claves
+    volumes:
+      - ajustes:/ajustes:ro
+    depends_on:
+      app:
+        condition: service_healthy
+
+# La base de datos no tiene salida a Internet ni puertos abiertos.
+networks:
+  interna:
+    internal: true
+
+volumes:
+  datos:
+  ajustes:

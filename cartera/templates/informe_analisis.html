@@ -1,0 +1,43 @@
+{% from "_semaforo.html" import plain_lights with context %}
+{% from "_notas.html" import everything with context %}
+{% from "_informe.html" import front, rest, curve, checks, sensitivity_title, tag, legend with context %}
+{% from "_geologia.html" import geology with context %}
+{% from "_prospecciones.html" import prospects with context %}
+{% from "_dinero.html" import funds with context %}
+{% from "_compania.html" import company, estimation, sensitivity with context %}
+<!doctype html>
+<html lang="{{ r.language }}" class="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ r.a.company }}, {{ day(r.a.created_at, r.language)|replace("/", "-") }}</title>
+<link rel="stylesheet" href="/static/app.css">
+<link rel="stylesheet" href="/static/panel.css">
+<link rel="stylesheet" href="/static/analisis.css">
+<script src="/static/informe.js" defer></script>
+</head>
+<body>
+<div class="r-tools"><button id="imprimir">Guardar en PDF</button><span>En la ventana que se abre, elige «Guardar como PDF» como impresora.</span> <a href="{{ back }}">Volver al análisis</a></div>
+<main>
+<p class="r-brand"><svg aria-hidden="true" width="24" height="22" viewBox="0 0 28 26"><path d="M2 24 9 5l8-4 9 13-2 10Z" fill="#4d6a71"/><path d="m9 5 8-4-2 11-9 4Z" fill="#a9c4c0"/><path d="m15 12 11 2-2 10H13Z" fill="#35616b"/></svg><strong>The Rock</strong> {{ r.t.analysis }} {{ day(r.a.created_at, r.language) }}</p>
+{% if back.startswith("/analisis/ejemplo") %}<p class="note">{{ r.t.invented }}</p>{% endif %}
+{% if r.p.sin_traducir %}<p class="note">{{ r.p.sin_traducir }} {{ r.t.untranslated }}</p>{% endif %}
+{{ plain_lights(lights) }}
+{{ front(r) }}
+{{ estimation(r.idea, true) }}
+{% if r.sense and r.sense.kind == "supuesto" %}{{ sensitivity(r.sense, true) }}{% endif %}
+{% if r.company %}{{ company(r.company, sources, true) }}{% endif %}
+{% if r.curve %}<section class="r-card r-page"><div class="between"><h2>{{ sensitivity_title(r) }}</h2>{{ tag(r.t, "calc") }}</div>{{ curve(r.curve, r.t, r.language, r.a.currency) }}</section>{% endif %}
+{% if r.sense and r.sense.kind == "estudio" %}{{ sensitivity(r.sense, true) }}{% endif %}
+{{ checks(contraste, r.t, r.language, r.a.currency) }}
+{{ rest(r) }}
+{% if r.rocks %}{{ geology(r.rocks, r.language, sources, true) }}{% endif %}
+{% if r.money %}{{ funds(r.money, true) }}{% endif %}
+{% if r.leads %}{{ prospects(r.leads, sources, true) }}{% endif %}
+{% if used %}<p class="hint">{{ r.t.own }}</p>{% endif %}
+<p class="hint">{{ r.t.sources }} {{ sources|map(attribute="title")|join("; ") }}. {{ r.t.app_detail }}</p>
+{% if said %}<section class="r-card a-own"><h2>{{ own_title }}</h2>{{ everything(said) }}</section>{% endif %}
+{{ legend(r.t) }}
+</main>
+</body>
+</html>

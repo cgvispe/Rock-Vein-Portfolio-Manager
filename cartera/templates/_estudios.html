@@ -1,0 +1,15 @@
+{# La lista de análisis. Todas las filas comparten las mismas columnas. #}
+{% macro study_row(a, name="", extra=0) %}{% set found = a.steps.resultado or {} %}{% set base = (found.base or {}).valor_por_accion %}{% set guess = (found.estimacion or {}).base if not base %}{% set value = (base or guess)|dec if base or guess %}
+<div class="s-row" role="row">
+  <span role="cell" class="s-name">{% if name %}<b>{{ name|company }}</b><small class="ticker">{{ tickers.of(a.company_key) }}</small>{% endif %}</span>
+  <span role="cell" data-k="Fecha"><a href="/analisis/{{ a.id }}">{{ a.created_at|moment }}</a>{% if a.status != "done" %}<small class="{{ 'warn' if a.status == 'failed' }}">{{ {"draft": "Sin enviar", "running": "En marcha", "failed": "Parado"}[a.status] }}</small>{% elif a.updates %}<small>Actualización {{ a.updates }}</small>{% endif %}</span>
+  <span role="cell" data-k="IA">{% if a.model %}{{ a.model|model }}<small>{{ a.provider }}</small>{% else %}—{% endif %}</span>
+  <span role="cell" class="n" data-k="Valor por acción, base">{% if value is defined and value is not none and value != "" %}<strong>{{ value|num }}</strong> {{ a.currency }}{% if guess %}<small>Por supuestos</small>{% endif %}{% else %}—{% endif %}</span>
+  <span role="cell" class="n" data-k="Frente a la cotización">{% if value is defined and value is not none and value != "" %}{% set gap = (value / a.share_price - 1) * 100 %}<span class="{{ gap|tone }}">{{ gap|signed }} %</span><small>{{ a.share_price|num }} {{ a.currency }}</small>{% else %}—{% endif %}</span>
+  <span role="cell" data-k="El contrario">{{ a.steps.contrario.veredicto|tr|capitalize if a.steps.contrario else "—" }}</span>
+  <span role="cell" class="n" data-k="Coste máximo (USD)">{{ a.cost|num }}</span>
+</div>{% endmacro %}
+{% macro studies_list(groups) %}<div class="s-list" role="table" aria-label="Tus análisis">
+<div class="s-row s-head" role="row"><span role="columnheader">Compañía</span><span role="columnheader">Fecha</span><span role="columnheader">IA</span><span role="columnheader" class="n">Valor por acción, base</span><span role="columnheader" class="n">Frente a la cotización</span><span role="columnheader">El contrario</span><span role="columnheader" class="n">Coste máximo (USD)</span></div>
+{% for items in groups %}{% set done = items|selectattr("status", "equalto", "done")|list %}<div class="s-group" role="rowgroup">{{ study_row(items[0], items[0].company) }}
+{% if items|length > 1 %}<div class="s-more"><details><summary>{% if items|length == 2 %}1 anterior{% else %}{{ items|length - 1 }} anteriores{% endif %}</summary>{% for a in items[1:] %}{{ study_row(a) }}{% endfor %}</details>{% if done|length > 1 %}<a href="/analisis/comparar?a={{ done[0].id }}">Comparar resultados</a>{% endif %}</div>{% endif %}</div>{% endfor %}</div>{% endmacro %}

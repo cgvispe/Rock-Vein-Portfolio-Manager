@@ -1,0 +1,84 @@
+{% from "_semaforo.html" import plain_lights with context %}
+{% from "_notas.html" import everything with context %}
+{% from "_informe.html" import front, worth, rest, risks, curve, checks, sensitivity_title, tag, legend with context %}
+{% from "_geologia.html" import geology, runs with context %}
+{% from "_prospecciones.html" import prospects with context %}
+{% from "_dinero.html" import funds with context %}
+{% from "_partes.html" import share_year with context %}
+{% from "_detalle.html" import refs, highlights, changes, specialist, review, evidence with context %}
+{% from "_criterios.html" import chosen as criteria_list with context %}
+{% from "_compania.html" import company, estimation, sensitivity, lassonde with context %}
+{% set st = a.steps %}
+<!doctype html>
+<html lang="{{ r.language }}" class="paper whole">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ a.company }}, informe completo, {{ day(a.created_at, r.language)|replace("/", "-") }}</title>
+<link rel="stylesheet" href="/static/app.css">
+<link rel="stylesheet" href="/static/panel.css">
+<link rel="stylesheet" href="/static/analisis.css">
+<script src="/static/informe.js" defer></script>
+</head>
+<body>
+<div class="r-tools"><button id="imprimir">{{ tools[0] }}</button><span>{{ tools[1] }}</span> <a href="{{ back }}">{{ tools[2] }}</a></div>
+<main>
+<p class="r-brand"><svg aria-hidden="true" width="24" height="22" viewBox="0 0 28 26"><path d="M2 24 9 5l8-4 9 13-2 10Z" fill="#4d6a71"/><path d="m9 5 8-4-2 11-9 4Z" fill="#a9c4c0"/><path d="m15 12 11 2-2 10H13Z" fill="#35616b"/></svg><strong>The Rock</strong> {{ r.t.analysis }} {{ day(a.created_at, r.language) }}</p>
+{% if back.startswith("/analisis/ejemplo") %}<p class="note">{{ r.t.invented }}</p>{% endif %}
+{% if left %}<p class="note">{{ left }} {{ r.t.untranslated }}</p>{% endif %}
+{{ plain_lights(lights) }}
+{% if r.p %}{{ front(r) }}{% else %}
+{% if r.outdated %}<p class="note">{{ r.t.old }}</p>{% endif %}
+<section class="r-card r-hero"><div class="r-who"><h1>{{ a.company }}</h1>
+  {% if st.contrario %}<p class="r-lead">{{ st.contrario.razon }}</p>{% endif %}
+  {% if r.company and not r.company.missing %}{{ lassonde(r.company) }}{% endif %}</div>
+  {{ worth(r) }}</section>
+{% if top %}<section class="r-card">{{ highlights(top) }}</section>{% endif %}{% endif %}
+{{ estimation(r.idea, false) }}
+{% if r.curve %}<section class="r-card"><div class="between"><h2>{{ sensitivity_title(r) }}</h2>{{ tag(r.t, "calc") }}</div>{{ curve(r.curve, r.t, r.language, a.currency) }}</section>{% endif %}
+{{ sensitivity(r.sense, false) }}
+{% if r.company %}{{ company(r.company, sources, false) }}{% endif %}
+{{ checks(contraste, r.t, r.language, a.currency, (st.valoracion or {}).motivos or []) }}
+{% if r.p %}{{ rest(r) }}{% endif %}
+{% if diff %}<section class="r-card r-long"><h2>Qué ha cambiado desde el {{ diff.since|day }}</h2>{{ changes(diff, a, base, scenarios, labels, update) }}</section>{% endif %}
+{% if r.rocks %}{{ geology(r.rocks, r.language, sources, false, true) }}{% endif %}
+{% if r.money %}{{ funds(r.money, false) }}{% endif %}
+{% if r.leads %}{{ prospects(r.leads, sources, false) }}{% endif %}
+
+{% if cases %}<section class="r-card r-long"><h2>Los supuestos y las cuentas</h2>
+  {% for key, c in cases.items() if c.problem %}<p class="r-warn">{{ scenarios[key] }}: {{ c.problem }}</p>{% endfor %}
+  {% set good = cases.values()|rejectattr("problem", "defined")|list %}
+  {% if good %}<div class="scroll"><table class="r-cases"><thead><tr><th>Supuesto</th>{% for key, c in cases.items() if c.x %}<th class="n">{{ scenarios[key] }}</th>{% endfor %}</tr></thead>
+  <tbody><tr class="total"><th scope="row">Valor por acción<small>{{ a.currency }}</small></th>{% for c in good %}<td class="n">{{ c.r.per_share|num }}</td>{% endfor %}</tr>
+  <tr><th scope="row">Cotización frente a su valor<small>veces</small></th>{% for c in good %}<td class="n">{% if c.r.ratio is none %}Negativo{% else %}{{ c.r.ratio|num }}{% endif %}</td>{% endfor %}</tr>
+  <tr><th scope="row">Tras ampliar capital<small>{{ a.currency }}</small></th>{% for c in good %}<td class="n">{% if c.x.producing %}—{% else %}{{ c.r.per_share_after|num }}{% endif %}</td>{% endfor %}</tr>
+  {% if not good[0].x.producing %}<tr><th scope="row">Ampliación de capital<small>millones de USD</small></th>{% for c in good %}<td class="n">{{ c.r.raised|num(0) }}</td>{% endfor %}</tr>
+  <tr><th scope="row">Parte de la empresa que se cede<small>al ampliar capital</small></th>{% for c in good %}<td class="n">{{ c.r.dilution|pct }}</td>{% endfor %}</tr>{% endif %}
+  <tr><th scope="row">{% if oil %}Valor de las reservas{% else %}Valor del proyecto{% endif %}<small>millones de USD</small></th>{% for c in good %}<td class="n">{{ c.r.project|num(0) }}</td>{% endfor %}</tr>
+  {% if not oil %}<tr><th scope="row">Rentabilidad del proyecto<small>al año</small></th>{% for c in good %}<td class="n">{% if c.r.irr is none %}—{% else %}{{ c.r.irr|pct }}{% endif %}</td>{% endfor %}</tr>{% endif %}
+  <tr><th scope="row">{% if oil %}Barril equivalente que justifica la cotización{% else %}Metal que justifica la cotización{% endif %}<small>USD</small></th>{% for c in good %}<td class="n">{{ c.implied|num }}</td>{% endfor %}</tr>
+  {% if oil %}<tr><th scope="row">Barriles que se extraen<small>millones, equivalentes</small></th>{% for c in good %}<td class="n">{{ c.x.by_year()|sum(attribute="volume")|num(1) }}</td>{% endfor %}</tr>
+  <tr><th scope="row">Años de producción</th>{% for c in good %}<td class="n">{{ c.x.by_year()|length }}</td>{% endfor %}</tr>{% endif %}</tbody>
+  {% for title, keys in groups.items() %}<tbody><tr class="group"><th colspan="{{ good|length + 1 }}" scope="colgroup">{{ title }}</th></tr>
+  {% for key in keys %}{% set name, unit = labels[key] %}<tr><th scope="row">{{ name }}<small>{{ unit }}</small></th>{% for c in good %}<td class="n{{ " r-years" if ";" in c.fields[key] }}">{{ c.fields[key] }}</td>{% endfor %}</tr>{% endfor %}</tbody>{% endfor %}</table></div>{% endif %}
+  {% if grid %}{% set x = cases.base.x %}<h3>Valor por acción según {{ "el precio" if oil else "el metal" }} y {{ 'la inversión' if x.capex else 'el coste' }}</h3>
+  <div class="scroll"><table><thead><tr><th>{{ "Barril equivalente" if oil else "Precio del metal" }}</th>{% for p in steps %}<th class="n">{{ 'Inversión' if x.capex else 'Coste' }} {{ (p * 100)|signed if p else 'previsto' if not x.capex else 'prevista' }}{{ " %" if p }}</th>{% endfor %}</tr></thead>
+  {% for price, row in grid %}<tr><td>{{ price|num }} USD</td>{% for v in row %}<td class="n {{ (v - x.share_price)|tone }}">{{ v|num }}</td>{% endfor %}</tr>{% endfor %}</table></div>
+  <p class="hint">En verde, por encima de la cotización; en rojo, por debajo. {% if oil %}El precio es el de largo plazo; el petróleo y el gas se mueven a la vez.{% else %}No resta el coste del préstamo.{% endif %}</p>{% endif %}
+  {% if st.valoracion.motivos %}<h3>Por qué estos supuestos</h3><ul>{% for m in st.valoracion.motivos %}<li><strong>{{ m.supuesto }}:</strong> {{ m.motivo }}{{ refs(m.cifras) }}</li>{% endfor %}</ul>{% endif %}</section>{% endif %}
+
+{% if used %}<section class="r-card r-long"><h2>Ajustes con los que se hizo</h2>{{ criteria_list(used, caution, used_lines, false) }}{% if mixed %}<p class="hint">Algún informe de los especialistas viene de un análisis anterior, con otra prudencia u otras instrucciones.</p>{% endif %}</section>{% endif %}
+{% if st.historico %}<section class="r-card"><h2>La acción en el último año</h2>{{ share_year(st.historico, a.currency) }}</section>{% endif %}
+{% for role in roles if role.key in ("geologia", "finanzas", "riesgos") and role.key in st %}{% set i = st[role.key] %}
+<section class="r-card r-long"><div class="between"><h2>{{ {"geologia": "Los yacimientos y las reservas" if oil else "Las minas y la geología", "finanzas": "Las cuentas y la deuda", "riesgos": "Los riesgos"}[role.key] }}</h2><span>Confianza {{ i.confianza }}</span></div>
+{% if role.key == "riesgos" and r.p.riesgos %}{{ risks(r) }}{% endif %}{{ specialist(i, base[role.key] if base else none) }}</section>
+{% endfor %}
+{% if st.contrario or st.auditor %}<section class="r-card r-long"><h2>Cómo se ha revisado</h2><p class="hint">Un agente intenta tumbar el análisis y otro comprueba las cifras</p>{{ review(st) }}</section>{% endif %}
+{% if st.datos %}<section class="r-card r-long"><h2>Cifras y fuentes</h2>{{ evidence(st, sources, update) }}
+{% if not st.fuentes and sources %}<h3>Documentos</h3><ul>{% for d in sources %}<li>{% if d.url.startswith("https://") %}<a href="{{ d.url }}">{{ d.title }}</a>{% else %}{{ d.title }}{% endif %}{% if d.dated %}, {{ d.dated|day }}{% endif %}</li>{% endfor %}</ul>{% endif %}</section>{% endif %}
+{% if r.rocks and r.rocks.rows %}<section class="r-card r-long r-annex"><h2>Anexo: los tramos de los sondeos</h2><p class="hint">{{ r.rocks.rows|length }} tramos comprobados, con el documento de cada uno</p>{{ runs(r.rocks.rows, r.rocks.t, sources, false) }}</section>{% endif %}
+{% if said %}<section class="r-card a-own"><h2>{{ own_title }}</h2>{{ everything(said) }}</section>{% endif %}
+{{ legend(r.t) }}
+</main>
+</body>
+</html>

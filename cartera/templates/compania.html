@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% from "_partes.html" import metals, project_list, reading_facts, watch_note, list_choice, company_news, company_studies, official_links, key_facts with context %}
+{% set name = profile.company.name if profile.company else (i.name or i.symbol) %}
+{% block title %}{{ name }}{% endblock %}
+{% block wide %} class="full"{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/panel.css"><script src="/static/panel.js" defer></script>{% if live %}<script src="/static/vivo.js" defer></script>{% endif %}
+{% endblock %}
+{% block body %}
+{% set cur = "€" if user.base_currency == "EUR" else user.base_currency %}
+<script type="application/json" id="compania">{{ chart|tojson }}</script>
+<nav class="crumbs" aria-label="Compañías"><a href="/">Toda la cartera</a>{% for h in held %}<a href="/compania/{{ h.instrument.id }}" title="{{ h.name }}" {% if h.instrument.id == i.id %}aria-current="page"{% endif %}>{{ h.instrument.symbol }}</a>{% endfor %}</nav>
+<section class="card">
+  <div class="between top">
+    <div>
+      <p class="label"><strong class="ticker">{{ ticker(i) }}</strong>{% if i.isin %} · {{ i.isin }}{% endif %}</p>
+      <h1>{{ name }}</h1>
+      {% if metal_names %}{{ metals(metal_names) }}{% endif %}
+    </div>
+    {% if prices %}{% set last = prices[-1] %}<div class="quote">
+      <p class="hero">{{ last[1]|num(3) }} <small>{{ i.currency }}</small></p>
+      <p class="lead">A {{ last[0]|day }}{% if prices|length > 1 and prices[0][1] %}{% set move = last[1] / prices[0][1] - 1 %}. <strong class="{{ move|tone }}">{{ (move * 100)|signed(1) }} %</strong> desde el {{ prices[0][0]|day }}{% endif %}</p>
+    </div>{% endif %}
+  </div>
+  {% if live %}<p data-vivo="{{ profile.key }}">En la bolsa de EE. UU.: <strong data-campo="precio">{{ live.precio }}</strong> <strong class="{{ live.tono }}" data-campo="cambio">{{ live.cambio }}</strong> <span class="soft">en el día. Última operación: <span data-campo="hora">{{ live.hora }}</span>.</span></p>{% endif %}
+  {% if x %}
+  <dl class="facts">
+    <div><dt>Valor</dt><dd>{{ x.value_base|money(0) }} {{ cur if x.value_base is not none }}</dd><dd>{{ x.weight|pct }} de la cartera</dd></div>
+    <div><dt>Resultado sin vender</dt><dd class="{{ x.gain|tone }}">{{ x.gain|signed_money }} {{ i.currency if x.gain is not none }}</dd><dd>{{ x.gain_pct|pct }}, en su divisa</dd></div>
+    <div><dt>Títulos</dt><dd>{{ x.quantity|units }}</dd><dd>{{ x.rows|map(attribute="account.name")|unique|join(", ") }}</dd></div>
+    <div><dt>Precio medio</dt><dd>{{ x.average|num(3) }} {{ i.currency if x.average is not none }}</dd><dd>Con comisiones</dd></div>
+  </dl>
+  {% else %}<p class="lead">Ya no la tienes en cartera.</p>{% endif %}
+  <div class="row acts">{% if not watch %}<form method="post" action="/compania/{{ i.id }}/seguir">{{ list_choice() }}<button class="quiet">Seguir esta compañía</button></form>{% endif %}
+    {% if prices and i.asset_class == "STK" %}<a class="button" href="/alertas?para=valor:{{ i.id }}#crear">Crear una alerta de precio</a>{% endif %}
+    {% if i.asset_class == "STK" %}<a class="button" href="/analisis?clave={{ profile.key|urlencode }}">Pedir un análisis</a>{% endif %}
+    <a class="button" href="/operaciones?valor={{ i.symbol|urlencode }}">Ver sus operaciones</a></div>
+  {% if watch %}{{ watch_note(watch) }}{% endif %}
+</section>
+
+<div class="panels">
+<section class="card big">
+  <h2>Precio y operaciones</h2>
+  <div class="chart" id="price"></div>
+  <p class="hint">{% if chart.points|length > 1 %}El precio se conoce los días de cada informe y de cada operación tuya; la línea los une. {% endif %}Precios corregidos por desdoblamientos.</p>
+</section>
+<section class="card side">
+  <h2>De dónde sale tu resultado</h2>
+  {% if result.total is none %}
+  <p>No se puede calcular todavía: faltan operaciones, precios o tipos de cambio de este valor. <a href="/cuadre">Revísalo en Cuadre</a>.</p>
+  {% else %}
+  <p class="hero small {{ result.total|tone }}">{{ result.total|signed_money }} {{ cur }}</p>
+  <p class="hint">Desde tu primera operación, ventas y dividendos incluidos.</p>
+  <table class="split">
+    {% for label, note, value in [("Precio", "De lo que aún tienes", result.price), ("Divisa", "De lo que aún tienes, por el cambio de " ~ i.currency ~ " a " ~ user.base_currency, result.currency), ("Ventas", "De lo que ya vendiste", result.sales), ("Dividendos", "Netos de retención en origen", result.dividends)] %}
+    <tr><th scope="row">{{ label }}<small>{{ note }}</small></th><td class="n {{ value|tone }}">{{ value|signed_money }}{% if value is not none %} {{ cur }}{% endif %}</td></tr>
+    {% endfor %}
+  </table>
+  {% if result.price is none %}<p class="hint">Para separar precio y divisa hace falta el coste y el cambio de cada compra.</p>{% endif %}
+  {% endif %}
+</section>
+</div>
+
+{% if reading %}
+<section class="card">
+  <h2>Tendencia del precio</h2>
+  {{ reading_facts(reading, i.currency, 3) }}
+  <p class="hint">Describe lo que ya ha hecho el precio, no lo que hará. Usa solo los precios de tus informes, hasta el {{ reading.day|day }}. <a href="/mercado">Ver el pulso del mercado</a></p>
+</section>
+{% endif %}
+
+<div class="panels">
+<section class="card big">
+  <div class="between"><h2>Proyectos</h2><a href="/valores?valor={{ i.id }}#valor-{{ i.id }}">Corregir en Valores</a></div>
+  {% if profile.visible %}
+  {{ project_list(profile.visible, track) }}
+  {% else %}<p>{% if i.asset_class == "STK" %}Esta compañía todavía no está en el catálogo. Si <a href="/analisis?clave={{ profile.key|urlencode }}">la analizas</a>, sus proyectos aparecerán aquí. También puedes <a href="/valores/{{ i.id }}/proyecto">añadir uno</a>.{% else %}Este valor no tiene proyectos.{% endif %}</p>{% endif %}
+</section>
+<section class="card side fit">
+  <h2>Países</h2>
+  {% if profile.countries %}<div id="map" class="map" data-countries="{{ profile.countries|tojson|forceescape }}"></div>
+  <p class="lead">{{ profile.countries|join(", ") }}</p>{% else %}<p>Sin datos.</p>{% endif %}
+</section>
+</div>
+
+{{ key_facts(row) }}
+{% if i.asset_class == "STK" %}{{ company_studies(past, profile.key) }}{% endif %}
+{% if sec_data %}{{ company_news(sec_data) }}{% endif %}
+{{ official_links(links) }}
+{% if entries %}
+<section class="card">
+  <h2>Tus movimientos</h2>
+  <div class="scroll"><table>
+  <thead><tr><th>Fecha</th><th>Tipo</th><th class="n">Títulos</th><th class="n">Precio</th><th class="n">Importe</th></tr></thead>
+  {% for e in entries[:25] %}<tr><td>{{ e.trade_date|day }}</td><td>{{ kinds[e.kind] }}</td><td class="n">{{ e.quantity|units if e.quantity }}</td><td class="n">{{ e.price|num(3) if e.price }}</td><td class="n">{{ e.amount|money }} {{ e.currency }}</td></tr>{% endfor %}
+  </table></div>
+  {% if entries|length > 25 %}<p><a href="/operaciones?valor={{ i.symbol|urlencode }}">Ver los {{ entries|length }} movimientos</a></p>{% endif %}
+</section>
+{% endif %}
+{% endblock %}

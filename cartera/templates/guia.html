@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Ayuda{% endblock %}
+{% block wide %} class="full"{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/guia.css"><script src="/static/guia.js" defer></script>{% endblock %}
+{% block body %}
+<h1>Ayuda</h1>
+<div class="guide">
+<aside class="guide-side">
+  <label id="guide-find" hidden>Buscar en la ayuda <input type="search" maxlength="80" autocomplete="off" aria-controls="guide-text"></label>
+  <p class="hint" id="guide-count" role="status" hidden></p>
+  <nav aria-label="Apartados de la ayuda">{% for title, found in groups %}<div><h2>{{ title }}</h2><ul>{% for s in found %}<li><a href="#{{ s.key }}">{{ s.title }}</a></li>{% endfor %}</ul></div>{% endfor %}</nav>
+</aside>
+<div class="guide-text" id="guide-text">
+  {% for title, found in groups %}{% for s in found %}<section id="{{ s.key }}" aria-labelledby="t-{{ s.key }}">
+    <div class="guide-head"><h2 id="t-{{ s.key }}">{{ s.title }}</h2>{% if s.path %}<a class="button" href="{{ s.path }}" aria-describedby="t-{{ s.key }}">Abrir la pantalla</a>{% endif %}</div>
+    {{ s.body }}
+  </section>{% endfor %}{% endfor %}
+</div>
+</div>
+{% endblock %}

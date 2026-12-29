@@ -1,0 +1,160 @@
+# Seguridad y privacidad
+
+Revisado el 27 de diciembre de 2026 sobre la fase 1. Actualízalo cuando cambie algo de lo que dice.
+
+## Qué guarda la aplicación
+
+Correo, contraseña (solo su huella, con scrypt), país y zona de residencia fiscal, número de cuenta de Interactive Brokers,
+operaciones, posiciones, efectivo, notas, la lista de compañías en seguimiento, las búsquedas de ideas, las guardadas del screener, y las reglas de alerta con su historial. Todo está en la base de datos PostgreSQL de quien la
+instala. Si se usan los análisis, también guarda los documentos pegados y su resultado, hasta que se
+borran. Un análisis actualizado lleva una copia del anterior: borrar el primero no borra esa copia. Desde el 28/12/2026 guarda también el nombre, el cargo y la trayectoria de los directivos y accionistas que la propia compañía publica, y se borran con el análisis. Las lecturas de notas de prensa hechas con IA también se guardan, y revelan qué compañías interesaron.
+El consumo de la IA se anota por pasos, sin el nombre de la compañía, y se conserva al borrar un análisis.
+Las claves no están en la base de datos: ver «Claves». Los documentos de la SEC son públicos y comunes a todos los usuarios. No hay analítica, publicidad ni fuentes externas.
+
+Las instrucciones que cada persona escribe para sus análisis se guardan en su usuario y en cada análisis, y se envían
+al proveedor de IA que haya elegido. La pantalla pide no escribir en ellas datos personales ni de la cartera.
+
+La conclusión y las notas que cada persona escribe en un análisis (`study_notes`) son suyas y van aparte de lo que
+escribe la IA. No se envían a ninguna IA ni al asistente, solo las lee su autor y no salen en el PDF si no se marca la
+casilla. Se borran con el análisis; un análisis actualizado lleva su propia copia.
+
+## Con quién habla
+
+| Servicio | Qué recibe | Estado |
+|---|---|---|
+| Banco Central Europeo | Nada del usuario: descarga una lista pública de tipos de cambio | Aprobado |
+| Banco Nacional de Polonia, Tesoro de EE. UU., Reserva Federal, Banco Mundial y OCDE | Nada del usuario: descarga listas públicas de precios y tipos, iguales para todos. Detalle en [mercado.md](mercado.md) | Aprobados el 27/12/2026 |
+| Interactive Brokers (Flex) | La clave Flex, de solo lectura, y el número de consulta. Solo si se configura | Aprobado |
+| SEC de EE. UU. (`www.sec.gov` y `data.sec.gov`) | La dirección de Internet y el correo de contacto de `SEC_CONTACT`. Se le piden siempre los documentos y las cuentas de todo el catálogo, así que no ve qué valores se tienen o se siguen | Aprobado por el responsable el 27/12/2026. Apagado hasta configurarlo en «Ajustes» (`SEC_CONTACT`) |
+| OpenFIGI (`api.openfigi.com`) | Nada del usuario: se descargan enteras las listas de valores de las mismas bolsas, y se busca en local. No ve qué se busca | Aprobado por el responsable el 27/12/2026 |
+| EODHD (`eodhd.com`) | La clave y un símbolo por consulta: el de la compañía que se va a analizar, si no hay un precio guardado, y los de la vuelta al catálogo, 15 al día en un orden que no depende de la cartera, el seguimiento ni las búsquedas. Al pulsar «Comprobar» en Ajustes, cinco símbolos fijos. Nunca la lista de valores ni cantidades | Aprobado por el responsable el 27/12/2026. Apagado hasta configurarlo en «Ajustes» (`EODHD_KEY`) |
+| Finnhub (`finnhub.io`) | La clave y, siempre, la misma lista: los símbolos de todas las compañías del catálogo que cotizan en EE. UU. y 19 fondos de referencia (`cartera/funds.py`), así que no ve cuáles interesan. Sí ve a qué horas está en uso la aplicación, porque los precios se renuevan mientras está encendida, aunque no haya ninguna pantalla abierta | Aprobado por el responsable el 27/12/2026. Apagado hasta configurarlo en «Ajustes» (`FINNHUB_KEY`) |
+| gold-api.com (`api.gold-api.com`) | La dirección de Internet y siempre los mismos cinco metales, sin clave ni cuenta. No dice qué empresa la lleva. Ve a qué horas está encendida la aplicación, porque los precios se renuevan cada minuto | Aprobado por el responsable el 28/12/2026 |
+| Proveedor de IA que elija el usuario | El nombre de la compañía, las direcciones oficiales que debe leer (también los archivos que esas webs guardan en su alojamiento), los documentos públicos que el usuario pega o la nota de prensa que elige y el trabajo de los agentes. Nunca la cartera, aunque pedir análisis de valores propios da una pista de ella, y se avisa antes de enviar. Solo al confirmar cada envío. Con el [asistente](asistente.md), además, lo que la persona escribe y el análisis abierto si deja marcada la casilla | Apagado hasta configurarlo en «Ajustes». El responsable eligió empezar por Claude y aprobó que lea la web oficial de cada compañía y la SEC (27/12/2026); los demás, pendientes de su aprobación |
+
+Las compañías se buscan en `cartera/data/catalogo.json`, que viene con la aplicación e incluye mineras y
+petroleras elegidas sin mirar la cartera de nadie. No sale ninguna consulta del equipo. Los enlaces «Ver fuente» sí
+abren la web de la compañía, pero solo si el usuario los pulsa, y esa web ve entonces su visita.
+
+Lo mismo ocurre con los enlaces a SEDAR+, SEDI, ASX y RNS de cada ficha, y con los de Yahoo Finance, CEO.CA, X y Junior Mining Stocks: la
+aplicación no los consulta. Al pulsar uno, esa web ve qué compañía abres.
+
+Las [alertas](alertas.md) se calculan en local con lo ya descargado y no se envían a ningún sitio. Mientras la
+aplicación está encendida, la SEC se vuelve a consultar cada 6 horas, siempre para todo el catálogo.
+
+La lista de seguimiento tampoco sale, ni las búsquedas de [ideas](ideas.md) o del [screener](screener.md), que usan solo lo ya guardado. Finnhub recibe la lista
+entera del catálogo, no la de una búsqueda. Las fuentes estudiadas para noticias e insiders, con la SEC como única conectada, están en
+[fuentes-noticias.md](fuentes-noticias.md).
+
+La presentación (`/bienvenida`) y la entrada son las únicas pantallas que se ven sin contraseña. No leen la base de
+datos, y las compañías y cifras que enseñan son inventadas.
+
+El panel se dibuja en el navegador con `static/panel.js`, sin bibliotecas. Los datos van dentro de la
+propia página y las letras y el mapa se sirven desde `static/`: no se pide nada a otro servidor.
+
+FastAPI instala `opentelemetry-api`, que por sí sola no envía nada: haría falta añadir y configurar un
+exportador.
+
+`tests/test_privacy.py` falla si el código menciona otro dominio. La dirección del proveedor de IA no está en
+el código sino en «Ajustes» o en `.env`, así que esa prueba no la ve: configurarla es aprobarlo. Las pruebas de
+`tests/test_agents.py` comprueban que está apagado de inicio y que la cartera no viaja. Qué se envía y qué
+hace cada proveedor con ello está en [agentes.md](agentes.md).
+
+La conversación con el asistente de ayuda no se guarda en la base de datos: vive en la pestaña del navegador
+(`sessionStorage`) y se borra al salir. Del consumo solo se anota el coste.
+
+DeGiro no tiene API ni permite conexiones de terceros. Solo se importan los CSV que descarga cada persona, se
+leen en local y no se conservan. Nunca se pide su usuario ni su contraseña: [degiro.md](degiro.md).
+
+## Claves
+
+«Ajustes» las guarda en un archivo propio (`cartera/keys.py`), en un volumen de Docker distinto del de la base
+de datos: una copia de la base no lleva claves.
+
+- Una clave guardada no vuelve a la pantalla, tampoco en parte ni tras un error. Solo se puede cambiar o borrar.
+- Solo las administra la primera cuenta creada. Las demás no ven ni que existen.
+- Cada cambio pide la contraseña, con el mismo límite de intentos que la entrada.
+- Cambiar la dirección del proveedor de IA obliga a escribir la clave otra vez. Si no, quien robara la sesión
+  podría mandar la guardada a su propia web.
+- El archivo solo lo lee el usuario de la aplicación. La actualización a mano (`actualizar`) lo monta sin permiso de escritura.
+- La aplicación no tiene acceso a Docker para reiniciarse, ni le hace falta: lee las claves en cada uso.
+  Darle ese acceso sería darle el control del ordenador.
+- El archivo no va cifrado: la llave tendría que estar a su lado. Lo protege el cifrado del disco.
+
+## Copias de seguridad
+
+`copias.sh` guarda la base entera en la carpeta `copias` del ordenador. No salen de él.
+
+- No van cifradas: las protege el cifrado del disco. Quien lleve la carpeta a otro sitio debe cifrar ese sitio.
+- El servicio que las hace solo llega a la base de datos: no tiene Internet ni ve las claves.
+- La aplicación ve la carpeta sin permiso de escritura, y solo mira los nombres para decir de cuándo es la última.
+- Borrar un análisis u otro dato no lo borra de las copias anteriores, que duran hasta un año.
+
+## Requisitos para un recurso nuevo
+
+1. Es necesario: no se puede hacer en local ni con lo que ya hay.
+2. Se sabe qué dato recibe, y es el mínimo. Nunca la cartera completa para obtener un precio.
+3. Su permiso es de solo lectura siempre que exista esa opción.
+4. Si trata datos de usuarios, los aloja en la UE o con garantías válidas del RGPD, ofrece contrato
+   de encargado del tratamiento y no entrena modelos con ellos.
+5. Si es una dependencia, está mantenida, tiene código abierto y se fija con huella.
+6. El responsable lo aprueba y queda anotado en la tabla.
+
+## Riesgos aceptados mientras se usa solo en local
+
+- La base de datos no va cifrada por la aplicación. La protege el cifrado del disco del ordenador.
+- La conexión es HTTP, pero no sale del propio equipo.
+- Una sesión robada seguiría siendo válida hasta 7 días o hasta reiniciar la aplicación.
+- Las claves están sin cifrar, en el volumen `ajustes` o en `.env`. Son opcionales.
+- La aplicación web recibe esa clave para el botón «Actualizar». Solo puede usarla el usuario de
+  `FLEX_USER_EMAIL`, que «Ajustes» pone a nombre de quien la guarda, y nunca aparece en pantalla, en la base de datos ni en los registros.
+- La clave de IA, si se configura, está igual que la Flex. La recibe también la actualización
+  a mano, que no la usa. Conviene ponerle un límite de gasto en la web del proveedor.
+
+## Condiciones antes de alojarla en Internet
+
+- [ ] HTTPS, `SESSION_SECRET` y `ALLOWED_HOSTS` con el dominio real.
+- [ ] Segundo factor de acceso.
+- [ ] Sesiones guardadas en el servidor, que se puedan cerrar; cambio de contraseña.
+- [ ] Límite de intentos por dirección además de por correo, guardado en la base de datos: hoy un
+      tercero podría bloquear el acceso a otra persona.
+- [ ] Límite de tamaño de las peticiones antes de leerlas.
+- [ ] Base de datos y copias cifradas, en la UE, sin acceso público; restauración probada.
+- [ ] Clave Flex en el gestor de secretos del alojamiento.
+- [ ] Revisión de seguridad independiente de la versión que se publica.
+
+## Condiciones antes de admitir a otros usuarios
+
+- [ ] Descargar todos los datos propios y borrar la cuenta por completo. Hoy los apuntes solo se
+      anulan: el borrado de cuenta debe ser la excepción.
+- [ ] Clave Flex por usuario, cifrada. Hoy solo hay una para toda la instalación.
+- [ ] Clave de IA por usuario, cifrada, y contrato de tratamiento de datos con cada proveedor que se ofrezca.
+- [ ] Número de cuenta cifrado o reducido a lo imprescindible.
+- [ ] Barrera entre usuarios también en PostgreSQL (seguridad por filas), no solo en el código.
+- [ ] Política de privacidad, registro de tratamientos, plazos de conservación, contratos con
+      proveedores y procedimiento de aviso de brechas (72 horas según el RGPD). Que lo revise un
+      profesional.
+- [ ] Prueba de intrusión externa.
+
+## Protecciones del repositorio
+
+En cada subida, GitHub ejecuta las pruebas, busca vulnerabilidades conocidas en las dependencias y
+busca claves en todo el historial. Las dependencias, las imágenes de Docker y las acciones van
+fijadas con huella, y se espera 7 días antes de aceptar una versión nueva de un paquete.
+
+`.claude/settings.json` impide a Claude Code leer claves e informes y borrar datos cuando trabaja en
+un ordenador. **No se aplica en los hilos en la nube.** La rama `main` tampoco está protegida: en
+repositorios privados, GitHub lo exige con un plan de pago.
+
+## Colores
+
+La elección de colores se guarda en una cookie sin datos personales (`tema`), que solo admite cuatro valores.
+
+## Ocultar importes
+
+El botón del ojo guarda una cookie sin datos personales (`importes`). Los filtros `money`,
+`signed_money` y `units` tapan con asteriscos los importes y los títulos en el servidor, así que tampoco están en el
+código de la página. Toda pantalla que muestre un importe o un número de títulos de la cartera debe
+usarlos en lugar de `num`, `signed` y `qty`, y entrar en `test_hidden_amounts_never_reach_the_browser`.
+Se siguen viendo los porcentajes, los precios por título, las compañías y las fechas. El informe para
+el gestor no se tapa: su enlace desaparece mientras los importes están ocultos.

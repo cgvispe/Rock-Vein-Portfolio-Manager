@@ -1,0 +1,58 @@
+{% from "_partes.html" import how_to, mark with context %}
+{% macro key_field(f, c, again) %}{% set now = again.get(f.name, "") if again is mapping else c["values"].get(f.name, "") %}<div class="field"><label>{{ f.label }}
+  {% if f.options %}<select name="{{ f.name }}">{% for value, text in f.options %}<option value="{{ value }}" {{ "selected" if value == now|lower }}>{{ text }}</option>{% endfor %}</select>
+  {% elif f.secret %}<input type="password" name="{{ f.name }}" autocomplete="new-password" spellcheck="false" maxlength="300" placeholder="{{ "Guardada. Escribe otra para cambiarla" if f.name in c.filled else "Sin clave" }}">
+  {% else %}<input name="{{ f.name }}" value="{{ now }}" autocomplete="off" spellcheck="false" maxlength="300">{% endif %}</label>
+  {% if f.hint %}<small>{{ f.hint }}</small>{% endif %}
+  {% if f.secret and f.name in c.filled %}<label class="check"><input type="checkbox" name="borrar_{{ f.name }}" value="1"> Borrar la clave guardada</label>{% endif %}</div>{% endmacro %}
+{% if manages %}
+<section class="verdict spaced" id="claves">
+  <h2>Conexiones y claves</h2>
+  <p>Lo que guardes se usa al momento, sin reiniciar la aplicación. Una clave guardada no se vuelve a mostrar: solo se puede cambiar o borrar.</p>
+  {% if broken %}<p class="bad">No se puede leer el archivo donde se guardan las claves, así que ahora vale lo que haya en <code>.env</code>. No se guardará nada hasta que se arregle.</p>{% endif %}
+  {% if not writable %}<p class="warn">Esta instalación no permite guardar claves desde aquí. Se cambian donde se configuró la aplicación.</p>{% endif %}
+  {% for key, (title, about) in groups.items() %}
+  <h3>{{ title }}</h3><p class="hint">{{ about }}</p>
+  {% for c in connections if c.service.group == key %}{% set s = c.service %}{% set again = typed if opened == s.key else none %}
+  <details class="link" id="{{ s.key }}" {{ "open" if opened == s.key or unfold == s.key or (s.key == "eodhd" and eodhd) }}><summary>{{ mark(c.mark) }}<strong>{{ c.name }}</strong>{% if key == "ia" and not s.slot %} <b class="cost">Principal</b>{% endif %}
+    {% if s.page %}<span class="soft-text">Con archivos</span>{% elif c.on %}<span class="good">Encendida</span>{% elif c.problem %}<span class="bad">Hay que revisarla</span>{% else %}<span class="soft-text">Apagada</span>{% endif %}
+    <b class="cost">{{ s.tag }}</b>
+    <small>{{ s.use }}</small></summary>
+    {% if not s.slot %}{{ how_to(s) }}{% endif %}
+    {% if opened == s.key %}<p class="bad">{{ reason }}{% if s.fields|selectattr("secret")|list %} Si habías escrito una clave, escríbela otra vez.{% endif %}</p>
+    {% elif c.problem %}<p class="bad">{{ c.problem }}</p>{% endif %}
+    {% if s.key == "eodhd" %}<p class="hint">Mientras la aplicación está abierta pregunta cada día por 15 compañías del catálogo, en un orden que no depende de tu cartera. Los análisis usan las otras cinco consultas gratuitas, si la inteligencia artificial está encendida.</p>{% endif %}
+    {% if s.page %}<p><a class="button" href="{{ s.page }}">Importar archivos</a></p>{% else %}
+    <form method="post" action="/ajustes/claves/{{ s.key }}" autocomplete="off">
+      <div class="grid">
+      {% for f in s.fields if not f.advanced %}{{ key_field(f, c, again) }}{% endfor %}
+      </div>
+      {% if s.fields|selectattr("advanced")|list %}<details><summary>Búsqueda de documentos</summary><div class="grid">{% for f in s.fields if f.advanced %}{{ key_field(f, c, again) }}{% endfor %}</div></details>{% endif %}
+      {% if s.owner %}<p class="hint">Solo podrá usarla quien entre con {{ user.email }}.</p>{% endif %}
+      <p class="hint">{% if c.here %}Se usa lo guardado aquí, aunque <code>.env</code> diga otra cosa.{% elif c.env %}Ahora se usa lo de <code>.env</code>. Al guardar, pasa a valer lo de aquí y puedes borrar esas líneas de <code>.env</code>.{% endif %} {% if s.guide %}Los pasos, con más detalle: <code>{{ s.guide }}</code>.{% endif %}</p>
+      <div class="row"><label>Tu contraseña de la aplicación <input type="password" name="password" autocomplete="current-password" maxlength="200" required></label>
+        <button {{ "disabled" if not writable }}>Guardar</button>
+        {% if c.here and c.env %}<button class="quiet" name="accion" value="olvidar">Volver a usar .env</button>{% endif %}
+        {% if s.slot %}<button class="quiet" name="accion" value="quitar" {{ "disabled" if not writable }}>Quitar de la lista</button>{% endif %}</div>
+    </form>{% endif %}
+    {% if s.key == "eodhd" and c.on %}<h3>Qué bolsas cubre tu plan</h3>
+    {% if eodhd %}<div class="scroll"><table><thead><tr><th>Bolsa</th><th>Compañía de prueba</th><th>Resultado</th></tr></thead>
+      {% for x in eodhd[1] %}<tr><td>{{ x.place }}</td><td>{{ x.company }}</td><td>{% if x.quote.close %}<span class="good">La cubre</span>. Cierre del {{ x.quote.day|day }}: {{ x.quote.close|num(2) }} {{ x.quote.currency }}{% else %}<span class="bad">{{ x.quote.problem }}</span>{% endif %}</td></tr>{% endfor %}</table></div>
+      <p class="hint">Comprobado el {{ eodhd[0]|moment }}. La bolsa canadiense CSE no figura entre las que ofrece EODHD.</p>{% endif %}
+    <form method="post" action="/ajustes/eodhd/comprobar"><button class="quiet">{{ "Comprobar otra vez" if eodhd else "Comprobar" }}</button>
+      <p class="hint">Pregunta por el último cierre de una compañía conocida de cada bolsa, siempre las mismas. No usa tus valores. Gasta hasta cinco de las 20 consultas diarias del plan gratuito.</p></form>{% endif %}
+    </details>{% endfor %}
+  {% if key == "ia" and new_ai %}{% set s = new_ai.service %}{% set again = typed if opened == s.key else none %}
+  <details class="link add" id="nueva" {{ "open" if opened == s.key or unfold == "nueva" }}><summary><strong>Añadir una IA</strong>
+    <small>Otro modelo del mismo proveedor o de otro, para pedirle los mismos análisis y comparar los resultados.</small></summary>
+    {% if opened == s.key %}<p class="bad">{{ reason }} Si habías escrito una clave, escríbela otra vez.</p>{% endif %}
+    {{ how_to(s) }}
+    <form method="post" action="/ajustes/claves/{{ s.key }}" autocomplete="off">
+      <div class="grid">{% for f in s.fields %}{{ key_field(f, new_ai, again) }}{% endfor %}</div>
+      <p class="hint">Recibirá los documentos de los análisis que le pidas, nunca tu cartera. Solo podrá usarla quien entre con {{ user.email }}.</p>
+      <div class="row"><label>Tu contraseña de la aplicación <input type="password" name="password" autocomplete="current-password" maxlength="200" required></label>
+        <button {{ "disabled" if not writable }}>Añadir</button></div>
+    </form></details>{% endif %}
+  {% endfor %}
+</section>
+{% endif %}

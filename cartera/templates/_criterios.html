@@ -1,0 +1,5 @@
+{% macro chosen(c, caution, lines, words=true) %}{% if not c %}<p>Ninguno: la IA propone todos los supuestos.</p>{% else %}
+<ul>{% for name, value, unit in lines %}<li>{{ name }}: <strong>{{ value|dec|plain }}</strong> {{ unit }}</li>{% endfor %}
+{% if c.prudencia %}<li>Criterio ante la duda: <strong>{{ caution[c.prudencia] }}</strong></li>{% endif %}
+{% if c.instrucciones and not words %}<li>Con instrucciones propias para la IA, que no se copian en el informe.</li>{% endif %}</ul>
+{% if c.instrucciones and words %}<p>Tus instrucciones:</p><p class="original">{{ c.instrucciones }}</p>{% endif %}{% endif %}{% endmacro %}

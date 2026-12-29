@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="{{ language() }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrar · The Rock</title>
+<link rel="stylesheet" href="/static/portada.css">
+</head>
+<body class="door">
+<header><a class="brand" href="/bienvenida">{% include "_logo.html" %}<span>The Rock</span></a></header>
+<main>
+  <svg class="rock" aria-hidden="true" viewBox="60 20 1000 940">{% include "_roca.html" %}</svg>
+  <form method="post" action="/entrar">
+    <h1>Tu cartera te espera</h1>
+    {% if flash %}<p class="flash" role="status">{{ flash.text }}</p>{% endif %}
+    <label>Correo <input type="email" name="email" autocomplete="username" required></label>
+    <label>Contraseña <input type="password" name="password" autocomplete="current-password" required></label>
+    <button>Entrar</button>
+  </form>
+</main>
+</body>
+</html>

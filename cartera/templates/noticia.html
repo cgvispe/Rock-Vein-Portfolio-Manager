@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "_partes.html" import unlock with context %}
+{% block title %}{{ n.title or company }}{% endblock %}
+{% block wide %} class="full"{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/panel.css">{% endblock %}
+{% block body %}
+<p><a href="/seguimiento">Volver a Seguimiento</a></p>
+<h1>{{ n.title or "Documento de " ~ company }}</h1>
+<p class="lead">{{ company }} (<span class="ticker">{{ tickers.of(n.company_key) }}</span>) · {{ n.filed_on|day }}{% for t in topics(n) %} · {{ t }}{% endfor %} · <a href="{{ original(n) }}" target="_blank" rel="noopener noreferrer">Ver original en la SEC</a></p>
+{% for x in reviews %}{% set r = x.result %}
+<section class="card"><p class="label">Lectura de la IA, importancia {{ r.importancia }}</p>
+  <h2>{{ r.titular }}</h2><p>{{ r.resumen }}</p><p>{{ r.motivo }}</p>
+  <div class="prose">
+  {% if r.datos %}<h3>Datos</h3><ul>{% for d in r.datos %}<li>{{ d.dato }}{% if not d.comprobado %} <strong class="flag">Su cita no aparece en la nota: no te fíes.</strong>{% endif %}<br><small>«{{ d.cita }}»</small></li>{% endfor %}</ul>{% endif %}
+  {% if r.cautelas %}<h3>Cautelas</h3><ul>{% for c in r.cautelas %}<li>{{ c }}</li>{% endfor %}</ul>{% endif %}
+  {% if r.faltan %}<h3>Lo que no dice</h3><ul>{% for c in r.faltan %}<li>{{ c }}</li>{% endfor %}</ul>{% endif %}
+  </div>
+  <p class="hint">{{ x.model }}, {{ x.created_at|moment }}. Costó {{ x.cost|num }} USD como mucho. Es una lectura, no una recomendación.</p>
+  <form method="post" action="/noticias/lecturas/{{ x.id }}/borrar" data-confirma="Se borrará esta lectura. Volver a pedirla cuesta otra vez."><button class="quiet">Borrar esta lectura</button></form>
+</section>
+{% endfor %}
+{% if s %}<section class="verdict">
+<h2>Analizar esta nota con la IA</h2>
+  <p>Se envía a <strong>{{ s.name }}</strong>, en {{ s.host }}{% if s.local %} (en este equipo){% endif %}, el nombre de la compañía y el texto de la nota, con {{ n.body|length|num(0) }} caracteres. No se envía tu cartera, pero elegir una compañía es una pista de que te interesa.</p>
+  {% if maximum > s.limit %}<p class="bad">Podría costar {{ maximum|num }} USD y tu máximo es {{ s.limit|num }}.</p>
+  {% else %}<p>Costará {{ maximum|num }} USD como mucho, y lo normal es bastante menos. Puede tardar un minuto.</p>
+  <form method="post" action="/noticias/{{ n.accession }}/analizar"><button>Enviar y analizar</button></form>{% endif %}
+</section>{% else %}{{ unlock("ia") }}{% endif %}
+<section class="card"><h2>Texto de la nota</h2>
+  {% if n.cut %}<p class="hint">El documento es largo y aquí está solo el principio.</p>{% endif %}
+  <div class="original" lang="en">{{ n.body or "No se ha podido leer el texto. Abre el original." }}</div>
+</section>
+{% endblock %}

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="{{ language() }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Rock: tu cartera minera, por todas sus caras</title>
+<link rel="stylesheet" href="/static/portada.css">
+</head>
+<body>
+{# Todas las compañías y cifras de esta página son inventadas: se ve sin haber entrado. #}
+<header class="hero"><div class="wrap">
+  <div class="top"><span class="brand">{% include "_logo.html" %}<span>The Rock</span></span>
+    <nav aria-label="Secciones"><a href="#cartera">Cartera</a><a href="#analisis">Análisis</a><a href="#ideas">Ideas</a><a href="#fiscalidad">Fiscalidad</a><a href="#privacidad">Privacidad</a></nav>
+    <a class="go" href="/entrar">Entrar</a></div>
+  <div class="opening">
+    <div class="pitch"><h1>Tu cartera minera, por todas sus caras</h1>
+      <p>Reúne tus mineras y petroleras, estudia cada compañía con agentes de IA y calcula los impuestos antes de vender.</p>
+      <a class="go" href="#cartera">Ver cómo funciona</a></div>
+    <svg class="rock" role="group" aria-label="La roca de The Rock: cada cara lleva a una parte de la aplicación" viewBox="60 20 1000 940">{% include "_roca.html" %}
+      <a href="#cartera"><path d="M360 200 680 40 600 480 240 640Z"/><text class="dark" x="398" y="226">Cartera</text></a>
+      <a href="#analisis"><path d="M240 640 600 480 556 742 400 790 136 832Z"/><text x="300" y="690">Análisis</text></a>
+      <a href="#fiscalidad"><path d="M600 480 1040 560 1010 712 790 690 700 735 565 735Z"/><text x="712" y="606">Fiscalidad</text></a>
+      <a href="#ideas"><path d="M136 832 1010 712 960 960H80Z"/><text class="gold" x="690" y="884">Ideas</text></a></svg>
+  </div>
+</div></header>
+<main>
+
+<section id="cartera"><div class="wrap">
+  <div class="lead"><h2>Todo lo que tienes, en euros y en un sitio</h2><p>Trae tus operaciones de Interactive Brokers y DeGiro. Los fondos y la cartera privada se apuntan a mano.</p></div>
+  <div class="panel pair">
+    <div><span class="soft">Valor de la cartera</span>
+      <p class="total">{{ "48600"|dec|num(0) }} €</p><p><b class="good">+{{ "3960"|dec|num(0) }} €</b> desde la primera compra</p>
+      <dl class="bars"><dt class="soft">Exposición por metal</dt>
+        <dd><span>Plata</span><svg aria-hidden="true"><rect width="55%" height="12"/></svg><b>{{ "0.55"|dec|share }}</b></dd>
+        <dd><span>Oro</span><svg aria-hidden="true"><rect width="35%" height="12"/></svg><b>{{ "0.35"|dec|share }}</b></dd>
+        <dd><span>Cobre</span><svg aria-hidden="true"><rect width="25%" height="12"/></svg><b>{{ "0.25"|dec|share }}</b></dd>
+        <dd><span>Tierras raras</span><svg aria-hidden="true"><rect width="12%" height="12"/></svg><b>{{ "0.12"|dec|share }}</b></dd></dl>
+      <p class="soft">Una compañía con dos metales cuenta entera en los dos. Lo que falta es un fondo.</p></div>
+    <div><span class="soft">Mapa de posiciones: tamaño según su peso, color según el resultado</span>
+      <ul class="tree">
+        <li class="a"><span>Peñalba Gold</span><b>+{{ "0.314"|dec|pct }}</b><small>{{ "0.35"|dec|share }}</small></li>
+        <li class="b"><span>Cobre Tordera</span><b>+{{ "0.128"|dec|pct }}</b><small>{{ "0.25"|dec|share }}</small></li>
+        <li class="c"><span>Plata Umbría</span><b>{{ "-0.182"|dec|pct }}</b><small>{{ "0.20"|dec|share }}</small></li>
+        <li class="d"><span>Tierras del Alba</span><b>+{{ "0.041"|dec|pct }}</b><small>{{ "0.12"|dec|share }}</small></li></ul></div>
+  </div>
+  <p class="made-up">Compañías y cifras inventadas para esta muestra.</p>
+  <div class="points">
+    <div><h3>Por metal, país, fase y divisa</h3><p>Cada compañía llega ya clasificada, con sus proyectos situados en el mapa.</p></div>
+    <div><h3>El resultado completo</h3><p>Ventas, dividendos y efecto de la divisa, separados de lo que has aportado.</p></div>
+    <div><h3>Capturas sin cifras</h3><p>Un botón cambia los importes por asteriscos para que puedas compartir la pantalla.</p></div></div>
+</div></section>
+
+<section id="analisis"><div class="wrap split">
+  <div><h2>Un equipo de agentes perfora cada compañía</h2><p class="intro">Como un testigo de sondeo: capa a capa, desde los documentos públicos hasta el argumento en contra.</p>
+    <ol class="core">
+      <li><div><h3>Busca los documentos</h3><p>Lee la web oficial de la compañía y la SEC.</p></div></li>
+      <li><div><h3>Saca las cifras con su cita</h3><p>El programa comprueba que cada cita está en su documento.</p></div></li>
+      <li><div><h3>Estudia la geología</h3><p>Sondeos, leyes, espesores y tipo de depósito.</p></div></li>
+      <li><div><h3>Repasa cuentas y riesgos</h3><p>Caja, dilución, permisos y país.</p></div></li>
+      <li><div><h3>Calcula el valor</h3><p>Tres escenarios. Las cuentas las hace el programa, no la IA.</p></div></li>
+      <li><div><h3>Intenta tumbarlo</h3><p>Un agente defiende lo contrario y otro audita el resultado.</p></div></li></ol></div>
+  <div class="stack">
+    <div class="panel"><span class="soft">Análisis de ejemplo</span><p class="name">Cobre Tordera</p>
+      <p class="soft">Valor estimado por acción, en dólares canadienses</p>
+      <p class="now"><span>Cotiza a {{ "1.80"|dec|num }}</span></p>
+      <svg class="span" aria-hidden="true"><rect class="all" width="100%" height="34" y="8"/><rect class="mid" x="22%" width="56%" height="34" y="8"/><rect class="base" x="47%" width="4" height="34" y="8"/><rect class="price" x="36%" width="3" height="42"/></svg>
+      <dl class="three"><div><dt>Prudente</dt><dd>{{ "1.10"|dec|num }}</dd></div><div><dt>Base</dt><dd>{{ "2.35"|dec|num }}</dd></div><div><dt>Favorable</dt><dd>{{ "3.90"|dec|num }}</dd></div></dl>
+      <p class="foot">Compañía y cifras inventadas. El valor es una estimación con sus supuestos a la vista, no un precio objetivo.</p></div>
+    <div><h3>Cambia un supuesto y mira qué pasa</h3><p>Precio del metal, coste o impuesto: las cuentas se rehacen al momento y sin gastar.</p></div>
+    <div><h3>Pide una segunda opinión</h3><p>Conecta otra IA y compara dónde coinciden y qué supuestos las separan.</p></div>
+    <div><h3>Llévatelo en PDF</h3><p>Resumen o informe completo, en español o en inglés.</p></div></div>
+</div></section>
+
+<section id="ideas"><div class="wrap split middle">
+  <div><h2>Encuentra la veta antes de ponerte a cavar</h2>
+    <p class="intro">Un screener con más de 400 mineras y petroleras de Canadá, Estados Unidos, Australia y Reino Unido. Las ideas salen de reglas fijas que puedes leer, y cada punto dice de dónde viene.</p>
+    <div class="points"><div><h3>Mercado</h3><p>Metales, dólar, tipos y bolsas, con sus medias y su impulso.</p></div>
+      <div><h3>Alertas</h3><p>Movimientos de precio, insiders, notas de prensa y falta de caja.</p></div></div></div>
+  <div class="panel"><div class="score"><div><p class="name">Cobre Arriaga</p><span class="soft">Cobre en Perú, en construcción</span></div><p><b>5</b> <span class="soft">puntos</span></p></div>
+    <dl class="rows"><div><dt>Proyecto en construcción</dt><dd>+2</dd></div><div><dt>El cobre está en tendencia alcista</dt><dd>+2</dd></div><div><dt>Todavía sin mina en producción</dt><dd>+1</dd></div><div><dt>Caja para más de 24 meses</dt><dd>+1</dd></div><div><dt>Un 15 % más de acciones en un año</dt><dd class="bad">−1</dd></div></dl>
+    <p class="soft">Ejemplo inventado. Es un filtro para saber por dónde empezar, no una recomendación.</p></div>
+</div></section>
+
+<section id="fiscalidad"><div class="wrap split middle flip">
+  <div class="panel"><p class="name">Si vendes hoy Plata Umbría</p>
+    <dl class="rows"><div><dt>Ganancias del año</dt><dd>{{ "4200"|dec|num(0) }} €</dd></div><div><dt>Pérdida que compensa</dt><dd>−{{ "1100"|dec|num(0) }} €</dd></div><div><dt>Base del ahorro</dt><dd>{{ "3100"|dec|num(0) }} €</dd></div><div class="sum"><dt>Impuesto estimado</dt><dd>{{ "589"|dec|num(0) }} €</dd></div></dl>
+    <p class="aside">Otros {{ "740"|dec|num(0) }} € de pérdida quedan aplazados, porque recompraste acciones dentro del plazo.</p>
+    <p class="soft">Cifras inventadas, con los tipos de 2026 en territorio común.</p></div>
+  <div><h2>Conoce la factura antes de vender</h2>
+    <p class="intro">Simula una venta y mira su efecto en el IRPF: orden FIFO, pérdidas que compensan y recompras que las aplazan. Al cerrar el año, un informe en Excel y PDF para tu gestor.</p>
+    <ul class="zones"><li>Territorio común</li><li>Navarra</li><li>Álava</li><li>Bizkaia</li><li>Gipuzkoa</li></ul>
+    <p>De momento, solo España. Es una estimación, no asesoramiento fiscal.</p></div>
+</div></section>
+
+<section id="privacidad"><div class="wrap">
+  <h2>Tu cartera es tuya, y se queda donde la instalas</h2>
+  <div class="points">
+    <div><h3>La IA no ve tu cartera</h3><p>Recibe documentos públicos de la compañía que pides, y solo cuando lo confirmas.</p></div>
+    <div><h3>Solo lee</h3><p>La conexión con tu bróker es de lectura. The Rock no puede enviar órdenes.</p></div>
+    <div><h3>Sin rastreo</h3><p>Ni analítica ni publicidad. Las claves se guardan aparte y no se vuelven a enseñar.</p></div></div>
+  <a class="go light" href="/entrar">Entrar en The Rock</a>
+  <footer><span class="brand">{% include "_logo.html" %}<span>The Rock</span></span><p>The Rock ordena y calcula información. No recomienda comprar ni vender, y sus estimaciones pueden fallar.</p></footer>
+</div></section>
+</main>
+</body>
+</html>

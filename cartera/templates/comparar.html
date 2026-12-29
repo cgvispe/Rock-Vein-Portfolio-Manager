@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "_partes.html" import metals, trend, stock_price, lasts with context %}
+{% block title %}Comparar compañías{% endblock %}
+{% block wide %} class="full"{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/panel.css"><link rel="stylesheet" href="/static/screener.css"><script src="/static/vivo.js" defer></script>{% endblock %}
+{% macro line(label, hint="") %}<tr><th scope="row">{{ label }}{% if hint %}<small>{{ hint }}</small>{% endif %}</th>{% for r in rows %}<td>{{ caller(r) }}</td>{% endfor %}</tr>{% endmacro %}
+{% macro old(r) %}{% if r.accounts and not r.fresh %}<small class="warn">Dato antiguo</small>{% endif %}{% endmacro %}
+{% block body %}
+<p><a href="/screener">Volver al screener</a></p>
+<h1>Comparar compañías</h1>
+<section class="card">
+  {% if rows|length < most %}<form method="get" action="/comparar" class="row">{% for r in rows %}<input type="hidden" name="c" value="{{ r.key }}">{% endfor %}
+    <label>Añadir una compañía <select name="c" required><option value="">Elige una</option>{% for key, name in others %}<option value="{{ key }}">{{ name }}</option>{% endfor %}</select></label><button>Añadir</button></form>{% endif %}
+  {% if rows %}<div class="scroll"><table class="versus">
+  <thead><tr><th><span class="sr">Dato</span></th>{% for r in rows %}<th scope="col"><a href="{{ r.link }}">{{ r.name }}</a><small>{% for m, s in r.company.listings %}{{ s }} · {{ tickers.place(m, s) }}{{ ", " if not loop.last }}{% endfor %}{% if r.held %} · En cartera{% endif %}</small><a class="soft" href="{{ without[r.key] }}" aria-label="Quitar {{ r.name }}">Quitar</a></th>{% endfor %}</tr></thead>
+  <tbody>
+  {% call(r) line("Precio") %}{% if r.quote %}<span {% if r.quote.live %}data-vivo="{{ r.key }}"{% endif %}><strong data-campo="precio">{{ stock_price(r.quote) }} {{ r.quote.currency }}</strong>{% if r.quote.change is not none %} <span class="{{ r.quote.change|tone }}" data-campo="cambio">{{ r.quote.change|move }}</span>{% endif %}</span><small>{{ r.quote.day|day }}</small>{% else %}—{% endif %}{% endcall %}
+  {% call(r) line("Valor en bolsa", "millones de USD") %}<strong>{{ r.size|millions }}</strong>{% endcall %}
+  {% call(r) line("Se negocia al día", "miles de USD, media de tres meses") %}{{ r.traded|thousands }}{% if r.traded is not none %}<small>{{ r.close.day|day }}</small>{% endif %}{% endcall %}
+  {% call(r) line("Caja", "millones de USD") %}{{ r.cash|millions }}{{ old(r) if r.cash is not none }}{% endcall %}
+  {% call(r) line("Caja sobre valor en bolsa", "Sin restar deudas") %}{{ r.backed|pct }}{{ old(r) if r.backed is not none }}{% endcall %}
+  {% call(r) line("Meses de dinero", "Al ritmo de gasto de sus últimas cuentas") %}{{ lasts(r) }}{{ old(r) if r.lasts is not none }}{% endcall %}
+  {% call(r) line("Acciones nuevas en un año") %}{{ r.dilution|move }}{{ old(r) if r.dilution is not none }}{% endcall %}
+  {% call(r) line("Insiders, 90 días") %}{% if r.covered %}<span class="{{ "up" if r.buyers }}">{{ r.buyers }}</span> compran, {{ r.sellers }} venden{% else %}—{% endif %}{% endcall %}
+  {% call(r) line("Tu valoración frente al precio") %}{% if r.study %}<a href="/analisis/{{ r.study.id }}">{{ r.gap|move }}</a>{% else %}—{% endif %}{% endcall %}
+  {% call(r) line("Precio de su metal") %}{{ r.metal }} {% if r.trend %}{{ trend(r.trend) }}{% else %}<small>Sin dato reciente</small>{% endif %}{% endcall %}
+  {% call(r) line("Metales") %}{{ metals(r.profile.metals) }}{% endcall %}
+  {% call(r) line("Países") %}{{ r.profile.countries|join(", ") }}{% endcall %}
+  {% call(r) line("Proyecto más avanzado") %}{{ r.main.name }}{% if r.main.stake is not none %} ({{ r.main.stake|qty }} %){% endif %}<small>{% if r.main.stage != "Sin dato" %}{{ r.main.stage }}, {% endif %}{{ r.main.country }}</small>{% endcall %}
+  {% call(r) line("Proyectos") %}{{ r.profile.visible|length }}{% endcall %}
+  {% call(r) line("Última nota de prensa") %}{% if r.news %}<a href="/noticias/{{ r.news.accession }}">{{ r.news.title|truncate(90) }}</a><small>{{ r.news.filed_on|day }}</small>{% else %}—{% endif %}{% endcall %}
+  {% call(r) line("Puntos de «Ideas»", "Un criterio sin comprobar") %}{{ r.points|dec|signed if r.points is not none else "—" }}{% endcall %}
+  </tbody></table></div>
+  <p class="hint">Una raya significa que falta el dato. Los importes están en dólares de EE. UU. para poder compararlos.</p>
+  {% else %}<p>Elige aquí la primera, o marca varias en el <a href="/screener">screener</a> y pulsa «Comparar».</p>{% endif %}
+</section>
+{% endblock %}

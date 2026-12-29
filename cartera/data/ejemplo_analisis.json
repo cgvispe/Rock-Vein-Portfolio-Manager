@@ -1,0 +1,2962 @@
+{
+ "company": "Cobre Valdeluna",
+ "share_price": "3.06",
+ "currency": "CAD",
+ "fx": "1.4364",
+ "created_at": "2026-12-27T15:30:00+00:00",
+ "sources": [
+  {
+   "title": "Estudio de viabilidad, nota de prensa (ficticio)",
+   "url": "",
+   "dated": "2025-09-15"
+  },
+  {
+   "title": "Estudio de viabilidad, presentación (ficticio)",
+   "url": "",
+   "dated": "2025-09-15"
+  },
+  {
+   "title": "Cuentas del tercer trimestre de 2026 (ficticio)",
+   "url": "",
+   "dated": "2026-11-04"
+  },
+  {
+   "title": "Informe de gestión del tercer trimestre de 2026 (ficticio)",
+   "url": "",
+   "dated": "2026-11-04"
+  },
+  {
+   "title": "Nota sobre la financiación (ficticio)",
+   "url": "",
+   "dated": "2026-11-24"
+  },
+  {
+   "title": "Precio del ácido sulfúrico en Chile (ficticio)",
+   "url": "",
+   "dated": "2026-11-12"
+  },
+  {
+   "title": "Previsión del precio del ácido (ficticio)",
+   "url": "",
+   "dated": "2026-10-20"
+  },
+  {
+   "title": "Resumen semanal del cobre (ficticio)",
+   "url": "",
+   "dated": "2026-12-24"
+  },
+  {
+   "title": "Guía de impuestos de Chile (ficticio)",
+   "url": "",
+   "dated": "2026-10-27"
+  },
+  {
+   "title": "Cotización de la acción (ficticio)",
+   "url": "",
+   "dated": "2026-12-24"
+  },
+  {
+   "title": "Tipos de cambio (ficticio)",
+   "url": "",
+   "dated": "2026-12-24"
+  },
+  {
+   "title": "Estudio sobre sobrecostes en minería (ficticio)",
+   "url": "",
+   "dated": "2024-11-27"
+  },
+  {
+   "title": "Opción sobre una planta de ácido (ficticio)",
+   "url": "",
+   "dated": "2025-08-21"
+  },
+  {
+   "title": "Informe anual de información (ficticio)",
+   "url": "",
+   "dated": "2026-03-30"
+  },
+  {
+   "title": "Resultados de sondeos en Llano Quemado, primera nota (ficticio)",
+   "url": "",
+   "dated": "2025-07-03"
+  },
+  {
+   "title": "Resultados de sondeos en Llano Quemado, segunda nota (ficticio)",
+   "url": "",
+   "dated": "2026-03-11"
+  },
+  {
+   "title": "Resultados de sondeos en Llano Quemado, tercera nota (ficticio)",
+   "url": "",
+   "dated": "2026-11-19"
+  },
+  {
+   "title": "Presentación corporativa (ficticio)",
+   "url": "",
+   "dated": "2026-11-01"
+  }
+ ],
+ "steps": {
+  "datos": {
+   "cifras": [
+    {
+     "id": "C1",
+     "nombre": "Reservas de mineral",
+     "valor": "107,2",
+     "unidad": "millones de t al 0,47 % de cobre",
+     "fecha": "15/09/2025",
+     "fuente": 1,
+     "cita": ""
+    },
+    {
+     "id": "C2",
+     "nombre": "Recurso medido e indicado, con las reservas",
+     "valor": "128,1",
+     "unidad": "millones de t al 0,45 %",
+     "fecha": "15/09/2025",
+     "fuente": 1,
+     "cita": ""
+    },
+    {
+     "id": "C3",
+     "nombre": "Producción media, primeros 5 años",
+     "valor": "30",
+     "unidad": "miles de t de cobre al año",
+     "fecha": "15/09/2025",
+     "fuente": 1,
+     "cita": ""
+    },
+    {
+     "id": "C4",
+     "nombre": "Inversión inicial",
+     "valor": "352",
+     "unidad": "millones de USD",
+     "fecha": "15/09/2025",
+     "fuente": 1,
+     "cita": ""
+    },
+    {
+     "id": "C5",
+     "nombre": "Valor publicado con cobre a 4,30 USD/lb",
+     "valor": "425",
+     "unidad": "millones de USD, después de impuestos, al 8 %",
+     "fecha": "15/09/2025",
+     "fuente": 1,
+     "cita": ""
+    },
+    {
+     "id": "C6",
+     "nombre": "Valor publicado con cobre a 3,50 USD/lb",
+     "valor": "208",
+     "unidad": "millones de USD",
+     "fecha": "15/09/2025",
+     "fuente": 1,
+     "cita": ""
+    },
+    {
+     "id": "C7",
+     "nombre": "Rentabilidad publicada",
+     "valor": "31",
+     "unidad": "% anual",
+     "fecha": "15/09/2025",
+     "fuente": 1,
+     "cita": ""
+    },
+    {
+     "id": "C8",
+     "nombre": "Precio del ácido en el estudio",
+     "valor": "100",
+     "unidad": "USD/t",
+     "fecha": "15/09/2025",
+     "fuente": 1,
+     "cita": ""
+    },
+    {
+     "id": "C9",
+     "nombre": "Precio del ácido en Chile",
+     "valor": "355-375",
+     "unidad": "USD/t",
+     "fecha": "01/10/2026",
+     "fuente": 6,
+     "cita": ""
+    },
+    {
+     "id": "C10",
+     "nombre": "Ácido previsto a finales de 2027",
+     "valor": "215",
+     "unidad": "USD/t",
+     "fecha": "20/10/2026",
+     "fuente": 7,
+     "cita": ""
+    },
+    {
+     "id": "C11",
+     "nombre": "Capacidad de la planta de ácido que puede comprar",
+     "valor": "90.000",
+     "unidad": "t al año",
+     "fecha": "21/08/2025",
+     "fuente": 13,
+     "cita": ""
+    },
+    {
+     "id": "C12",
+     "nombre": "Caja, sin deuda",
+     "valor": "76,0",
+     "unidad": "millones de USD",
+     "fecha": "30/09/2026",
+     "fuente": 3,
+     "cita": ""
+    },
+    {
+     "id": "C13",
+     "nombre": "Acciones en circulación",
+     "valor": "162,6",
+     "unidad": "millones",
+     "fecha": "30/09/2026",
+     "fuente": 3,
+     "cita": ""
+    },
+    {
+     "id": "C14",
+     "nombre": "Deuda aprobada por un fondo minero, aún sin contrato definitivo",
+     "valor": "255",
+     "unidad": "millones de USD",
+     "fecha": "24/11/2026",
+     "fuente": 5,
+     "cita": ""
+    },
+    {
+     "id": "C15",
+     "nombre": "Interés: 5,75 % más el tipo de referencia, mínimo",
+     "valor": "2,75",
+     "unidad": "%",
+     "fecha": "24/11/2026",
+     "fuente": 5,
+     "cita": ""
+    },
+    {
+     "id": "C16",
+     "nombre": "Cobre al contado en Londres",
+     "valor": "11.858",
+     "unidad": "USD/t (5,38 USD/lb)",
+     "fecha": "22/12/2026",
+     "fuente": 8,
+     "cita": ""
+    },
+    {
+     "id": "C17",
+     "nombre": "Impuesto de sociedades en Chile desde 2029",
+     "valor": "23",
+     "unidad": "%",
+     "fecha": "27/10/2026",
+     "fuente": 9,
+     "cita": ""
+    },
+    {
+     "id": "C18",
+     "nombre": "Cotización",
+     "valor": "3,06",
+     "unidad": "CAD",
+     "fecha": "24/12/2026",
+     "fuente": 10,
+     "cita": ""
+    },
+    {
+     "id": "C19",
+     "nombre": "Máximo de 52 semanas",
+     "valor": "6,75",
+     "unidad": "CAD",
+     "fecha": "24/12/2026",
+     "fuente": 10,
+     "cita": ""
+    },
+    {
+     "id": "C20",
+     "nombre": "Sobrecoste medio de 80 proyectos mineros",
+     "valor": "40",
+     "unidad": "%",
+     "fecha": "27/11/2024",
+     "fuente": 12,
+     "cita": ""
+    },
+    {
+     "id": "C21",
+     "nombre": "Permiso ambiental concedido",
+     "valor": "14/10/2025",
+     "unidad": "",
+     "fecha": "14/10/2025",
+     "fuente": 14,
+     "cita": ""
+    },
+    {
+     "id": "C22",
+     "nombre": "Participación de Grupo Almenara",
+     "valor": "18,2",
+     "unidad": "% de las acciones",
+     "fecha": "26/08/2026",
+     "fuente": 18,
+     "cita": ""
+    },
+    {
+     "id": "C23",
+     "nombre": "Participación de Fondo Levante",
+     "valor": "15,8",
+     "unidad": "% de las acciones",
+     "fecha": "26/08/2026",
+     "fuente": 18,
+     "cita": ""
+    },
+    {
+     "id": "C24",
+     "nombre": "Dilución minera supuesta",
+     "valor": "1",
+     "unidad": "%",
+     "fecha": "15/09/2025",
+     "fuente": 1,
+     "cita": ""
+    },
+    {
+     "id": "C25",
+     "nombre": "Cambio, calculado con los del euro",
+     "valor": "1,4364",
+     "unidad": "CAD por USD",
+     "fecha": "24/12/2026",
+     "fuente": 11,
+     "cita": ""
+    }
+   ],
+   "bloqueadas": [],
+   "faltan": [
+    "El informe técnico completo: consumo de ácido por tipo de mineral, tabla anual de flujos y pérdidas fiscales.",
+    "Un contrato de ácido.",
+    "El precio del ácido en diciembre de 2026.",
+    "Una inversión inicial actualizada: la publicada es de septiembre de 2025.",
+    "La trayectoria del equipo directivo y sus compras y ventas de acciones."
+   ]
+  },
+  "geologia": {
+   "conclusion": "El yacimiento es bueno y está bien medido, pero tiene una ley modesta. Su punto débil no es la cantidad de cobre, sino el ácido que gasta para extraerlo.",
+   "confianza": "media",
+   "afirmaciones": [
+    {
+     "tipo": "hecho",
+     "texto": "Las reservas son 107,2 millones de toneladas al 0,47 % de cobre.",
+     "cifras": [
+      "C1"
+     ],
+     "sin_respaldo": false,
+     "efecto": "neutro"
+    },
+    {
+     "tipo": "estimación",
+     "texto": "Un 84 % del recurso pasa a reserva, algo coherente con una mina a cielo abierto bien perforada.",
+     "cifras": [
+      "C1",
+      "C2"
+     ],
+     "sin_respaldo": false,
+     "efecto": "a favor"
+    },
+    {
+     "tipo": "estimación",
+     "texto": "La mina tiene diez años sólidos y tres finales con una ley cercana al 0,25 %, que solo aportan un 12 % del cobre.",
+     "cifras": [],
+     "sin_respaldo": false,
+     "efecto": "en contra"
+    },
+    {
+     "tipo": "hecho",
+     "texto": "El estudio cuenta con ácido a 100 USD por tonelada, y en octubre costaba entre 355 y 375 en Chile.",
+     "cifras": [
+      "C8",
+      "C9"
+     ],
+     "sin_respaldo": false,
+     "efecto": "en contra"
+    },
+    {
+     "tipo": "estimación",
+     "texto": "Cada 100 USD más por tonelada de ácido cuestan unos 328 millones en toda la vida de la mina.",
+     "cifras": [
+      "C8"
+     ],
+     "sin_respaldo": false,
+     "efecto": "en contra"
+    },
+    {
+     "tipo": "opinión",
+     "texto": "Llano Quemado, la zona de exploración, promete, pero no tiene un recurso publicado. Hoy es una opción, no una reserva.",
+     "cifras": [],
+     "sin_respaldo": false,
+     "efecto": "neutro"
+    }
+   ],
+   "faltan": [
+    "Resultados metalúrgicos por tipo de mineral.",
+    "Inversión y ley de proyectos comparables actuales."
+   ],
+   "cambiaria_de_opinion": [
+    "A mejor: un contrato de ácido cercano a 100 USD por tonelada.",
+    "A peor: un consumo real de 40 kg de ácido por tonelada de mineral."
+   ],
+   "yacimiento": {
+    "nombre": "Llano Quemado: cobre en capas de sedimentos",
+    "modelo": "cobre_sedimentos",
+    "detalle": "El cobre aparece en areniscas, conglomerados y lutitas negras, en varias capas apiladas. Los tramos ricos son reales, pero aún no se sabe si forman capas continuas.",
+    "encaja": [
+     {
+      "detalle": "Hay bornita y calcopirita en profundidad, y óxidos cerca de la superficie.",
+      "cifras": []
+     },
+     {
+      "detalle": "El cobre es más rico en el centro de cada tramo.",
+      "cifras": [
+       "S44"
+      ]
+     }
+    ],
+    "no_encaja": [
+     {
+      "detalle": "Fallas posteriores al cobre y diques cortan las capas.",
+      "cifras": []
+     },
+     {
+      "detalle": "El ancho real que declara la compañía ha bajado del 90 % al 75 %, sin explicación en las notas leídas.",
+      "cifras": []
+     }
+    ],
+    "por_demostrar": [
+     {
+      "detalle": "Que los mejores pozos cortan la misma capa.",
+      "cifras": [
+       "S14",
+       "S43"
+      ]
+     },
+     {
+      "detalle": "Cuánto cobre recupera el mineral profundo: solo hay una prueba previa.",
+      "cifras": []
+     },
+     {
+      "detalle": "Un recurso publicado. Hasta entonces es un descubrimiento, no una mina.",
+      "cifras": []
+     }
+    ],
+    "sondeo_clave": {
+     "detalle": "Uno o dos pozos entre LQ-05 y LQ-15, que están a unos 150 m. Si cortan el mismo tramo rico a media altura, la capa es continua; si no, son zonas sueltas.",
+     "cifras": [
+      "S15",
+      "S44"
+     ]
+    }
+   }
+  },
+  "finanzas": {
+   "conclusion": "Puede construir la mina, pero no gratis. Aun con todo el préstamo del fondo minero faltarían unos 150 millones de USD, entre 80 y 250 según cómo vaya la obra.",
+   "confianza": "media",
+   "afirmaciones": [
+    {
+     "tipo": "hecho",
+     "texto": "Tiene 76,0 millones de USD en caja y ninguna deuda.",
+     "cifras": [
+      "C12"
+     ],
+     "sin_respaldo": false,
+     "efecto": "a favor"
+    },
+    {
+     "tipo": "hecho",
+     "texto": "Un fondo minero ha aprobado hasta 255 millones de deuda, pero todavía no es un compromiso firme.",
+     "cifras": [
+      "C14"
+     ],
+     "sin_respaldo": false,
+     "efecto": "neutro"
+    },
+    {
+     "tipo": "estimación",
+     "texto": "Al tipo de hoy, el préstamo costaría cerca del 9,9 % anual, unos 28 millones al año con todo dispuesto.",
+     "cifras": [
+      "C15"
+     ],
+     "sin_respaldo": false,
+     "efecto": "en contra"
+    },
+    {
+     "tipo": "estimación",
+     "texto": "Cubrir el hueco al precio actual cedería a accionistas nuevos cerca de un tercio de la empresa.",
+     "cifras": [
+      "C18",
+      "C13"
+     ],
+     "sin_respaldo": false,
+     "efecto": "en contra"
+    },
+    {
+     "tipo": "hecho",
+     "texto": "Grupo Almenara y Fondo Levante suman un 34 % de las acciones.",
+     "cifras": [
+      "C22",
+      "C23"
+     ],
+     "sin_respaldo": false,
+     "efecto": "neutro"
+    },
+    {
+     "tipo": "opinión",
+     "texto": "Dos socios que han comprado varias veces son el mejor apoyo de la ampliación, aunque no están obligados a acudir.",
+     "cifras": [],
+     "sin_respaldo": false,
+     "efecto": "a favor"
+    }
+   ],
+   "faltan": [
+    "Comisiones y caja mínima del préstamo.",
+    "Fecha de la decisión de construir."
+   ],
+   "cambiaria_de_opinion": [
+    "A mejor: que los socios se comprometan a ampliar por encima de 4 CAD.",
+    "A peor: una inversión inicial superior a 420 millones."
+   ]
+  },
+  "riesgos": {
+   "conclusion": "Lo que más valor puede quitar es el precio del cobre. Lo más probable es que la obra cueste más y tarde más de lo previsto.",
+   "confianza": "media",
+   "afirmaciones": [
+    {
+     "tipo": "estimación",
+     "texto": "Diez centavos menos por libra de cobre restan unos 29 millones de valor al proyecto.",
+     "cifras": [
+      "C5"
+     ],
+     "sin_respaldo": false,
+     "efecto": "en contra"
+    },
+    {
+     "tipo": "hecho",
+     "texto": "El sobrecoste medio de 80 proyectos mineros fue del 40 %.",
+     "cifras": [
+      "C20"
+     ],
+     "sin_respaldo": false,
+     "efecto": "en contra"
+    },
+    {
+     "tipo": "estimación",
+     "texto": "Una obra un 25 % más cara y un año de retraso restarían unos 115 millones, el 27 % del valor publicado.",
+     "cifras": [
+      "C5",
+      "C4"
+     ],
+     "sin_respaldo": false,
+     "efecto": "en contra"
+    },
+    {
+     "tipo": "hecho",
+     "texto": "El permiso ambiental se concedió en octubre de 2025.",
+     "cifras": [
+      "C21"
+     ],
+     "sin_respaldo": false,
+     "efecto": "a favor"
+    },
+    {
+     "tipo": "opinión",
+     "texto": "No se ha encontrado confirmación de los permisos de cierre, chancado y pilas. Hay que comprobarlo antes de decidir.",
+     "cifras": [],
+     "sin_respaldo": false,
+     "efecto": "en contra"
+    },
+    {
+     "tipo": "estimación",
+     "texto": "Si Llano Quemado se suma a esta mina, las ventas pueden pasar a un tramo más caro del impuesto minero.",
+     "cifras": [
+      "C3"
+     ],
+     "sin_respaldo": false,
+     "efecto": "en contra"
+    }
+   ],
+   "faltan": [
+    "Estado de los permisos pendientes.",
+    "Tramo del impuesto minero usado en el estudio."
+   ],
+   "cambiaria_de_opinion": [
+    "A mejor: permisos completos y el 70 % de la obra contratada cerca de lo previsto.",
+    "A peor: un recurso admitido contra el permiso ambiental."
+   ]
+  },
+  "valoracion": {
+   "prudente": {
+    "price": 3.97,
+    "production": [
+     48.7,
+     66.6,
+     66.2,
+     66.2,
+     66.8,
+     66.5,
+     66.3,
+     66.2,
+     60.7,
+     58.9,
+     35.1,
+     27.8,
+     19.7
+    ],
+    "cost": [
+     2.16,
+     1.88,
+     1.88,
+     1.83,
+     1.92,
+     2.19,
+     2.5,
+     2.55,
+     2.79,
+     2.8,
+     4.18,
+     4.82,
+     4.7
+    ],
+    "royalty": 1.36,
+    "capex": 422.4,
+    "sustaining": [
+     14.4,
+     36.0,
+     28.8,
+     44.6,
+     75.2,
+     74.5,
+     43.2,
+     36.0,
+     28.8,
+     22.3,
+     14.4,
+     10.8,
+     7.2
+    ],
+    "closure": 4,
+    "build": 2,
+    "wait": 1.5,
+    "tax": 23,
+    "losses": 275,
+    "depreciation": 5,
+    "discount": 8,
+    "cash": 71.9,
+    "corporate": 6.0,
+    "shares": 167.4,
+    "debt": 255,
+    "interest": 9.94,
+    "issue_discount": 10,
+    "other": 0,
+    "exercise": 0,
+    "working": 26.3
+   },
+   "base": {
+    "price": 4.4,
+    "production": [
+     48.7,
+     66.6,
+     66.2,
+     66.2,
+     66.8,
+     66.5,
+     66.3,
+     66.2,
+     60.7,
+     58.9,
+     35.1,
+     27.8,
+     19.7
+    ],
+    "cost": [
+     1.88,
+     1.63,
+     1.63,
+     1.58,
+     1.67,
+     1.89,
+     2.16,
+     2.21,
+     2.42,
+     2.43,
+     3.57,
+     4.07,
+     3.97
+    ],
+    "royalty": 1.36,
+    "capex": 387.2,
+    "sustaining": [
+     13.2,
+     33.0,
+     26.4,
+     40.9,
+     69.0,
+     68.3,
+     39.6,
+     33.0,
+     26.4,
+     20.5,
+     13.2,
+     9.9,
+     6.6
+    ],
+    "closure": 4,
+    "build": 2,
+    "wait": 0.5,
+    "tax": 23,
+    "losses": 275,
+    "depreciation": 5,
+    "discount": 8,
+    "cash": 71.9,
+    "corporate": 6.0,
+    "shares": 167.4,
+    "debt": 255,
+    "interest": 9.94,
+    "issue_discount": 10,
+    "other": 0,
+    "exercise": 0,
+    "working": 22.9
+   },
+   "favorable": {
+    "price": 5.15,
+    "production": [
+     48.7,
+     66.6,
+     66.2,
+     66.2,
+     66.8,
+     66.5,
+     66.3,
+     66.2,
+     60.7,
+     58.9,
+     35.1,
+     27.8,
+     19.7
+    ],
+    "cost": [
+     1.57,
+     1.35,
+     1.35,
+     1.3,
+     1.39,
+     1.57,
+     1.79,
+     1.83,
+     2.01,
+     2.01,
+     2.89,
+     3.24,
+     3.15
+    ],
+    "royalty": 1.36,
+    "capex": 352,
+    "sustaining": [
+     12.0,
+     30.0,
+     24.0,
+     37.2,
+     62.7,
+     62.1,
+     36.0,
+     30.0,
+     24.0,
+     18.6,
+     12.0,
+     9.0,
+     6.0
+    ],
+    "closure": 4,
+    "build": 2,
+    "wait": 0.5,
+    "tax": 23,
+    "losses": 275,
+    "depreciation": 5,
+    "discount": 8,
+    "cash": 71.9,
+    "corporate": 6.0,
+    "shares": 167.4,
+    "debt": 255,
+    "interest": 9.94,
+    "issue_discount": 10,
+    "other": 0,
+    "exercise": 0,
+    "working": 19.1
+   },
+   "motivos": [
+    {
+     "supuesto": "Precio del cobre",
+     "motivo": "4,30 USD por libra, el del estudio, más 0,10 de prima por la calidad del producto. Hoy cotiza a 5,38. Es un criterio, no una previsión.",
+     "cifras": [
+      "C16",
+      "C5"
+     ]
+    },
+    {
+     "supuesto": "Ácido",
+     "motivo": "157,5 USD por tonelada: el punto medio entre los 100 del estudio y los 215 previstos. Está dentro del coste por libra.",
+     "cifras": [
+      "C8",
+      "C10"
+     ]
+    },
+    {
+     "supuesto": "Inversión inicial",
+     "motivo": "Un 10 % más que la publicada, porque la cifra es de septiembre de 2025.",
+     "cifras": [
+      "C4"
+     ]
+    },
+    {
+     "supuesto": "Impuesto",
+     "motivo": "El 23 % que se aplicará desde 2029, cuando empezaría a producir.",
+     "cifras": [
+      "C17"
+     ]
+    },
+    {
+     "supuesto": "Pérdidas fiscales",
+     "motivo": "275 millones. No es un dato publicado: es un ajuste para acercar las cuentas al estudio. Sin él, la acción vale cerca de 0,35 CAD menos.",
+     "cifras": [
+      "C5"
+     ]
+    },
+    {
+     "supuesto": "Deuda e interés",
+     "motivo": "Todo el préstamo del fondo minero, al tipo de hoy.",
+     "cifras": [
+      "C14",
+      "C15"
+     ]
+    },
+    {
+     "supuesto": "Dinero para arrancar",
+     "motivo": "Tres meses de costes del primer año, 23 millones. Es un criterio: el estudio no da la cifra. Vuelve al cerrar la mina.",
+     "cifras": []
+    },
+    {
+     "supuesto": "Rentabilidad exigida",
+     "motivo": "El 8 % sin inflación en los tres casos. El riesgo ya está en el precio, la inversión y los costes de cada uno.",
+     "cifras": []
+    }
+   ],
+   "faltan": [
+    "Llano Quemado no está valorada: no tiene recurso publicado.",
+    "Los precios de ejercicio de las opciones: sus acciones están contadas, pero no el dinero que traerían."
+   ],
+   "metal": "cobre",
+   "publicado": {
+    "valor": 425,
+    "impuestos": "después",
+    "descuento": 8,
+    "precio": 4.4,
+    "motivo": "El estudio usa cobre a 4,30 más una prima de 0,10. Nos apartamos porque aquí el ácido cuesta más y la obra, un 10 % más.",
+    "cifras": [
+     "C5",
+     "C9",
+     "C4"
+    ]
+   },
+   "aparte": [],
+   "multiplo": {
+    "valor": 0,
+    "motivo": "",
+    "cifras": []
+   }
+  },
+  "contrario": {
+   "veredicto": "resiste con condiciones",
+   "razon": "El proyecto aguanta los golpes. La idea de que la acción está barata, no: quien compra a 3,06 CAD apuesta por un cobre más caro, no compra con descuento.",
+   "golpes": [
+    {
+     "titulo": "Se paga más de lo que vale, antes de construir nada",
+     "argumento": "Con los supuestos corregidos y restando el coste de la deuda, la acción vale 2,43 CAD, un 21 % menos de lo que cotiza. Con ácido a 215 USD baja a 1,94.",
+     "cifras": [
+      "C18",
+      "C10"
+     ]
+    },
+    {
+     "titulo": "El ácido está peor de lo que parece",
+     "argumento": "No hay contrato. La planta usada que puede comprar cubriría entre el 30 y el 40 % de lo que necesita, no está incluida en el estudio y depende del precio del azufre.",
+     "cifras": [
+      "C11",
+      "C8",
+      "C9"
+     ]
+    },
+    {
+     "titulo": "Más cara y más tarde",
+     "argumento": "El primer cobre ha pasado de 2028 a 2029 sin empezar la obra principal, y la inversión no se ha actualizado desde septiembre de 2025.",
+     "cifras": [
+      "C4",
+      "C20"
+     ]
+    },
+    {
+     "titulo": "Falta capital y la deuda termina en un pago grande",
+     "argumento": "Hay que emitir entre 129 y 172 millones en acciones. En el sexto año de producción vencen unos 126 millones.",
+     "cifras": [
+      "C14",
+      "C12"
+     ]
+    },
+    {
+     "titulo": "El plan supone una mina casi perfecta",
+     "argumento": "Cuenta con un 1 % de dilución. Un manual de valoración orienta un 5 % a cielo abierto.",
+     "cifras": [
+      "C24"
+     ]
+    }
+   ],
+   "a_favor": [
+    {
+     "titulo": "Casi todo el desacuerdo es el cobre",
+     "argumento": "Al precio de hoy, y con ácido a 215 USD, el mismo cálculo da 3,90 CAD.",
+     "cifras": [
+      "C16",
+      "C10"
+     ]
+    },
+    {
+     "titulo": "El ácido puede estar bajando",
+     "argumento": "Se prevén 215 USD a finales de 2027, y la mina no lo necesita hasta 2029.",
+     "cifras": [
+      "C10"
+     ]
+    }
+   ],
+   "comprobaciones": [
+    "Leer las secciones 13, 21 y 22 del informe técnico: es gratis y puede cambiar el resultado.",
+    "Preguntar a la compañía qué parte del ácido tiene precio y cuánto cuesta hoy la obra.",
+    "Consultar en los registros chilenos los permisos de cierre, chancado y pilas."
+   ]
+  },
+  "auditor": {
+   "veredicto": "aprobado con salvedades",
+   "resumen": "Un cálculo independiente da 2,56 CAD por acción en el caso base, frente a 2,43 del valorador, que además cuenta el dinero para arrancar y la inflación en los impuestos. Las cuentas son sólidas: la duda está en los supuestos.",
+   "problemas": [
+    {
+     "papel": "Valoración",
+     "afirmacion": "El primer año de producción genera 116 millones.",
+     "motivo": "La compañía publicó 42. El total cuadra, pero el arranque tiene menos margen para pagar la deuda."
+    },
+    {
+     "papel": "Valoración",
+     "afirmacion": "Impuesto del 27 % durante toda la vida de la mina.",
+     "motivo": "Baja al 23 % desde 2029. Ya está corregido en estos supuestos."
+    },
+    {
+     "papel": "Valoración y finanzas",
+     "afirmacion": "Hacen falta 129 millones, o 172.",
+     "motivo": "Los dos informes cuentan gastos distintos. Hay que darlo como un intervalo."
+    },
+    {
+     "papel": "Valoración",
+     "afirmacion": "Pérdidas fiscales de 275 millones.",
+     "motivo": "Nadie ha visto ese dato. Está en el informe técnico completo."
+    }
+   ]
+  },
+  "portada": {
+   "conclusion": "El proyecto de cobre es sólido, pero aún no está construido y el precio ya cuenta con un cobre más caro.",
+   "que_hace": "Quiere construir una mina de cobre a cielo abierto en Chile. Todavía no vende nada: vive de la caja que tiene y de lo que consiga financiar.",
+   "que_hacer": "Sirve para ver qué tiene que salir bien antes de pagar este precio. Un contrato de ácido o una inversión actualizada pueden cambiar la conclusión.",
+   "alcance": "El valor cuenta la mina principal y la caja, menos los gastos generales. No incluye Llano Quemado, la zona de exploración, ni el coste del préstamo.",
+   "dinero": {
+    "respuesta": "Todavía no produce",
+    "tono": "atención",
+    "detalle": "La mina está sin construir y el primer cobre se espera en 2029. El estudio publicado le calcula una rentabilidad del 31 % anual.",
+    "tipo": "hecho",
+    "cifras": [
+     "C7"
+    ],
+    "barras": [],
+    "dudas": [],
+    "sin_respaldo": false
+   },
+   "pagos": {
+    "respuesta": "Con ayuda de fuera",
+    "tono": "atención",
+    "detalle": "No tiene deuda, pero la obra cuesta mucho más que su caja. El préstamo de 255 millones de USD está aprobado y aún no es firme.",
+    "tipo": "hecho",
+    "cifras": [
+     "C4",
+     "C12",
+     "C14"
+    ],
+    "barras": [
+     {
+      "nombre": "Caja",
+      "valor": 76.0,
+      "unidad": "M USD",
+      "cifra": "C12"
+     },
+     {
+      "nombre": "Coste de la obra",
+      "valor": 352,
+      "unidad": "M USD",
+      "cifra": "C4"
+     }
+    ],
+    "dudas": [],
+    "sin_respaldo": false
+   },
+   "duracion": {
+    "respuesta": "Unos trece años",
+    "tono": "bien",
+    "detalle": "Son diez años buenos y tres finales con poca ley. Las reservas suman 107,2 millones de toneladas.",
+    "tipo": "estimación",
+    "cifras": [
+     "C1"
+    ],
+    "barras": [],
+    "dudas": [],
+    "sin_respaldo": false
+   },
+   "a_favor": [
+    {
+     "titulo": "Yacimiento bien medido",
+     "detalle": "El 84 % del recurso ya es reserva, algo coherente con una mina a cielo abierto bien perforada.",
+     "tipo": "estimación",
+     "cifras": [
+      "C1",
+      "C2"
+     ],
+     "dudas": [],
+     "sin_respaldo": false
+    },
+    {
+     "titulo": "Empieza sin deudas",
+     "detalle": "Tiene 76,0 millones de USD en caja y ningún préstamo pendiente.",
+     "tipo": "hecho",
+     "cifras": [
+      "C12"
+     ],
+     "dudas": [],
+     "sin_respaldo": false
+    },
+    {
+     "titulo": "Permiso ambiental concedido",
+     "detalle": "Lo obtuvo en octubre de 2025. Faltan por confirmar otros permisos de obra.",
+     "tipo": "hecho",
+     "cifras": [
+      "C21"
+     ],
+     "dudas": [],
+     "sin_respaldo": false
+    },
+    {
+     "titulo": "Dos socios grandes",
+     "detalle": "Grupo Almenara y Fondo Levante suman un 34 % de las acciones y han comprado varias veces, aunque no están obligados a poner más dinero.",
+     "tipo": "hecho",
+     "cifras": [
+      "C22",
+      "C23"
+     ],
+     "dudas": [],
+     "sin_respaldo": false
+    }
+   ],
+   "en_contra": [
+    {
+     "titulo": "El ácido cuesta más de lo previsto",
+     "detalle": "El estudio cuenta con 100 USD por tonelada y en octubre costaba entre 355 y 375. No hay contrato firmado.",
+     "tipo": "hecho",
+     "cifras": [
+      "C8",
+      "C9"
+     ],
+     "dudas": [],
+     "sin_respaldo": false
+    },
+    {
+     "titulo": "La obra puede encarecerse",
+     "detalle": "La inversión publicada es de septiembre de 2025. De media, 80 proyectos mineros costaron un 40 % más de lo previsto.",
+     "tipo": "hecho",
+     "cifras": [
+      "C4",
+      "C20"
+     ],
+     "dudas": [],
+     "sin_respaldo": false
+    },
+    {
+     "titulo": "Tendrá que emitir acciones",
+     "detalle": "Aun con el préstamo, faltan entre 129 y 172 millones de USD.",
+     "tipo": "estimación",
+     "cifras": [
+      "C12",
+      "C14"
+     ],
+     "dudas": [],
+     "sin_respaldo": false
+    },
+    {
+     "titulo": "Depende mucho del cobre",
+     "detalle": "Diez centavos menos por libra restan unos 29 millones de USD al valor del proyecto.",
+     "tipo": "estimación",
+     "cifras": [
+      "C5"
+     ],
+     "dudas": [],
+     "sin_respaldo": false
+    }
+   ],
+   "faltan": [
+    {
+     "titulo": "Cuánto costará el ácido",
+     "detalle": "Es el gasto que más pesa y no hay ningún precio asegurado.",
+     "tipo": "hecho",
+     "cifras": [
+      "C8"
+     ],
+     "dudas": [],
+     "sin_respaldo": false
+    },
+    {
+     "titulo": "Cuánto cuesta hoy la obra",
+     "detalle": "La cifra publicada tiene más de un año.",
+     "tipo": "hecho",
+     "cifras": [
+      "C4"
+     ],
+     "dudas": [],
+     "sin_respaldo": false
+    },
+    {
+     "titulo": "El informe técnico completo",
+     "detalle": "Trae el consumo de ácido por tipo de mineral y los flujos de cada año.",
+     "tipo": "opinión",
+     "cifras": [],
+     "dudas": [],
+     "sin_respaldo": false
+    },
+    {
+     "titulo": "Los permisos que quedan",
+     "detalle": "No se ha encontrado confirmación de los de cierre, chancado y pilas.",
+     "tipo": "opinión",
+     "cifras": [],
+     "dudas": [],
+     "sin_respaldo": false
+    }
+   ],
+   "proyectos": [
+    {
+     "nombre": "Valdeluna",
+     "lugar": "Chile",
+     "metales": [
+      "Cobre"
+     ],
+     "situacion": "Con estudio de viabilidad y permiso ambiental",
+     "documentos": "Prevé 30 miles de toneladas de cobre al año en los primeros 5 años.",
+     "en_valor": "sí",
+     "cifras": [
+      "C3",
+      "C21"
+     ],
+     "dudas": []
+    },
+    {
+     "nombre": "Llano Quemado",
+     "lugar": "Chile",
+     "metales": [
+      "Cobre"
+     ],
+     "situacion": "Exploración",
+     "documentos": "Promete, pero no tiene un recurso publicado.",
+     "en_valor": "no",
+     "cifras": [],
+     "dudas": []
+    }
+   ],
+   "hitos": [
+    {
+     "fecha": "Finales de 2027",
+     "hito": "El ácido bajaría a 215 USD por tonelada, según una previsión del sector.",
+     "cifras": [
+      "C10"
+     ],
+     "dudas": []
+    },
+    {
+     "fecha": "2029",
+     "hito": "Primer cobre previsto, y baja el impuesto de sociedades en Chile al 23 %.",
+     "cifras": [
+      "C17"
+     ],
+     "dudas": []
+    },
+    {
+     "fecha": "Sin fecha",
+     "hito": "Decisión de construir y firma del préstamo del fondo minero.",
+     "cifras": [
+      "C14"
+     ],
+     "dudas": []
+    }
+   ],
+   "riesgos": [
+    {
+     "riesgo": "Caída del cobre",
+     "probabilidad": "media",
+     "impacto": "alto",
+     "senal": "Cobre por debajo de 4,30 USD por libra"
+    },
+    {
+     "riesgo": "Obra más cara y más lenta",
+     "probabilidad": "alta",
+     "impacto": "alto",
+     "senal": "Una inversión inicial superior a 420 millones de USD"
+    },
+    {
+     "riesgo": "Precio del ácido",
+     "probabilidad": "media",
+     "impacto": "alto",
+     "senal": "Sigue sin contrato cuando empiece la obra"
+    },
+    {
+     "riesgo": "Ampliación por debajo del precio",
+     "probabilidad": "alta",
+     "impacto": "medio",
+     "senal": "Una emisión sin el apoyo de los dos socios"
+    },
+    {
+     "riesgo": "Permisos pendientes",
+     "probabilidad": "baja",
+     "impacto": "alto",
+     "senal": "Un recurso admitido contra el permiso ambiental"
+    }
+   ],
+   "dudas": [],
+   "cuentas": {
+    "prudente": "-0.04",
+    "base": "2.43",
+    "favorable": "5.67"
+   }
+  },
+  "traduccion": {
+   "frases": {
+    "El estudio usa cobre a 4,30 más una prima de 0,10. Nos apartamos porque aquí el ácido cuesta más y la obra, un 10 % más.": "The study uses copper at 4.30 plus a premium of 0.10. We differ because here the acid costs more, and construction 10% more.",
+    "M USD": "USD M",
+    "Valdeluna": "Valdeluna",
+    "Chile": "Chile",
+    "Llano Quemado": "Llano Quemado",
+    "Llano Quemado: cobre en capas de sedimentos": "Llano Quemado: sediment-hosted stratiform copper",
+    "El cobre aparece en areniscas, conglomerados y lutitas negras, en varias capas apiladas. Los tramos ricos son reales, pero aún no se sabe si forman capas continuas.": "The copper occurs in sandstones, conglomerates and black shales, in several stacked layers. The high-grade intervals are real, but it is not yet known whether they form continuous layers.",
+    "Hay bornita y calcopirita en profundidad, y óxidos cerca de la superficie.": "There is bornite and chalcopyrite at depth, and oxides near surface.",
+    "El cobre es más rico en el centro de cada tramo.": "The copper is richer in the middle of each interval.",
+    "Fallas posteriores al cobre y diques cortan las capas.": "Faults later than the copper and dykes cut the layers.",
+    "El ancho real que declara la compañía ha bajado del 90 % al 75 %, sin explicación en las notas leídas.": "The true width stated by the company has fallen from 90% to 75%, with no explanation in the releases read.",
+    "Que los mejores pozos cortan la misma capa.": "That the best holes cut the same layer.",
+    "Cuánto cobre recupera el mineral profundo: solo hay una prueba previa.": "How much copper the deep ore recovers: there is only one preliminary test.",
+    "Un recurso publicado. Hasta entonces es un descubrimiento, no una mina.": "A published resource. Until then it is a discovery, not a mine.",
+    "Uno o dos pozos entre LQ-05 y LQ-15, que están a unos 150 m. Si cortan el mismo tramo rico a media altura, la capa es continua; si no, son zonas sueltas.": "One or two holes between LQ-05 and LQ-15, which are about 150 m apart. If they cut the same high-grade interval halfway up, the layer is continuous; if not, they are isolated zones.",
+    "El yacimiento es bueno y está bien medido, pero tiene una ley modesta. Su punto débil no es la cantidad de cobre, sino el ácido que gasta para extraerlo.": "The deposit is good and well measured, but its grade is modest. Its weak point is not the amount of copper but the acid needed to extract it.",
+    "Resultados metalúrgicos por tipo de mineral.": "Metallurgical results by ore type.",
+    "Inversión y ley de proyectos comparables actuales.": "Capital cost and grade of comparable projects today.",
+    "A mejor: un contrato de ácido cercano a 100 USD por tonelada.": "For the better: an acid contract close to 100 USD per tonne.",
+    "A peor: un consumo real de 40 kg de ácido por tonelada de mineral.": "For the worse: actual consumption of 40 kg of acid per tonne of ore.",
+    "Las reservas son 107,2 millones de toneladas al 0,47 % de cobre.": "Reserves are 107.2 million tonnes at 0.47% copper.",
+    "Un 84 % del recurso pasa a reserva, algo coherente con una mina a cielo abierto bien perforada.": "84% of the resource converts to reserves, consistent with a well-drilled open-pit mine.",
+    "La mina tiene diez años sólidos y tres finales con una ley cercana al 0,25 %, que solo aportan un 12 % del cobre.": "The mine has ten solid years and three final ones with a grade close to 0.25%, which contribute only 12% of the copper.",
+    "El estudio cuenta con ácido a 100 USD por tonelada, y en octubre costaba entre 355 y 375 en Chile.": "The study assumes acid at 100 USD per tonne, and in October it cost between 355 and 375 in Chile.",
+    "Cada 100 USD más por tonelada de ácido cuestan unos 328 millones en toda la vida de la mina.": "Every extra 100 USD per tonne of acid costs about 328 million over the life of the mine.",
+    "Llano Quemado, la zona de exploración, promete, pero no tiene un recurso publicado. Hoy es una opción, no una reserva.": "Llano Quemado, the exploration area, is promising but has no published resource. Today it is an option, not a reserve.",
+    "Puede construir la mina, pero no gratis. Aun con todo el préstamo del fondo minero faltarían unos 150 millones de USD, entre 80 y 250 según cómo vaya la obra.": "It can build the mine, but not for free. Even with the whole mining fund loan, about 150 million USD would be missing, between 80 and 250 depending on how construction goes.",
+    "Comisiones y caja mínima del préstamo.": "Fees and minimum cash required by the loan.",
+    "Fecha de la decisión de construir.": "Date of the construction decision.",
+    "A mejor: que los socios se comprometan a ampliar por encima de 4 CAD.": "For the better: the partners commit to a share issue above 4 CAD.",
+    "A peor: una inversión inicial superior a 420 millones.": "For the worse: an initial capital cost above 420 million.",
+    "Tiene 76,0 millones de USD en caja y ninguna deuda.": "It has 76.0 million USD in cash and no debt.",
+    "Un fondo minero ha aprobado hasta 255 millones de deuda, pero todavía no es un compromiso firme.": "A mining fund has approved up to 255 million of debt, but it is not yet a firm commitment.",
+    "Al tipo de hoy, el préstamo costaría cerca del 9,9 % anual, unos 28 millones al año con todo dispuesto.": "At today's rate, the loan would cost close to 9.9% a year, about 28 million a year when fully drawn.",
+    "Cubrir el hueco al precio actual cedería a accionistas nuevos cerca de un tercio de la empresa.": "Covering the gap at the current price would hand new shareholders close to a third of the company.",
+    "Grupo Almenara y Fondo Levante suman un 34 % de las acciones.": "Grupo Almenara and Fondo Levante together hold 34% of the shares.",
+    "Dos socios que han comprado varias veces son el mejor apoyo de la ampliación, aunque no están obligados a acudir.": "Two partners that have bought several times are the best support for the share issue, although they are not obliged to take part.",
+    "Lo que más valor puede quitar es el precio del cobre. Lo más probable es que la obra cueste más y tarde más de lo previsto.": "What can take away most value is the copper price. The most likely outcome is that construction costs more and takes longer than planned.",
+    "Estado de los permisos pendientes.": "Status of the pending permits.",
+    "Tramo del impuesto minero usado en el estudio.": "Mining tax bracket used in the study.",
+    "A mejor: permisos completos y el 70 % de la obra contratada cerca de lo previsto.": "For the better: all permits in place and 70% of construction contracted close to plan.",
+    "A peor: un recurso admitido contra el permiso ambiental.": "For the worse: an appeal admitted against the environmental permit.",
+    "Diez centavos menos por libra de cobre restan unos 29 millones de valor al proyecto.": "Ten cents less per pound of copper takes about 29 million off the value of the project.",
+    "El sobrecoste medio de 80 proyectos mineros fue del 40 %.": "The average cost overrun of 80 mining projects was 40%.",
+    "Una obra un 25 % más cara y un año de retraso restarían unos 115 millones, el 27 % del valor publicado.": "Construction costing 25% more and a one-year delay would take away about 115 million, 27% of the published value.",
+    "El permiso ambiental se concedió en octubre de 2025.": "The environmental permit was granted in October 2025.",
+    "No se ha encontrado confirmación de los permisos de cierre, chancado y pilas. Hay que comprobarlo antes de decidir.": "No confirmation was found of the closure, crushing and heap leach permits. This must be checked before deciding.",
+    "Si Llano Quemado se suma a esta mina, las ventas pueden pasar a un tramo más caro del impuesto minero.": "If Llano Quemado is added to this mine, sales may move into a higher mining tax bracket.",
+    "Precio del cobre": "Copper price",
+    "4,30 USD por libra, el del estudio, más 0,10 de prima por la calidad del producto. Hoy cotiza a 5,38. Es un criterio, no una previsión.": "4.30 USD per pound, as in the study, plus 0.10 of premium for product quality. Today it trades at 5.38. It is a judgement, not a forecast.",
+    "Ácido": "Acid",
+    "157,5 USD por tonelada: el punto medio entre los 100 del estudio y los 215 previstos. Está dentro del coste por libra.": "157.5 USD per tonne: the midpoint between the 100 in the study and the 215 forecast. It is included in the cost per pound.",
+    "Inversión inicial": "Initial capital cost",
+    "Un 10 % más que la publicada, porque la cifra es de septiembre de 2025.": "10% more than published, because the figure is from September 2025.",
+    "Impuesto": "Tax",
+    "El 23 % que se aplicará desde 2029, cuando empezaría a producir.": "The 23% that will apply from 2029, when production would start.",
+    "Pérdidas fiscales": "Tax losses",
+    "275 millones. No es un dato publicado: es un ajuste para acercar las cuentas al estudio. Sin él, la acción vale cerca de 0,35 CAD menos.": "275 million. It is not a published figure: it is an adjustment to bring the calculation closer to the study. Without it, the share is worth about 0.35 CAD less.",
+    "Deuda e interés": "Debt and interest",
+    "Todo el préstamo del fondo minero, al tipo de hoy.": "The whole mining fund loan, at today's rate.",
+    "Dinero para arrancar": "Start-up money",
+    "Tres meses de costes del primer año, 23 millones. Es un criterio: el estudio no da la cifra. Vuelve al cerrar la mina.": "Three months of first-year costs, 23 million. It is a judgement: the study does not give the figure. It comes back when the mine closes.",
+    "Rentabilidad exigida": "Required return",
+    "El 8 % sin inflación en los tres casos. El riesgo ya está en el precio, la inversión y los costes de cada uno.": "8% before inflation in all three cases. The risk is already in the price, the capital cost and the operating costs of each one.",
+    "El proyecto aguanta los golpes. La idea de que la acción está barata, no: quien compra a 3,06 CAD apuesta por un cobre más caro, no compra con descuento.": "The project withstands the blows. The idea that the share is cheap does not: whoever buys at 3.06 CAD is betting on dearer copper, not buying at a discount.",
+    "Leer las secciones 13, 21 y 22 del informe técnico: es gratis y puede cambiar el resultado.": "Read sections 13, 21 and 22 of the technical report: it is free and may change the result.",
+    "Preguntar a la compañía qué parte del ácido tiene precio y cuánto cuesta hoy la obra.": "Ask the company how much of the acid is priced and what construction costs today.",
+    "Consultar en los registros chilenos los permisos de cierre, chancado y pilas.": "Check the closure, crushing and heap leach permits in the Chilean registers.",
+    "Se paga más de lo que vale, antes de construir nada": "You pay more than it is worth, before anything is built",
+    "Con los supuestos corregidos y restando el coste de la deuda, la acción vale 2,43 CAD, un 21 % menos de lo que cotiza. Con ácido a 215 USD baja a 1,94.": "With the corrected assumptions and after subtracting the cost of the debt, the share is worth 2.43 CAD, 21% less than its price. With acid at 215 USD it falls to 1.94.",
+    "El ácido está peor de lo que parece": "The acid is worse than it looks",
+    "No hay contrato. La planta usada que puede comprar cubriría entre el 30 y el 40 % de lo que necesita, no está incluida en el estudio y depende del precio del azufre.": "There is no contract. The second-hand plant it can buy would cover between 30 and 40% of what it needs, is not included in the study and depends on the sulphur price.",
+    "Más cara y más tarde": "More expensive and later",
+    "El primer cobre ha pasado de 2028 a 2029 sin empezar la obra principal, y la inversión no se ha actualizado desde septiembre de 2025.": "First copper has moved from 2028 to 2029 without the main construction starting, and the capital cost has not been updated since September 2025.",
+    "Falta capital y la deuda termina en un pago grande": "Capital is missing and the debt ends in a large payment",
+    "Hay que emitir entre 129 y 172 millones en acciones. En el sexto año de producción vencen unos 126 millones.": "Between 129 and 172 million must be issued in shares. About 126 million falls due in the sixth year of production.",
+    "El plan supone una mina casi perfecta": "The plan assumes an almost perfect mine",
+    "Cuenta con un 1 % de dilución. Un manual de valoración orienta un 5 % a cielo abierto.": "It assumes 1% dilution. A valuation handbook suggests 5% for an open pit.",
+    "Casi todo el desacuerdo es el cobre": "Almost all the disagreement is about copper",
+    "Al precio de hoy, y con ácido a 215 USD, el mismo cálculo da 3,90 CAD.": "At today's price, and with acid at 215 USD, the same calculation gives 3.90 CAD.",
+    "El ácido puede estar bajando": "Acid may be getting cheaper",
+    "Se prevén 215 USD a finales de 2027, y la mina no lo necesita hasta 2029.": "The forecast is 215 USD at the end of 2027, and the mine does not need it until 2029.",
+    "Un cálculo independiente da 2,56 CAD por acción en el caso base, frente a 2,43 del valorador, que además cuenta el dinero para arrancar y la inflación en los impuestos. Las cuentas son sólidas: la duda está en los supuestos.": "An independent calculation gives 2.56 CAD per share in the base case, against 2.43 from the valuer, who also counts the start-up money and inflation in the taxes. The calculations are sound: the doubt lies in the assumptions.",
+    "Valoración": "Valuation",
+    "El primer año de producción genera 116 millones.": "The first year of production generates 116 million.",
+    "La compañía publicó 42. El total cuadra, pero el arranque tiene menos margen para pagar la deuda.": "The company published 42. The total adds up, but the start-up has less room to repay the debt.",
+    "Impuesto del 27 % durante toda la vida de la mina.": "Tax of 27% throughout the life of the mine.",
+    "Baja al 23 % desde 2029. Ya está corregido en estos supuestos.": "It falls to 23% from 2029. It is already corrected in these assumptions.",
+    "Valoración y finanzas": "Valuation and finance",
+    "Hacen falta 129 millones, o 172.": "129 million are needed, or 172.",
+    "Los dos informes cuentan gastos distintos. Hay que darlo como un intervalo.": "The two reports count different expenses. It should be given as a range.",
+    "Pérdidas fiscales de 275 millones.": "Tax losses of 275 million.",
+    "Nadie ha visto ese dato. Está en el informe técnico completo.": "Nobody has seen that figure. It is in the full technical report.",
+    "El informe técnico completo: consumo de ácido por tipo de mineral, tabla anual de flujos y pérdidas fiscales.": "The full technical report: acid consumption by ore type, annual cash flow table and tax losses.",
+    "Un contrato de ácido.": "An acid contract.",
+    "El precio del ácido en diciembre de 2026.": "The acid price in December 2026.",
+    "Una inversión inicial actualizada: la publicada es de septiembre de 2025.": "An updated initial capital cost: the published one is from September 2025.",
+    "La trayectoria del equipo directivo y sus compras y ventas de acciones.": "The track record of the management team and its share purchases and sales.",
+    "Reservas de mineral": "Ore reserves",
+    "millones de t al 0,47 % de cobre": "million t at 0.47% copper",
+    "Recurso medido e indicado, con las reservas": "Measured and indicated resource, including reserves",
+    "millones de t al 0,45 %": "million t at 0.45%",
+    "Producción media, primeros 5 años": "Average production, first 5 years",
+    "miles de t de cobre al año": "thousand t of copper a year",
+    "millones de USD": "million USD",
+    "Valor publicado con cobre a 4,30 USD/lb": "Published value with copper at 4.30 USD/lb",
+    "millones de USD, después de impuestos, al 8 %": "million USD, after tax, at 8%",
+    "Valor publicado con cobre a 3,50 USD/lb": "Published value with copper at 3.50 USD/lb",
+    "Rentabilidad publicada": "Published return",
+    "% anual": "% a year",
+    "Precio del ácido en el estudio": "Acid price in the study",
+    "USD/t": "USD/t",
+    "Precio del ácido en Chile": "Acid price in Chile",
+    "Ácido previsto a finales de 2027": "Acid forecast for the end of 2027",
+    "Capacidad de la planta de ácido que puede comprar": "Capacity of the acid plant it can buy",
+    "t al año": "t a year",
+    "Caja, sin deuda": "Cash, no debt",
+    "Acciones en circulación": "Shares outstanding",
+    "millones": "million",
+    "Deuda aprobada por un fondo minero, aún sin contrato definitivo": "Debt approved by a mining fund, final contract still pending",
+    "Interés: 5,75 % más el tipo de referencia, mínimo": "Interest: 5.75% plus the reference rate, minimum",
+    "Cobre al contado en Londres": "Spot copper in London",
+    "USD/t (5,38 USD/lb)": "USD/t (5.38 USD/lb)",
+    "Impuesto de sociedades en Chile desde 2029": "Corporate tax in Chile from 2029",
+    "Cotización": "Share price",
+    "CAD": "CAD",
+    "Máximo de 52 semanas": "52-week high",
+    "Sobrecoste medio de 80 proyectos mineros": "Average cost overrun of 80 mining projects",
+    "Participación de Grupo Almenara": "Grupo Almenara's stake",
+    "% de las acciones": "% of the shares",
+    "Participación de Fondo Levante": "Fondo Levante's stake",
+    "Dilución minera supuesta": "Assumed mining dilution",
+    "Cambio, calculado con los del euro": "Exchange rate, calculated from the euro rates",
+    "CAD por USD": "CAD per USD"
+   },
+   "fallidas": [],
+   "idioma": "en",
+   "portada": {
+    "conclusion": "The copper project is sound, but it is not built yet and the price already counts on dearer copper.",
+    "que_hace": "It wants to build an open-pit copper mine in Chile. It sells nothing yet: it lives on the cash it holds and on whatever financing it can raise.",
+    "que_hacer": "It shows what has to go right before paying this price. An acid contract or an updated investment figure could change the conclusion.",
+    "alcance": "The value covers the main mine and the cash, less overheads. It leaves out Llano Quemado, the exploration area, and the cost of the loan.",
+    "dinero": {
+     "respuesta": "Not producing yet",
+     "tono": "atención",
+     "detalle": "The mine has not been built and first copper is expected in 2029. The published study gives it an annual return of 31%.",
+     "tipo": "hecho",
+     "cifras": [
+      "C7"
+     ],
+     "barras": [],
+     "dudas": [],
+     "sin_respaldo": false
+    },
+    "pagos": {
+     "respuesta": "With outside help",
+     "tono": "atención",
+     "detalle": "It has no debt, but construction costs far more than its cash. The 255 million USD loan is approved and not yet binding.",
+     "tipo": "hecho",
+     "cifras": [
+      "C4",
+      "C12",
+      "C14"
+     ],
+     "barras": [
+      {
+       "nombre": "Cash",
+       "valor": 76.0,
+       "unidad": "M USD",
+       "cifra": "C12"
+      },
+      {
+       "nombre": "Construction cost",
+       "valor": 352,
+       "unidad": "M USD",
+       "cifra": "C4"
+      }
+     ],
+     "dudas": [],
+     "sin_respaldo": false
+    },
+    "duracion": {
+     "respuesta": "About thirteen years",
+     "tono": "bien",
+     "detalle": "Ten good years and three final ones at low grade. Reserves add up to 107.2 million tonnes.",
+     "tipo": "estimación",
+     "cifras": [
+      "C1"
+     ],
+     "barras": [],
+     "dudas": [],
+     "sin_respaldo": false
+    },
+    "a_favor": [
+     {
+      "titulo": "A well-measured deposit",
+      "detalle": "Already 84% of the resource counts as reserve, which fits a well-drilled open-pit mine.",
+      "tipo": "estimación",
+      "cifras": [
+       "C1",
+       "C2"
+      ],
+      "dudas": [],
+      "sin_respaldo": false
+     },
+     {
+      "titulo": "It starts without debt",
+      "detalle": "It has 76.0 million USD in cash and no loans outstanding.",
+      "tipo": "hecho",
+      "cifras": [
+       "C12"
+      ],
+      "dudas": [],
+      "sin_respaldo": false
+     },
+     {
+      "titulo": "Environmental permit granted",
+      "detalle": "It obtained it in October 2025. Other construction permits still need to be confirmed.",
+      "tipo": "hecho",
+      "cifras": [
+       "C21"
+      ],
+      "dudas": [],
+      "sin_respaldo": false
+     },
+     {
+      "titulo": "Two large partners",
+      "detalle": "Grupo Almenara and Fondo Levante hold 34% of the shares between them and have bought several times, although they are not obliged to put in more money.",
+      "tipo": "hecho",
+      "cifras": [
+       "C22",
+       "C23"
+      ],
+      "dudas": [],
+      "sin_respaldo": false
+     }
+    ],
+    "en_contra": [
+     {
+      "titulo": "Acid costs more than planned",
+      "detalle": "The study assumes 100 USD per tonne and in October it cost between 355 and 375. No contract has been signed.",
+      "tipo": "hecho",
+      "cifras": [
+       "C8",
+       "C9"
+      ],
+      "dudas": [],
+      "sin_respaldo": false
+     },
+     {
+      "titulo": "Construction could cost more",
+      "detalle": "The published investment dates from September 2025. On average, 80 mining projects cost 40% more than planned.",
+      "tipo": "hecho",
+      "cifras": [
+       "C4",
+       "C20"
+      ],
+      "dudas": [],
+      "sin_respaldo": false
+     },
+     {
+      "titulo": "It will have to issue shares",
+      "detalle": "Even with the loan, between 129 and 172 million USD is missing.",
+      "tipo": "estimación",
+      "cifras": [
+       "C12",
+       "C14"
+      ],
+      "dudas": [],
+      "sin_respaldo": false
+     },
+     {
+      "titulo": "It depends heavily on copper",
+      "detalle": "Ten cents less per pound takes about 29 million USD off the value of the project.",
+      "tipo": "estimación",
+      "cifras": [
+       "C5"
+      ],
+      "dudas": [],
+      "sin_respaldo": false
+     }
+    ],
+    "faltan": [
+     {
+      "titulo": "What the acid will cost",
+      "detalle": "It is the expense that matters most and no price has been secured.",
+      "tipo": "hecho",
+      "cifras": [
+       "C8"
+      ],
+      "dudas": [],
+      "sin_respaldo": false
+     },
+     {
+      "titulo": "What construction costs today",
+      "detalle": "The published figure is more than a year old.",
+      "tipo": "hecho",
+      "cifras": [
+       "C4"
+      ],
+      "dudas": [],
+      "sin_respaldo": false
+     },
+     {
+      "titulo": "The full technical report",
+      "detalle": "It contains acid consumption by ore type and the cash flows for each year.",
+      "tipo": "opinión",
+      "cifras": [],
+      "dudas": [],
+      "sin_respaldo": false
+     },
+     {
+      "titulo": "The remaining permits",
+      "detalle": "No confirmation was found for the closure, crushing and heap permits.",
+      "tipo": "opinión",
+      "cifras": [],
+      "dudas": [],
+      "sin_respaldo": false
+     }
+    ],
+    "proyectos": [
+     {
+      "nombre": "Valdeluna",
+      "lugar": "Chile",
+      "metales": [
+       "Cobre"
+      ],
+      "situacion": "With a feasibility study and environmental permit",
+      "documentos": "It plans 30 thousand tonnes of copper a year in the first 5 years.",
+      "en_valor": "sí",
+      "cifras": [
+       "C3",
+       "C21"
+      ],
+      "dudas": []
+     },
+     {
+      "nombre": "Llano Quemado",
+      "lugar": "Chile",
+      "metales": [
+       "Cobre"
+      ],
+      "situacion": "Exploration",
+      "documentos": "Promising, but it has no published resource.",
+      "en_valor": "no",
+      "cifras": [],
+      "dudas": []
+     }
+    ],
+    "hitos": [
+     {
+      "fecha": "Late 2027",
+      "hito": "Acid would fall to 215 USD per tonne, according to an industry forecast.",
+      "cifras": [
+       "C10"
+      ],
+      "dudas": []
+     },
+     {
+      "fecha": "2029",
+      "hito": "First copper expected, and corporate tax in Chile falls to 23%.",
+      "cifras": [
+       "C17"
+      ],
+      "dudas": []
+     },
+     {
+      "fecha": "No date",
+      "hito": "Decision to build and signing of the mining fund loan.",
+      "cifras": [
+       "C14"
+      ],
+      "dudas": []
+     }
+    ],
+    "riesgos": [
+     {
+      "riesgo": "Copper price fall",
+      "probabilidad": "media",
+      "impacto": "alto",
+      "senal": "Copper below 4.30 USD per pound"
+     },
+     {
+      "riesgo": "Slower and dearer construction",
+      "probabilidad": "alta",
+      "impacto": "alto",
+      "senal": "An initial investment above 420 million USD"
+     },
+     {
+      "riesgo": "Acid price",
+      "probabilidad": "media",
+      "impacto": "alto",
+      "senal": "Still no contract when construction starts"
+     },
+     {
+      "riesgo": "Share issue below the price",
+      "probabilidad": "alta",
+      "impacto": "medio",
+      "senal": "An issue without the support of the two partners"
+     },
+     {
+      "riesgo": "Pending permits",
+      "probabilidad": "baja",
+      "impacto": "alto",
+      "senal": "An appeal admitted against the environmental permit"
+     }
+    ],
+    "dudas": [],
+    "cuentas": {
+     "prudente": "-0.04",
+     "base": "2.43",
+     "favorable": "5.67"
+    },
+    "sin_traducir": 0
+   }
+  },
+  "sondeos": {
+   "pozos": [
+    {
+     "pozo": "LQ-01",
+     "este": "995.0",
+     "norte": "4984.0",
+     "cota": "1145",
+     "azimut": "270",
+     "inclinacion": "-65",
+     "profundidad": "522",
+     "medida": "m",
+     "fuente": 15,
+     "cita": ""
+    },
+    {
+     "pozo": "LQ-02",
+     "este": "1167.0",
+     "norte": "4980.0",
+     "cota": "1144",
+     "azimut": "270",
+     "inclinacion": "-70",
+     "profundidad": "450",
+     "medida": "m",
+     "fuente": 15,
+     "cita": ""
+    },
+    {
+     "pozo": "LQ-03",
+     "este": "1392.0",
+     "norte": "4978.0",
+     "cota": "1149",
+     "azimut": "270",
+     "inclinacion": "-60",
+     "profundidad": "526",
+     "medida": "m",
+     "fuente": 15,
+     "cita": ""
+    },
+    {
+     "pozo": "LQ-04",
+     "este": "1563.0",
+     "norte": "5001.0",
+     "cota": "1151",
+     "azimut": "270",
+     "inclinacion": "-60",
+     "profundidad": "450",
+     "medida": "m",
+     "fuente": 15,
+     "cita": ""
+    },
+    {
+     "pozo": "LQ-05",
+     "este": "979.0",
+     "norte": "5181.0",
+     "cota": "1155",
+     "azimut": "270",
+     "inclinacion": "-65",
+     "profundidad": "822",
+     "medida": "m",
+     "fuente": 15,
+     "cita": ""
+    },
+    {
+     "pozo": "LQ-06",
+     "este": "1194.0",
+     "norte": "5168.0",
+     "cota": "1149",
+     "azimut": "270",
+     "inclinacion": "-60",
+     "profundidad": "458",
+     "medida": "m",
+     "fuente": 15,
+     "cita": ""
+    },
+    {
+     "pozo": "LQ-07",
+     "este": "1383.0",
+     "norte": "5163.0",
+     "cota": "1155",
+     "azimut": "270",
+     "inclinacion": "-60",
+     "profundidad": "504",
+     "medida": "m",
+     "fuente": 15,
+     "cita": ""
+    },
+    {
+     "pozo": "LQ-08",
+     "este": "1571.0",
+     "norte": "5147.0",
+     "cota": "1152",
+     "azimut": "270",
+     "inclinacion": "-65",
+     "profundidad": "502",
+     "medida": "m",
+     "fuente": 15,
+     "cita": ""
+    },
+    {
+     "pozo": "LQ-09",
+     "este": "979.0",
+     "norte": "5320.0",
+     "cota": "1144",
+     "azimut": "270",
+     "inclinacion": "-60",
+     "profundidad": "504",
+     "medida": "m",
+     "fuente": 16,
+     "cita": ""
+    },
+    {
+     "pozo": "LQ-10",
+     "este": "1206.0",
+     "norte": "5351.0",
+     "cota": "1154",
+     "azimut": "270",
+     "inclinacion": "-65",
+     "profundidad": "464",
+     "medida": "m",
+     "fuente": 16,
+     "cita": ""
+    },
+    {
+     "pozo": "LQ-11",
+     "este": "1368.0",
+     "norte": "5364.0",
+     "cota": "1154",
+     "azimut": "270",
+     "inclinacion": "-70",
+     "profundidad": "482",
+     "medida": "m",
+     "fuente": 16,
+     "cita": ""
+    },
+    {
+     "pozo": "LQ-12",
+     "este": "1555.0",
+     "norte": "5343.0",
+     "cota": "1146",
+     "azimut": "270",
+     "inclinacion": "-70",
+     "profundidad": "550",
+     "medida": "m",
+     "fuente": 16,
+     "cita": ""
+    },
+    {
+     "pozo": "LQ-13",
+     "este": "1018.0",
+     "norte": "5509.0",
+     "cota": "1146",
+     "azimut": "270",
+     "inclinacion": "-60",
+     "profundidad": "450",
+     "medida": "m",
+     "fuente": 16,
+     "cita": ""
+    },
+    {
+     "pozo": "LQ-14",
+     "este": "1202.0",
+     "norte": "5496.0",
+     "cota": "1155",
+     "azimut": "270",
+     "inclinacion": "-65",
+     "profundidad": "458",
+     "medida": "m",
+     "fuente": 16,
+     "cita": ""
+    },
+    {
+     "pozo": "LQ-15",
+     "este": "1119.0",
+     "norte": "5236.0",
+     "cota": "1143",
+     "azimut": "270",
+     "inclinacion": "-70",
+     "profundidad": "912",
+     "medida": "m",
+     "fuente": 16,
+     "cita": ""
+    },
+    {
+     "pozo": "LQ-16",
+     "este": "1580.0",
+     "norte": "5510.0",
+     "cota": "1157",
+     "azimut": "270",
+     "inclinacion": "-70",
+     "profundidad": "450",
+     "medida": "m",
+     "fuente": 16,
+     "cita": ""
+    },
+    {
+     "pozo": "LQ-17",
+     "este": "1013.0",
+     "norte": "5658.0",
+     "cota": "1145",
+     "azimut": "270",
+     "inclinacion": "-65",
+     "profundidad": "450",
+     "medida": "m",
+     "fuente": 16,
+     "cita": ""
+    },
+    {
+     "pozo": "LQ-18",
+     "este": "1178.0",
+     "norte": "5694.0",
+     "cota": "1153",
+     "azimut": "270",
+     "inclinacion": "-65",
+     "profundidad": "450",
+     "medida": "m",
+     "fuente": 17,
+     "cita": ""
+    },
+    {
+     "pozo": "LQ-19",
+     "este": "1384.0",
+     "norte": "5685.0",
+     "cota": "1145",
+     "azimut": "270",
+     "inclinacion": "-65",
+     "profundidad": "508",
+     "medida": "m",
+     "fuente": 17,
+     "cita": ""
+    },
+    {
+     "pozo": "LQ-20",
+     "este": "1555.0",
+     "norte": "5688.0",
+     "cota": "1158",
+     "azimut": "270",
+     "inclinacion": "-65",
+     "profundidad": "450",
+     "medida": "m",
+     "fuente": 17,
+     "cita": ""
+    },
+    {
+     "pozo": "LQ-21",
+     "este": "1016.0",
+     "norte": "5830.0",
+     "cota": "1147",
+     "azimut": "270",
+     "inclinacion": "-65",
+     "profundidad": "540",
+     "medida": "m",
+     "fuente": 17,
+     "cita": ""
+    },
+    {
+     "pozo": "LQ-22",
+     "este": "1199.0",
+     "norte": "5874.0",
+     "cota": "1148",
+     "azimut": "270",
+     "inclinacion": "-60",
+     "profundidad": "536",
+     "medida": "m",
+     "fuente": 17,
+     "cita": ""
+    },
+    {
+     "pozo": "LQ-23",
+     "este": "1401.0",
+     "norte": "5826.0",
+     "cota": "1148",
+     "azimut": "270",
+     "inclinacion": "-65",
+     "profundidad": "450",
+     "medida": "m",
+     "fuente": 17,
+     "cita": ""
+    },
+    {
+     "pozo": "LQ-24",
+     "este": "1591.0",
+     "norte": "5847.0",
+     "cota": "1149",
+     "azimut": "270",
+     "inclinacion": "-70",
+     "profundidad": "450",
+     "medida": "m",
+     "fuente": 17,
+     "cita": ""
+    }
+   ],
+   "tramos": [
+    {
+     "id": "S1",
+     "pozo": "LQ-01",
+     "desde": "230",
+     "hasta": "372",
+     "longitud": "142",
+     "ley": "0.44",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 15,
+     "cita": ""
+    },
+    {
+     "id": "S2",
+     "pozo": "LQ-01",
+     "desde": "258",
+     "hasta": "322",
+     "longitud": "64",
+     "ley": "0.60",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 15,
+     "cita": ""
+    },
+    {
+     "id": "S3",
+     "pozo": "LQ-01",
+     "desde": "262",
+     "hasta": "282",
+     "longitud": "20",
+     "ley": "0.93",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 15,
+     "cita": ""
+    },
+    {
+     "id": "S4",
+     "pozo": "LQ-02",
+     "desde": "234",
+     "hasta": "346",
+     "longitud": "112",
+     "ley": "0.45",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 15,
+     "cita": ""
+    },
+    {
+     "id": "S5",
+     "pozo": "LQ-02",
+     "desde": "256",
+     "hasta": "306",
+     "longitud": "50",
+     "ley": "0.70",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 15,
+     "cita": ""
+    },
+    {
+     "id": "S6",
+     "pozo": "LQ-02",
+     "desde": "372",
+     "hasta": "386",
+     "longitud": "14",
+     "ley": "0.57",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 15,
+     "cita": ""
+    },
+    {
+     "id": "S7",
+     "pozo": "LQ-03",
+     "desde": "252",
+     "hasta": "386",
+     "longitud": "134",
+     "ley": "0.60",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 15,
+     "cita": ""
+    },
+    {
+     "id": "S8",
+     "pozo": "LQ-03",
+     "desde": "278",
+     "hasta": "338",
+     "longitud": "60",
+     "ley": "0.94",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 15,
+     "cita": ""
+    },
+    {
+     "id": "S9",
+     "pozo": "LQ-04",
+     "desde": "198",
+     "hasta": "326",
+     "longitud": "128",
+     "ley": "0.47",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 15,
+     "cita": ""
+    },
+    {
+     "id": "S10",
+     "pozo": "LQ-04",
+     "desde": "224",
+     "hasta": "282",
+     "longitud": "58",
+     "ley": "0.70",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 15,
+     "cita": ""
+    },
+    {
+     "id": "S11",
+     "pozo": "LQ-04",
+     "desde": "228",
+     "hasta": "246",
+     "longitud": "18",
+     "ley": "1.12",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 15,
+     "cita": ""
+    },
+    {
+     "id": "S12",
+     "pozo": "LQ-04",
+     "desde": "348",
+     "hasta": "370",
+     "longitud": "22",
+     "ley": "0.54",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 15,
+     "cita": ""
+    },
+    {
+     "id": "S13",
+     "pozo": "LQ-05",
+     "desde": "225",
+     "hasta": "269",
+     "longitud": "44",
+     "ley": "0.62",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 15,
+     "cita": ""
+    },
+    {
+     "id": "S14",
+     "pozo": "LQ-05",
+     "desde": "602",
+     "hasta": "692",
+     "longitud": "90",
+     "ley": "1.30",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 15,
+     "cita": ""
+    },
+    {
+     "id": "S15",
+     "pozo": "LQ-05",
+     "desde": "620",
+     "hasta": "660",
+     "longitud": "40",
+     "ley": "1.95",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 15,
+     "cita": ""
+    },
+    {
+     "id": "S16",
+     "pozo": "LQ-06",
+     "desde": "218",
+     "hasta": "308",
+     "longitud": "90",
+     "ley": "0.91",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 15,
+     "cita": ""
+    },
+    {
+     "id": "S17",
+     "pozo": "LQ-06",
+     "desde": "236",
+     "hasta": "276",
+     "longitud": "40",
+     "ley": "1.30",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 15,
+     "cita": ""
+    },
+    {
+     "id": "S18",
+     "pozo": "LQ-06",
+     "desde": "356",
+     "hasta": "382",
+     "longitud": "26",
+     "ley": "0.47",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 15,
+     "cita": ""
+    },
+    {
+     "id": "S19",
+     "pozo": "LQ-07",
+     "desde": "256",
+     "hasta": "324",
+     "longitud": "68",
+     "ley": "0.55",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 15,
+     "cita": ""
+    },
+    {
+     "id": "S20",
+     "pozo": "LQ-07",
+     "desde": "270",
+     "hasta": "300",
+     "longitud": "30",
+     "ley": "0.79",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 15,
+     "cita": ""
+    },
+    {
+     "id": "S21",
+     "pozo": "LQ-07",
+     "desde": "274",
+     "hasta": "282",
+     "longitud": "8",
+     "ley": "1.32",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 15,
+     "cita": ""
+    },
+    {
+     "id": "S22",
+     "pozo": "LQ-08",
+     "desde": "264",
+     "hasta": "332",
+     "longitud": "68",
+     "ley": "0.89",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 15,
+     "cita": ""
+    },
+    {
+     "id": "S23",
+     "pozo": "LQ-08",
+     "desde": "278",
+     "hasta": "308",
+     "longitud": "30",
+     "ley": "1.29",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 15,
+     "cita": ""
+    },
+    {
+     "id": "S24",
+     "pozo": "LQ-08",
+     "desde": "370",
+     "hasta": "396",
+     "longitud": "26",
+     "ley": "0.63",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 15,
+     "cita": ""
+    },
+    {
+     "id": "S25",
+     "pozo": "LQ-09",
+     "desde": "214",
+     "hasta": "334",
+     "longitud": "120",
+     "ley": "0.98",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 16,
+     "cita": ""
+    },
+    {
+     "id": "S26",
+     "pozo": "LQ-09",
+     "desde": "238",
+     "hasta": "292",
+     "longitud": "54",
+     "ley": "1.49",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 16,
+     "cita": ""
+    },
+    {
+     "id": "S27",
+     "pozo": "LQ-10",
+     "desde": "266",
+     "hasta": "382",
+     "longitud": "116",
+     "ley": "0.73",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 16,
+     "cita": ""
+    },
+    {
+     "id": "S28",
+     "pozo": "LQ-10",
+     "desde": "290",
+     "hasta": "342",
+     "longitud": "52",
+     "ley": "1.15",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 16,
+     "cita": ""
+    },
+    {
+     "id": "S29",
+     "pozo": "LQ-10",
+     "desde": "294",
+     "hasta": "310",
+     "longitud": "16",
+     "ley": "1.73",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 16,
+     "cita": ""
+    },
+    {
+     "id": "S30",
+     "pozo": "LQ-10",
+     "desde": "404",
+     "hasta": "434",
+     "longitud": "30",
+     "ley": "0.52",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 16,
+     "cita": ""
+    },
+    {
+     "id": "S31",
+     "pozo": "LQ-11",
+     "desde": "216",
+     "hasta": "292",
+     "longitud": "76",
+     "ley": "1.00",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 16,
+     "cita": ""
+    },
+    {
+     "id": "S32",
+     "pozo": "LQ-11",
+     "desde": "232",
+     "hasta": "266",
+     "longitud": "34",
+     "ley": "1.48",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 16,
+     "cita": ""
+    },
+    {
+     "id": "S33",
+     "pozo": "LQ-12",
+     "desde": "230",
+     "hasta": "360",
+     "longitud": "130",
+     "ley": "0.72",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 16,
+     "cita": ""
+    },
+    {
+     "id": "S34",
+     "pozo": "LQ-12",
+     "desde": "256",
+     "hasta": "314",
+     "longitud": "58",
+     "ley": "1.07",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 16,
+     "cita": ""
+    },
+    {
+     "id": "S35",
+     "pozo": "LQ-12",
+     "desde": "392",
+     "hasta": "426",
+     "longitud": "34",
+     "ley": "0.70",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 16,
+     "cita": ""
+    },
+    {
+     "id": "S36",
+     "pozo": "LQ-13",
+     "desde": "208",
+     "hasta": "286",
+     "longitud": "78",
+     "ley": "0.60",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 16,
+     "cita": ""
+    },
+    {
+     "id": "S37",
+     "pozo": "LQ-13",
+     "desde": "224",
+     "hasta": "260",
+     "longitud": "36",
+     "ley": "0.85",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 16,
+     "cita": ""
+    },
+    {
+     "id": "S38",
+     "pozo": "LQ-13",
+     "desde": "228",
+     "hasta": "238",
+     "longitud": "10",
+     "ley": "1.31",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 16,
+     "cita": ""
+    },
+    {
+     "id": "S39",
+     "pozo": "LQ-14",
+     "desde": "212",
+     "hasta": "308",
+     "longitud": "96",
+     "ley": "0.55",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 16,
+     "cita": ""
+    },
+    {
+     "id": "S40",
+     "pozo": "LQ-14",
+     "desde": "232",
+     "hasta": "276",
+     "longitud": "44",
+     "ley": "0.83",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 16,
+     "cita": ""
+    },
+    {
+     "id": "S41",
+     "pozo": "LQ-14",
+     "desde": "350",
+     "hasta": "366",
+     "longitud": "16",
+     "ley": "0.65",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 16,
+     "cita": ""
+    },
+    {
+     "id": "S42",
+     "pozo": "LQ-15",
+     "desde": "235",
+     "hasta": "279",
+     "longitud": "44",
+     "ley": "0.62",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 16,
+     "cita": ""
+    },
+    {
+     "id": "S43",
+     "pozo": "LQ-15",
+     "desde": "638",
+     "hasta": "722",
+     "longitud": "84",
+     "ley": "1.60",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 16,
+     "cita": ""
+    },
+    {
+     "id": "S44",
+     "pozo": "LQ-15",
+     "desde": "654",
+     "hasta": "692",
+     "longitud": "38",
+     "ley": "2.47",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 16,
+     "cita": ""
+    },
+    {
+     "id": "S45",
+     "pozo": "LQ-15",
+     "desde": "658",
+     "hasta": "670",
+     "longitud": "12",
+     "ley": "4.11",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 16,
+     "cita": ""
+    },
+    {
+     "id": "S46",
+     "pozo": "LQ-16",
+     "desde": "230",
+     "hasta": "340",
+     "longitud": "110",
+     "ley": "0.79",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 16,
+     "cita": ""
+    },
+    {
+     "id": "S47",
+     "pozo": "LQ-16",
+     "desde": "252",
+     "hasta": "302",
+     "longitud": "50",
+     "ley": "1.11",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 16,
+     "cita": ""
+    },
+    {
+     "id": "S48",
+     "pozo": "LQ-16",
+     "desde": "256",
+     "hasta": "272",
+     "longitud": "16",
+     "ley": "1.88",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 16,
+     "cita": ""
+    },
+    {
+     "id": "S49",
+     "pozo": "LQ-16",
+     "desde": "364",
+     "hasta": "390",
+     "longitud": "26",
+     "ley": "0.39",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 16,
+     "cita": ""
+    },
+    {
+     "id": "S50",
+     "pozo": "LQ-17",
+     "desde": "192",
+     "hasta": "252",
+     "longitud": "60",
+     "ley": "0.79",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 16,
+     "cita": ""
+    },
+    {
+     "id": "S51",
+     "pozo": "LQ-17",
+     "desde": "204",
+     "hasta": "232",
+     "longitud": "28",
+     "ley": "1.07",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 16,
+     "cita": ""
+    },
+    {
+     "id": "S52",
+     "pozo": "LQ-18",
+     "desde": "228",
+     "hasta": "306",
+     "longitud": "78",
+     "ley": "0.82",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 17,
+     "cita": ""
+    },
+    {
+     "id": "S53",
+     "pozo": "LQ-18",
+     "desde": "244",
+     "hasta": "280",
+     "longitud": "36",
+     "ley": "1.14",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 17,
+     "cita": ""
+    },
+    {
+     "id": "S54",
+     "pozo": "LQ-18",
+     "desde": "340",
+     "hasta": "378",
+     "longitud": "38",
+     "ley": "0.70",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 17,
+     "cita": ""
+    },
+    {
+     "id": "S55",
+     "pozo": "LQ-19",
+     "desde": "240",
+     "hasta": "338",
+     "longitud": "98",
+     "ley": "0.53",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 17,
+     "cita": ""
+    },
+    {
+     "id": "S56",
+     "pozo": "LQ-19",
+     "desde": "260",
+     "hasta": "304",
+     "longitud": "44",
+     "ley": "0.75",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 17,
+     "cita": ""
+    },
+    {
+     "id": "S57",
+     "pozo": "LQ-19",
+     "desde": "264",
+     "hasta": "278",
+     "longitud": "14",
+     "ley": "1.24",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 17,
+     "cita": ""
+    },
+    {
+     "id": "S58",
+     "pozo": "LQ-20",
+     "desde": "182",
+     "hasta": "268",
+     "longitud": "86",
+     "ley": "0.99",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 17,
+     "cita": ""
+    },
+    {
+     "id": "S59",
+     "pozo": "LQ-20",
+     "desde": "200",
+     "hasta": "238",
+     "longitud": "38",
+     "ley": "1.51",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 17,
+     "cita": ""
+    },
+    {
+     "id": "S60",
+     "pozo": "LQ-20",
+     "desde": "312",
+     "hasta": "324",
+     "longitud": "12",
+     "ley": "0.53",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 17,
+     "cita": ""
+    },
+    {
+     "id": "S61",
+     "pozo": "LQ-21",
+     "desde": "268",
+     "hasta": "360",
+     "longitud": "92",
+     "ley": "0.66",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 17,
+     "cita": ""
+    },
+    {
+     "id": "S62",
+     "pozo": "LQ-21",
+     "desde": "286",
+     "hasta": "328",
+     "longitud": "42",
+     "ley": "0.92",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 17,
+     "cita": ""
+    },
+    {
+     "id": "S63",
+     "pozo": "LQ-22",
+     "desde": "244",
+     "hasta": "346",
+     "longitud": "102",
+     "ley": "0.71",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 17,
+     "cita": ""
+    },
+    {
+     "id": "S64",
+     "pozo": "LQ-22",
+     "desde": "264",
+     "hasta": "310",
+     "longitud": "46",
+     "ley": "1.03",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 17,
+     "cita": ""
+    },
+    {
+     "id": "S65",
+     "pozo": "LQ-22",
+     "desde": "268",
+     "hasta": "282",
+     "longitud": "14",
+     "ley": "1.69",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 17,
+     "cita": ""
+    },
+    {
+     "id": "S66",
+     "pozo": "LQ-22",
+     "desde": "382",
+     "hasta": "400",
+     "longitud": "18",
+     "ley": "0.52",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 17,
+     "cita": ""
+    },
+    {
+     "id": "S67",
+     "pozo": "LQ-23",
+     "desde": "182",
+     "hasta": "276",
+     "longitud": "94",
+     "ley": "0.63",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 17,
+     "cita": ""
+    },
+    {
+     "id": "S68",
+     "pozo": "LQ-23",
+     "desde": "200",
+     "hasta": "242",
+     "longitud": "42",
+     "ley": "0.99",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 17,
+     "cita": ""
+    },
+    {
+     "id": "S69",
+     "pozo": "LQ-24",
+     "desde": "226",
+     "hasta": "296",
+     "longitud": "70",
+     "ley": "0.52",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 17,
+     "cita": ""
+    },
+    {
+     "id": "S70",
+     "pozo": "LQ-24",
+     "desde": "240",
+     "hasta": "272",
+     "longitud": "32",
+     "ley": "0.74",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 17,
+     "cita": ""
+    },
+    {
+     "id": "S71",
+     "pozo": "LQ-24",
+     "desde": "334",
+     "hasta": "360",
+     "longitud": "26",
+     "ley": "0.69",
+     "metal": "Cu",
+     "unidad": "%",
+     "ancho_real": "",
+     "medida": "m",
+     "fuente": 17,
+     "cita": ""
+    }
+   ],
+   "notas": [
+    {
+     "tema": "ancho real",
+     "texto": "La compañía calcula que el ancho real es el 75 % de la longitud; en 2025 decía el 90 %.",
+     "fuente": 17,
+     "cita": ""
+    },
+    {
+     "tema": "controles",
+     "texto": "Usa blancos, patrones y duplicados.",
+     "fuente": 17,
+     "cita": ""
+    }
+   ],
+   "bloqueados": []
+  }
+ }
+}

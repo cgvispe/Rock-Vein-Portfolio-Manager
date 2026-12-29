@@ -1,0 +1,16 @@
+{# Se vuelve a pedir sola desde vivo.js: aquí no entra nada de la cartera. #}
+<div class="between top">
+  <h2>Metales en directo</h2>
+  <p><strong class="{{ "live" if m.open and m.items and not m.error }}">{{ "Mercado abierto" if m.open else "Mercado cerrado por el fin de semana" }}</strong></p>
+</div>
+{% if m.error %}<p class="hint warn">{{ m.error }} Se vuelve a intentar solo.</p>{% endif %}
+{% if m.items %}
+<div class="ticks metals">{% for x in m.items %}
+  <div><strong>{{ x.metal.name }}</strong><small class="{{ "warn" if x.old }}">{{ x.price.at|ago }}</small>
+    <p><b>{{ x.price.price|num(0 if x.price.price >= 1000 else 2) }}</b> <small>{{ x.metal.unit }}</small></p>
+    <p>{% if x.price.change is not none %}<strong class="{{ x.price.change|tone }}">{{ x.price.change|move }}</strong> <small>desde {{ x.price.previous_at|ago }}</small>{% else %}<small>La variación saldrá en la próxima sesión</small>{% endif %}</p></div>{% endfor %}
+</div>
+{% if m.official and m.gap is not none %}<p class="hint {{ "warn" if m.far }}">{% if m.far %}Desconfía del precio del oro: se separa demasiado del oficial. {% endif %}El oro del Banco Nacional de Polonia, del {{ m.official.day|day }}, era de {{ m.official.price|num(0) }} USD por onza. Diferencia con el de ahora: {{ m.gap|move }}.</p>{% endif %}
+<p class="hint">Precio al contado, de gold-api.com. La variación se mide desde el último precio que la aplicación guardó en la sesión anterior, así que puede no ser el del cierre. Cada sesión empieza a las 17:00 de Nueva York.</p>
+{% elif not m.error and not m.odd %}<p>Descargando los primeros precios. Esta parte se rellena sola en menos de un minuto.</p>{% endif %}
+{% for x in m.odd %}<p class="hint warn">{{ x.name }}: no se enseña, porque el precio recibido no se parece al último dato oficial.</p>{% endfor %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "_partes.html" import metals, project_list, watch_note, list_choice, company_news, company_studies, official_links, key_facts with context %}
+{% block title %}{{ title }}{% endblock %}
+{% block wide %} class="full"{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/panel.css"><script src="/static/panel.js" defer></script>{% if row and row.quote and row.quote.live %}<script src="/static/vivo.js" defer></script>{% endif %}
+{% endblock %}
+{% block body %}
+<p>{% if watch %}<a href="/seguimiento">Todas las que sigues</a>{% else %}<a href="/screener">Volver al screener</a>{% endif %}</p>
+<section class="card">
+  <p class="label">{{ tickers.all(listings) }}</p>
+  <h1>{{ title }}</h1>
+  {% if profile.metals %}{{ metals(profile.metals) }}{% endif %}
+  <p class="lead">No la tienes en cartera.</p>
+  {% if watch %}{{ watch_note(watch) }}{% else %}
+  <form method="post" action="/seguimiento"><input type="hidden" name="clave" value="{{ key }}"><input type="hidden" name="volver" value="ficha">{{ list_choice() }}<button>Seguir esta compañía</button></form>{% endif %}
+</section>
+{{ key_facts(row) }}
+<div class="panels">
+<section class="card big">
+  <h2>Proyectos</h2>
+  {% if profile.visible %}{{ project_list(profile.visible, track) }}
+  {% else %}<p>Esta compañía todavía no está en el catálogo, así que no hay datos de sus proyectos.</p>{% endif %}
+</section>
+<section class="card side fit">
+  <h2>Países</h2>
+  {% if profile.countries %}<div id="map" class="map" data-countries="{{ profile.countries|tojson|forceescape }}"></div>
+  <p class="lead">{{ profile.countries|join(", ") }}</p>{% else %}<p>Sin datos.</p>{% endif %}
+</section>
+</div>
+{{ company_studies(past, key) }}
+{{ company_news(sec_data) }}
+{{ official_links(links) }}
+{% endblock %}

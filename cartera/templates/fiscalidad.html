@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% block title %}Fiscalidad{% endblock %}
+{% macro sign(v) %}{{ "bad" if v is not none and v < 0 else "good" if v }}{% endmacro %}
+{% block body %}
+<h1>Fiscalidad</h1>
+{% if not available %}
+<section class="verdict">
+  <h2>Próximamente</h2>
+  <p>Todavía no hay reglas fiscales para tu país de residencia ({{ countries.get(user.tax_country, "Otro país") }}). Por ahora solo se calcula el impuesto en España.</p>
+  <p><a href="/ajustes#residencia">Cambiar el país en Ajustes</a></p>
+</section>
+{% elif not t %}
+<section class="verdict">
+  <h2>¿Dónde declaras tus impuestos?</h2>
+  <p>En España, los tipos y las reglas dependen de la zona. Elígela para ver tus cálculos.</p>
+  {% with return_to = "/fiscalidad" %}{% include "_residencia.html" %}{% endwith %}
+</section>
+{% else %}
+{% set x = t.tax %}
+{% set current = t.year == today.year %}
+<nav class="years" aria-label="Ejercicio">{% for y in t.years %}<a href="/fiscalidad?ejercicio={{ y }}" {% if y == t.year %}aria-current="page"{% endif %}>{{ y }}</a>{% endfor %}</nav>
+<p class="hint">Calculado para {{ t.zone.name }}. <a href="/ajustes#residencia">Cambiar en Ajustes</a></p>
+
+<section class="verdict">
+  <h2>{% if x.tax is none %}En {{ t.year }}, Hacienda contaría {{ x.base|money(0) }} € de tus inversiones{% elif x.tax %}Por {{ t.year }} {{ "pagarías" if current else "saldrían" }} unos {{ x.tax|money(0) }} € por tus inversiones{% else %}Por {{ t.year }} no {{ "pagarías" if current else "saldría" }} nada por tus inversiones{% endif %}</h2>
+  {% if x.gains < 0 %}<p><strong>Por tus ventas, nada:</strong> en conjunto has perdido {{ (-x.gains)|money(0) }} €.</p>
+  {% elif not x.gains %}<p><strong>Por tus ventas, nada:</strong> no hay ganancias ni pérdidas que cuenten este año.</p>
+  {% elif not x.gains_left %}<p><strong>Por tus ventas, nada:</strong> has ganado {{ x.gains|money(0) }} €, pero los cubren tus pérdidas de años anteriores.</p>
+  {% else %}<p><strong>Por tus ventas, sí:</strong> has ganado {{ x.gains|money(0) }} €{% if x.carried %} y, tras restar {{ x.carried|money(0) }} € de pérdidas anteriores, cuentan {{ x.gains_left|money(0) }} €{% endif %}.</p>{% endif %}
+  {% if x.income %}<p><strong>{% if x.income_left %}Por tus dividendos e intereses, sí:{% else %}Por tus dividendos e intereses, nada:{% endif %}</strong> has cobrado {{ x.income|money(0) }} €{% if x.exempt %}. De ellos, {{ x.exempt|money(0) }} € son dividendos exentos{% endif %}{% if x.crossed %}. Tus pérdidas rebajan {{ x.crossed|money(0) }} €{% if x.crossed == x.cross_cap %}, el máximo que permite la ley (el 25 %){% endif %}{% endif %}{% if x.exempt or x.crossed %}, y cuentan {{ x.income_left|money(0) }} €{% endif %}.</p>{% endif %}
+  {% if x.losses_left - x.expiring > 0 %}<p><strong>Te sobran pérdidas:</strong> {{ (x.losses_left - x.expiring)|money(0) }} € que podrás restar de ganancias de los próximos años.</p>{% endif %}
+  <p class="hint">Es una estimación con lo registrado aquí, sin tus otras rentas. Lo que ya te retuvieron puede reducir lo que pagues. Confírmalo con un asesor.</p>
+</section>
+{% if t.unknown %}
+<p class="note bad">Estas cifras no están completas: {{ t.unknown }} {{ "venta no se puede" if t.unknown == 1 else "ventas no se pueden" }} calcular. El motivo está en la tabla de ventas.</p>
+{% endif %}
+
+<section class="row" aria-label="Informe para el gestor">
+  <strong>Informe de {{ t.year }} para tu gestor:</strong>
+  {% if hidden %}<span>muestra los importes para descargarlo.</span>{% else %}
+  <a href="/fiscalidad/informe.xlsx?ejercicio={{ t.year }}">Descargar en Excel</a>
+  <a href="/fiscalidad/informe?ejercicio={{ t.year }}" target="_blank" rel="noopener">Abrir para guardar en PDF</a>{% endif %}
+</section>
+
+<h2>La cuenta, paso a paso</h2>
+<div class="scroll"><table class="sum">
+<tr><td>Ganancias y pérdidas de tus ventas<small>Lo cobrado menos lo que te costaron, con comisiones{% if t.zone.updates %} y con el coste actualizado por los años pasados{% endif %}. No incluye lo que ganas o pierdes sin vender, ni las pérdidas aplazadas por recompra.</small></td><td class="n {{ sign(x.gains) }}">{{ x.gains|money }} €</td></tr>
+{% if x.carried %}<tr><td>Pérdidas de años anteriores que restan<small>Se usan primero las más antiguas. Valen cuatro años.</small></td><td class="n">−{{ x.carried|money }} €</td></tr>{% endif %}
+<tr class="result"><td>Ganancias que cuentan<small>{% if x.gains < 0 %}Una pérdida no da un impuesto negativo: cuenta como cero y lo que sobra se guarda.{% else %}Lo que queda de tus ventas.{% endif %}</small></td><td class="n">{{ x.gains_left|money }} €</td></tr>
+<tr><td>Dividendos e intereses cobrados<small>El importe bruto, antes de la retención.</small></td><td class="n">{{ x.income|money }} €</td></tr>
+{% if x.exempt %}<tr><td>Dividendos exentos<small>Los primeros 1.500 € al año no tributan en {{ t.zone.name }}.</small></td><td class="n">−{{ x.exempt|money }} €</td></tr>{% endif %}
+{% if x.crossed %}<tr><td>Pérdidas que restan de los dividendos<small>Las pérdidas de ventas solo pueden rebajar hasta el 25 % de los dividendos e intereses.</small></td><td class="n">−{{ x.crossed|money }} €</td></tr>{% endif %}
+<tr class="result"><td>Base del ahorro<small>La cantidad sobre la que se calcula el impuesto.</small></td><td class="n">{{ x.base|money }} €</td></tr>
+{% if x.tax is not none %}<tr class="result"><td>Impuesto aproximado{% set (c1, r1), (c2, r2) = x.scale[0], x.scale[1] %}<small>{{ (r1 * 100)|num(0) }} % de los primeros {{ c1|num(0) }} €, {{ (r2 * 100)|num(0) }} % hasta {{ c2|num(0) }} €, y sube hasta el {{ (x.scale[-1][1] * 100)|num(0) }} %.</small></td><td class="n">{{ x.tax|money }} €</td></tr>{% endif %}
+</table></div>
+
+{% if x.carries %}
+<h2>Tus pérdidas guardadas</h2>
+<p>Restan de las ganancias que tengas más adelante. Si no las usas a tiempo, se pierden.</p>
+<div class="scroll"><table>
+<thead><tr><th>Año de la pérdida</th><th class="n">Sin usar</th><th>Último ejercicio para usarla</th></tr></thead>
+{% for c in x.carries %}<tr><td>{{ c.year }}</td><td class="n">{{ c.amount|money }} €</td><td>{{ c.expires }}{% if c.expires == t.year %}<small class="flag">{{ "Caduca este año" if current else "Caducó con ese ejercicio" }}</small>{% endif %}</td></tr>{% endfor %}
+</table></div>
+<p class="hint">Compáralas con tus declaraciones presentadas: esas son las que valen.</p>
+{% endif %}
+
+{% if t.warnings %}
+<section class="note warn"><h2>Avisos</h2><ul>{% for w in t.warnings %}<li>{{ w }}</li>{% endfor %}</ul></section>
+{% endif %}
+
+{% if t.latent %}
+<h2>Qué puedes hacer antes de fin de año</h2>
+<div class="advice">
+{% if x.expiring %}
+<section><h3>Aprovechar {{ x.expiring|money(0) }} € de pérdidas que caducan</h3>
+<p>Para usarlas del todo tendrías que vender con unos {{ x.gain_to_use_expiring|money(0) }} € de ganancia{% if x.gain_to_use_expiring > x.expiring %}, porque antes se gasta la pérdida de este año{% endif %}.</p>
+<p>No baja el impuesto de {{ t.year }}. Evitaría hasta unos {{ (x.expiring * x.scale[0][1])|money(0) }} € en el futuro, menos las comisiones. <strong>Si las comisiones se acercan a esa cifra, no te compensa.</strong></p></section>
+{% endif %}
+{% if x.losses_left %}
+<section><h3>Vender con ganancia sin pagar más</h3>
+<p>Puedes ganar hasta <strong>{{ x.losses_left|money(0) }} €</strong> y el impuesto de {{ t.year }} no sube, porque lo cubren tus pérdidas.</p>
+<p>Si quieres seguir en ese valor, puedes recomprarlo: la regla de recompra solo afecta a ventas con pérdida. Ojo si también vendiste ese mismo valor con pérdida, porque la compra podría aplazarla.</p></section>
+{% endif %}
+{% if x.useful_loss > 0 %}
+<section><h3>Vender con pérdida para pagar menos</h3>
+<p>Hasta unos {{ x.useful_loss|money(0) }} € de pérdida te ahorrarían en torno a {{ x.useful_loss_saving|money(0) }} € este año. Por encima de eso, la pérdida se guarda para los siguientes.</p>
+<p>No recompres el mismo valor dentro del plazo que indica la tabla.</p></section>
+{% else %}
+<section><h3>No te compensa: vender con pérdida</h3>
+<p>{% if x.base and not t.zone.cross %}En {{ t.zone.name }} las pérdidas de ventas no restan de los dividendos ni de los intereses, así que otra pérdida no baja el impuesto de este año.{% elif x.base %}Ya restas de los dividendos todo lo que permite la ley, así que otra pérdida no baja el impuesto de este año.{% else %}Este año no pagas nada, así que otra pérdida no te ahorra impuestos.{% endif %} Solo se guardaría para los cuatro siguientes. Véndelo si ya no quieres tenerlo, no por Hacienda.</p></section>
+{% endif %}
+</div>
+<p><strong>Fechas:</strong> para que la venta se liquide en {{ t.year }}, el último día es {% for m, d in t.deadlines %}<strong>{{ d|day }}</strong> en {{ m }}{{ " (ya ha pasado)" if d < today }}{{ ", " if not loop.last }}{% endfor %} (comprueba el horario con tu bróker).</p>
+
+<h2 id="simular">Prueba qué pasaría si vendes</h2>
+<p>Marca una o varias posiciones y pulsa «Simular la venta». No envía ninguna orden.</p>
+{% if t.simulation %}{% set y = t.simulation %}
+<section class="verdict">
+  <h2>{% if y.tax - x.tax > 0.005 %}Pagarías unos {{ (y.tax - x.tax)|money(0) }} € más{% elif x.tax - y.tax > 0.005 %}Pagarías unos {{ (x.tax - y.tax)|money(0) }} € menos{% else %}Pagarías lo mismo{% endif %}: {{ y.tax|money }} €{% if y.tax != x.tax %} en lugar de {{ x.tax|money }} €{% endif %}</h2>
+  <p>Tus ventas de {{ t.year }} pasarían de {{ x.gains|money }} € a {{ y.gains|money }} €, y te quedarían {{ y.losses_left|money }} € de pérdidas guardadas en lugar de {{ x.losses_left|money }} €.{% if x.expiring %} De las que caducan este año, {% if y.expiring %}seguirías perdiendo {{ y.expiring|money }} €{% else %}no perderías nada{% endif %}.{% endif %}</p>
+</section>
+{% endif %}
+
+<form method="get" action="/fiscalidad#simular">
+<div class="scroll"><table>
+<thead><tr><th>Simular</th><th>Valor</th><th class="n">Títulos</th><th class="n">Precio</th><th class="n">Ganarías o perderías (€)</th><th class="n">Contaría este año (€)</th><th>Si quieres recomprar</th></tr></thead>
+{% for p in t.latent %}{% set ok = p.sale and p.sale.gain is not none %}
+<tr>
+  <td>{% if ok %}<input type="checkbox" name="vender" value="{{ p.group.id }}" aria-label="Simular la venta de {{ p.group.symbol }}" {{ "checked" if p.group.id in t.chosen }}>{% endif %}</td>
+  <td>{% if who.get(p.group.symbol) %}<strong>{{ tickers.name(who[p.group.symbol]) }}</strong><small class="ticker">{{ ticker(who[p.group.symbol]) }}</small>{% else %}<strong>{{ p.group.symbol }}</strong>{% endif %}{% if p.problem %}<small class="flag">{{ p.problem }}</small>{% endif %}</td>
+  <td class="n">{{ p.quantity|units }}</td>
+  <td class="n">{{ p.price|num(3) }}<small>{{ p.price_date|day }}</small></td>
+  <td class="n {{ sign(p.sale.gain) if ok }}">{{ (p.sale.gain if ok else none)|money }}</td>
+  <td class="n">{{ (p.sale.counted if ok else none)|money }}{% if ok and p.sale.released %}<small>Incluye {{ p.sale.released|money }} aplazados</small>{% endif %}{% if ok and p.sale.year != t.year %}<small class="flag">Se liquidaría en {{ p.sale.year }}</small>{% endif %}</td>
+  <td class="wide">{% if ok and p.sale.gain >= 0 %}Vendes con ganancia: puedes recomprarlo{% else %}No recomprar en {{ "2 meses" if p.group.window.months == 2 else "1 año" }}{% if ok and p.sale.no_rebuy_until %}, hasta después del {{ p.sale.no_rebuy_until|day }}{% endif %}<small>{{ p.group.window.basis }}{% if not p.group.window.certain %} Interpretación.{% endif %}</small>
+    {% if ok and p.group.result.recent_buys %}<small class="flag">Compraste {{ p.group.result.recent_buys|units }} dentro del plazo: si vendes solo una parte, parte de la pérdida no contará todavía</small>{% endif %}{% endif %}</td>
+</tr>
+{% endfor %}
+</table></div>
+<p class="row"><button>Simular la venta</button>{% if t.chosen %} <a href="/fiscalidad">Quitar la simulación</a>{% endif %}</p>
+<p class="hint">Usa el último precio y cambio guardados, sin comisiones.</p>
+</form>
+{% endif %}
+
+{% if t.avoid %}
+<h2>No recomprar todavía</h2>
+<p>Los vendiste con pérdida. Si los compras de nuevo dentro del plazo, esa pérdida no contará hasta más adelante.</p>
+<ul>{% for symbol, until in t.avoid %}<li><strong>{{ tickers.name(who[symbol]) if who.get(symbol) else symbol }}</strong> ({{ symbol }}): hasta el {{ until|day }} incluido.</li>{% endfor %}</ul>
+{% endif %}
+
+{% if t.pending %}
+<h2>Pérdidas aplazadas por recompra</h2>
+<ul>{% for symbol, loss in t.pending %}<li><strong>{{ tickers.name(who[symbol]) if who.get(symbol) else symbol }}</strong> ({{ symbol }}): {{ loss|money }} €. Contará cuando vendas los títulos recomprados sin volver a comprarlos dentro del plazo.</li>{% endfor %}</ul>
+{% endif %}
+
+<h2>Ventas de {{ t.year }}</h2>
+{% if t.sales %}
+<div class="scroll"><table>
+<thead><tr><th>Fecha</th><th>Valor</th><th class="n">Títulos</th><th class="n">Venta (€)</th><th class="n">Coste (€)</th><th class="n">Resultado (€)</th><th class="n">Cuenta este año (€)</th></tr></thead>
+{% for s in t.sales %}
+<tr>
+  <td>{{ s.day|day }}{% if s.doubtful_year %}<small class="flag">Se liquida hacia el {{ s.settles|day }}: confirma el ejercicio</small>{% endif %}</td>
+  <td>{% if who.get(s.symbol) %}<strong>{{ tickers.name(who[s.symbol]) }}</strong><small class="ticker">{{ ticker(who[s.symbol]) }}</small>{% else %}<strong>{{ s.symbol }}</strong>{% endif %}{% if s.problem %}<small class="flag">{{ s.problem }}</small>{% endif %}</td>
+  <td class="n">{{ s.quantity|units }}</td>
+  <td class="n">{{ s.proceeds|money if s.gain is not none else "—" }}</td>
+  <td class="n">{{ s.cost|money if s.gain is not none else "—" }}</td>
+  <td class="n {{ sign(s.gain) }}">{{ s.gain|money }}</td>
+  <td class="n">{{ s.counted|money }}
+    {% if s.blocked %}<small class="flag">{{ s.blocked|money }} aplazados: {{ s.blocked_quantity|units }} títulos recomprados en {{ s.window.months }} meses{{ "" if s.window.certain else " (interpretación)" }}</small>{% endif %}
+    {% if s.released %}<small>Incluye {{ s.released|money }} aplazados antes</small>{% endif %}</td>
+</tr>
+{% endfor %}
+</table></div>
+{% else %}<p>No hay ventas en {{ t.year }}.</p>{% endif %}
+
+<details><summary>Cómo se calcula y qué es interpretable</summary>
+<ul>
+  {% for n in t.zone.notes %}<li><strong>{{ t.zone.name }}:</strong> {{ n }}</li>
+  {% endfor %}{% if t.zone.updates %}<li><strong>Coste actualizado:</strong> antes de restar el coste, se multiplica por el coeficiente que publica la hacienda foral según el año de compra y el de venta. Aplicarlo al coste en la divisa original es una interpretación.</li>
+  {% endif %}{% if not t.zone.common %}<li><strong>Consultas de la DGT:</strong> son de la hacienda estatal y no obligan a la de {{ t.zone.name }}. Se siguen aquí para la divisa, la recompra y la fecha de la venta porque no se ha localizado un criterio propio.</li>
+  {% endif %}<li><strong>Orden de venta:</strong> primero lo comprado antes (FIFO), juntando el mismo ISIN de todas tus cuentas. Los gastos y comisiones de compra y venta se incluyen.</li>
+  <li><strong>Divisa:</strong> la ganancia de las acciones se calcula en su divisa y se pasa a euros al cambio del BCE del día de la venta, según la DGT (V0282-22). Convirtiendo compra y venta cada una a su día, como hacen muchos brókers, el resultado de {{ t.year }} antes de recompras sería {{ t.gain_by_date|money }} €. Cambiar después esas divisas a euros genera otra ganancia o pérdida que aquí no se calcula.</li>
+  <li><strong>Recompra:</strong> dos meses antes o después para bolsas de EE. UU., según la DGT (V0778-25, de 2025, que cambia el criterio de un año de V0183-23). Para Australia se aplican también dos meses, porque tiene una equivalencia europea del mismo tipo. Para Canadá y Reino Unido se aplica un año, el plazo más exigente. Ninguna consulta localizada lo confirma: es interpretación de esta aplicación.</li>
+  <li><strong>Fecha de la venta:</strong> si se ejecuta en un año y se liquida en el siguiente, se lleva al de liquidación, que aquí se estima. Es una interpretación; para no depender de ella, vende antes de la fecha indicada arriba.</li>
+  <li><strong>Compensación:</strong> {% if t.zone.cross %}pérdidas contra ganancias y, si sobran, hasta el 25 % de dividendos e intereses. El resto vale cuatro años más.{% else %}pérdidas solo contra ganancias, nunca contra dividendos e intereses. Lo que sobra vale cuatro años más.{% endif %}</li>
+</ul></details>
+{% endif %}
+{% endblock %}

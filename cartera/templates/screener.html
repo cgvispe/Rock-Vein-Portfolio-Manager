@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% from "_partes.html" import unlock, metals, trend, stock_price, lasts, x_link with context %}
+{% block title %}Screener{% endblock %}
+{% block wide %} class="full"{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/panel.css"><link rel="stylesheet" href="/static/screener.css"><script src="/static/screener.js" defer></script>{% if not quotes_off %}<script src="/static/vivo.js" defer></script>{% endif %}{% endblock %}
+{% macro pick(label, name, options, chosen) %}<div class="field"><span id="l-{{ name }}">{{ label }}</span><details class="pick"><summary aria-labelledby="l-{{ name }} s-{{ name }}"><span id="s-{{ name }}">{% if not chosen %}Todos{% elif chosen|length == 1 and name != "mercado" %}{{ chosen[0] }}{% else %}{{ chosen|length }} elegidos{% endif %}</span></summary><div class="options" role="group" aria-label="{{ label }}">
+  {% if name == "metal" %}<label class="only"><input type="checkbox" name="principal" value="1" {{ "checked" if c.main_only }}> Solo como metal principal</label>{% endif %}
+  {% for value, text in options %}<label><input type="checkbox" name="{{ name }}" value="{{ value }}" {{ "checked" if value in chosen }}> {{ text }}</label>{% endfor %}</div></details></div>{% endmacro %}
+{% macro choose(label, name, any, options, chosen) %}<label>{{ label }} <select name="{{ name }}"><option value="">{{ any }}</option>{% for value, text in options %}<option value="{{ value }}" {{ "selected" if value == chosen }}>{{ text }}</option>{% endfor %}</select></label>{% endmacro %}
+{% macro head(key, label, hint="", number=true, unit="") %}<th{% if number %} class="n"{% endif %} {% if sort == key %}aria-sort="{{ "descending" if down else "ascending" }}"{% endif %}><a data-swap href="{{ link(orden=key, sentido=("asc" if down else "desc") if sort == key else "") }}"{% if hint %} title="{{ hint }}"{% endif %}>{{ label }}{% if sort == key %} <span aria-hidden="true">{{ "↓" if down else "↑" }}</span>{% endif %}</a>{% if unit %}<small>{{ unit }}</small>{% endif %}</th>{% endmacro %}
+{% macro accounts_day(r) %}{% if r.accounts and r.accounts.cash_on %}<small{% if not r.fresh %} class="warn" title="Cuentas de más de {{ old_cash }} días"{% endif %}>{{ r.accounts.cash_on|day }}</small>{% endif %}{% endmacro %}
+{% macro dated(r, text) %}<span{% if not r.fresh %} class="stale" title="Cuentas del {{ r.accounts.cash_on|day if r.accounts }}: antiguas"{% endif %}>{{ text }}</span>{% endmacro %}
+{% macro price(r) %}<td class="n">{% if r.quote %}<span data-campo="precio" title="{{ r.quote.source }}, {{ r.quote.day|day }}">{{ stock_price(r.quote) }} {{ r.quote.currency }}</span>{% if view == "dinero" or not r.quote.live %}<small>{{ r.quote.day|day }}</small>{% endif %}{% else %}—{% endif %}</td>{% endmacro %}
+{% block body %}
+<h1>Screener</h1>
+<nav class="ready" aria-label="Búsquedas preparadas">{% for name, what, q in ready %}<a class="button" href="/screener?{{ q }}" title="{{ what }}">{{ name }}</a>{% endfor %}{% if c.query() %}<a class="button clear" href="/screener">Quitar todos los filtros</a>{% endif %}</nav>
+{% if saved %}<section class="card" id="guardadas" aria-label="Tus búsquedas"><h2>Tus búsquedas</h2><ul class="saved">{% for s in saved %}<li>
+  <div><a href="/screener?{{ s.screen.query }}"><strong>{{ s.screen.name }}</strong></a> <span class="soft">{{ s.total }} {{ "compañía" if s.total == 1 else "compañías" }}</span>
+    {% if s.new %}<p><b class="up">{{ "Entra" if s.new|length == 1 else "Entran" }}</b> {% for r in s.new[:5] %}<a href="{{ r.link }}">{{ r.name }}</a>{{ ", " if not loop.last }}{% endfor %}{% if s.new|length > 5 %} y {{ s.new|length - 5 }} más{% endif %}</p>{% endif %}
+    {% if s.gone %}<p><b class="down">{{ "Sale" if s.gone|length == 1 else "Salen" }}</b> {{ s.gone[:5]|join(", ") }}{% if s.gone|length > 5 %} y {{ s.gone|length - 5 }} más{% endif %}</p>{% endif %}
+    {% if s.changed %}<small>Desde el {{ s.screen.seen_at|moment }}. Puede ser por la compañía o porque ha llegado un dato que faltaba.</small>{% endif %}</div>
+  <div class="actions">{% if s.changed %}<form method="post" action="/screener/{{ s.screen.id }}/vista"><button class="quiet" aria-label="Dar por vista {{ s.screen.name }}">Dar por vista</button></form> {% endif %}<form method="post" action="/screener/{{ s.screen.id }}/borrar" data-confirma="Se borrará esta búsqueda guardada y no se puede recuperar."><button class="quiet" aria-label="Borrar {{ s.screen.name }}">Borrar</button></form></div>
+</li>{% endfor %}</ul></section>{% endif %}
+<form method="get" action="/screener" id="filtros" class="card filters">
+  <div class="row">
+    <label class="grow">Compañía, símbolo o proyecto <input name="q" type="search" maxlength="80" value="{{ c.text }}" autocomplete="off"></label>
+    {{ pick("Metal", "metal", zip(search_metals, search_metals), c.metals) }}
+    {{ pick("País del proyecto", "pais", zip(countries, countries), c.countries) }}
+    {{ pick("Fase", "fase", zip(all_stages, all_stages), c.stages) }}
+    {{ pick("Cotiza en", "mercado", markets.items(), c.markets) }}
+    {{ choose("Cartera", "mias", "Todas", ownership.items(), c.ownership) }}
+  </div>
+  <details {{ "open" if wrong }}><summary>Más filtros: señales y cifras</summary>
+  <div class="row">
+    {{ choose("Precio de su metal", "tendencia", "Cualquiera", trends.items(), c.trend) }}
+    {{ choose("Compras de insiders", "compras", "Da igual", [(1, "1 persona o más"), (2, "2 personas o más")], c.buyers) }}
+    {{ choose("Nota de prensa", "nota", "Da igual", news_kinds.items(), c.news) }}
+  </div>
+  <div class="ranges">{% for key, r in ranges.items() if key != "dia" or coverage.changed %}<fieldset><legend>{{ r.label }}{% if r.unit not in ("puntos", "meses") %} ({{ r.unit }}){% endif %}</legend>
+    <input name="{{ key }}_min" inputmode="decimal" maxlength="15" placeholder="Desde" aria-label="{{ r.label }}, desde" value="{{ c.limit(key, "min") }}"><input name="{{ key }}_max" inputmode="decimal" maxlength="15" placeholder="Hasta" aria-label="{{ r.label }}, hasta" value="{{ c.limit(key, "max") }}"></fieldset>{% endfor %}
+    <label class="check"><input type="checkbox" name="antiguas" value="1" {{ "checked" if c.old }}> Contar también cuentas de más de {{ old_cash }} días</label></div></details>
+  <noscript><button>Filtrar</button></noscript>
+</form>
+{% if quotes_off %}{{ unlock("finnhub", true) }}{% endif %}{% if not closes %}{{ unlock("eodhd", true) }}{% endif %}
+<section class="card" id="resultados">
+  {% for k, v in state.items() if k != "faltan" %}<input type="hidden" form="filtros" name="{{ k }}" value="{{ v }}">{% endfor %}
+  {% if wrong %}<p class="bad" role="alert">{{ wrong|join(" ") }}</p>{% endif %}
+  {% if c.chips %}<p class="chosen">{% for label, q in c.chips %}<a href="/screener?{{ q }}{{ "&" if q }}{{ state|urlencode }}" aria-label="Quitar: {{ label }}">{{ label }} <span aria-hidden="true">×</span></a>{% endfor %}</p>
+  <form method="post" action="/screener/guardar" class="row save"><input type="hidden" name="busqueda" value="{{ link(faltan="")[10:] }}"><label>Guardar esta búsqueda <input name="nombre" maxlength="80" placeholder="Nombre" required></label><button class="quiet">Guardar</button></form>{% endif %}
+  <div class="between">
+    <p role="status"><strong class="count">{{ rows|length }}</strong> {{ "compañía" if rows|length == 1 else "compañías" }}{% if state.faltan %} a las que les falta algún dato para saber si cumplen. <a data-swap href="{{ link(faltan="") }}">Volver a las {{ result.rows|length }} que cumplen</a>{% else %} de {{ result.everything|length }}{% if result.unknown %}. <a data-swap href="{{ link(faltan="1") }}">Otras {{ result.unknown|length }} podrían cumplir</a>, pero les falta algún dato{% endif %}{% endif %}</p>
+    <nav class="seg" aria-label="Columnas">{% for k, label in views.items() %}<a data-swap href="{{ link(vista=k) }}" {% if k == view %}aria-current="true"{% endif %}>{{ label }}</a>{% endfor %}</nav>
+    {% set all = watchlists() %}{% if all|length > 1 %}<label class="follow-in">«Seguir» añade a <select id="cartera">{% for x in all %}<option value="{{ x.id }}">{{ x.name|e }}</option>{% endfor %}</select></label>{% endif %}
+    <a class="button" href="{{ link()|replace("/screener?", "/screener.xlsx?", 1) }}">Descargar en Excel</a>
+  </div>
+  {% if rows %}<form id="comparar" method="get" action="/comparar" class="compare"><span class="soft">Marca de dos a cinco compañías para verlas en columnas.</span> <button class="quiet">Comparar</button> <span id="marcadas" class="soft" role="status"></span> <a href="{{ unusual_volume }}" target="_blank" rel="noopener noreferrer" title="Las de TSXV y CSE que hoy se negocian al menos el doble de lo habitual. Web de los dueños de CEO.CA">Volumen inusual hoy, en Junior Mining Stocks</a></form>
+  <div class="scroll table"><table class="companies screen">
+  <thead><tr>{{ head("nombre", "Compañía", number=false) }}
+  {% if view == "resumen" %}{{ head("metal", "Metal", "Principal, y cuántos más", false) }}{{ head("pais", "País", "El de su proyecto principal", false) }}{{ head("fase", "Fase", "La más avanzada de sus proyectos", false) }}{{ head("precio", "Precio", "Se ordena en dólares de EE. UU.") }}{% if coverage.changed %}{{ head("dia", "Día") }}{% endif %}{{ head("valor", "Valor en bolsa", "Precio por las acciones de sus últimas cuentas", unit="millones de USD") }}{{ head("respaldo", "Caja sobre valor", "Sin restar deudas") }}{{ head("meses", "Meses de dinero", "Al ritmo de gasto de sus últimas cuentas") }}{{ head("compras", "Insiders", "Personas que compran y que venden en mercado, 90 días") }}{{ head("puntos", "Puntos", "Los de «Ideas»: un criterio sin comprobar") }}
+  {% elif view == "dinero" %}{{ head("precio", "Precio", "Se ordena en dólares de EE. UU.") }}{{ head("valor", "Valor en bolsa", "Precio por las acciones de sus últimas cuentas", unit="millones de USD") }}{{ head("liquidez", "Se negocia al día", "Media de tres meses en una sola bolsa. No dice si hoy se mueve más de lo normal", unit="miles de USD") }}{{ head("caja", "Caja", "Con lo colocado a corto plazo", unit="millones de USD") }}{{ head("respaldo", "Caja sobre valor", "Sin restar deudas") }}{{ head("meses", "Meses de dinero", "Al ritmo de gasto de sus últimas cuentas, con lo invertido en minas") }}{{ head("dilucion", "Acciones nuevas en un año") }}<th class="n">Acciones<small>millones</small></th>
+  {% elif view == "senales" %}{{ head("tendencia", "Precio de su metal", number=false) }}{{ head("compras", "Compran", "Personas distintas en 90 días") }}{{ head("ventas", "Venden", "Personas distintas en 90 días") }}{{ head("nota", "Nota de prensa", "De los últimos 60 días. El tipo sale del titular y puede fallar", false) }}{{ head("margen", "Tu valoración / precio", "Tu último análisis") }}{{ head("puntos", "Puntos", "Los de «Ideas»: un criterio sin comprobar") }}
+  {% else %}{{ head("proyectos", "Proyectos") }}<th>El más avanzado</th>{{ head("fase", "Fase", "", false) }}{{ head("participacion", "Es suyo", "Participación en ese proyecto") }}<th>Metales</th><th>Países</th>{% endif %}<th><span class="sr">Acciones</span></th></tr></thead>
+  <tbody>{% for r in rows %}<tr{% if r.quote and r.quote.live %} data-vivo="{{ r.key }}"{% endif %}>
+    <th scope="row"><input type="checkbox" form="comparar" name="c" value="{{ r.key }}" aria-label="Comparar {{ r.name }}"><a href="{{ r.link }}"><strong>{{ r.name }}</strong></a><small>{% for m, s in r.company.listings %}{{ s }} <abbr title="{{ markets[m] }}">{{ tickers.place(m, s) }}</abbr>{{ ", " if not loop.last }}{% endfor %}{% if r.company.listings %} · {{ x_link(r.name, r.company.listings) }}{% endif %}{% if r.held %} · <span class="mine">En cartera</span>{% endif %}</small></th>
+  {% if view == "resumen" %}
+    <td>{{ metals([r.metal]) }}{% if r.profile.metals|length > 1 %} <span class="soft" title="{{ r.profile.metals|join(", ") }}">+{{ r.profile.metals|length - 1 }}</span>{% endif %}</td>
+    <td>{{ r.country }}{% if r.profile.countries|length > 1 %} <span class="soft" title="{{ r.profile.countries|join(", ") }}">+{{ r.profile.countries|length - 1 }}</span>{% endif %}</td>
+    <td>{% if r.stage == "Sin dato" %}—{% else %}{{ r.stage }}{% endif %}</td>
+    {{ price(r) }}{% if coverage.changed %}{% set d = r.quote.change if r.quote else none %}<td class="n"><span class="{{ d|tone }}" data-campo="cambio">{{ d|move }}</span></td>{% endif %}
+    <td class="n">{{ r.size|millions }}</td><td class="n">{{ dated(r, r.backed|pct) }}</td><td class="n">{{ dated(r, lasts(r)) }}</td>
+    <td class="n">{% if r.covered %}<span class="{{ "up" if r.buyers }}">{{ r.buyers }}</span> / {{ r.sellers }}{% else %}—{% endif %}</td>
+    <td class="n" title="{% for x in r.reasons if x.points %}{{ x.points|dec|signed }}  {{ x.text }}&#10;{% endfor %}">{{ r.points|dec|signed if r.points is not none else "—" }}</td>
+  {% elif view == "dinero" %}
+    {{ price(r) }}<td class="n">{{ r.size|millions }}</td><td class="n">{{ r.traded|thousands }}</td><td class="n">{{ r.cash|millions }}{{ accounts_day(r) }}</td><td class="n">{{ dated(r, r.backed|pct) }}</td><td class="n">{{ dated(r, lasts(r)) }}</td><td class="n">{{ dated(r, r.dilution|move) }}</td><td class="n">{{ (r.accounts.shares if r.accounts else none)|millions }}</td>
+  {% elif view == "senales" %}
+    <td>{{ r.metal }}<small>{{ {"up": "Alcista", "flat": "Sin dirección", "down": "Bajista"}.get(r.trend, "Sin dato") }}</small></td>
+    <td class="n">{% if r.covered %}<span class="{{ "up" if r.buyers }}">{{ r.buyers }}</span>{% else %}—{% endif %}</td><td class="n">{{ r.sellers if r.covered else "—" }}</td>
+    <td class="note-cell">{% if r.news %}<a href="/noticias/{{ r.news.accession }}">{{ r.news.title|truncate(90) }}</a><small>{{ r.news.filed_on|day }}</small>{% else %}—{% endif %}</td>
+    <td class="n {{ r.gap|tone }}">{% if r.study %}<a href="/analisis/{{ r.study.id }}">{{ r.gap|move }}</a>{% if not r.gap_now %}<small>Precio de entonces</small>{% endif %}{% else %}—{% endif %}</td>
+    <td class="n" title="{% for x in r.reasons if x.points %}{{ x.points|dec|signed }}  {{ x.text }}&#10;{% endfor %}">{{ r.points|dec|signed if r.points is not none else "—" }}</td>
+  {% else %}{% set p = r.main %}
+    <td class="n">{{ r.profile.visible|length }}</td><td>{{ p.name }}<small>{{ p.country }}</small></td><td>{% if p.stage == "Sin dato" %}—{% else %}{{ p.stage }}{% endif %}</td><td class="n">{% if p.stake is none %}—{% else %}{{ p.stake|qty }} %{% endif %}</td>
+    <td>{{ metals(r.profile.metals) }}</td><td>{{ r.profile.countries|join(", ") }}</td>
+  {% endif %}
+    <td class="actions">{% if r.followed is not none %}<span class="soft">La sigues</span>{% else %}<form method="post" action="/seguimiento" data-follow><input type="hidden" name="clave" value="{{ r.key }}"><button class="quiet" aria-label="Seguir {{ r.name }}">Seguir</button></form>{% endif %}</td>
+  </tr>{% endfor %}</tbody></table></div>
+  {% else %}<p>Ninguna compañía cumple todo a la vez. Quita algún filtro{% if result.unknown and not state.faltan %} o mira las {{ result.unknown|length }} a las que les falta algún dato{% endif %}.</p>{% endif %}
+  <details class="gaps"><summary>Qué datos hay y cuáles faltan</summary>
+    <ul>
+      <li>Precio: {{ coverage.quoted }} de {{ result.everything|length }}. {% if quotes_off %}Las cotizaciones de EE. UU. están apagadas. {% endif %}{% if closes %}{{ coverage.live }} se actualizan solas. El resto es un cierre con su fecha, que puede tener varias semanas.{% else %}Para Canadá, Australia y Reino Unido hace falta la clave gratuita de EODHD, que se escribe en «Ajustes».{% endif %}</li>
+      {% if closes %}<li>Dinero que se negocia al día: {{ coverage.traded }}. EODHD deja preguntar gratis por pocas compañías al día, así que se recorre el catálogo poco a poco: van {{ closes.asked }} de {{ closes.total }}. Es lo normal de tres meses en una sola bolsa, no lo de hoy. La CSE no está en EODHD.{% if closes.left_out %} Tu plan no incluye {{ closes.left_out|join(", ") }}.{% endif %}{% if not closes.canada %} Las que solo cotizan en Canadá empezarán cuando la tarea diaria descargue la lista de sus bolsas.{% endif %}</li>{% endif %}
+      <li>Valor en bolsa: {{ coverage.sized }}. Hacen falta el precio y las acciones que declara en la SEC.</li>
+      <li>Cuentas de menos de {{ old_cash }} días: {{ coverage.fresh }}. Muchas extranjeras solo las presentan una vez al año. Las antiguas salen en gris y no cuentan en los filtros, salvo que lo pidas.</li>
+      <li>Insiders y notas de prensa: {{ coverage.covered }}, las que publican en la SEC.</li>
+      <li>Tu valoración: {{ coverage.studied }}, las que has analizado.</li>
+    </ul>
+    <p>Una raya significa que falta el dato. No se estima nada. Metal, país y fase se piden al mismo proyecto: «cobre», «Chile» y «Construcción» busca una mina de cobre en obras en Chile.</p></details>
+</section>
+{% endblock %}

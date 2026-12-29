@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="{{ language() }}" data-tema="{{ theme }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{% endblock %} · The Rock</title>
+<link rel="stylesheet" href="/static/app.css">
+{% if script() %}<script type="application/json" id="textos">{{ script()|tojson }}</script>
+{% endif %}<script src="/static/idioma.js" defer></script>
+{% if user %}<script src="/static/cabecera.js" defer></script><script src="/static/pagina.js" defer></script>{% endif %}
+{% if user %}<script src="/static/alertas.js" defer></script>{% endif %}
+{% if user %}<link rel="stylesheet" href="/static/ayuda.css"><script src="/static/ayuda.js" defer></script>{% endif %}
+{% block head %}{% endblock %}
+</head>
+<body>
+{% if user %}
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header>
+  <a class="brand" href="/"><svg aria-hidden="true" width="28" height="26" viewBox="0 0 28 26"><path d="M2 24 9 5l8-4 9 13-2 10Z" class="rock-a"/><path d="m9 5 8-4-2 11-9 4Z" class="rock-b"/><path d="m15 12 11 2-2 10H13Z" class="rock-c"/></svg>The Rock</a>
+  <nav aria-label="Principal">
+    {% set here = request.url.path %}{% macro tab(url, label, state="") %}<a href="{{ url }}" {% if here == url or (url == "/" and here.startswith("/compania/")) or (url == "/screener" and (here == "/comparar" or here.startswith("/ficha/"))) or (url in ("/analisis", "/seguimiento", "/ideas", "/valores") and here.startswith(url ~ "/")) %}aria-current="page"{% endif %}{% if state %} class="off"{% endif %}>{{ label }}{% if state == "activar" %}<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24"><path d="M6 11h12v9H6ZM8.5 11V7.5a3.5 3.5 0 0 1 7 0V11"/></svg><span class="sr">(por activar)</span>{% elif state == "pronto" %} <small>Próximamente</small>{% endif %}</a>{% endmacro %}
+    {% for t in tabs %}
+    {{ tab(t.url, t.label, t.state) }}
+    {% endfor %}
+    {% set data = [("/operaciones", "Operaciones"), ("/valores", "Valores"), ("/importar", "Importar"), ("/cuadre", "Cuadre")] %}{% set open = data|selectattr(0, "equalto", "/" ~ here.split("/")[1])|first %}
+    <details class="menu"><summary {% if open %}aria-current="true"{% endif %}>Datos</summary><div>{% for url, label in data %}{{ tab(url, label) }}{% endfor %}</div></details>
+  </nav>
+  <details class="menu find" id="buscador"><summary class="quiet" title="Buscar una compañía (tecla /)" aria-label="Buscar una compañía"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></summary>
+    <form action="/buscar" role="search"><input name="q" maxlength="80" placeholder="Compañía o símbolo" aria-label="Compañía o símbolo" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="halladas" aria-autocomplete="list" required><ul id="halladas" role="listbox" aria-label="Compañías" hidden></ul></form></details>
+  <a class="bell" id="bell" href="/alertas" title="Alertas"{% if request.url.path == "/alertas" %} aria-current="page"{% endif %}><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6 2 7H4c0-1 2-2 2-7ZM10 20.5h4"/></svg><span class="sr">Alertas</span> <b id="bell-count" {{ "hidden" if not unread }}>{{ unread }}</b></a>
+  <a class="help" href="/guia{{ "#" ~ help_at if help_at }}" title="Ayuda"{% if request.url.path == "/guia" %} aria-current="page"{% endif %}><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M8.7 9a3.3 3.3 0 1 1 4.7 3c-1 .5-1.4 1.1-1.4 2.2M12 17.6v.1"/><circle cx="12" cy="12" r="9.5"/></svg><span class="sr">Ayuda</span></a>
+  <form method="post" action="/importes"><input type="hidden" name="ocultar" value="{{ 0 if hidden else 1 }}"><button class="quiet eye" title="{{ "Mostrar importes" if hidden else "Ocultar importes" }}" aria-label="{{ "Mostrar importes" if hidden else "Ocultar importes" }}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>{% if hidden %}<path d="M4 20 20 4"/>{% endif %}</svg></button></form>
+  <details class="menu more"><summary{% if here.startswith("/ajustes") %} aria-current="true"{% endif %}><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg><span>Ajustes</span></summary>
+    <div><a href="/ajustes"{% if here.startswith("/ajustes") %} aria-current="page"{% endif %}>Todos los ajustes</a>
+      <p>Colores</p>{% include "_temas.html" %}
+      <form method="post" action="/salir"><button class="quiet leave">Salir</button></form></div></details>
+</header>
+<p class="toast" id="toast" role="status" hidden></p>
+{% endif %}
+<main id="contenido" tabindex="-1"{% block wide %}{% endblock %}>
+  {% if flash %}<p class="note flash {{ 'good' if flash.ok else 'bad' }}" role="status">{{ flash.text }}</p>{% endif %}
+  {% block body %}{% endblock %}
+</main>
+{% if user %}
+<button class="ask-open{{ "" if talks else " off" }}" id="ask-open" type="button" aria-expanded="false" aria-controls="ask" hidden>{% include "_roca_viva.html" %} <span class="ask-word">Preguntar</span> <span class="sr" id="ask-off"{{ " hidden" if talks }}>(sin IA conectada)</span></button>
+<aside class="ask" id="ask" data-user="{{ user.id }}" aria-label="Asistente de ayuda" hidden>
+  <div class="ask-head">{% include "_roca_viva.html" %}<h2>Asistente</h2><button class="quiet" type="button" id="ask-clear" hidden>Borrar conversación</button><button class="quiet" type="button" id="ask-close" aria-label="Cerrar el asistente">Cerrar</button></div>
+  <div class="ask-log" id="ask-log" role="log"></div>
+  <form id="ask-form" hidden>
+    <label class="ask-who" id="ask-who" hidden><span>Contesta</span> <select></select></label>
+    <label class="check" id="ask-with" hidden><input type="checkbox" checked> <span></span></label>
+    <textarea name="pregunta" rows="3" maxlength="1000" required placeholder="Escribe tu pregunta" aria-label="Tu pregunta" aria-describedby="ask-notice"></textarea>
+    <div class="ask-foot"><p class="hint" id="ask-notice"></p><button>Preguntar</button></div>
+  </form>
+</aside>
+{% endif %}
+</body>
+</html>

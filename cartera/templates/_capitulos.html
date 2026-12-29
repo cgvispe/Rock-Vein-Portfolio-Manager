@@ -1,0 +1,149 @@
+{# Los capítulos de un análisis. Se enseña uno, `view`; los demás van ocultos en la misma página y los abre analisis.js. #}
+{% from "_partes.html" import share_year with context %}
+{% from "_informe.html" import gist, worth, asks, sides, projects, dates, missing, risks, curve, checks, sensitivity_title, tag with context %}
+{% from "_geologia.html" import geology with context %}
+{% from "_prospecciones.html" import prospects with context %}
+{% from "_dinero.html" import funds with context %}
+{% from "_detalle.html" import refs, highlights, changes, specialist, review, evidence with context %}
+{% from "_compania.html" import company, estimation, sensitivity, lassonde with context %}
+{% from "_criterios.html" import chosen as criteria_list with context %}
+{% from "_notas.html" import conclusion, note with context %}
+{% set st = a.steps %}
+{% macro onward(key) %}{% set order = chapters|list %}{% set i = order.index(key) + 1 %}{% if i < order|length %}<p class="a-next"><a href="{{ path }}?parte={{ order[i] }}" data-parte="{{ order[i] }}">Siguiente: {{ chapters[order[i]].name }}</a></p>{% endif %}{% endmacro %}
+
+{% if "resumen" in chapters %}<section class="a-part" id="parte-resumen" aria-labelledby="titulo-resumen"{{ " hidden" if view != "resumen" }}><h2 class="a-title" id="titulo-resumen" tabindex="-1">{{ chapters.resumen.name }}</h2>
+{% if report %}{% if report.outdated %}<p class="note">{{ report.t.old }}</p>{% endif %}<section class="r-card">{{ gist(report) }}</section>
+{% elif top %}<section class="r-card"><p class="r-lead">{{ st.contrario.razon }}</p></section>{% endif %}
+{% if own_notes is not none %}{{ conclusion(a, own_notes.conclusion, typed_note, totals) }}{% endif %}
+{% if report %}{{ asks(report) }}
+{{ sides(report) }}
+{{ dates(report) }}
+{% elif top %}<section class="r-card">{{ highlights(top) }}</section>{% endif %}
+{% if diff %}
+<section class="card prose" id="cambios">
+  <h2>Qué ha cambiado desde el {{ diff.since|day }}</h2>
+  {{ changes(diff, a, base, scenarios, labels, update, none if example else a.id, s) }}
+</section>
+{% endif %}
+{{ onward("resumen") }}</section>{% endif %}
+
+{% if "valoracion" in chapters %}<section class="a-part" id="parte-valoracion" aria-labelledby="titulo-valoracion"{{ " hidden" if view != "valoracion" }}><h2 class="a-title" id="titulo-valoracion" tabindex="-1">{{ chapters.valoracion.name }}</h2>
+{% if report %}<section class="r-card">{{ worth(r) }}</section>
+{% elif totals %}<section class="r-card">
+  {% if top and top.base %}<dl class="facts">
+    <div><dt>Valor base por acción</dt><dd class="{{ top.gap|tone }}">{{ top.base.per_share|num }} {{ a.currency }}</dd><dd>{{ (top.gap * 100)|signed(0) }} % frente a {{ a.share_price|num }}</dd></div>
+    {% if top.inputs.producing %}<div>{% if oil %}<dt>Reservas en producción</dt><dd>{{ top.base.project|num(0) }} M USD</dd><dd>Con el barril equivalente a {{ top.inputs.price|num }} USD</dd>{% else %}<dt>Mina en producción</dt><dd>{{ top.base.project|num(0) }} M USD</dd><dd>Valor de la mina con el metal a {{ top.inputs.price|num }} USD</dd>{% endif %}</div>
+    <div><dt>Caja menos deuda</dt><dd>{{ top.inputs.cash|num(0) }} M USD</dd><dd>Otros {{ "activos" if oil else "proyectos" }}: {{ top.inputs.other|num(0) }} M USD</dd></div>
+    {% else %}<div><dt>Rentabilidad del proyecto</dt><dd>{{ top.base.irr|pct }}</dd><dd>Anual, con el metal a {{ top.inputs.price|num }} USD</dd></div>
+    <div><dt>Inversión inicial</dt><dd>{{ top.inputs.capex|num(0) }} M USD</dd><dd>Caja menos deuda: {{ top.inputs.cash|num(0) }} M USD</dd></div>
+    <div><dt>Ampliación de capital</dt><dd class="{{ 'down' if top.base.dilution and top.base.dilution > 0.2 }}">{{ top.base.dilution|pct }}</dd><dd>{{ top.base.raised|num(0) }} M USD en acciones nuevas</dd></div>{% endif %}
+  </dl>{% endif %}
+  {% if top and top.scale %}{% set k = top.scale %}<figure class="range">
+    <svg viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><rect class="all" x="0" y="17" width="1000" height="6"/><rect class="span" x="{{ [k.prudente, k.favorable]|min }}" y="14" width="{{ (k.favorable - k.prudente)|abs }}" height="12"/><rect class="base" x="{{ k.base - 3 }}" y="8" width="6" height="24"/><rect class="price" x="{{ k.precio - 3 }}" y="0" width="6" height="40"/></svg>
+    <figcaption><span><i class="price"></i>Cotización {{ a.share_price|num }}</span><span><i class="base"></i>Valor base {{ top.base.per_share|num }}</span><span><i class="span"></i>De prudente ({{ totals.prudente.valor_por_accion|dec|num }}) a favorable ({{ totals.favorable.valor_por_accion|dec|num }})</span></figcaption></figure>{% endif %}
+</section>
+<section class="card">
+  <h2>Lo que vale según cada escenario, frente a {{ a.share_price|num }} {{ a.currency }} que cotiza</h2>
+  <div class="facts">
+  {% for key, name in scenarios.items() %}{% set t = totals[key] %}
+    <div><span class="label">{{ name }}</span>{% if t.error %}<p class="bad">{{ t.error }}</p>{% else %}<p class="hero small">{{ t.valor_por_accion|dec|num }} <small>{{ a.currency }}</small></p><p class="hint">{% if t.nota %}{{ "Ya produce" if oil else "La mina ya produce" }}{% else %}{{ t.valor_por_accion_tras_ampliar|dec|num }} tras ampliar capital en {{ t.ampliacion_necesaria_millones_usd|dec|num(0) }} millones de USD{% endif %}</p>{% endif %}</div>
+  {% endfor %}
+  </div>
+  <p class="hint">Valor por acción: {{ "reservas, caja y otros activos" if oil else "proyecto principal, caja y otros proyectos" }}, menos deuda y gastos generales. Es una estimación, no un precio objetivo ni una recomendación.</p>
+</section>
+{% endif %}
+{% if r %}{% set c = r.curve %}{% if c %}<section class="r-card"><div class="between"><h2>{{ sensitivity_title(r) }}</h2>{{ tag(r.t, "calc") }}</div>
+  <div id="curva" aria-live="polite">{{ curve(c, r.t, r.language, a.currency) }}</div>
+  <div class="r-sliders" id="mandos" data-url="/analisis/{{ "ejemplo" if example else a.id }}/curva" hidden>
+    <label><span>{{ r.t.metal }} <output></output></span><input type="range" name="metal" data-unit="USD" min="{{ metal_control[0]|float }}" max="{{ metal_control[1]|float }}" step="{{ metal_control[2]|float }}" value="{{ c.price|float }}"></label>
+    <label><span>Coste de producir <output></output></span><input type="range" name="coste" data-unit="%" min="-40" max="40" step="1" value="0"></label>
+    <label><span>Impuesto <output></output></span><input type="range" name="impuesto" data-unit="%" min="{{ (tax % 1)|float }}" max="{{ [tax, 70]|max|float }}" step="1" value="{{ tax|float }}"></label>
+    <button class="quiet" type="button">Volver al caso base</button>
+  </div></section>{% endif %}
+{% endif %}
+{% if not running %}{{ estimation(idea, false) }}{{ sensitivity(sense, false) }}{% endif %}
+{{ checks(contraste, r.t if r else plain_texts, r.language if r else a.language, a.currency, (st.valoracion or {}).motivos or []) }}
+{% if st.valoracion %}
+<details class="r-fold" id="cuentas"{% if typed or problem or request.query_params.escenario %} open{% endif %}><summary><b>Los supuestos y las cuentas</b><span>Cámbialos y mira qué pasa</span></summary>
+<section class="card">
+  <p class="lead">Las cuentas las hace el programa en tu equipo: no se envía nada ni cuesta dinero. Lo que cambies no se guarda.</p>
+  <nav class="years" aria-label="Escenario">{% for key, name in scenarios.items() %}<a href="{{ path }}?parte=valoracion&amp;escenario={{ key }}#cuentas" {% if key == chosen %}aria-current="page"{% endif %}>{{ name }}</a>{% endfor %}</nav>
+  {% if problem %}<p class="note bad">{{ problem }}</p>{% endif %}
+  {% if calc %}{% set r = calc.r %}
+  <dl class="facts">
+    <div><dt>Valor por acción</dt><dd>{{ r.per_share|num }} {{ a.currency }}</dd><dd>{% if r.ratio is none %}Negativo{% else %}La acción cotiza a {{ r.ratio|num }} veces su valor{% endif %}</dd></div>
+    {% if not calc.x.producing %}<div><dt>Tras ampliar capital</dt><dd>{{ r.per_share_after|num }} {{ a.currency }}</dd><dd>{{ r.raised|num(0) }} millones de USD, {{ r.dilution|pct }} de la empresa</dd></div>{% endif %}
+    {% if oil %}{% set y = calc.x.by_year() %}<div><dt>Valor de las reservas</dt><dd>{{ r.project|num(0) }} M USD</dd><dd>Después de impuestos, inversión y abandono</dd></div>
+    <div><dt>Años de producción</dt><dd>{{ y|length }}</dd><dd>{% set taken = y|sum(attribute="volume") %}Se extraen {{ taken|num(1) }} de {{ calc.x.reserves|num(1) }} millones de barriles equivalentes{% if taken < calc.x.reserves * 98 / 100 %}: el resto pide más inversión, más años o mejor precio{% endif %}</dd></div>
+    {% else %}<div><dt>Valor del proyecto</dt><dd>{{ r.project|num(0) }} M USD</dd><dd>{% if r.irr is none %}Con la mina en marcha o sin beneficio, no hay rentabilidad que calcular{% else %}Rentabilidad anual del {{ r.irr|pct }}{% endif %}</dd></div>{% endif %}
+    <div><dt>{{ "Barril equivalente" if oil else "Metal" }} que justifica la cotización</dt><dd>{{ calc.implied|num }} USD</dd><dd>{% if oil %}{% if calc.implied is not none %}{% set up = calc.implied / calc.x.price %}Es decir, petróleo a {{ (calc.x.oil_price[-1] * up)|num }} y gas a {{ (calc.x.gas_price[-1] * up)|num }} a largo plazo, y los primeros años en proporción. {% endif %}Aquí se suponen {{ calc.x.oil_price[-1]|num }} y {{ calc.x.gas_price[-1]|num }}{% else %}Constante toda la vida de la mina{% endif %}</dd></div>
+  </dl>
+  {% endif %}
+  <form method="get" action="{{ path }}#cuentas"><input type="hidden" name="parte" value="valoracion"><input type="hidden" name="escenario" value="{{ chosen }}">
+  {% for title, keys in groups.items() %}<fieldset><legend>{{ title }}</legend><div class="grid">{% for key in keys %}{% set name, unit = labels[key] %}<label{% if key in ("production", "cost", "sustaining", "rate", "drilling", "oil_price", "gas_price", "oil_hedged", "oil_hedge", "gas_hedged", "gas_hedge") %} class="span"{% endif %}>{{ name }} <input name="{{ key }}" value="{{ fields.get(key, '') }}" required><span>{{ unit }}</span></label>{% endfor %}</div></fieldset>{% endfor %}
+  <p class="row"><button>Recalcular</button>{% if typed %} <a href="{{ path }}?parte=valoracion&amp;escenario={{ chosen }}#cuentas">Volver a lo propuesto</a>{% endif %}</p></form>
+  {% if calc %}
+  <h2>Valor por acción según {{ "el precio" if oil else "el metal" }} y {{ 'la inversión' if calc.x.capex else 'el coste' }}</h2>
+  <div class="scroll"><table><thead><tr><th>{{ "Barril equivalente" if oil else "Precio del metal" }}</th>{% for p in steps %}<th class="n">{{ 'Inversión' if calc.x.capex else 'Coste' }} {{ (p * 100)|signed if p else 'previsto' if not calc.x.capex else 'prevista' }}{{ " %" if p }}</th>{% endfor %}</tr></thead>
+  {% for price, row in calc.grid %}<tr><td>{{ price|num }} USD</td>{% for v in row %}<td class="n {{ (v - calc.x.share_price)|tone }}">{{ v|num }}</td>{% endfor %}</tr>{% endfor %}</table></div>
+  <p class="hint">En verde, por encima de la cotización; en rojo, por debajo. {% if oil %}El precio es el de largo plazo; el petróleo y el gas se mueven a la vez.{% else %}No resta el coste del préstamo.{% endif %}</p>
+  {% endif %}
+  <details><summary>Por qué estos supuestos</summary><ul>{% for m in st.valoracion.motivos %}<li><strong>{{ m.supuesto }}:</strong> {{ m.motivo }}{{ refs(m.cifras) }}</li>{% endfor %}</ul></details>
+</section>
+</details>
+{% endif %}
+{% if own_notes is not none %}{{ note(a, "valoracion", chapters.valoracion.name, own_notes.valoracion, typed_note) }}{% endif %}
+{{ onward("valoracion") }}</section>{% endif %}
+
+{% if "compania" in chapters %}<section class="a-part" id="parte-compania" aria-labelledby="titulo-compania"{{ " hidden" if view != "compania" }}><h2 class="a-title" id="titulo-compania" tabindex="-1">{{ chapters.compania.name }}</h2>
+{% if r and r.company and not r.company.missing %}<section class="r-card">{{ lassonde(r.company) }}</section>{% endif %}
+{% if report %}{{ projects(report) }}{% endif %}
+{% if seen_company and not running %}{{ company(seen_company, sources, false) }}{% endif %}
+{% if st.historico %}<details class="r-fold"><summary><b>La acción en el último año</b><span>{{ st.historico.negociado_al_dia|num(0) }} {{ a.currency }} negociados al día</span></summary><section class="card">{{ share_year(st.historico, a.currency) }}</section></details>{% endif %}
+{% if own_notes is not none %}{{ note(a, "compania", chapters.compania.name, own_notes.compania, typed_note) }}{% endif %}
+{{ onward("compania") }}</section>{% endif %}
+
+{% if "geologia" in chapters %}<section class="a-part" id="parte-geologia" aria-labelledby="titulo-geologia"{{ " hidden" if view != "geologia" }}><h2 class="a-title" id="titulo-geologia" tabindex="-1">{{ chapters.geologia.name }}</h2>
+{% if rocks and a.status == "done" %}{{ geology(rocks, language(), sources, false) }}{% endif %}
+{% if leads and not running %}{{ prospects(leads, sources, false) }}{% endif %}
+{% if "geologia" in st %}{% set i = st.geologia %}<details class="r-fold"{{ " open" if not rocks and not leads }}><summary><b>{{ "Los yacimientos y las reservas" if oil else "Las minas y la geología" }}</b><span>Confianza {{ i.confianza }}</span></summary><section class="card prose">
+  {{ specialist(i, base.geologia if base else none) }}</section></details>{% endif %}
+{% if own_notes is not none %}{{ note(a, "geologia", chapters.geologia.name, own_notes.geologia, typed_note) }}{% endif %}
+{{ onward("geologia") }}</section>{% endif %}
+
+{% if "finanzas" in chapters %}<section class="a-part" id="parte-finanzas" aria-labelledby="titulo-finanzas"{{ " hidden" if view != "finanzas" }}><h2 class="a-title" id="titulo-finanzas" tabindex="-1">{{ chapters.finanzas.name }}</h2>
+{% if money and not running %}{{ funds(money, false) }}{% endif %}
+{% if report and report.p.riesgos %}<section class="r-card"><h2>{{ report.t.risks }}</h2>{{ risks(report) }}</section>{% endif %}
+{% if "finanzas" in st %}{% set i = st.finanzas %}<details class="r-fold"{{ " open" if not money }}><summary><b>Las cuentas y la deuda</b><span>Confianza {{ i.confianza }}</span></summary><section class="card prose">
+  {{ specialist(i, base.finanzas if base else none) }}</section></details>{% endif %}
+{% if "riesgos" in st %}{% set i = st.riesgos %}<details class="r-fold"><summary><b>Los riesgos</b><span>Confianza {{ i.confianza }}</span></summary><section class="card prose">
+  {{ specialist(i, base.riesgos if base else none) }}</section></details>{% endif %}
+{% if own_notes is not none %}{{ note(a, "finanzas", chapters.finanzas.name, own_notes.finanzas, typed_note) }}{% endif %}
+{{ onward("finanzas") }}</section>{% endif %}
+
+{% if "comprobaciones" in chapters %}<section class="a-part" id="parte-comprobaciones" aria-labelledby="titulo-comprobaciones"{{ " hidden" if view != "comprobaciones" }}><h2 class="a-title" id="titulo-comprobaciones" tabindex="-1">{{ chapters.comprobaciones.name }}</h2>
+{% if report %}{{ missing(report) }}{% endif %}
+{% if st.contrario or st.auditor %}
+<details class="r-fold"><summary><b>Cómo se ha revisado</b><span>Un agente intenta tumbar el análisis y otro comprueba las cifras</span></summary><div class="panels">
+{{ review(st) }}
+</div></details>
+{% endif %}
+
+{% if st.datos %}
+<details class="r-fold"><summary><b>Cifras y fuentes</b><span>{{ st.datos.cifras|length }} cifras con su documento</span></summary><section class="card">
+  {{ evidence(st, sources, update) }}
+</section></details>
+{% endif %}
+
+{% if a.status == "done" and not example %}<details class="r-fold" id="ajustes"><summary><b>Ajustes con los que se hizo</b><span>{% if used %}Con tus supuestos o tus instrucciones{% else %}Sin ajustes propios{% endif %}</span></summary><section class="card prose">
+  {{ criteria_list(used, caution, used_lines) }}
+  {% if mixed %}<p class="note">Algún informe de los especialistas viene de un análisis anterior, con otra prudencia u otras instrucciones.</p>{% endif %}
+  {% if differs %}<p>Tus <a href="/ajustes/analisis">ajustes de hoy</a> son otros.</p>
+  {% if preview and st.valoracion %}<p><a href="{{ path }}?parte=valoracion&amp;escenario=base&amp;{{ preview }}#cuentas">Ver el caso base con tus supuestos de hoy</a>, gratis y sin enviar nada.</p>{% endif %}
+  {% if criteria_cost is not none and (st.valoracion or st.caja) %}<form method="post" action="/analisis/{{ a.id }}/repetir"><input type="hidden" name="desde" value="valoracion"><button>Repetir la valoración con tus ajustes de hoy, unos {{ criteria_cost|num }} USD</button></form>
+  <p class="hint">Se repiten la valoración o la caja, el contrario, el auditor y la portada, con los documentos ya leídos. Geología, finanzas y riesgos se quedan como están, y este análisis se conserva.</p>{% endif %}
+  {% else %}<p><a href="/ajustes/analisis">Cambiar tus ajustes de análisis</a></p>{% endif %}
+</section></details>{% endif %}
+{% if own_notes is not none %}{{ note(a, "comprobaciones", chapters.comprobaciones.name, own_notes.comprobaciones, typed_note) }}{% endif %}
+</section>{% endif %}
+

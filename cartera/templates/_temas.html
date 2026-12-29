@@ -1,0 +1,2 @@
+{# Los colores de la aplicación. Se guardan en este navegador. #}
+<form method="post" action="/tema" class="themes" role="group" aria-label="Colores">{% for key, label in themes.items() %}<button class="quiet" name="tema" value="{{ key }}" aria-pressed="{{ "true" if key == theme else "false" }}"><i class="swatch {{ key }}" aria-hidden="true"></i>{{ label }}</button>{% endfor %}</form>

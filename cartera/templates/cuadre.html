@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Cuadre{% endblock %}
+{% block head %}{% if r.running %}<meta http-equiv="refresh" content="5">
+{% endif %}{% endblock %}
+{% block body %}
+<h1>Cuadre con Interactive Brokers</h1>
+{% set bad = checks|rejectattr("ok")|list %}
+{% if not checks %}<p>Importa un informe para comparar.</p>
+{% elif bad %}<p class="note warn">{{ bad|length }} de {{ checks|length }} valores no cuadran. Lo habitual es que falten compras o ventas anteriores al periodo importado. Hasta entonces, la cartera usa los títulos que declara el bróker.</p>
+{% else %}<p class="note good">Los {{ checks|length }} valores cuadran.</p>{% endif %}
+{% if checks %}
+<section class="refresh" aria-label="Periodo importado">
+{% if r.configured %}
+  <form method="post" action="/historico"><button {{ "disabled" if r.running }}>{{ "Descargando…" if r.running else "Traer años anteriores" }}</button></form>
+{% endif %}
+  <div>
+  {% for account, period in periods %}
+    <p>{{ account.name }}: {% if period %}operaciones importadas del {{ period[0]|day }} al {{ period[1]|day }}.{% else %}periodo importado desconocido hasta la próxima actualización.{% endif %}</p>
+  {% endfor %}
+  {% if r.running %}
+    <p role="status">Descargando de Interactive Brokers. El histórico va año a año y puede tardar varios minutos; esta página se recarga sola y puedes cerrarla.</p>
+  {% elif r.history and r.history.ok %}
+    <p class="hint">Búsqueda del {{ r.history.created_at|moment }}: {{ r.history.summary.new }} apuntes nuevos. {% if r.history.summary.reason == "inicio" %}Interactive Brokers no entrega nada anterior a ese periodo: lo normal es que coincida con la apertura de la cuenta.{% elif r.history.summary.reason %}La búsqueda paró en un año incompleto. Pulsa otra vez para llegar hasta el primer día disponible.{% endif %}</p>
+  {% elif r.history %}
+    <p class="bad">La búsqueda del {{ r.history.created_at|moment }} se interrumpió. {{ r.history.summary.error }} Lo ya descargado está guardado: puedes volver a intentarlo.</p>
+  {% elif not r.configured %}
+    <p class="hint">Sube desde <a href="/importar">Importar</a> un informe por cada año anterior.</p>
+  {% endif %}
+  {% if r.missing %}
+    <p class="bad">Tu consulta Flex no incluye {{ r.missing|join(" ni ")|replace("CorporateActions", "Corporate Actions") }}. Añádelo en el portal: sin eso faltan títulos recibidos por traspasos o por operaciones societarias.</p>
+  {% endif %}
+  </div>
+</section>
+<div class="scroll"><table><thead><tr><th>Valor</th><th>Cuenta</th><th class="n">Según operaciones</th><th class="n">Según el bróker</th><th>Estado</th></tr></thead>
+{% for c in checks %}<tr><td><a href="/compania/{{ c.instrument.id }}">{{ tickers.name(c.instrument) }}</a><small class="ticker">{{ ticker(c.instrument) }}</small></td><td>{{ c.account.name }}</td><td class="n">{{ c.ledger|units }}</td><td class="n">{{ c.broker|units }}</td><td>{{ "Cuadra" if c.ok else "No cuadra" }}
+{% if not hidden and c.ledger < c.broker and not c.ok and not r.running and r.history and r.history.ok and r.history.summary.reason == "inicio" %}
+<details><summary>Añadir la compra que falta</summary>
+<form method="post" action="/cuadre/{{ c.account.id }}/{{ c.instrument.id }}" class="row">
+  <label>Fecha <input type="date" name="fecha" required></label>
+  <label>Títulos <input name="cantidad" inputmode="decimal" value="{{ (c.broker - c.ledger)|plain }}" required></label>
+  <label>Precio ({{ c.instrument.currency }}) <input name="precio" inputmode="decimal" required></label>
+  <label>Gastos ({{ c.instrument.currency }}) <input name="gastos" inputmode="decimal"></label>
+  <button>Guardar</button>
+</form></details>{% endif %}</td></tr>{% endfor %}
+</table></div>{% endif %}
+{% endblock %}

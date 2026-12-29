@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(/.env)",
+      "Read(/.env.*)",
+      "Read(/**/*.csv)",
+      "Read(/*.xml)",
+      "Bash(docker compose down *-v*)",
+      "Bash(docker volume rm *)",
+      "Bash(docker volume prune *)",
+      "Bash(git * --hard*)",
+      "Bash(git push *--force*)",
+      "Bash(git clean *)",
+      "Bash(gh pr merge *)",
+      "Bash(gh api *merge*)"
+    ]
+  }
+}

@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% from "_partes.html" import study_kind, provider_hint, share_year with context %}
+{% from "_detalle.html" import searched with context %}
+{% from "_criterios.html" import chosen as criteria_list with context %}
+{% from "_informe.html" import chips, legend with context %}
+{% from "_semaforo.html" import lights with context %}
+{% from "_notas.html" import everything with context %}
+{% block title %}{{ a.company }}{% endblock %}
+{% block wide %} class="full"{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/panel.css"><link rel="stylesheet" href="/static/analisis.css"><script src="/static/analisis.js" defer></script>{% if running %}<meta http-equiv="refresh" content="8">{% endif %}{% endblock %}
+{% set st = a.steps %}
+{% block body %}
+<nav class="crumbs" aria-label="Análisis"><a href="/analisis">Todos los análisis</a></nav>
+<div class="a-head"><div>
+  {% if report %}{{ chips(report) }}{% endif %}
+  <h1>{{ a.company }}</h1>
+  <p class="hint">{% if a.company_key and tickers.of(a.company_key) %}<strong class="ticker">{{ tickers.of(a.company_key) }}</strong> {% endif %}{% if not example %}{{ study_kind(a) }}, preparado el {{ a.created_at|day }}.{% if a.model %} Hecho por <strong>{{ a.model|model }}</strong>{% if started %}, con los primeros agentes de {{ started }}{% endif %}.{% endif %}{% endif %}</p></div>
+{% if a.status == "done" %}<div class="a-acts"><a class="button quiet" href="{{ path }}?parte=exportar" data-parte="exportar">Exportar en PDF</a>{% if own_notes is not none %} <a class="button quiet" href="{{ path }}?parte=notas" data-parte="notas">Mis notas</a>{% endif %}{% if rivals %} <a class="button quiet" href="/analisis/comparar?a={{ a.id }}">Comparar resultados</a>{% endif %}
+  {% if not example %}<details class="menu"><summary>Más acciones</summary><div>
+    <a href="{{ path }}?parte=actualizar" data-parte="actualizar">Actualizar este análisis</a>
+    <a href="{{ path }}?parte=otra-ia" data-parte="otra-ia">Pedir la opinión de otra IA</a>
+    {% if past|length > 1 %}<a href="{{ path }}?parte=historial" data-parte="historial">Análisis anteriores</a>{% endif %}
+    <a href="{{ path }}?parte=comprobaciones#ajustes" data-parte="comprobaciones">Ajustes con los que se hizo</a></div></details>{% endif %}</div>{% endif %}</div>
+{% if example %}<p class="note">Ejemplo inventado: ni la compañía, ni sus cifras, ni sus documentos son reales. Sirve para ver cómo queda un análisis.</p>{% endif %}
+
+{% if a.status == "draft" %}
+<section class="verdict">
+  <h2>Revisa qué se va a enviar</h2>
+  {% if order %}<p>Se buscará {{ "lo publicado desde el " ~ (order.desde|isoday) if order.desde else "la información oficial" }} en <strong>{{ order.sitios|join(", ") }}</strong> y en la <strong>SEC</strong>. Si no hay nada nuevo, se para sin gastar en los agentes.</p>{% endif %}
+  {% if s %}<p>A <strong>{{ s.name }}</strong>, en {{ s.host }}, modelo {{ s.model }}{% if s.local %} (en este equipo){% endif %}: el nombre de la compañía{% if length %} y {{ "este documento" if sources|rejectattr("carried")|list|length == 1 else "estos documentos" }}, con {{ length|num(0) }} caracteres{% endif %}{% if st.historico %}, y el resumen de la acción en el último año{% endif %}. <strong>No se envían tu cartera, tu correo ni el precio que has pagado.</strong></p>
+  {% if update %}<p>De los {{ sources|selectattr("carried")|list|length }} documentos anteriores no se envía el texto, solo las {{ base.datos.cifras|length }} cifras que ya se comprobaron, los informes que sigan valiendo y los supuestos.</p>{% endif %}
+  {{ provider_hint(s, a.company) }}
+  {% if order %}<p>Se para antes de pasar de {{ s.limit|num }} USD. Lo hecho se guarda.</p>
+  {% elif maximum > s.limit %}<p class="bad">En el peor caso costaría {{ maximum|num }} USD y tu máximo es {{ s.limit|num }}. Lo normal es que cueste bastante menos, pero podría pararse a medias. Lo hecho se guarda.</p>
+  {% else %}<p>Costará {{ maximum|num }} USD como mucho, y lo normal es bastante menos.</p>{% endif %}
+  {% if oil %}<p>Leer y comprobar las prospecciones añade unos {{ costs.tables|num }} USD, ya contados. Solo se gasta si los documentos las traen.</p>{% else %}<p>Leer y comprobar los sondeos añade unos {{ costs.tables|num }} USD, ya contados. Solo se gasta si los documentos los traen.</p>{% endif %}
+  {% if update and costs.full %}<p>Estimación: entre {{ costs.low|num }} y {{ costs.high|num }} USD, según cuántos agentes haya que repetir. Rehacerlo entero rondaría {{ costs.full|num }} USD.</p>{% endif %}{% else %}<p class="bad">La conexión con la IA está apagada.</p>{% endif %}
+</section>
+{% if not example %}<section class="card"><h2>{{ "Se hará con tus ajustes" if used else "Se hará sin ajustes propios" }}</h2>{{ criteria_list(used, caution, used_lines) }}{% if "criterios" not in st %}<p><a href="/ajustes/analisis">Cambiar tus ajustes de análisis</a></p>{% endif %}</section>{% endif %}
+{% if advice %}<section class="note"><h2>Conviene rehacerlo entero</h2><ul>{% for x in advice %}<li>{{ x }}</li>{% endfor %}</ul></section>{% endif %}
+<ul>{% for d in sources if not d.carried %}<li><strong>{{ d.title }}</strong>{% if d.dated %}, {{ d.dated|day }}{% endif %}: {{ d.body|length|num(0) }} caracteres</li>{% endfor %}</ul>
+{% if st.historico %}<details><summary>La acción en el último año</summary><section class="card">{{ share_year(st.historico, a.currency) }}</section></details>{% endif %}
+<div class="row"><form method="post" action="/analisis/{{ a.id }}/enviar"><button {{ "disabled" if not s }}>{{ "Enviar y actualizar" if update else "Enviar y analizar" }}</button></form>{% if update %}<form method="post" action="/analisis/{{ a.id }}/entero"><button class="quiet" {{ "disabled" if not s }}>Prepararlo entero</button></form>{% endif %}<form method="post" action="/analisis/{{ a.id }}/borrar" data-confirma="Se borrarán el análisis, sus documentos y tus notas, y no se pueden recuperar."><button class="quiet">Descartar</button></form></div>
+{% elif a.status != "done" %}
+<section class="verdict">
+  <h2>{{ "El equipo está trabajando" if running else "El análisis se ha parado" }}</h2>
+  {% if running %}<p role="status">Suele tardar varios minutos. Esta página se recarga sola y puedes cerrarla.</p>
+  {% else %}<p class="bad">{{ a.error or "La aplicación se cerró a medias." }}</p>{% if update and st.datos and st.datos.rehacer %}<p>«{{ st.datos.rehacer }}»</p>{% endif %}{% if stuck %}<p>Puedes buscar otra vez en <strong>{{ order.sitios|join(", ") }}</strong> y en la SEC{% if s %}, por unos {{ again|num }} USD{% endif %}. Si encuentra algo, sigue con los agentes sin volver a preguntar, y se para antes de pasar de {{ s.limit|num if s }} USD en total. Si la web no es esa, <a href="/analisis?clave={{ a.company_key|urlencode }}&amp;compania={{ a.company|urlencode }}">empieza un análisis nuevo</a>. Ahí también puedes pegar el texto de un documento.</p>
+  <div class="row"><form method="post" action="/analisis/{{ a.id }}/buscar"><button {{ "disabled" if not s }}>Buscar otra vez</button></form></div>
+  {% else %}<p>Lo terminado está guardado: al continuar no se repite.</p>
+  <div class="row"><form method="post" action="/analisis/{{ a.id }}/enviar"><button {{ "disabled" if not s }}>{{ "Continuar con la actualización" if update else "Continuar" }}</button></form>{% if update %}<form method="post" action="/analisis/{{ a.id }}/entero"><button class="quiet" {{ "disabled" if not s }}>Prepararlo entero</button></form>{% endif %}</div>{% endif %}{% endif %}
+</section>
+<ol class="team">{% if order %}{% set f = st.fuentes %}<li class="{{ 'finished' if f and not f.pendientes }}"><strong>Documentación</strong> {% if not f %}Buscando{% elif f.pendientes %}{{ f.leidos|length }} leídos, faltan {{ f.pendientes|length }}{% else %}{{ f.leidos|length }} documentos leídos{% endif %}</li>{% endif %}{% for r in roles %}{% set table = st.prospectos if oil else st.sondeos %}{% if r.key == "geologia" and (table or not st.geologia) %}<li class="{{ 'finished' if table }}"><strong>{{ "Prospecciones" if oil else "Sondeos" }}</strong> {{ "Terminado" if table else "Pendiente" }}</li>{% endif %}<li class="{{ 'finished' if r.key in st }}"><strong>{{ r.name }}</strong> {{ "Terminado" if r.key in st else "Pendiente" }}</li>{% if r.key == "riesgos" and not oil %}<li class="{{ 'finished' if st.compania }}"><strong>Compañía</strong> {{ "Terminado" if st.compania else "Pendiente" }}</li>{% endif %}{% endfor %}<li class="{{ 'finished' if st.portada }}"><strong>Portada</strong> {{ "Terminada" if st.portada else "Pendiente" }}</li></ol>
+{% if st.fuentes and not st.datos and not running %}<section class="card">{{ searched(st.fuentes, sources, true) }}</section>{% endif %}
+{% endif %}
+{% if a.status == "done" %}
+<dl class="a-key"><div><dt>Cotización</dt><dd>{{ a.share_price|num }} <small>{{ a.currency }}</small></dd></div>
+  <div><dt>Valor base</dt><dd>{% if r.worth %}{{ r.worth.base|num }} <small>{{ a.currency }}</small>{% elif idea and idea.rows %}{{ idea.range }} <small>{{ a.currency }}, por supuestos</small>{% else %}—{% endif %}</dd></div>
+  {% if sure %}<div><dt>Confianza</dt><dd>{{ sure|tr|capitalize }}</dd></div>{% endif %}
+  {% if own_notes is not none %}<div><dt>Tu postura</dt><dd>{% set mine = own_notes.conclusion %}{% if mine %}{{ stances[mine.stance] if mine.stance else "Sin decidir" }}{% if mine.value is not none %} <small>{{ mine.value|num }} {{ a.currency }}</small>{% endif %}{% else %}<a href="{{ path }}?parte=resumen#tu-conclusion">Escribir tu conclusión</a>{% endif %}</dd></div>{% endif %}</dl>
+{% set tasks = (1 if repeats else (company_cost is not none)|int + (write_cost is not none)|int) %}
+{% if tasks %}<details class="a-todo"{{ " open" if repeats }}><summary>{% if repeats %}Las cuentas han cambiado: conviene repetir una parte{% elif tasks == 1 %}Este análisis se puede completar{% else %}Este análisis se puede completar en dos cosas{% endif %}</summary>
+{% if repeats %}
+<section class="a-task"><h2>Las cuentas han cambiado</h2>
+  <p>El contrario y el auditor opinaron antes de que el programa calculara estos valores, así que lo que dicen de la valoración ya no vale. El resto del análisis no cambia.</p>
+  <p>Puedes repetir solo esos agentes, y con ellos la portada del informe. Se envían otra vez a {{ s.name }} los documentos públicos ya leídos, sin buscar nada nuevo, y este análisis se conserva.</p>
+  <div class="row">{% for key, text in [("valoracion", "Repetir valoración, contrario y auditor"), ("contrario", "Repetir contrario y auditor")] %}<form method="post" action="/analisis/{{ a.id }}/repetir"><input type="hidden" name="desde" value="{{ key }}"><button{% if not loop.first %} class="quiet"{% endif %}>{{ text }}, unos {{ repeats[key]|num }} USD</button></form>{% endfor %}</div>
+</section>
+{% endif %}
+
+{% if company_cost is not none and not repeats %}
+<section class="a-task" id="ampliar"><h2>Falta mirar la compañía</h2>
+  <p>Este análisis es anterior al resumen de los estudios económicos, la fase en la curva de Lassonde, el calendario hasta producir, los accionistas y la nota de la dirección{% if st.caja %}, y a la estimación por supuestos con su tabla de reservas y AISC{% endif %}.</p>
+  <p>Se pueden añadir con los documentos ya leídos, sin buscar nada nuevo, y este análisis se conserva. Como entonces no se buscaban accionistas ni directivos, puede que falten: para buscarlos, rehaz el análisis entero.</p>
+  <form method="post" action="/analisis/{{ a.id }}/repetir"><input type="hidden" name="desde" value="compania"><button>Añadirlo, unos {{ company_cost|num }} USD</button></form>
+</section>
+{% endif %}
+
+{% if write_cost is not none and not repeats %}
+<section class="a-task"><h2>{{ "La portada se ha quedado vieja" if report else "Falta la portada del informe" }}</h2>
+  <p>La portada es el resumen de una página para leer en un minuto, y lo que abre el PDF. {{ s.name }} la escribe a partir de este análisis, sin buscar ni leer documentos.</p>
+  {% if a.error and not report %}<p class="bad">No se pudo escribir al terminar. {{ a.error }}</p>{% endif %}
+  <form method="post" action="/analisis/{{ a.id }}/portada"><button>{{ "Escribirla de nuevo" if report else "Escribir la portada" }}, unos {{ write_cost|num }} USD</button></form>
+</section>
+{% endif %}
+</details>{% endif %}
+{% endif %}
+
+{% if chapters and a.status != "draft" %}
+{{ lights(chapters, view, own_notes, a.status == "done") }}
+{% include "_capitulos.html" %}
+{% if own_notes is not none %}<section class="a-part" id="parte-notas"{{ " hidden" if view != "notas" }}><h2 class="a-title" id="titulo-notas" tabindex="-1">Mis notas</h2>
+<section class="r-card a-own">{% if said %}{{ everything(said) }}{% else %}<p>Todavía no has escrito nada. Puedes dejar tu conclusión en «Resumen» y una nota al final de cada capítulo.</p>{% endif %}
+<p class="hint">No se envían a ninguna IA. Si actualizas el análisis, pasan al nuevo con su fecha. En el PDF solo salen si lo marcas al exportar.</p></section></section>{% endif %}
+{% include "_acciones.html" %}
+{% if a.status == "done" %}{{ legend(r.t) }}{% endif %}
+{% endif %}
+
+{% if not example and a.status != "draft" %}
+<p class="hint">{{ a.provider }}, {{ a.model }}. {{ a.tokens_in|num(0) }} tokens leídos y {{ a.tokens_out|num(0) }} escritos: {{ a.cost|num(3) }} USD como máximo. <a href="/ajustes?consumo=todo#consumo">Ver en qué se ha gastado</a>.</p>
+{% if not running %}<form method="post" action="/analisis/{{ a.id }}/borrar" data-confirma="Se borrarán el análisis, sus documentos y tus notas, y no se pueden recuperar."><button class="quiet">Borrar el análisis y sus documentos</button></form>{% endif %}
+{% endif %}
+{% endblock %}

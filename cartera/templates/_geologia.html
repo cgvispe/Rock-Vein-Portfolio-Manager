@@ -1,0 +1,30 @@
+{# Sondeos y geología. La usan la pantalla y el PDF, en los dos idiomas: los textos fijos salen de report.GEOLOGY. #}
+{% from "_informe.html" import refs, mark %}
+{% macro traits(title, items, tone) %}{% if items %}<div><h3>{{ title }}</h3><ul class="g-traits">{% for x in items %}<li>{{ mark(tone) }}<span>{{ x.detalle }}{{ refs(x.cifras) }}</span></li>{% endfor %}</ul></div>{% endif %}{% endmacro %}
+
+{% macro drawing(d, title, t) %}<svg class="g-draw" viewBox="0 0 {{ d.width }} {{ d.height + 24 }}" role="img" aria-label="{{ title }}">
+{% for x in d.traces %}<g><title>{{ x.name }}</title><path class="hole" d="M{{ x.line[0] }} {{ x.line[1] }}L{{ x.line[2] }} {{ x.line[3] }}"/>{% for b in x.bars %}<path class="run l{{ b.level }}" d="M{{ b.line[0] }} {{ b.line[1] }}L{{ b.line[2] }} {{ b.line[3] }}"/>{% endfor %}<circle cx="{{ x.line[0] }}" cy="{{ x.line[1] }}" r="3"/></g>{% endfor %}
+{% for x in d.traces if x.label %}<text x="{{ x.label[0] }}" y="{{ x.label[1] }}" text-anchor="middle">{{ x.name }}</text>{% endfor %}
+<path class="ruler" d="M20 {{ d.height + 4 }}v6h{{ d.scale[0] }}v-6"/><text x="{{ 28 + d.scale[0] }}" y="{{ d.height + 13 }}">{{ d.scale[1] }} m</text></svg>{% endmacro %}
+
+{% macro runs(rows, t, sources, paper) %}<div class="scroll"><table class="g-runs"><thead><tr><th>{{ t.hole }}</th><th class="n">{{ t.span }}</th><th class="n">{{ t.metres }}</th><th class="n">{{ t.grade }}</th><th class="n">{{ t.rest }}</th><th class="n">{{ t.true }}</th>{% if rows and rows[0].worth %}<th class="n">{{ t.worth_unit }}</th>{% endif %}{% if not paper %}<th>{{ t.source }}</th>{% endif %}</tr></thead><tbody>
+{% for x in rows %}<tr{% if not paper %} id="{{ x.id }}"{% endif %}{% if x.inner %} class="inner"{% endif %}><td>{% if x.inner %}<span>{{ t.inner }}</span>{% else %}{{ x.hole }}{% endif %}{% if not paper %} <small>{{ x.id }}</small>{% endif %}</td><td class="n">{{ x.span }}</td><td class="n">{{ x.metres }}</td><td class="n">{{ x.grade }}</td><td class="n">{{ x.rest }}</td><td class="n">{{ x.width }}</td>{% if rows[0].worth %}<td class="n">{{ x.worth }}</td>{% endif %}{% if not paper %}<td>{% set d = sources[x.source - 1] %}{% if d.url.startswith("https://") %}<a href="{{ d.url }}" target="_blank" rel="noopener noreferrer">{{ d.title }}</a>{% else %}{{ d.title }}{% endif %}</td>{% endif %}</tr>{% endfor %}</tbody></table></div>{% endmacro %}
+
+{% macro geology(g, language, sources, paper, annex=false) %}{% set t, s, d = g.t, g.study, g.deposit %}
+{% if s or d or not paper %}<section class="r-card g-card" id="geologia"><h2>{{ t.title }}</h2>
+{% if d %}<div class="g-deposit"><p class="r-lead">{{ d.nombre }}</p><p>{{ d.detalle }}</p>{% if g.model %}<p class="hint">{{ g.model }}</p>{% endif %}
+  {% if g.card %}<dl class="g-card-usual"><div><dt>{{ t.shape }}</dt><dd>{{ g.card[0] }}</dd></div><div><dt>{{ t.look }}</dt><dd>{{ g.card[1] }}</dd></div></dl><p class="hint">{{ g.card[2] }}</p>{% endif %}
+  <div class="g-three">{{ traits(t.fits, d.encaja, "bien") }}{{ traits(t.clashes, d.no_encaja, "mal") }}{{ traits(t.unproven, d.por_demostrar, "atención") }}</div>
+  {% if d.sondeo_clave.detalle %}<p class="g-key"><strong>{{ t.key_hole }}:</strong> {{ d.sondeo_clave.detalle }}{{ refs(d.sondeo_clave.cifras) }}</p>{% endif %}</div>{% endif %}
+{% if g.missing %}<p class="note">{{ g.missing }}</p>{% endif %}
+{% if s %}<dl class="facts g-facts">{% for name, value, why in g.facts %}<div><dt>{{ name }}</dt><dd>{{ value }}</dd><dd>{{ why }}</dd></div>{% endfor %}</dl>
+{% if g.notices %}<div><h3>{{ t.warnings }}</h3><ul class="g-traits">{% for x in g.notices %}<li>{{ mark("atención") }}<span>{{ x.text }}{{ refs(x.figures) }}</span></li>{% endfor %}</ul></div>{% endif %}
+{% if s.section or s.plan %}<div class="g-draws">
+{% if s.section %}{% set title = t.section|replace("{angle}", s.section.angle) %}<figure><h3>{{ title }}</h3>{{ drawing(s.section, title, t) }}<figcaption>{{ t.section_why|replace("{n}", s.section.traces|length)|replace("{reach}", s.section.reach) }} {{ t.straight }}</figcaption></figure>{% endif %}
+{% if s.plan %}<figure><h3>{{ t.plan }}</h3>{{ drawing(s.plan, t.plan, t) }}<figcaption>{{ t.plan_why }}</figcaption></figure>{% endif %}
+<p class="g-legend">{{ s.metal }}: <span class="l0">{{ t.low }}</span> <span class="l1">{{ t.mid }}</span> <span class="l2">{{ t.high }}</span> <span class="none">{{ t.trace }}</span></p></div>{% endif %}
+{% if paper or annex %}<div><h3>{{ t.best_runs }}</h3>{{ runs(g.best, t, sources, true) }}</div>
+{% else %}<details><summary>{{ t.all_runs|replace("{n}", g.rows|length) }}</summary>{{ runs(g.rows, t, sources, false) }}</details>{% endif %}
+<p class="hint">{{ t.rest_why }} {{ g.remarks|join(" ") }}</p>
+{% elif d %}<p class="hint">{{ g.remarks|join(" ") }}</p>{% endif %}
+</section>{% endif %}{% endmacro %}

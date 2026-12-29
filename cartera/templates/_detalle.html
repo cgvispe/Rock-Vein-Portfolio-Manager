@@ -1,0 +1,47 @@
+{# El detalle de un análisis: los informes de los agentes, la revisión y las cifras. Lo usan la pantalla y el informe completo. #}
+{% from "_partes.html" import icon with context %}
+{% macro refs(ids) %}{% for c in ids %} <a class="ref" href="#{{ c }}">{{ c }}</a>{% endfor %}{% endmacro %}
+{% macro bullets(title, items) %}{% if items %}<h3>{{ title }}</h3><ul>{% for i in items %}<li>{{ i }}</li>{% endfor %}</ul>{% endif %}{% endmacro %}
+{% macro blows(items) %}{% for g in items %}<h3>{{ g.titulo }}</h3><p>{{ g.argumento }}{{ refs(g.cifras) }}</p>{% endfor %}{% endmacro %}
+{% macro searched(f, sources, open=false) %}<details {{ "open" if open }}><summary>Qué se buscó: {{ f.leidos|length }} documentos leídos{% if f.fallidos %}, {{ f.fallidos|length }} sin leer{% endif %}</summary>
+  <ul>{% for d in sources if d.url in f.leidos %}<li><a href="{{ d.url }}" target="_blank" rel="noopener noreferrer">{{ d.title }}</a>{% if d.dated %}, {{ d.dated|day }}{% endif %}</li>{% endfor %}{% for d in f.fallidos %}<li><a href="{{ d.url }}" target="_blank" rel="noopener noreferrer">{{ d.titulo }}</a>. {{ d.motivo }}</li>{% endfor %}{% for d in f.pendientes %}<li><a href="{{ d.url }}" target="_blank" rel="noopener noreferrer">{{ d.titulo }}</a>. Todavía sin leer.</li>{% endfor %}</ul>
+  {{ bullets("No se encontró", f.faltan) }}</details>{% endmacro %}
+
+{% macro highlights(top) %}<div class="points">
+  {% for kind, name, items in [("pro", "A favor", top.good), ("con", "En contra", top.bad), ("eye", "Por vigilar", top.watch), ("gap", "Dato que falta", top.missing)] if items %}
+    <section class="{{ kind }}"><h2>{{ icon(kind) }}{{ name }}</h2><ul>{% for x in items %}<li>{{ x.title }}{{ refs(x.figures) }}</li>{% endfor %}</ul></section>
+  {% endfor %}
+  </div>{% endmacro %}
+
+{% macro changes(diff, a, base, scenarios, labels, update, redo=none, s=none) %}{% if diff.doubts %}<div class="note"><strong>No te fíes sin más de esta actualización.</strong><ul>{% for x in diff.doubts %}<li>{{ x }}</li>{% endfor %}</ul>
+  {% if redo %}<form method="post" action="/analisis/{{ redo }}/entero"><button class="quiet" {{ "disabled" if not s }}>Preparar un análisis entero</button></form>{% endif %}</div>{% endif %}
+  <div class="scroll"><table><thead><tr><th>Valor por acción ({{ a.currency }})</th><th class="n">Antes</th><th class="n">Ahora</th><th class="n">Diferencia</th></tr></thead>
+  {% for key, name in scenarios.items() %}{% set b, n = diff["values"][key] %}<tr><td>{{ name }}</td><td class="n">{{ b|num if b is not none else "—" }}</td><td class="n">{{ n|num if n is not none else "—" }}</td><td class="n">{{ (n - b)|signed(2) if b is not none and n is not none else "—" }}</td></tr>{% endfor %}
+  <tr><td>Cotización</td><td class="n">{{ diff.price[0]|num }}</td><td class="n">{{ diff.price[1]|num }}</td><td class="n">{{ (diff.price[1] - diff.price[0])|signed(2) }}</td></tr></table></div>
+  <h3>Por qué cambia el escenario base</h3>
+  {% if diff.moves %}<div class="scroll"><table><thead><tr><th>Supuesto</th><th class="n">Antes</th><th class="n">Ahora</th><th class="n">Efecto por acción</th><th class="why">Motivo</th></tr></thead>
+  {% for m in diff.moves %}{% for name, b, n in m.rows %}<tr><td>{{ name }}</td><td class="n">{{ b|qty }}</td><td class="n">{{ n|qty }}</td><td class="n">{% if loop.first %}{{ m.effect|signed(2) }}{% endif %}</td><td>{% if loop.first %}{% for c in m.reasons %}{{ c.motivo }}{{ refs(c.cifras) }} {% else %}{{ "Cambio de divisa del día" if name == labels.fx[0] else "Sin explicar" if update else "Análisis hecho de nuevo" }}{% endfor %}{% endif %}</td></tr>{% endfor %}{% endfor %}</table></div>
+  <p class="hint">El programa cambia los supuestos de uno en uno, y la suma de los efectos es la diferencia total. El reparto depende algo del orden.</p>
+  {% else %}<p>Los supuestos del escenario base son los mismos.</p>{% endif %}
+  {% if update and a.steps.datos.sustituidas %}<h3>Cifras corregidas</h3><ul>{% for x in a.steps.datos.sustituidas %}<li>{{ x.antes.nombre }}: antes {{ x.antes.valor }} {{ x.antes.unidad }}, ahora{{ refs([x.ahora]) }}</li>{% endfor %}</ul>{% endif %}
+  {% if base.contrario and a.steps.contrario %}<h3>Veredictos</h3><p>El contrario decía «{{ base.contrario.veredicto }}» y ahora dice «{{ a.steps.contrario.veredicto }}».{% if a.steps.auditor %} El auditor decía «{{ base.auditor.veredicto }}» y ahora, «{{ a.steps.auditor.veredicto }}».{% endif %}{% if update %} A ninguno de los dos se le ha enseñado el veredicto anterior.{% endif %}</p>{% endif %}{% endmacro %}
+
+{% macro specialist(i, before=none) %}{% if i.heredado %}<p class="note">Es el informe del {{ i.heredado|isoday }}. Las novedades no le afectan, así que no se ha repetido.</p>
+  {% elif before %}<details><summary>Lo que concluía antes</summary><p>{{ before.conclusion }}</p></details>{% endif %}
+  <p class="lead">{{ i.conclusion }}</p>
+  <ul class="claims">{% for c in i.afirmaciones %}<li>{% if c.efecto %}{{ icon({"a favor": "pro", "en contra": "con"}.get(c.efecto, "neutral")) }}<span class="sr">{{ c.efecto|capitalize }}.</span> {% endif %}<span class="chip">{{ c.tipo|capitalize }}</span> {{ c.texto }}{{ refs(c.cifras) }}{% if c.sin_respaldo %} <strong class="warn">Sin cifra que lo respalde</strong>{% endif %}</li>{% endfor %}</ul>
+  {{ bullets("Datos que faltan", i.faltan) }}{{ bullets("Qué le haría cambiar de opinión", i.cambiaria_de_opinion) }}{% endmacro %}
+
+{% macro review(st) %}{% if st.contrario %}<section class="card big prose"><h2>El contrario: {{ st.contrario.veredicto }}</h2><p>{{ st.contrario.razon }}</p>
+  {{ blows(st.contrario.golpes) }}
+  <h2>Lo mejor a favor</h2>{{ blows(st.contrario.a_favor) }}
+  {{ bullets("Comprobaciones baratas", st.contrario.comprobaciones) }}</section>{% endif %}
+{% if st.auditor %}<section class="card side fit prose"><h2>El auditor: {{ st.auditor.veredicto }}</h2><p>{{ st.auditor.resumen }}</p>
+  {% for p in st.auditor.problemas %}<h3>{{ p.papel }}</h3><p>{{ p.afirmacion }}</p><p class="hint">{{ p.motivo }}</p>{% endfor %}</section>{% endif %}{% endmacro %}
+
+{% macro evidence(st, sources, update) %}<div class="scroll"><table><thead><tr><th></th><th>Dato</th><th class="n">Valor</th><th>Fecha</th><th>Documento</th></tr></thead>
+  {% for c in st.datos.cifras %}{% set d = sources[c.fuente - 1] %}<tr id="{{ c.id }}"><td>{{ c.id }}{% if update and c.id in st.datos.nuevas %} <span class="chip">Nueva</span>{% endif %}</td><td>{{ c.nombre }}{% if c.cita %}<small>«{{ c.cita }}»</small>{% endif %}</td><td class="n">{{ c.valor }} {{ c.unidad }}</td><td>{{ c.fecha }}</td><td>{% if d.url.startswith("https://") %}<a href="{{ d.url }}" target="_blank" rel="noopener noreferrer">{{ d.title }}</a>{% else %}{{ d.title }}{% endif %}</td></tr>{% endfor %}
+  </table></div>
+  {% if st.datos.bloqueadas %}<details><summary>{{ st.datos.bloqueadas|length }} cifras descartadas porque no se pudieron comprobar</summary><ul>{% for c in st.datos.bloqueadas %}<li>{{ c.nombre }}: {{ c.valor }} {{ c.unidad }}. {{ c.problema }}</li>{% endfor %}</ul></details>{% endif %}
+  {{ bullets("No está en los documentos", st.datos.faltan) }}
+  {% if st.fuentes %}{{ searched(st.fuentes, sources) }}{% endif %}{% endmacro %}

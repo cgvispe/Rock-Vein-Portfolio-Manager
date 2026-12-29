@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Operaciones{% endblock %}
+{% block body %}
+<h1>Operaciones</h1>
+{% if accounts %}
+<details><summary>Añadir una operación</summary>
+<form method="post" action="/operaciones" class="grid">
+  <label>Cuenta <select name="cuenta">{% for a in accounts %}<option value="{{ a.id }}">{{ a.name }}</option>{% endfor %}</select></label>
+  <label>Tipo <select name="tipo"><option value="compra">Compra</option><option value="venta">Venta</option><option value="dividendo">Dividendo</option><option value="retencion">Retención</option><option value="gasto">Gasto</option></select></label>
+  <label>Fecha <input type="date" name="fecha" value="{{ today }}" max="{{ today }}" required></label>
+  <label>Clase <select name="clase">{% for k, v in classes.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></label>
+  <label>Símbolo <input name="simbolo" maxlength="40"></label>
+  <label>ISIN <input name="isin" maxlength="12"></label>
+  <label>Nombre <input name="nombre" maxlength="200"></label>
+  <label>Divisa <input name="divisa" value="EUR" maxlength="3" required></label>
+  <label>Títulos <input name="cantidad" inputmode="decimal"></label>
+  <label>Precio <input name="precio" inputmode="decimal"></label>
+  <label>Gastos <input name="gastos" inputmode="decimal"></label>
+  <label>Importe <input name="importe" inputmode="decimal"></label>
+  <label>Nota <input name="nota"></label>
+  <button>Guardar</button>
+  <p class="hint">Compras y ventas usan títulos, precio y gastos. Dividendos, retenciones y gastos usan solo el importe, en positivo. Para Londres en peniques, escribe GBX.</p>
+</form></details>
+{% else %}<p>Para añadir operaciones a mano, <a href="/importar">crea antes una cuenta manual</a>.</p>{% endif %}
+<form method="get" action="/operaciones" class="row">
+  <label>Valor <input name="valor" maxlength="40" value="{{ f.symbol }}"></label>
+  <label>Desde <input type="date" name="desde" value="{{ f.since or "" }}"></label>
+  <label>Hasta <input type="date" name="hasta" value="{{ f.until or "" }}"></label>
+  <label>Estado <select name="revisar"><option value="">Todas</option><option value="1" {{ "selected" if f.review }}>Por revisar</option></select></label>
+  <button>Filtrar</button>{% if query %} <a href="/operaciones">Quitar filtros</a>{% endif %}
+</form>
+{% if error %}<p class="note bad">{{ error }}</p>{% endif %}
+{% macro pager() %}{% if found.pages > 1 %}<nav class="row" aria-label="Páginas">
+  {% if f.page > 1 %}<a href="/operaciones?{{ query }}&pagina={{ f.page - 1 }}">Más recientes</a>{% endif %}
+  <span>Página {{ f.page }} de {{ found.pages }}</span>
+  {% if f.page < found.pages %}<a href="/operaciones?{{ query }}&pagina={{ f.page + 1 }}">Más antiguas</a>
+  <a href="/operaciones?{{ query }}&pagina={{ found.pages }}">Ir a la última</a>{% endif %}
+</nav>{% endif %}{% endmacro %}
+{% if found.total %}<p class="hint">{{ found.total }} {{ "operación" if found.total == 1 else "operaciones" }}. La más antigua es del {{ found.oldest|day }}.</p>
+{{ pager() }}{% endif %}
+{% if found.entries %}
+<div class="scroll"><table>
+<thead><tr><th>Fecha</th><th>Tipo</th><th>Valor</th><th>Cuenta</th><th class="n">Títulos</th><th class="n">Precio</th><th class="n">Importe neto</th><th></th></tr></thead>
+{% for e in found.entries %}
+<tr {% if e.voided_at %}class="void"{% endif %}>
+  <td>{{ e.trade_date|day }}</td><td>{{ kinds[e.kind] }}</td>
+  <td>{% if e.instrument %}<a href="/compania/{{ e.instrument.id }}">{{ tickers.name(e.instrument) }}</a><small class="ticker">{{ ticker(e.instrument) }}</small>{% endif %}{% if e.note and not hidden %}<small>{{ e.note }}</small>{% endif %}
+    {% if e.review and not e.voided_at %}<small class="flag">Por revisar: {{ e.review }}</small>{% endif %}</td>
+  <td>{{ e.account.name }}</td>
+  <td class="n">{{ e.quantity|units if e.quantity }}</td>
+  <td class="n">{{ e.price|num(3) if e.price is not none }}</td>
+  <td class="n">{{ e.amount|money }} {{ e.currency }}</td>
+  <td class="actions">{% if e.voided_at %}Anulada{% else %}
+    {% if e.review %}<form method="post" action="/operaciones/{{ e.id }}/revisada"><button class="quiet">Revisada</button></form>{% endif %}
+    <form method="post" action="/operaciones/{{ e.id }}/anular" data-confirma="La operación dejará de contar en la cartera y en los impuestos, y no se puede recuperar."><button class="quiet">Anular</button></form>{% endif %}</td>
+</tr>
+{% endfor %}
+</table></div>
+{{ pager() }}
+{% else %}<p>No hay operaciones.</p>{% endif %}
+{% endblock %}

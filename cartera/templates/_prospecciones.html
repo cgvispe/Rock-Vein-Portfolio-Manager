@@ -1,0 +1,29 @@
+{# Prospecciones de petróleo y gas. La usan la pantalla y el PDF, en los dos idiomas: los textos fijos salen de report.PROSPECTS. #}
+{% from "_informe.html" import refs, mark %}
+{% from "_geologia.html" import traits %}
+{% macro document(sources, n) %}{% set d = sources[n - 1] %}{% if d.url.startswith("https://") %}<a href="{{ d.url }}" target="_blank" rel="noopener noreferrer">{{ d.title }}</a>{% else %}{{ d.title }}{% endif %}{% endmacro %}
+
+{% macro trial(x, t) %}<div class="p-try" data-size="{{ x.size }}" data-unit="{{ x.unit }}" data-share="{{ 1 if x.net else x.share if x.share is not none else '' }}" hidden><h4>{{ t.try }}</h4>
+<div class="g-three">{% for key, name, value, low, high in [("found", t.found, x.found, 1, 100), ("built", t.built, x.built, 1, 100), ("against", t.against, 100, 10, 150)] %}<label>{{ name }} <output></output><input type="range" data-part="{{ key }}" min="{{ low }}" max="{{ high }}" value="{{ value }}"></label>{% endfor %}</div>
+<dl class="facts" aria-live="polite">{% if not x.net %}<div><dd data-out="all"></dd><dd>{{ t.all_partners }}</dd></div>{% endif %}{% if x.net or x.share is not none %}<div><dd data-out="own"></dd><dd>{{ t.own_part }}</dd></div>{% endif %}<div><dd data-out="end"></dd><dd>{{ t.end }}</dd></div></dl>
+<div class="row"><button type="button" class="quiet" data-against="100">{{ t.as_said }}</button><button type="button" class="quiet" data-against="{{ x.norway }}">{{ t.norway }}</button></div>
+<p class="hint">{% if x.assumed %}{{ t.assumed }} {% endif %}{{ t.norway_why }}</p></div>{% endmacro %}
+
+{% macro lead(x, t, sources, paper) %}<article class="p-lead"><h3>{{ x.name }}</h3>{% if x.tags %}<p class="hint">{{ x.tags|join(" · ") }}</p>{% endif %}
+{% if x.view %}<p>{{ x.view.detalle }}</p>{% endif %}
+{% if x.facts %}<dl class="facts g-facts">{% for name, value, why in x.facts %}<div><dt>{{ name }}</dt><dd>{{ value }}</dd><dd>{{ why }}</dd></div>{% endfor %}</dl>{% endif %}
+{% if x.chart %}<figure class="p-size"><svg class="g-draw" viewBox="0 0 {{ x.chart.width }} 122" role="img" aria-label="{{ t.chart }}: {% for name, value, at, row in x.marks %}{{ name }}, {{ value }}{{ '; ' if not loop.last }}{% endfor %}"><path class="hole" d="M20 48H620"/><path class="band" d="M{{ x.chart.low }} 48H{{ x.chart.high }}"/>{% for name, value, at, row in x.marks if row != 1 %}<path class="{{ 'mid' if row else 'avg' }}" d="M{{ at }} 34V62"/>{% endfor %}
+{% for name, value, at, row in x.marks %}{% set tight = row == 1 and x.chart.high - x.chart.low < 130 %}<text x="{{ at }}" y="{{ (22, 82, 110)[row] }}" text-anchor="{{ 'middle' if not tight else 'end' if loop.first else 'start' }}">{{ name }}: {{ value }}</text>{% endfor %}</svg><p class="p-marks">{% for name, value, at, row in x.marks %}{{ name }}: {{ value }}{{ " · " if not loop.last }}{% endfor %}</p><figcaption>{{ t.chart_why }}</figcaption></figure>{% endif %}
+{% if x.trial and not paper %}{{ trial(x.trial, t) }}{% endif %}
+{% if x.results %}<div><h4>{{ t.results }}</h4><div class="scroll"><table><thead><tr><th>{{ t.well }}</th><th>{{ t.layer }}</th><th>{{ t.result }}</th><th>{{ t.how }}</th>{% if not paper %}<th>{{ t.source }}</th>{% endif %}</tr></thead><tbody>{% for id, well, layer, value, how, n in x.results %}<tr><td>{{ well }}</td><td>{{ layer }}</td><td>{{ value }}{% if not paper %}{{ refs([id]) }}{% endif %}</td><td>{{ how }}</td>{% if not paper %}<td>{{ document(sources, n) }}</td>{% endif %}</tr>{% endfor %}</tbody></table></div></div>{% endif %}
+{% if x.notices %}<div><h4>{{ t.warnings }}</h4><ul class="g-traits">{% for n in x.notices %}<li>{{ mark("atención") }}<span>{{ n.text }}{{ refs(n.figures) }}</span></li>{% endfor %}</ul></div>{% endif %}
+{% if x.view %}<div class="g-three">{{ traits(t.supports, x.view.apoya, "bien") }}{{ traits(t.weakens, x.view.debilita, "mal") }}{{ traits(t.unproven, x.view.por_demostrar, "atención") }}</div>
+{% if x.view.dato_clave.detalle %}<p class="g-key"><strong>{{ t.key }}:</strong> {{ x.view.dato_clave.detalle }}{{ refs(x.view.dato_clave.cifras) }}</p>{% endif %}{% endif %}</article>{% endmacro %}
+
+{% macro prospects(p, sources, paper) %}{% set t = p.t %}
+{% if p.leads or not paper %}<section class="r-card g-card" id="prospecciones"><h2>{{ t.title }}</h2>
+{% if p.missing %}<p class="note">{{ p.missing }}</p>{% endif %}
+{% for x in p.leads[:3] %}{{ lead(x, t, sources, paper) }}{% endfor %}
+{% if p.leads|length > 3 %}{% if paper %}<p class="hint">{{ t.more_paper|replace("{n}", p.leads|length - 3) }}</p>{% else %}<details><summary>{{ t.more|replace("{n}", p.leads|length - 3) }}</summary>{% for x in p.leads[3:] %}{{ lead(x, t, sources, false) }}{% endfor %}</details>{% endif %}{% endif %}
+{% if p.rows and not paper %}<details><summary>{{ t.every|replace("{n}", p.rows|length) }}</summary><div class="scroll"><table><thead><tr><th></th><th>{{ t.title }}</th><th>{{ t.what }}</th><th class="n">{{ t.value }}</th><th>{{ t.source }}</th></tr></thead><tbody>{% for id, name, what, value, n, quote in p.rows %}<tr id="{{ id }}"><td>{{ id }}</td><td>{{ name }}</td><td>{{ what }}<small>«{{ quote }}»</small></td><td class="n">{{ value }}</td><td>{{ document(sources, n) }}</td></tr>{% endfor %}</tbody></table></div></details>{% endif %}
+<p class="hint">{{ p.remarks|join(" ") }}</p></section>{% endif %}{% endmacro %}

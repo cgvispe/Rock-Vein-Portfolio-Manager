@@ -1,0 +1,35 @@
+{# Lo que escribe la persona en un análisis. No se envía a ninguna IA. #}
+{% macro written_on(a, n) %}{% if n %}Escrita el {{ n.written_at|day }}{% if n.written_at < a.created_at %}, en un análisis anterior{% endif %}{% endif %}{% endmacro %}
+
+{% macro text(title, body) %}{% if body %}<div>{% if title %}<h3>{{ title }}</h3>{% endif %}<p class="original">{{ body|e }}</p></div>{% endif %}{% endmacro %}
+
+{# `typed` es lo que se acaba de escribir y no se pudo guardar. #}
+{% macro conclusion(a, n, typed, totals, id="tu-conclusion") %}{% set again = typed if typed and typed.parte == "conclusion" else none %}
+<section class="r-card a-own" id="{{ id }}"><div class="between"><h2>Tu conclusión</h2><span>{% if n %}{{ written_on(a, n) }}{% else %}La escribes tú y no se envía a ninguna IA{% endif %}</span></div>
+{% if n %}<dl class="facts"><div><dt>Tu postura</dt><dd>{{ stances[n.stance] if n.stance else "Sin decidir" }}</dd></div>
+  {% if n.value is not none %}<div><dt>Tu valor por acción</dt><dd>{{ n.value|num }} {{ a.currency }}</dd></div>{% endif %}
+  {% if totals and totals.base and not totals.base.error %}<div><dt>Valor base del análisis</dt><dd>{{ totals.base.valor_por_accion|dec|num }} {{ a.currency }}</dd></div>{% endif %}</dl>
+  {{ text("", n.body) }}{{ text("Qué me haría cambiar de opinión", n.change) }}{% endif %}
+<details{{ " open" if again }}><summary>{{ "Editar" if n else "Escribir tu conclusión" }}</summary>
+  {% if again %}<p class="bad" role="alert">{{ again.problema }}</p>{% endif %}
+  <form method="post" action="/analisis/{{ a.id }}/notas/conclusion" class="edit">
+    {% set stance = again.postura if again else n.stance if n else "" %}
+    <label>Tu postura <select name="postura"><option value="">Sin decidir</option>{% for key, name in stances.items() %}<option value="{{ key }}"{{ " selected" if key == stance }}>{{ name }}</option>{% endfor %}</select></label>
+    <label>Lo que pienso <textarea name="texto" rows="5" maxlength="{{ longest }}">{{ (again.texto if again else n.body if n else "")|e }}</textarea></label>
+    <label>Qué me haría cambiar de opinión <textarea name="cambio" rows="3" maxlength="{{ longest }}">{{ (again.cambio if again else n.change if n else "")|e }}</textarea></label>
+    <label>Tu valor por acción, en {{ a.currency }} (opcional) <input name="valor" inputmode="decimal" maxlength="20" value="{{ again.valor if again else n.value|plain if n and n.value is not none else "" }}"></label>
+    <p><button>Guardar</button></p></form>
+  {% if n %}<p class="hint">Para borrarla, deja todo vacío y guarda.</p>{% endif %}</details>
+</section>{% endmacro %}
+
+{% macro note(a, part, name, n, typed) %}{% set again = typed if typed and typed.parte == part else none %}
+<section class="r-card a-own" id="nota-{{ part }}"><div class="between"><h2>Tu nota</h2><span>{{ written_on(a, n) }}</span></div>
+{% if n %}{{ text("", n.body) }}{% endif %}
+<details{{ " open" if again }}><summary>{{ "Editar" if n else "Añadir una nota" }}</summary>
+  {% if again %}<p class="bad" role="alert">{{ again.problema }}</p>{% endif %}
+  <form method="post" action="/analisis/{{ a.id }}/notas/{{ part }}" class="edit"><textarea name="texto" rows="4" maxlength="{{ longest }}" aria-label="Tu nota sobre {{ name }}">{{ (again.texto if again else n.body if n else "")|e }}</textarea>
+  <p><button>Guardar</button></p></form>{% if n %}<p class="hint">Para borrarla, déjala vacía y guarda.</p>{% endif %}</details>
+</section>{% endmacro %}
+
+{# Todas juntas, para leer. En el PDF, con los títulos ya en el idioma del informe. #}
+{% macro everything(items) %}{% for title, rows in items %}<div class="a-said"><h3>{{ title }}</h3>{% for name, body in rows %}<p class="original">{% if name %}<strong>{{ name }}:</strong> {% endif %}{{ body|e }}</p>{% endfor %}</div>{% endfor %}{% endmacro %}

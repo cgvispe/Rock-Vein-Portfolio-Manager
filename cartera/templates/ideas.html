@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% from "_partes.html" import metals, unlock, list_choice with context %}
+{% block title %}Ideas{% endblock %}
+{% block wide %} class="full"{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/panel.css">{% if not quotes_off and quotes.running and not quotes.last %}<meta http-equiv="refresh" content="20">{% endif %}{% endblock %}
+{% macro points(n) %}{{ "+" if n > 0 }}{{ n|string|replace("-", "−") }}{% endmacro %}
+{% macro source(r) %}<small>{% if r.url.startswith("https://") %}<a href="{{ r.url }}" target="_blank" rel="noopener noreferrer">{{ r.source }}</a>{% elif r.url %}<a href="{{ r.url }}">{{ r.source }}</a>{% else %}{{ r.source }}{% endif %}</small>{% endmacro %}
+{% macro idea(x) %}{% set known = catalog.get(x.key) %}
+<section class="card idea">
+  <div class="between top">
+    <div><p class="label">{% for m, symbol in x.listings %}{{ symbol }} · {{ tickers.place(m, symbol) }}{{ ", " if not loop.last }}{% endfor %}</p>
+      <h2>{{ x.name }}</h2>{{ metals([x.metal]) }}</div>
+    <p class="score"><strong>{{ points(x.points) }}</strong> {{ "punto" if x.points|abs == 1 else "puntos" }}</p>
+  </div>
+  <ul class="reasons">{% for r in x.reasons|sort(attribute="points", reverse=true) %}<li>
+    <b class="{{ r.points|tone }}">{{ points(r.points) }}</b><div>{{ r.text }}{{ source(r) }}</div></li>{% endfor %}</ul>
+  {% set breaks = x.reasons|map(attribute="breaks")|select|unique|list %}
+  {% if breaks %}<div><h3>Qué la invalidaría</h3><ul>{% for b in breaks %}<li>{{ b }}</li>{% endfor %}</ul></div>{% endif %}
+  <div><h3>Falta por comprobar</h3><ul>{% for m in x.missing %}<li>{{ m }}</li>{% endfor %}</ul></div>
+  {% if official[x.key] %}<details><summary>Dónde comprobarlo</summary><ul class="feed">{% for l in official[x.key] %}<li><a href="{{ l.url }}" target="_blank" rel="noopener noreferrer">{{ l.name }}</a><small>{{ l.use }}</small></li>{% endfor %}</ul></details>{% endif %}
+  <div class="row push">
+    {% if x.key in own %}<span class="soft">Ya la tienes o la sigues</span>
+    {% elif known %}<form method="post" action="/seguimiento"><input type="hidden" name="clave" value="{{ x.key }}">{{ list_choice() }}<button aria-label="Seguir {{ x.name }}">Seguir</button></form>{% endif %}
+    {% if known %}<a class="button" href="/analisis?clave={{ x.key|urlencode }}">Preparar análisis con IA</a>{% endif %}
+    <a class="button" href="{{ yahoo[x.key] }}" target="_blank" rel="noopener noreferrer" aria-label="Ver {{ x.name }} en Yahoo Finance">Ver en Yahoo Finance</a>
+    {% for l in ceo[x.key] %}<a class="button" href="{{ l.url }}" target="_blank" rel="noopener noreferrer" aria-label="Ver {{ x.name }} en CEO.CA">Ver en CEO.CA</a>{% endfor %}
+    <a class="button" href="{{ on_x(x.name, x.listings).url }}" target="_blank" rel="noopener noreferrer" aria-label="Buscar {{ x.name }} en X">Buscar en X</a>
+  </div>
+</section>{% endmacro %}
+{% block body %}
+<section class="card">
+  <h1>Buscador de ideas</h1>
+  <p class="lead">Repasa las {{ miners }} mineras del catálogo con reglas fijas y te trae unas pocas para mirar. Buscar no usa IA, no cuesta nada y no envía nada fuera de tu equipo.</p>
+  <form method="post" action="/ideas" class="row">
+    <label>Metal <select name="metal"><option value="">Todos</option>{% for m in search_metals %}<option value="{{ m }}" {{ "selected" if s and s.filters.metal == m }}>{{ m }}</option>{% endfor %}</select></label>
+    <label>Cotiza en <select name="mercado"><option value="">Cualquier mercado</option>{% for k, label in markets.items() %}<option value="{{ k }}" {{ "selected" if s and s.filters.market == k }}>{{ label }}</option>{% endfor %}</select></label>
+    <label class="check"><input type="checkbox" name="incluir" value="1"> Incluir las que ya tengo o sigo</label>
+    <button>Buscar ideas</button>
+  </form>
+  {% if not quotes_off %}<form method="post" action="/ideas/cotizaciones" class="row"><button class="quiet" {{ "disabled" if quotes.running }}>{{ "Descargando cotizaciones…" if quotes.running else "Actualizar cotizaciones" }}</button>
+    <span class="hint">{% if quotes.running %}Tarda unos dos minutos.{% elif not quotes.last %}Todavía no se han descargado.{% else %}{% if quotes.last.error %}<span class="bad">La descarga del {{ quotes.last.created_at|moment }} {{ "quedó incompleta" if quotes.last.saved else "falló" }}. {{ quotes.last.error }}</span>{% if quotes.last.saved %} Se han guardado {{ quotes.last.saved }} precios.{% endif %}{% else %}Última descarga: {{ quotes.last.created_at|moment }}, con {{ quotes.last.saved }} precios{% if quotes.last.missing %} y {{ quotes.last.missing }} que Finnhub no tiene{% endif %}. Se piden las de todo el catálogo, para no revelar cuáles te interesan.{% endif %}
+    {% if s and quotes.last.saved and s.created_at < quotes.last.created_at and (not s.coverage.quoted or s.created_at|day != quotes.last.created_at|day) %}<strong>La búsqueda de abajo es anterior: pulsa «Buscar ideas» para verla con estos precios.</strong>{% endif %}{% endif %}</span></form>
+  {% if downloaded %}<p>{{ downloaded }} {{ "precio descargado" if downloaded == 1 else "precios descargados" }}. <a href="/screener?precio_min=0&orden=nombre&sentido=asc">Verlos en el screener</a></p>{% endif %}
+  {% endif %}
+</section>
+{% if quotes_off %}{{ unlock("finnhub") }}{% endif %}
+{% if s %}{% set c = s.coverage %}{% set strong = s.ideas|selectattr("points", "ge", enough)|list %}
+<section class="verdict">
+  <h2>{% if strong %}{{ strong|length }} {{ "idea con motivos suficientes" if strong|length == 1 else "ideas con motivos suficientes" }}{% elif s.ideas %}Hoy ninguna reúne motivos suficientes{% else %}Sin candidatas{% endif %}</h2>
+  <p>Búsqueda del {{ s.created_at|moment }}{% if s.filters.metal %}, solo {{ s.filters.metal|lower }}{% endif %}{% if s.filters.market %}, cotizadas en {{ markets[s.filters.market] }}{% endif %}.
+  {% if s.ideas and strong|length < s.ideas|length %}Hacen falta {{ enough }} puntos. Las que no llegan se enseñan como las más cercanas, no como candidatas a comprar.{% endif %}
+  {% if not s.ideas and not c.priced %}No hay precios recientes de los metales de estas compañías: sin ellos no se pueden comparar.{% elif not s.ideas %}Ninguna tiene un motivo propio que pese más que lo que hay en contra.{% endif %}</p>
+  {% if c.tied %}<p>{{ c.tied }} más {{ "tiene" if c.tied == 1 else "tienen" }} tantos puntos como la última o más y no {{ "sale" if c.tied == 1 else "salen" }}: {% if not s.filters.metal %}se enseñan {{ per_metal }} por metal como máximo y{% else %}caben pocas y{% endif %}, a igualdad de puntos, van antes las que tienen menos proyectos. Filtra por metal o mercado para ver otras.</p>{% endif %}
+</section>
+{% if s.ideas %}<div class="ideas">{% for x in s.ideas %}{{ idea(x) }}{% endfor %}</div>{% endif %}
+{% if s.apart %}
+<h2>Aparte: sin precio de su metal</h2>
+<p class="lead">No se comparan con las de arriba, porque falta por mirar lo que más pesa.</p>
+<div class="ideas">{% for x in s.apart %}{{ idea(x) }}{% endfor %}</div>
+{% endif %}
+<details class="card"><summary>Qué se ha mirado y qué no</summary>
+  <dl class="facts reading">
+    <div><dt>Compañías repasadas</dt><dd>{{ c.fits }}</dd><dd>{% if c.skipped %}{{ c.skipped }} no {{ "sale" if c.skipped == 1 else "salen" }} porque ya {{ "la" if c.skipped == 1 else "las" }} tienes o {{ "la" if c.skipped == 1 else "las" }} sigues. {% endif %}{{ c.own }} {{ "tiene" if c.own == 1 else "tienen" }} algún motivo propio.</dd></div>
+    <div><dt>Con precio de su metal</dt><dd>{{ c.priced }} de {{ c.fits }}</dd><dd>No hay fuente para uranio, litio, tierras raras y otros. Solo el oro es diario.</dd></div>
+    <div><dt>Con noticias e insiders</dt><dd>{{ c.sec }} de {{ c.fits }}</dd><dd>{% if c.sec_since %}Solo de la SEC, desde el {{ c.sec_since|isoday }}. Canadá, Australia y Reino Unido no se miran.{% else %}Todavía no se ha descargado nada de la SEC. Se hace en <a href="/seguimiento">Seguimiento</a>.{% endif %}</dd></div>
+    <div><dt>Con caja y acciones</dt><dd>{{ c.accounts|default(0) }} de {{ c.fits }}</dd><dd>{% if c.accounts is not defined %}Esta búsqueda es anterior a que se miraran.{% elif c.accounts %}Solo las que presentan cuentas en la SEC. Muchas extranjeras lo hacen una vez al año.{% else %}Todavía no se han descargado. Se hace en <a href="/seguimiento">Seguimiento</a>, con «Actualizar noticias».{% endif %}</dd></div>
+    <div><dt>Con cotización</dt><dd>{{ c.quoted|default(0) }} de {{ c.fits }}</dd><dd>{% if not quotes_off %}Solo las que cotizan en EE. UU., según Finnhub.{% else %}Está apagada. Arriba se dice cómo activarla.{% endif %}</dd></div>
+    <div><dt>Con valoración</dt><dd>{{ c.studied|default(0) }} de {{ c.fits }}</dd><dd>Solo las que has analizado tú. En las demás no se sabe si la acción está barata.</dd></div>
+  </dl>
+  <p class="hint">Lo que falta no suma ni resta. Una compañía sin noticias aquí puede tenerlas en su país.</p>
+</details>
+{% endif %}
+{% if history %}
+<section class="card">
+  <h2>Búsquedas guardadas</h2>
+  <p class="hint">Se guarda el resultado de cada día con los puntos de todas las compañías, para medir más adelante si las elegidas lo hicieron mejor que el resto. Medirlo exige un historial de cotizaciones de todos los mercados, que todavía no hay.</p>
+  <div class="scroll"><table><thead><tr><th>Fecha</th><th>Filtro</th><th>Ideas</th><th></th></tr></thead>
+  {% for h in history %}<tr><td><a href="/ideas/{{ h.id }}" {{ 'aria-current="true"' if s and h.id == s.id }}>{{ h.created_at|moment }}</a></td>
+    <td>{{ [h.filters.metal, markets.get(h.filters.market, "")]|select|join(", ") or "Ninguno" }}</td>
+    <td>{{ h.ideas|map(attribute="name")|join(", ") or "Ninguna" }}</td>
+    <td class="actions"><form method="post" action="/ideas/{{ h.id }}/borrar" data-confirma="Se borrará esta búsqueda y no se puede recuperar."><button class="quiet" aria-label="Borrar la búsqueda del {{ h.created_at|moment }}">Borrar</button></form></td></tr>{% endfor %}</table></div>
+</section>
+{% endif %}
+<details class="note"><summary>Cómo se puntúa</summary>
+<ul>
+  <li><strong>Proyecto:</strong> +2 en construcción o +1 en desarrollo. +1 más si no consta otra mina en producción, y −1 si tiene menos de la mitad del proyecto.</li>
+  <li><strong>Metal principal:</strong> +2 si su precio está en tendencia alcista y −2 si es bajista. Es la misma tendencia que en <a href="/mercado">Mercado</a>.</li>
+  <li><strong>Moneda del país:</strong> +1 si baja frente al dólar, porque abarata los costes, y −1 si sube.</li>
+  <li><strong>Insiders:</strong> +2 si han comprado dos o más en {{ insider_days }} días y +1 si ha sido uno. Las compras programadas no cuentan y las ventas no restan.</li>
+  <li><strong>Notas de prensa de {{ news_days }} días:</strong> +1 por un avance, −1 por una ampliación de capital y −1 por un problema. Se reconocen por palabras del titular, así que puede equivocarse.</li>
+  <li><strong>Caja, según la SEC:</strong> +1 si genera dinero o tiene para dos años o más al ritmo de sus últimas cuentas, y −1 si no le llega para uno. Con cuentas de hace más de {{ old_cash }} días no puntúa.</li>
+  <li><strong>Acciones, según la SEC:</strong> −1 si en un año han crecido un {{ dilution }} % o más.</li>
+  <li><strong>Caja frente a cotización:</strong> +1 si la caja es al menos el {{ backed }} % de lo que vale en bolsa. No descuenta las deudas.</li>
+</ul>
+<p>Para salir hace falta un motivo propio: un proyecto en marcha, compras de insiders o un avance. Que suba el metal no basta. Tampoco salen las que suman cero o menos. Los puntos son un criterio razonado, no uno comprobado con datos, y no son una recomendación de compra.</p></details>
+{% endblock %}

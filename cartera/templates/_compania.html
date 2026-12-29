@@ -1,0 +1,52 @@
+{# Fase, calendario, accionistas, dirección y estimación por supuestos. La usan la pantalla y el PDF, en los dos idiomas: los textos fijos salen de report_company. #}
+{% macro refs(ids) %}{% for c in ids %} <a class="ref" href="#{{ c }}">{{ c }}</a>{% endfor %}{% endmacro %}
+{% macro document(sources, n) %}{% if n %}{% set d = sources[n - 1] %} <small class="k-source">{% if d.url and d.url.startswith("https://") %}<a href="{{ d.url }}" target="_blank" rel="noopener noreferrer">{{ d.title }}</a>{% else %}{{ d.title }}{% endif %}</small>{% endif %}{% endmacro %}
+
+{% macro lassonde(c) %}{% set p, t = c.phase, c.t %}<div class="k-phase"><p><span>{{ p.title if p else t.no_phase }}</span>{% if p %}<strong>{{ p.name }}</strong>{% endif %}</p>
+{% if p %}<svg viewBox="0 0 560 152" role="img" aria-label="{{ p.title }}: {{ p.name }}">
+{% for x, name, here in p.bands %}<rect x="{{ x + 1 }}" y="0" width="78" height="132"{% if here %} class="here"{% endif %}><title>{{ name }}</title></rect><text x="{{ x + 40 }}" y="147" text-anchor="middle"{% if here %} class="here"{% endif %}>{{ name }}</text>{% endfor %}
+<path d="{{ p.path }}"/><circle cx="{{ p.dot[0] }}" cy="{{ p.dot[1] }}" r="8"/></svg>
+<p>{{ p.means }}</p>{% endif %}<p class="hint">{{ t.phase_why }}</p></div>{% endmacro %}
+
+{% macro headline(e, currency) %}<div class="r-none k-idea"><strong>{{ e.t.head }}</strong>
+<p class="k-range">{{ e.range }} <small>{{ currency }}</small></p>
+<svg viewBox="0 0 1000 32" preserveAspectRatio="none" aria-hidden="true"><path class="axis" d="M0 16H1000"/><rect x="{{ e.bar[0] }}" y="9" width="{{ [e.bar[2] - e.bar[0], 4]|max }}" height="14"/><path class="base" d="M{{ e.bar[1] }} 5V27"/><path class="price" d="M{{ e.bar[3] }} 0V32"/></svg>
+<p>{{ e.middle }}</p><p>{{ e.why }}</p></div>{% endmacro %}
+
+{% macro estimation(e, paper) %}{% if e and e.rows %}{% set t = e.t %}<section class="r-card" id="estimacion"><h2>{{ t.title }}</h2><p>{{ t.head }}. {{ t["how_" ~ e.kind] }}</p>
+<div class="scroll"><table class="k-cases"><thead><tr><th>{{ t.assumption }}</th><th class="n">{{ t.prudente }}</th><th class="n">{{ t.base }}</th><th class="n">{{ t.favorable }}</th></tr></thead><tbody>
+{% for name, values, kind in e.rows %}<tr{% if kind %} class="{{ kind }}"{% endif %}><th scope="row">{{ name }}</th>{% for v in values %}<td class="n">{{ v }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+<ul>{% for x in e.notes %}<li>{{ x }}</li>{% endfor %}</ul>
+{% if e.reasons %}<div><h3>{{ t.reasons }}</h3><ul>{% for x in e.reasons %}<li><strong>{{ x.supuesto }}:</strong> {{ x.motivo }}{% if x.cifras %}{% if not paper %}{{ refs(x.cifras) }}{% endif %}{% else %} <span class="r-warn">{{ t.bare }}.</span>{% endif %}</li>{% endfor %}</ul></div>{% endif %}</section>{% endif %}{% endmacro %}
+
+{% macro sensitivity(s, paper) %}{% if s %}<section class="r-card" id="sensibilidad"><h2>{{ s.t.title }}</h2><p>{{ s.intro|join(" ") }}</p>{% if s.risked %}<p class="r-answer">{{ s.risked }}</p>{% endif %}
+<div class="scroll"><table class="k-sense"><thead><tr><th rowspan="2" scope="col">{{ s.corner }}</th><th colspan="{{ s.costs|length }}" scope="colgroup">{{ s.column }}</th></tr><tr>{% for c in s.costs %}<th class="n" scope="col">{{ c }}</th>{% endfor %}</tr></thead><tbody>
+{% for name, cells in s.rows %}{% set row = loop.index0 %}<tr><th scope="row">{{ name }}</th>{% for value, tone in cells %}<td class="n {{ tone }}{% if row == s.middle and loop.index0 == s.middle %} middle{% endif %}">{{ value }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+<ul>{% for x in s.notes %}<li>{{ x }}</li>{% endfor %}</ul>
+{% if s.assumed %}<h3>{{ s.t.assumed }}</h3><dl class="k-facts">{% for name, value in s.assumed %}<div><dt>{{ name }}</dt><dd>{{ value }}</dd></div>{% endfor %}</dl>{% endif %}
+{% if s.reasons %}<div><h3>{{ s.t.reasons }}</h3><ul>{% for x in s.reasons %}<li><strong>{{ x.supuesto }}:</strong> {{ x.motivo }}{% if x.cifras %}{% if not paper %}{{ refs(x.cifras) }}{% endif %}{% else %} <span class="r-warn">{{ s.t.bare }}.</span>{% endif %}</li>{% endfor %}</ul></div>{% endif %}</section>{% endif %}{% endmacro %}
+
+{% macro studies(c, sources, paper) %}{% if c.studies is not none %}<section class="r-card" id="estudios"><h2>{{ c.st.title }}</h2>
+{% for x in c.studies %}<div class="k-study"><h3>{{ x.title }}{% if x.project %}: {{ x.project }}{% endif %}</h3><p>{{ x.means }}{% if not paper %}{{ document(sources, x.source) }}{% endif %}</p>
+<dl class="k-facts">{% for name, value, detail in x.facts %}<div><dt>{{ name }}</dt><dd>{{ value }}</dd>{% if detail %}<dd class="hint">{{ detail }}</dd>{% endif %}</div>{% endfor %}</dl>
+{% if x.cases %}<h3>{{ c.st.published }}</h3><div class="scroll"><table><thead><tr><th>{{ c.st.case }}</th><th class="n">{{ c.st.npv }}</th></tr></thead><tbody>{% for name, value in x.cases %}<tr><th scope="row">{{ name }}</th><td class="n">{{ value }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+{% if x.silent %}<p class="r-warn">{{ x.silent }}</p>{% endif %}</div>{% else %}<p>{{ c.st.none }}</p>{% endfor %}
+{% if c.study_notes %}<p class="hint">{{ c.study_notes|join(" ") }}</p>{% endif %}</section>{% endif %}{% endmacro %}
+
+{% macro company(c, sources, paper) %}{% set t = c.t %}{% if c.missing %}<p class="note" id="compania">{{ c.missing }}</p>{% else %}
+{{ studies(c, sources, paper) }}
+<section class="r-card" id="compania"><h2>{{ t.road }}</h2><p>{{ t.road_why }}</p>
+<ol class="k-road">{% for x in c.road %}<li class="{{ {'hecho': 'done', 'en marcha': 'now', 'previsto': 'next'}.get(x.state, 'silent') }}"><div><strong>{{ x.name }}</strong><span>{{ x.when }}</span></div><p>{{ x.detail }}{% if x.warning %} <strong class="r-warn">{{ x.warning }}</strong>{% endif %}{% if not paper %}{{ document(sources, x.source) }}{% endif %}</p></li>{% endfor %}</ol>
+<p class="hint">{{ c.road_notes|join(" ") }}</p></section>
+<div class="r-two"><section class="r-card" id="accionistas"><h2>{{ t.owners }}</h2>
+{% if c.owners %}<p class="r-answer">{{ c.verdict }}</p><p>{{ c.verdict_why }}</p>
+{% if c.holders %}<div class="k-owners"><svg viewBox="0 0 200 200" role="img" aria-label="{{ c.known }} {{ t.of_known }}">{% for x in c.holders %}<path class="o-{{ {'dirección': 'team', 'minera': 'miner', 'institución': 'fund', 'estado': 'other', 'otro': 'other'}.get(x.kind, 'rest') }}" d="{{ x.path }}"><title>{{ x.name }}: {{ x.share }}</title></path>{% endfor %}<text x="100" y="101" text-anchor="middle">{{ c.known }}</text><text class="small" x="100" y="119" text-anchor="middle">{{ t.of_known }}</text></svg>
+<table><thead><tr><th>{{ t.holder }}</th><th class="n">{{ t.stake }}</th></tr></thead><tbody>{% for x in c.holders %}<tr><th scope="row"><i class="o-{{ {'dirección': 'team', 'minera': 'miner', 'institución': 'fund', 'estado': 'other', 'otro': 'other'}.get(x.kind, 'rest') }}"></i>{{ x.name }}{% if x.kind %}<small>{{ x.label }}</small>{% endif %}{% if not paper %}{{ document(sources, x.source) }}{% endif %}</th><td class="n">{{ x.share }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+<ul>{% for x in c.owner_notes %}<li>{{ x }}</li>{% endfor %}</ul>
+{% else %}<p>{{ t.no_owners }}</p>{% endif %}
+{% if c.shields %}<h3>{{ t.shields }}</h3><ul>{% for x in c.shields %}<li>{{ x.detalle }}{% if not paper %}{{ document(sources, x.fuente) }}{% endif %}</li>{% endfor %}</ul>{% endif %}</section>
+<section class="r-card" id="direccion"><h2>{{ t.team }}</h2>
+<p class="k-score">{% if c.team.score is none %}<strong>{{ t.no_score }}</strong>{% else %}<strong>{{ c.team.score }}</strong> <span>{{ t.of_ten }}</span>{% endif %}</p><p class="hint">{{ c.team_why }}</p>
+<ul class="k-merits">{% for key, name, mark, detail, source in c.merits %}<li><b class="{{ {'bien': 'up', 'regular': 'r-warn', 'mal': 'down'}.get(key, 'hint') }}">{{ mark }}</b><div><strong>{{ name }}</strong>{% if detail %}<p>{{ detail }}{% if not paper %}{{ document(sources, source) }}{% endif %}</p>{% endif %}</div></li>{% endfor %}</ul>
+{% for x in c.leaders %}{% if loop.first %}<ul class="k-people">{% endif %}<li><strong>{{ x.nombre }}</strong>, {{ x.cargo }}. {{ x.historial }}{% if not paper %}{{ document(sources, x.fuente) }}{% endif %}</li>{% if loop.last %}</ul>{% endif %}{% endfor %}
+{% if c.dropped %}<p class="hint">{{ c.dropped }}</p>{% endif %}</section></div>{% endif %}{% endmacro %}

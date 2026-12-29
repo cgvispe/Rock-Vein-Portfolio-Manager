@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% from "_partes.html" import unlock with context %}
+{% from "_estudios.html" import studies_list with context %}
+{% macro item(x) %}<li><a href="/analisis?{{ ({'clave': x.k} if x.k else {'compania': x.n})|urlencode }}">{{ x.n }}</a><small>{% if x.b %}{{ x.b }}: {% endif %}{{ x.t|join(", ") }}</small></li>{% endmacro %}
+{% block title %}Análisis{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/panel.css"><link rel="stylesheet" href="/static/analisis.css"><script src="/static/buscador.js" defer></script>{% endblock %}
+{% block body %}
+<h1>Análisis de compañías</h1>
+{% if s %}
+<section class="card finder">
+  <form method="get" action="/analisis" class="row" role="search">
+    <div class="combo grow"><label for="buscar">¿Qué compañía quieres analizar?</label>
+      <input id="buscar" name="buscar" maxlength="80" value="{{ text }}" placeholder="Nombre o símbolo" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugerencias" aria-autocomplete="list" required>
+      <ul id="sugerencias" role="listbox" aria-label="Compañías" hidden></ul></div>
+    <button>Buscar</button>
+  </form>
+  <p id="encontradas" class="sr" role="status"></p>
+  {% if results %}<ul class="feed">{% for x in results %}{{ item(x) }}{% endfor %}</ul>
+  {% elif text %}<p>«{{ text }}» no está en el catálogo ni entre tus compañías.{% if not similar %} Escribe su nombre abajo y podrás analizarla igual.{% endif %}</p>
+  {% if similar %}<p>¿Querías decir una de estas?</p><ul class="feed">{% for x in similar %}{{ item(x) }}{% endfor %}</ul>{% endif %}{% endif %}
+  <p class="hint">Buscar no envía nada fuera de tu equipo. {% if listed %}Además del catálogo, hay {{ listed|num(0) }} valores de Canadá, Australia, Londres y EE. UU. en una lista pública de OpenFIGI.{% endif %}{% if pending %} La lista se está descargando: faltan {{ pending }} partes y la primera vez tarda una media hora.{% endif %}</p>
+  <details {{ "open" if text and not results }}><summary>No está en la lista</summary>
+  <form method="get" action="/analisis" class="row"><label class="grow">Nombre de la compañía <input name="compania" maxlength="120" value="{{ text }}" required></label><button class="quiet">Seguir</button></form></details>
+</section>
+<script type="application/json" id="companias">{{ {"items": items, "generic": generic}|tojson }}</script>
+{% else %}
+{{ unlock("ia") }}
+<p class="hint">Mientras esté apagada, la aplicación no envía nada a ningún proveedor.</p>
+{% endif %}
+
+{% if groups %}
+<h2>Tus análisis</h2>
+{{ studies_list(groups) }}
+{% endif %}
+
+<p><a href="/ajustes/analisis">Tus ajustes de análisis</a>: qué rentabilidad exiges, qué precio de los metales usas y qué quieres que mire la IA.</p>
+<p><a href="/analisis/ejemplo">Mira un ejemplo</a>, que no necesita conexión.</p>
+<details><summary>Quién hace qué</summary>
+<ol class="team">{% if s %}<li><strong>Documentación</strong> Busca y lee la web oficial y la SEC, y copia los datos con su página.</li>{% endif %}{% for r in roles %}<li><strong>{{ r.name }}</strong> {{ r.duty }}</li>{% endfor %}</ol></details>
+{% if s %}<p class="hint">Conectado con {{ s.name }}, modelo {{ s.model }}, en {{ s.host }}{% if s.local %}. Está en este mismo equipo: los documentos no salen de él{% endif %}. Se para antes de pasar de {{ s.limit|num }} USD por análisis.</p>{% endif %}
+{% endblock %}

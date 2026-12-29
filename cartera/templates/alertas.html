@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Alertas{% endblock %}
+{% block wide %} class="full"{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/panel.css">{% endblock %}
+{% macro options(items) %}{% for q in items %}<option value="{{ q.target }}" {{ "selected" if q.target == para }}>{{ q.name }}{% if q.where %} ({{ q.where }}){% endif %}: {{ q.price|num(q.decimals) }} {{ q.unit }}, {{ q.day|day }}</option>{% endfor %}{% endmacro %}
+{% macro act(url, label, name="", value="", sure="") %}<form method="post" action="{{ url }}"{% if sure %} data-confirma="{{ sure }}"{% endif %}>{% if name %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endif %}<button class="quiet">{{ label }}</button></form>{% endmacro %}
+{% block body %}
+<h1>Alertas</h1>
+<section class="card">
+  <p>Los avisos salen solo aquí y en la campana, y solo mientras la aplicación está encendida en tu equipo. No se envía ningún correo ni mensaje. Al volver a encenderla se revisa lo pendiente, pero un precio que cruce tu nivel y regrese mientras está apagada no se ve.</p>
+  <p class="hint">{% if checked %}Última revisión: {{ checked|moment }}.{% else %}La primera revisión es un minuto después de arrancar.{% endif %} Las reglas se revisan cada minuto con los datos ya descargados, así que un aviso no puede ser más reciente que ellos. <a href="#reglas">Ver las reglas</a> o <a href="#crear">crear una</a>.</p>
+</section>
+
+<section class="card">
+  <div class="between"><h2>Avisos</h2>{% if unread and items %}{{ act("/alertas/leidas", "Marcar todos como leídos", "hasta", items[0].id) }}{% endif %}</div>
+  <nav class="crumbs" aria-label="Tipo de aviso"><a href="/alertas" {% if not kind %}aria-current="page"{% endif %}>Todos</a>{% for key, label in names.items() %}<a href="/alertas?tipo={{ key }}" {% if kind == key %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</nav>
+  {% if items %}<ul class="alerts">{% for a in items %}{% set t = tell(a) %}
+  <li {% if a.read_at %}class="seen"{% endif %}><i class="mark {{ t.tone }}"></i>
+    <div><strong>{{ t.title }}</strong>{% if t.detail %}<p>{{ t.detail }}</p>{% endif %}
+      <small>{% set sign = tickers.of(a.subject) %}{% if sign %}<span class="ticker">{{ sign }}</span>. {% endif %}{{ names[a.kind] }}, dato del {{ a.day|day }}. Aviso del {{ a.created_at|moment }}{% if a.silenced %}, silenciado{% endif %}.{% if t.link %} <a href="{{ t.link }}" {% if t.link.startswith("https://") %}target="_blank" rel="noopener noreferrer"{% endif %}>{{ "Leer la nota" if a.kind == "nota" else "Ver la búsqueda" if a.kind == "busca" else "Ver original" }}</a>{% endif %}{% if links.get(a.subject) %} <a href="{{ links[a.subject] }}">Ver ficha</a>{% endif %}</small></div>
+    <div class="acts">{% if not a.read_at %}{{ act("/alertas/" ~ a.id ~ "/leida", "Marcar leído") }}{% endif %}{% if a.rule_id and a.kind not in ("nivel", "busca") and not a.silenced %}{{ act("/alertas/" ~ a.id ~ "/silenciar", "No avisar más de esto") }}{% endif %}</div>
+  </li>{% endfor %}</ul>
+  {% if items|length == 200 %}<p class="hint">Se enseñan los 200 últimos.</p>{% endif %}
+  {% else %}<p>Todavía no hay avisos{% if kind %} de este tipo{% endif %}.</p>{% endif %}
+</section>
+
+<section class="card" id="crear">
+  <h2>Crear una regla</h2>
+  {% if para and not asked %}<p class="warn">No hay ningún precio guardado de ese valor, así que todavía no se puede vigilar.</p>{% endif %}
+  <div class="creators">
+  <form method="post" action="/alertas"><h3>Un precio llega a un nivel</h3><input type="hidden" name="tipo" value="nivel">
+    <label>Qué vigilar <select name="para" required>{% if quotes %}<optgroup label="Compañías">{{ options(quotes) }}</optgroup>{% endif %}{% if series %}<optgroup label="Mercado">{{ options(series) }}{{ options(rates) }}</optgroup>{% endif %}</select></label>
+    <label>Cuándo <select name="lado"><option value="above">Sube hasta el nivel</option><option value="below">Baja hasta el nivel</option></select></label>
+    <label>Nivel, en la divisa indicada <input name="valor" inputmode="decimal" maxlength="40" required></label>
+    <button {{ "disabled" if not quotes and not series }}>Guardar</button></form>
+  <form method="post" action="/alertas"><h3>Un precio se mueve mucho</h3><input type="hidden" name="tipo" value="salto">
+    <label>Qué vigilar <select name="para" required>{% if quotes %}<optgroup label="Compañías">{{ options(quotes) }}</optgroup>{% endif %}{% if series %}<optgroup label="Mercado">{{ options(series) }}</optgroup>{% endif %}</select></label>
+    <label>Variación mínima frente al cierre anterior, en % <input name="valor" inputmode="decimal" maxlength="40" required></label>
+    <button {{ "disabled" if not quotes and not series }}>Guardar</button></form>
+  {% if groups|selectattr(2)|list %}<form method="post" action="/alertas"><h3>Un metal o un país pesa demasiado</h3><input type="hidden" name="tipo" value="peso">
+    <label>Qué vigilar <select name="para" required>{% for label, prefix, found in groups %}{% if found %}<optgroup label="{{ label }}">{% for n in found %}<option value="{{ prefix ~ n }}">{{ n }}</option>{% endfor %}</optgroup>{% endif %}{% endfor %}</select></label>
+    <label>Peso máximo en la cartera, en % <input name="valor" inputmode="decimal" maxlength="40" required></label>
+    <button>Guardar</button></form>{% endif %}
+  </div>
+  <p class="hint">Se pueden vigilar las compañías en cartera o en seguimiento que tienen algún precio guardado. Para volver a avisar del mismo nivel, el precio tiene que alejarse antes un 2 %.</p>
+</section>
+
+<section class="card" id="reglas">
+  <h2>Reglas</h2>
+  <ul class="alerts rules">{% for r, text, q in rules %}{% set url = "/alertas/reglas/" ~ r.id %}{% set snoozed = r.snoozed_until and r.snoozed_until > today %}
+  <li {% if not r.enabled %}class="off"{% endif %}><div><strong>{{ text }}</strong>
+    <small>{{ names[r.kind] }}.{% if not r.enabled %} Apagada.{% elif snoozed %} Silenciada hasta el {{ r.snoozed_until|day }}.{% endif %}{% if q %} Ahora está a {{ q.price|num(q.decimals) }} {{ q.unit }}, dato del {{ q.day|day }}.{% elif r.kind == "nivel" %} Sin precio ahora mismo.{% elif not r.target and coverage.get(r.kind) %} {{ coverage[r.kind] }}{% endif %}</small>
+    {% for key in r.muted %}<form method="post" action="{{ url }}/oir"><input type="hidden" name="clave" value="{{ key }}"><small>No avisa de {{ mine.get(key, key.rpartition(":")[2]) }}. <button class="quiet">Volver a avisar</button></small></form>{% endfor %}</div>
+    <div class="acts">
+    {% if r.threshold is not none %}<form method="post" action="{{ url }}" class="row"><input name="valor" inputmode="decimal" maxlength="40" value="{{ r.threshold|plain }}" aria-label="Límite de: {{ text }}" required><button class="quiet">Cambiar</button></form>{% endif %}
+    {% if not r.enabled %}{{ act(url ~ "/estado", "Encender", "accion", "encender") }}{% else %}{% if snoozed %}{{ act(url ~ "/estado", "Quitar silencio", "accion", "sonar") }}{% else %}{{ act(url ~ "/estado", "Silenciar 7 días", "accion", "7") }}{{ act(url ~ "/estado", "30 días", "accion", "30") }}{% endif %}{{ act(url ~ "/estado", "Apagar", "accion", "apagar") }}{% endif %}
+    {% if not r.standard %}{{ act(url ~ "/borrar", "Borrar", sure="Se borrará esta regla y no se puede recuperar.") }}{% endif %}</div>
+  </li>{% endfor %}</ul>
+</section>
+{% endblock %}

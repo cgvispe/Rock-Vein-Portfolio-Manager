@@ -1,0 +1,48 @@
+[project]
+name = "the-rock-portfolio-manager"
+version = "0.1.0"
+description = "Gestión y análisis de cartera de mineras y commodities"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn>=0.30",
+  "sqlalchemy>=2.0",
+  "psycopg[binary]>=3.2",
+  "alembic>=1.13",
+  "jinja2>=3.1",
+  "python-multipart>=0.0.18",
+  "itsdangerous>=2.2",
+  "defusedxml>=0.7",
+  "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.11", "types-defusedxml", "pip-audit>=2.7"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["cartera"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+cartera = ["templates/*.html", "static/*", "static/fonts/*", "data/*.json", "data/*.md", "data/idiomas/*.json"]
+
+[tool.uv]
+# Margen para que se detecte y retire un paquete manipulado antes de que llegue aquí.
+exclude-newer = "7 days"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"migrations/versions/*" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

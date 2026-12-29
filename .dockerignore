@@ -1,0 +1,11 @@
+.git
+.venv
+.env*
+copias
+*.xml
+*.csv
+*.dump
+*.sql
+tests
+**/__pycache__
+*.egg-info

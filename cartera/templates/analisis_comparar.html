@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% from "_partes.html" import study_kind with context %}
+{% block title %}Comparar análisis de {{ company|company }}{% endblock %}
+{% block wide %} class="full"{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/panel.css"><link rel="stylesheet" href="/static/analisis.css">{% endblock %}
+{% macro head() %}{% for e in v.entries %}<th class="v-col"><a href="/analisis/{{ e.a.id }}">{{ e.model }}</a><small>{{ e.a.created_at|moment }}</small></th>{% endfor %}{% endmacro %}
+{% macro list(items) %}{% if items %}<ul>{% for x in items %}<li>{{ x }}</li>{% endfor %}</ul>{% else %}—{% endif %}{% endmacro %}
+{% block body %}
+<nav class="crumbs" aria-label="Análisis"><a href="/analisis">Todos los análisis</a></nav>
+<h1>{{ company|company }}: comparar análisis</h1>
+
+{% if v %}
+<section class="r-card"><h2>{% if v.verdict %}{{ v.verdict }}{% else %}Están en divisas distintas, así que no se comparan los valores.{% endif %}</h2>
+  {% if v.mark is not none %}<div class="v-bars">{% for e in v.entries %}<div><span><b>{{ e.model }}</b><small>{{ e.a.created_at|day }}</small></span>
+    {% if e.bar %}<svg viewBox="0 0 1000 32" preserveAspectRatio="none" role="img" aria-label="Prudente {{ e["values"].prudente|num if e["values"].prudente is not none else "—" }}, base {{ e.base|num }}, favorable {{ e["values"].favorable|num if e["values"].favorable is not none else "—" }}"><path class="axis" d="M0 16H1000"/><rect x="{{ e.bar.left }}" y="9" width="{{ e.bar.width }}" height="14"/><path class="base" d="M{{ e.bar.base }} 3V29"/><path class="price" d="M{{ v.mark }} 0V32"/></svg>
+    <span class="n"><strong>{{ e.base|num }}</strong> {{ e.a.currency }}<small class="{{ e.gap|tone }}">{{ (e.gap * 100)|signed }} %</small></span>
+    {% else %}<span class="soft">Sin valoración</span><span></span>{% endif %}</div>{% endfor %}</div>
+  <p class="v-key"><span><i class="span"></i>De prudente a favorable</span><span><i class="base"></i>Valor base</span><span><i class="price"></i>Cotización, {{ v.price|num }} {{ v.currency }}</span></p>
+  {% if v.entries|selectattr("supposed")|list %}<p class="r-warn">Sin reservas publicadas, el valor sale de una estimación por supuestos.</p>{% endif %}{% endif %}
+  {% if v.notes %}<div class="note"><strong>No todo lo que cambia se debe a la IA</strong><ul>{% for x in v.notes %}<li>{{ x }}</li>{% endfor %}</ul></div>{% endif %}
+  <p class="hint">Que varias coincidan no garantiza que acierten: leen lo mismo y pueden equivocarse igual. Y una misma IA tampoco da dos veces el mismo resultado.</p>
+</section>
+
+{% if v.rows %}<section class="r-card"><h2>Qué supuestos separan los resultados</h2>
+  <p class="hint">Las cuentas las hace el programa, iguales para todas. Son los supuestos del caso base que no coinciden, primero los que más mueven el valor. Debajo de cada uno, su efecto por acción frente a la primera columna.</p>
+  <div class="scroll"><table class="v-table"><thead><tr><th>Supuesto</th>{{ head() }}</tr></thead><tbody>
+  {% for r in v.rows %}<tr><th scope="row">{{ r.name }}</th>{% for x in r["values"] %}{% set effect = r.effects[loop.index0] %}<td class="v-col">{% if x is none %}—{% else %}{{ x|qty }}{% endif %}{% if effect %}<small class="{{ effect|tone }}">{{ effect|signed(2) }} {{ v.currency }}</small>{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div></section>{% endif %}
+
+<section class="r-card"><h2>Qué dice cada una</h2>
+  <div class="scroll"><table class="v-table"><thead><tr><th></th>{{ head() }}</tr></thead><tbody>
+  {% for key, label in scenarios.items() %}<tr><th scope="row">Valor por acción<small>{{ label }}</small></th>{% for e in v.entries %}{% set x = e["values"][key] %}<td class="v-col">{% if x is none %}—{% else %}{{ x|num }} {{ e.a.currency }}{% endif %}</td>{% endfor %}</tr>{% endfor %}
+  <tr><th scope="row">El contrario</th>{% for e in v.entries %}<td class="v-col">{{ e.against|tr|capitalize if e.against else "—" }}</td>{% endfor %}</tr>
+  <tr><th scope="row">El auditor</th>{% for e in v.entries %}<td class="v-col">{{ e.audit|tr|capitalize if e.audit else "—" }}</td>{% endfor %}</tr>
+  {% for key, label in [("geologia", "Geología"), ("finanzas", "Finanzas"), ("riesgos", "Riesgos")] %}<tr><th scope="row">Confianza<small>{{ label }}</small></th>{% for e in v.entries %}<td class="v-col">{{ e.trust[key]|tr|capitalize if e.trust[key] else "—" }}</td>{% endfor %}</tr>{% endfor %}
+  <tr><th scope="row">A favor</th>{% for e in v.entries %}<td class="v-col">{{ list(e.good) }}</td>{% endfor %}</tr>
+  <tr><th scope="row">En contra</th>{% for e in v.entries %}<td class="v-col">{{ list(e.bad) }}</td>{% endfor %}</tr>
+  <tr><th scope="row">Cifras comprobadas<small>y descartadas</small></th>{% for e in v.entries %}<td class="v-col">{{ e.figures }}<small>{{ e.dropped }}</small></td>{% endfor %}</tr>
+  <tr><th scope="row">Tipo</th>{% for e in v.entries %}<td class="v-col">{{ study_kind(e.a) }}</td>{% endfor %}</tr>
+  <tr><th scope="row">Coste máximo<small>USD</small></th>{% for e in v.entries %}<td class="v-col">{{ e.a.cost|num }}</td>{% endfor %}</tr>
+  </tbody></table></div></section>
+{% else %}<p>Hacen falta dos análisis terminados de esta compañía para compararlos.</p>{% endif %}
+
+{% if past|length > 2 %}<details class="r-fold"><summary><b>Elegir otros análisis</b><span>Entre dos y cuatro</span></summary><section class="card">
+  <form method="get" action="/analisis/comparar" class="picks">{% for a in past %}<label><input type="checkbox" name="a" value="{{ a.id }}" {{ "checked" if a.id in chosen }}> <span>{{ a.model|model }} <small>{{ a.created_at|moment }}, {{ study_kind(a) }}</small></span></label>{% endfor %}
+  <p><button>Comparar</button></p></form></section></details>{% endif %}
+{% set a = first %}{% include "_otra_ia.html" %}
+{% endblock %}

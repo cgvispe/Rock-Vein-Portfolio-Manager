@@ -1,0 +1,30 @@
+{% macro usage_cells(t) %}<td class="n">{{ "—" if t.step == old_step else t.calls }}</td><td class="n">{{ t.tokens_in|num(0) }}{% if t.cache_read %}<small>{{ t.cache_read|num(0) }} de la caché</small>{% endif %}</td><td class="n">{{ t.tokens_out|num(0) }}</td><td class="n">{{ t.cost|num(2 if t.cost >= 1 or not t.cost else 3) }}</td>{% endmacro %}
+{% macro step_rows(steps, total) %}{% for t in steps %}<tr>
+  <td>{{ step_names.get(t.step, t.step) }}<small>{{ t.model }}</small></td>{{ usage_cells(t) }}
+  <td class="share"><svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="all" width="100" height="8"/><rect width="{{ (100 * t.cost / total)|round(1) if total else 0 }}" height="8"/></svg><small>{{ (t.cost / total)|pct if total else "—" }}</small></td>
+</tr>{% endfor %}{% endmacro %}
+{% macro usage_head(first) %}<thead><tr><th>{{ first }}</th><th class="n">Peticiones</th><th class="n">Tokens leídos</th><th class="n">Tokens escritos</th><th class="n">USD como máximo</th><th>Parte del gasto</th></tr></thead>{% endmacro %}
+<section class="verdict spaced" id="consumo">
+  <h2>Consumo de la IA</h2>
+  <p class="periods">{% if everything %}<a href="/ajustes#consumo">Este mes</a> <strong>Desde el principio</strong>{% else %}<strong>Este mes</strong> <a href="/ajustes?consumo=todo#consumo">Desde el principio</a>{% endif %}</p>
+  {% set t = usage.total %}
+  {% if not t.calls %}<p>{% if everything %}Todavía no se ha usado la IA.{% else %}Este mes no se ha usado la IA.{% endif %}</p>
+  {% else %}
+  <dl class="tiles">
+    <div><dt>Gasto, como máximo</dt><dd>{{ t.cost|num(2) }} USD</dd></div>
+    <div><dt>Tokens leídos</dt><dd>{{ t.tokens_in|num(0) }}</dd></div>
+    <div><dt>Tokens escritos</dt><dd>{{ t.tokens_out|num(0) }}</dd></div>
+    <div><dt>Búsquedas en la web</dt><dd>{{ t.searches }}</dd></div>
+  </dl>
+  <h3>En qué se gasta</h3>
+  <div class="scroll"><table>{{ usage_head("Paso") }}<tbody>{{ step_rows(usage.steps, t.cost) }}</tbody></table></div>
+  {% if usage.studies %}<h3>Por análisis</h3>
+  {% for x in usage.studies %}<details class="use"><summary><strong>{{ x.analysis.company }}</strong> <span>{{ x.analysis.created_at|day }}</span> <span>{{ x.total.tokens_in|num(0) }} leídos y {{ x.total.tokens_out|num(0) }} escritos</span> <span>{{ x.total.cost|num(2) }} USD</span></summary>
+    <div class="scroll"><table>{{ usage_head("Paso") }}<tbody>{{ step_rows(x.steps, x.total.cost) }}</tbody></table></div>
+    <p><a href="/analisis/{{ x.analysis.id }}">Abrir el análisis</a></p></details>{% endfor %}
+  {% if usage.more %}<p class="hint">Se enseñan los últimos. Los demás cuentan en el total.</p>{% endif %}{% endif %}
+  {% if usage.old %}<p class="hint">«Sin reparto por pasos» es lo gastado antes de que la aplicación anotara cada paso: solo se conoce el total.</p>{% endif %}
+  {% if t.lost %}<p class="hint">Peticiones que se cortaron: {{ t.lost }}. Puede que el proveedor las cobrara, así que se cuentan con un coste supuesto y sin tokens.</p>{% endif %}
+  {% endif %}
+  <p class="hint">Es lo que anota esta aplicación, con los precios por token que tiene configurados y redondeado al alza. No es la factura: el cobro real y el saldo están en la web del proveedor.</p>
+</section>

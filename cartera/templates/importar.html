@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Importar{% endblock %}
+{% block body %}
+<h1>Importar</h1>
+<section><h2>Interactive Brokers</h2>
+<p>Sube el informe Flex en XML. Puedes subir varios años, uno detrás de otro: las operaciones repetidas no se duplican.</p>
+<form method="post" action="/importar/flex" enctype="multipart/form-data" class="row">
+  <label>Informe Flex <input type="file" name="archivo" accept=".xml" required></label><button>Importar</button>
+</form></section>
+<section id="degiro"><h2>DeGiro</h2>
+<p>DeGiro no permite conectar la cuenta con otras aplicaciones, así que se importa con los archivos que descargas de su web. Nunca te pediremos su usuario ni su contraseña, y los archivos no salen de tu instalación.</p>
+<ol>
+  <li>En la web de DeGiro, abre «Buzón» y «Transacciones». Elige desde tu primera compra hasta hoy y exporta en CSV.</li>
+  <li>Haz lo mismo en «Estado de cuenta», para los dividendos, las retenciones y las comisiones.</li>
+  <li>En «Cartera», exporta también en CSV. De ahí salen los precios, y sirve para comprobar que los títulos cuadran.</li>
+</ol>
+<form method="post" action="/importar/degiro" enctype="multipart/form-data" class="row">
+  <label>Archivos de DeGiro <input type="file" name="archivos" accept=".csv" multiple required></label>
+  <label>Día de la cartera <input type="date" name="fecha" value="{{ today }}" max="{{ today }}"></label><button>Importar</button>
+</form>
+<p class="hint">Puedes subir los tres a la vez y repetirlos cuando quieras: lo ya guardado no se duplica. Súbelos tal como se descargan, sin abrirlos antes con Excel. El saldo en efectivo no se importa.</p></section>
+<section><h2>Otros bancos y brókers</h2>
+<form method="post" action="/cuentas" class="row">
+  <label>Nombre de la cuenta nueva <input name="nombre" maxlength="80" required></label><button>Crear cuenta</button>
+</form>
+{% if accounts %}
+<form method="post" action="/importar/csv" enctype="multipart/form-data" class="row">
+  <label>Cuenta <select name="cuenta">{% for a in accounts %}<option value="{{ a.id }}">{{ a.name }}</option>{% endfor %}</select></label>
+  <label>Archivo CSV <input type="file" name="archivo" accept=".csv" required></label><button>Importar</button>
+</form>
+<p class="hint"><a href="/plantilla.csv">Descarga la plantilla</a>. Tipos: compra, venta, dividendo, retencion, gasto. Clases: {% for k, v in classes.items() %}{{ k }} ({{ v|lower }}){{ ", " if not loop.last }}{% endfor %}.</p>
+{% endif %}</section>
+{% endblock %}

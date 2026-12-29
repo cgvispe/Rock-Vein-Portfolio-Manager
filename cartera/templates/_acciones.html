@@ -1,0 +1,44 @@
+{# Lo que se puede hacer con un análisis terminado. Cada apartado se abre desde la cabecera. #}
+{% from "_partes.html" import studies_table, documents with context %}
+{% set st = a.steps %}
+{% macro with_notes() %}{% if own_notes and own_notes.written %}<label class="check"><input type="checkbox" name="notas" value="1"> Incluir mis notas</label>{% endif %}{% endmacro %}
+{% if a.status == "done" %}<section class="a-part" id="parte-exportar"{{ " hidden" if view != "exportar" }}>
+{% set here = "/analisis/" ~ ("ejemplo" if example else a.id) %}
+<section class="r-card" id="exportar"><h2>Exportar en PDF</h2>
+  <div class="r-export">
+  <div><h3>Resumen</h3><p>La portada y las tablas principales, para leer en pocos minutos.</p>
+    {% if not st.portada %}<p class="r-warn">Falta la portada. Mientras tanto puedes exportar el informe completo.</p>
+    {% else %}<form action="{{ here }}/informe">{{ with_notes() }}{% for key, name in languages.items() if key == a.language or translated %}<button name="idioma" value="{{ key }}">{{ name }}</button> {% endfor %}</form>
+    {% for key, name in languages.items() %}{% if key != a.language and not translated and translate_cost is not none %}<form method="post" action="{{ here }}/traducir"><button class="quiet">{{ name }}: traducir, unos {{ translate_cost|num }} USD</button></form>{% endif %}{% endfor %}{% endif %}</div>
+  <div><h3>Informe completo</h3><p>Todos los capítulos, desplegados: supuestos y cuentas, cada especialista, la revisión y las cifras con su documento.</p>
+    <form action="{{ here }}/informe"><input type="hidden" name="tipo" value="completo">{{ with_notes() }}{% for key, name in languages.items() if key == a.language or whole %}<button name="idioma" value="{{ key }}">{{ name }}</button> {% endfor %}</form>
+    {% for key, name in languages.items() %}{% if key != a.language and not whole and whole_cost is not none %}<form method="post" action="{{ here }}/traducir"><input type="hidden" name="tipo" value="completo"><button class="quiet">{{ name }}: traducir, unos {{ whole_cost|num }} USD</button></form>{% endif %}{% endfor %}</div>
+  </div>
+  <p class="hint">Exportar no cuesta nada ni envía nada. {% if not whole or st.portada and not translated %}{% if s %}{{ s.name }} traduce una sola vez y queda guardado. Si una traducción cambia una cifra, ese texto se queda en el idioma original.{% else %}Para traducir hace falta la conexión con la IA, que está apagada.{% endif %}{% endif %}</p>
+</section>
+</section>{% endif %}
+
+{% if a.status == "done" and not example %}<section class="a-part" id="parte-actualizar"{{ " hidden" if view != "actualizar" }}>
+<details class="r-fold" id="actualizar" open><summary><b>Actualizar este análisis</b><span>Con lo publicado desde entonces</span></summary><section class="card">
+  <p class="lead">Se envían solo los documentos nuevos y se repiten los agentes a los que afectan. La valoración, el contrario y el auditor se repiten siempre. Este análisis se conserva.</p>
+  {% if past and past[0].id != a.id %}<p class="note">Hay <a href="/analisis/{{ past[0].id }}">uno más reciente</a>. Lo normal es partir del último.</p>{% endif %}
+  {% if s %}<form method="post" action="/analisis/{{ a.id }}/actualizar" class="edit">
+    <label>Precio de hoy, en {{ a.currency }} <input name="precio" inputmode="decimal" value="{{ price.close|plain if price }}" required></label>
+    {% if price %}<p class="hint">Último precio guardado, del {{ price.price_date|day }}.</p>{% endif %}
+    {% if sites %}<label class="check"><input type="checkbox" name="buscar" value="1" checked> Buscar lo nuevo en {{ sites|join(", ") }} y en la SEC</label>{% endif %}
+    <details {{ "open" if not sites }}><summary>Añadir documentos{{ " (opcional)" if sites }}</summary><div class="edit">{{ documents(notes, slots, a.created_at.date(), 0) }}</div></details>
+    <p class="hint">Si solo ha cambiado el precio {{ "del petróleo" if oil else "del metal" }} o de la acción, no hace falta: cambia los supuestos en «Valoración», que es gratis.</p>
+    <p><button>Revisar antes de enviar</button></p></form>
+  <form method="post" action="/analisis/{{ a.id }}/entero"><button class="quiet">Rehacerlo entero con los mismos documentos</button></form>
+  {% else %}<p>La conexión con la IA está apagada.</p>{% endif %}
+</section></details>
+</section>{% endif %}
+
+{% if a.status == "done" and not example %}<section class="a-part" id="parte-otra-ia"{{ " hidden" if view != "otra-ia" }}>
+{% include "_otra_ia.html" %}
+</section>{% endif %}
+
+{% if past|length > 1 %}<section class="a-part" id="parte-historial"{{ " hidden" if view != "historial" }}>
+<details class="r-fold" open><summary><b>Historial de {{ a.company }}</b><span>{{ past|length }} análisis</span></summary><section class="card">{{ studies_table(past) }}{% if rivals %}<p><a href="/analisis/comparar?a={{ a.id if a.status == "done" else rivals[0].id }}">Comparar resultados</a></p>{% endif %}</section></details>
+</section>{% endif %}
+

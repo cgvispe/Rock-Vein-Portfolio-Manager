@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Proyecto{% endblock %}
+{% block body %}
+<h1>{{ p.name if p else "Añadir un proyecto" }} <small>{{ i.symbol }}</small></h1>
+{% if p and p.edited and original %}
+<p class="note">{{ "Tu análisis dice" if original.studied else "El catálogo dice" }}: {{ original.name }}, {{ original.metals|join(", ") }}, {{ original.country }}, {{ original.stage }}, {% if original.stake is none %}sin dato de participación{% else %}{{ original.stake|qty }} %{% endif %} ({{ original.checked|day }}).</p>
+{% endif %}
+<form method="post" action="/valores/{{ i.id }}/proyecto" class="edit">
+  <input type="hidden" name="clave" value="{{ p.key if p }}">
+  <label>Nombre <input name="nombre" maxlength="120" value="{{ p.name if p }}" required></label>
+  <fieldset><legend>Metales</legend>{% for m in project_metals %}<label><input type="checkbox" name="metales" value="{{ m }}" {% if p and m in p.metals %}checked{% endif %}>{{ m }}</label>{% endfor %}</fieldset>
+  <label>País <input name="pais" maxlength="60" value="{{ p.country if p }}" required></label>
+  <label>Fase <select name="fase">{% for s in project_stages %}<option value="{{ s }}" {% if p and s == p.stage %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></label>
+  <label>Participación de la compañía, en % <input name="participacion" inputmode="decimal" value="{{ p.stake|qty if p and p.stake is not none }}"></label>
+  <label>Fuente (enlace o nota) <input name="fuente" maxlength="500" value="{{ p.source if p }}"></label>
+  <button>Guardar</button>
+</form>
+{% if p %}
+<div class="row">
+  {% if p.edited and original %}<form method="post" action="/valores/{{ i.id }}/proyecto/restaurar"><input type="hidden" name="clave" value="{{ p.key }}"><button class="quiet">{{ "Volver al dato del análisis" if original.studied else "Volver al dato del catálogo" }}</button></form>{% endif %}
+  <form method="post" action="/valores/{{ i.id }}/proyecto/ocultar"><input type="hidden" name="clave" value="{{ p.key }}"><button class="quiet">Quitar este proyecto</button></form>
+</div>
+{% endif %}
+<p><a href="/valores?valor={{ i.id }}#valor-{{ i.id }}">Volver a Valores</a></p>
+{% endblock %}

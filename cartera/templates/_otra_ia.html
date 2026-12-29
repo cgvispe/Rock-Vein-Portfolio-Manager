@@ -1,0 +1,6 @@
+{% from "_partes.html" import mark %}<section class="r-card" id="otra-ia"><h2>Pedir la opinión de otra IA</h2>
+  <p>Otra IA repite el análisis entero con los mismos documentos, el mismo precio y sin ver lo que concluyó la primera. Cuesta otro análisis, sin la búsqueda.</p>
+  {% if options %}<div class="row">{% for x in options %}<form method="post" action="/analisis/{{ a.id }}/otra-ia"><input type="hidden" name="ia" value="{{ x.slot }}"><button class="quiet">{{ mark(x.mark) }}<span>{{ x.name }}, unos {{ x.cost|num }} USD</span></button></form>{% endfor %}</div>
+  <p class="hint">Antes de enviar nada verás qué se manda y a quién.</p>
+  {% else %}<p>Solo tienes conectada la IA que hizo este análisis. Puedes añadir más, del mismo proveedor o de otro, en <a href="/ajustes?abrir=nueva#nueva">Ajustes</a>.</p>{% endif %}
+</section>

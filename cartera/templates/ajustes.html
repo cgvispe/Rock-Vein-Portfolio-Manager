@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Ajustes{% endblock %}
+{% block body %}
+<h1>Ajustes</h1>
+<nav class="jump" aria-label="En esta página"><a href="#colores">Colores</a><a href="#idioma">Idioma</a><a href="#analisis">Análisis de la IA</a><a href="#residencia">Residencia fiscal</a>{% if manages %}<a href="#claves">Conexiones y claves</a>{% endif %}{% if copies %}<a href="#copias">Copias de seguridad</a>{% endif %}<a href="#consumo">Consumo de la IA</a></nav>
+<section class="verdict" id="colores">
+  <h2>Colores</h2>
+  {% include "_temas.html" %}
+  <p class="hint">Se guarda en este navegador. «Como el sistema» sigue el modo claro u oscuro de tu equipo.</p>
+</section>
+<section class="verdict spaced" id="idioma">
+  <h2>Idioma</h2>
+  <form method="post" action="/ajustes" class="edit">
+    <fieldset><legend>La aplicación</legend>{% for key, name in interface.items() %}<label class="check"><input type="radio" name="idioma" value="{{ key }}" {{ "checked" if user.interface == key }}> {{ name }}</label>{% endfor %}</fieldset>
+    <fieldset><legend>Lo que escribe la IA: análisis, informes y lecturas de noticias</legend><label class="check"><input type="radio" name="analisis" value="" {{ "checked" if not user.language }}> El mismo que la aplicación</label>{% for key, name in languages.items() %}<label class="check"><input type="radio" name="analisis" value="{{ key }}" {{ "checked" if user.language == key }}> {{ name }}</label>{% endfor %}</fieldset>
+    <p><button>Guardar</button></p>
+  </form>
+  <p class="hint">Los análisis ya hechos no cambian: siguen en su idioma y su informe se puede exportar en el otro. El informe fiscal para el gestor sale siempre en español.</p>
+</section>
+<section class="verdict spaced" id="analisis">
+  <h2>Análisis de la IA</h2>
+  <p>Fija la rentabilidad que exiges, el precio de los metales y tus instrucciones para los agentes.</p>
+  <p><a href="/ajustes/analisis">Tus ajustes de análisis</a></p>
+</section>
+<section class="verdict spaced" id="residencia">
+  <h2>Residencia fiscal</h2>
+  {% with return_to = "/ajustes" %}{% include "_residencia.html" %}{% endwith %}
+  <p class="hint">De esto depende la pestaña «Fiscalidad». Por ahora solo hay cálculos para España.</p>
+</section>
+{% include "_claves.html" %}
+{% if copies %}
+<section class="verdict spaced" id="copias">
+  <h2>Copias de seguridad</h2>
+  {% if copies.last %}<p>Última copia diaria: {{ copies.last|day }}. Copias diarias guardadas: {{ copies.kept }}.</p>
+  {% else %}<p>Todavía no hay ninguna copia.</p>{% endif %}
+  {% if copies.late %}<p class="warn">La copia de hoy se hace unos minutos después de arrancar. Si este aviso sigue mañana, las copias están fallando.</p>{% endif %}
+  <p class="hint">Se guardan en la carpeta «copias» de la aplicación, sin cifrar y sin las claves. Llévalas de vez en cuando a un disco externo cifrado: si se rompe este ordenador, se pierden con él.</p>
+</section>
+{% endif %}
+{% include "_consumo.html" %}
+{% endblock %}

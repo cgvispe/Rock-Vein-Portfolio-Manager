@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% from "_partes.html" import metals with context %}
+{% block title %}Valores{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/panel.css">{% endblock %}
+{% macro name(s) %}{{ s.profile.company.name if s.profile.company else s.instrument.name or s.listed_name or s.instrument.symbol }}{% endmacro %}
+{% macro choices(options, chosen) %}{% for o in options %}<option value="{{ o }}" {% if o == chosen %}selected{% endif %}>{{ o }}</option>{% endfor %}{% endmacro %}
+{% macro security(s) %}{% set i, c = s.instrument, s.profile %}
+<details class="security" id="valor-{{ i.id }}" {% if i.id == opened %}open{% endif %}>
+  <summary>
+    <span><strong>{{ name(s) }}</strong><small>{{ ticker(i) }} · {{ i.currency }}</small></span>
+    <span>{% if s.labels.metal.names %}{{ metals(s.labels.metal.names) }}{% else %}<small>Sin clasificar</small>{% endif %}</span>
+    <span>{% set where = s.labels.country.names %}{{ where[:3]|join(", ") or "—" }}{% if where|length > 3 %} y {{ where|length - 3 }} más{% endif %}</span>
+    <span>{{ s.labels.stage.names[:2]|join(", ") or "—" }}{% if s.labels.stage.names|length > 2 %} y {{ s.labels.stage.names|length - 2 }} más{% endif %}</span>
+    <span class="soft">{{ s.origins|join(", ") or "Sin datos" }}{% if s.replaced %}<small class="warn">Ahora se sabe: {{ s.replaced|join(", ") }}</small>{% endif %}</span>
+  </summary>
+  <div class="inside">
+  {% if s.replaced %}
+  <div class="row"><p>Lo que pusiste manda sobre lo que se sabe ahora: {{ s.replaced|join(", ") }}.</p>
+    <form method="post" action="/valores/{{ i.id }}"><button class="quiet">Usar lo automático</button></form></div>
+  {% endif %}
+  {% if c.by_name %}<p class="hint">El símbolo no consta en el catálogo para esta bolsa. Se ha reconocido porque el nombre es el mismo. Si no es ella, cámbiala abajo.</p>{% endif %}
+  {% if c.projects %}
+  <div class="scroll"><table>
+    <thead><tr><th>Proyecto</th><th>Metales</th><th>País</th><th>Fase</th><th class="n">Participación</th><th>Fuente</th><th></th></tr></thead>
+    {% for p in c.projects %}
+    <tr {% if p.hidden %}class="hidden"{% endif %}>
+      <td>{{ p.name }}{% if p.hidden %}<small>Quitado, no cuenta</small>{% elif p.edited %}<small>Dato tuyo</small>{% endif %}</td>
+      <td>{{ p.metals|join(", ") }}</td>
+      <td>{{ p.country }}</td>
+      <td>{{ p.stage }}</td>
+      <td class="n">{% if p.stake is none %}Sin dato{% else %}{{ p.stake|qty }} %{% if p.stake_source %}<small><a href="{{ p.stake_source }}" target="_blank" rel="noopener noreferrer">Ver fuente</a></small>{% endif %}{% endif %}</td>
+      <td>{% if p.source.startswith("https://") %}<a href="{{ p.source }}" target="_blank" rel="noopener noreferrer">Ver fuente</a>{% elif p.studied %}Tu análisis{% else %}{{ p.source or "Sin fuente" }}{% endif %}<small>{{ p.checked|day }}</small></td>
+      <td class="actions">
+        {% if p.hidden %}
+        <form method="post" action="/valores/{{ i.id }}/proyecto/restaurar"><input type="hidden" name="clave" value="{{ p.key }}"><button class="quiet">Recuperar</button></form>
+        {% else %}
+        <a class="button" href="/valores/{{ i.id }}/proyecto?clave={{ p.key|urlencode }}">Corregir</a>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table></div>
+  {% else %}
+  <form method="post" action="/valores/{{ i.id }}" class="row">
+    <label>Metal o tipo <select name="metal"><option value="">Automático</option>{{ choices(metals_list, i.metal) }}</select></label>
+    <label>Fase <select name="stage"><option value="">Automática</option>{{ choices(stages, i.stage) }}</select></label>
+    <label>País del proyecto <input name="country" list="paises" maxlength="60" value="{{ i.country or '' }}" placeholder="Automático"></label>
+    <button>Guardar</button>
+  </form>
+  {% endif %}
+  <p><a class="button" href="/valores/{{ i.id }}/proyecto">Añadir un proyecto</a></p>
+  <form method="post" action="/valores/{{ i.id }}/compania" class="row">
+    <label>Compañía <select name="compania">
+      <option value="">Buscarla automáticamente</option>
+      <option value="{{ no_company }}" {% if i.company_key == no_company %}selected{% endif %}>Ninguna del catálogo</option>
+      {% for k in catalog %}<option value="{{ k.key }}" {% if k.key == i.company_key %}selected{% endif %}>{{ k.name }}</option>{% endfor %}
+    </select></label>
+    <button class="quiet">Cambiar</button>
+  </form>
+  <form method="post" action="/valores/{{ i.id }}/precio" class="row">
+    <label>Fecha <input type="date" name="fecha" value="{{ today }}" max="{{ today }}" required></label>
+    <label>Precio ({{ i.currency }}) <input name="precio" inputmode="decimal" required></label>
+    <button class="quiet">Añadir precio</button>
+  </form>
+  </div>
+</details>{% endmacro %}
+{% macro listing(items) %}<div class="securities">
+<p class="heads" aria-hidden="true"><span>Valor</span><span>Metales o tipo</span><span>Países</span><span>Fases</span><span>De dónde sale</span></p>
+{% for s in items %}{{ security(s) }}{% endfor %}</div>{% endmacro %}
+{% block body %}
+<h1>Valores</h1>
+{% if held or past %}
+<p>{% if not pending %}No tienes que rellenar nada: ya se sabe qué es cada valor de tu cartera.{% else %}De tus {{ held|length }} valores en cartera, {{ held|length - pending|length }} ya están clasificados.{% endif %} Los datos salen del catálogo, de tus análisis y del informe del bróker, sin enviar nada fuera de tu equipo. Abre un valor para ver sus fuentes o corregirlo: tu versión siempre manda.</p>
+<datalist id="paises">{% for x in countries %}<option value="{{ x }}">{% endfor %}</datalist>
+{% if pending %}
+<section class="card">
+  <h2>Solo falta esto</h2>
+  {% for s in pending %}{% set i = s.instrument %}
+  <div class="pending">
+    <p><strong>{{ name(s) }}</strong> <small>{{ i.symbol }} · {{ i.currency }}</small><small>{% if s.hint %}El nombre sugiere {{ s.hint|lower }}. Confírmalo o cámbialo.{% else %}No está en el catálogo y su nombre no dice a qué se dedica.{% endif %} Si <a href="/analisis?clave={{ s.key|urlencode }}">la analizas</a>, sus proyectos se rellenan solos.</small></p>
+    <form method="post" action="/valores/{{ i.id }}" class="row">
+      <label>Metal <select name="metal" required><option value="">Elige</option>{{ choices(metals_list, s.hint) }}</select></label>
+      {% if "stage" in s.missing %}<label>Fase, si la sabes <select name="stage"><option value="">Sin clasificar</option>{{ choices(stages, "") }}</select></label>{% else %}<input type="hidden" name="stage" value="{{ i.stage or '' }}">{% endif %}
+      {% if "country" in s.missing %}<label>País, si lo sabes <input name="country" list="paises" maxlength="60"></label>{% else %}<input type="hidden" name="country" value="{{ i.country or '' }}">{% endif %}
+      <button>Guardar</button>
+    </form>
+    <form method="post" action="/valores/{{ i.id }}"><input type="hidden" name="metal" value="No minera"><button class="quiet">No es minera ni petrolera</button></form>
+  </div>
+  {% endfor %}
+</section>
+{% endif %}
+{% if held %}<section class="card"><h2>En cartera</h2>{{ listing(held) }}</section>{% endif %}
+{% if past %}<details class="past" {% if past|selectattr("instrument.id", "equalto", opened)|list %}open{% endif %}><summary>Ya no están en cartera ({{ past|length }})</summary><section class="card">{{ listing(past) }}</section></details>{% endif %}
+{% else %}<p>Todavía no hay valores.</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,30 @@
+{# Se vuelve a pedir sola desde vivo.js: aquí no entra nada de la cartera. #}
+{% macro price(p) %}{{ p.price|num(2 if p.price >= 1 else 3) }} {{ p.currency }}{% endmacro %}
+{% macro movers(title, items, empty) %}<div>
+  <h3>{{ title }}</h3>
+  {% if items %}<table class="split">{% for m in items %}
+    <tr><th scope="row"><a href="/ficha/{{ m.company.key }}">{{ m.company.name }}</a><small><span class="ticker">{{ tickers.of(m.company.key, "US") }}</span> · {{ price(m.price) }} · {{ m.price.at|ago }}</small></th><td class="n {{ m.price.change|tone }}"><strong>{{ m.price.change|move }}</strong></td></tr>{% endfor %}</table>
+  {% else %}<p class="hint">{{ empty }}</p>{% endif %}
+</div>{% endmacro %}
+<div class="between top">
+  <h2>Ahora mismo</h2>
+  <p><strong class="{{ "live" if b.lively }}">{{ "Bolsa de EE. UU. en directo" if b.lively else "Sin operaciones recientes en EE. UU." }}</strong>
+    {% if b.newest %}<small>Última operación: {{ b.newest|ago }}{% if b.lag is not none %}. {% if b.lag %}Llega con {{ b.lag }} min de retraso{% else %}Llega sin retraso apreciable{% endif %}{% endif %}</small>{% endif %}</p>
+</div>
+{% if b.last and b.last.error %}<p class="hint warn">{{ b.last.error }} Se vuelve a intentar solo.</p>{% endif %}
+{% if not b.newest %}<p>{% if b.running %}Descargando los primeros precios. Tarda unos dos minutos y esta parte se rellena sola.{% else %}Todavía no hay precios guardados.{% endif %}</p>
+{% else %}
+{% for name, items in b.groups.items() %}
+<h3>{{ name }}</h3>
+<div class="ticks">{% for f, p in items %}
+  <div><strong>{{ f.name }}</strong><b class="{{ p.change|tone }}">{{ p.change|move }}</b>
+    <small>{{ f.symbol }} · {{ price(p) }}</small><small>{{ p.at|ago }}</small>{% if f.note %}<small class="follows">{{ f.note }}</small>{% endif %}</div>{% endfor %}
+</div>
+{% endfor %}
+{% if b.groups %}<p class="hint">Son fondos que cotizan en EE. UU. y siguen a cada metal, sector o país. Fíjate en la variación del día: su precio no es el del metal, y los de futuros se van separando de él con los meses.</p>{% elif not b.running %}<p class="hint">Finnhub no da con esta clave los fondos que siguen a metales, energía y bolsas.</p>{% endif %}
+<div class="winds">
+{{ movers("Las que más suben hoy" if b.lively else "Las que más subieron", b.up, "Ninguna sube.") }}
+{{ movers("Las que más bajan hoy" if b.lively else "Las que más bajaron", b.down, "Ninguna baja.") }}
+</div>
+<p class="hint">Entre {{ b.quoted }} compañías del catálogo con precio del último día de bolsa en EE. UU. Variación desde el cierre anterior. Precios de Finnhub, solo para tu uso personal.</p>
+{% endif %}

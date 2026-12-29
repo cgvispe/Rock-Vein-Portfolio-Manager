@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Tus ajustes de análisis{% endblock %}
+{% block body %}
+<nav class="crumbs" aria-label="Análisis"><a href="/analisis">Todos los análisis</a></nav>
+<h1>Tus ajustes de análisis</h1>
+<p>Se aplican a los análisis que pidas desde ahora, y cada uno dice con cuáles se hizo. Todo es opcional: lo que dejes vacío lo propone la IA en cada compañía.</p>
+{% if problem %}<p class="bad" role="alert">{{ problem }}</p>{% endif %}
+<form method="post" action="/ajustes/analisis">
+<section class="verdict">
+  <h2>Supuestos que pone el programa</h2>
+  <p>Sustituyen a los de la IA en las cuentas, siempre. Los agentes que revisan los ven y pueden decir que no se sostienen.</p>
+  <h3>Rentabilidad que exiges</h3>
+  <p class="hint">En % al año y sin contar la inflación. Cuanto más alta, menos vale la acción. Lo habitual en estudios es un 5 % en oro y plata, y un 8 % en otros metales y en petróleo.</p>
+  <div class="grid top">{% for key, name in rates.items() %}<label>{{ name }} <input name="{{ key }}" inputmode="decimal" maxlength="12" value="{{ values.get(key, "") }}" placeholder="Lo propone la IA"></label>{% endfor %}</div>
+  <h3>Precio de los metales a largo plazo</h3>
+  <p class="hint">El del escenario base, para toda la vida de la mina. Se usa el del metal principal de cada compañía.</p>
+  <div class="grid top">{% for key, m in metals.items() %}<label>{{ m[0] }}, {{ units[key] }} <input name="precio_{{ key }}" inputmode="decimal" maxlength="12" value="{{ values.get("precio_" ~ key, "") }}" placeholder="Lo propone la IA">{% if spots[key] %}<small>Hoy, {{ spots[key].price|num }}</small>{% endif %}</label>{% endfor %}
+  </div>
+  <div class="grid top"><label>Diferencia entre escenarios, en % <input name="margen" inputmode="decimal" maxlength="12" value="{{ values.get("margen", "") }}" placeholder="15"><small>El prudente baja el precio ese tanto por ciento, y el favorable lo sube.</small></label></div>
+  <p class="hint">En una compañía que solo explora, el programa pone la rentabilidad, pero sigue usando el precio de hoy del metal. Para el petróleo, el gas u otros metales, escribe tu previsión en las instrucciones: la IA la adapta a lo que cobra cada compañía.</p>
+</section>
+<section class="verdict spaced">
+  <h2>Criterio que sigue la IA</h2>
+  <fieldset><legend>Ante la duda, quiero un análisis</legend>{% for key, name in caution.items() %}<label class="check"><input type="radio" name="prudencia" value="{{ key }}" {{ "checked" if values.get("prudencia", "") == key }}> {{ name }}</label>{% endfor %}</fieldset>
+  <h3><label for="instrucciones">Tus instrucciones</label></h3>
+  <p class="hint">Qué te importa y cómo quieres que lo juzgue. Por ejemplo: «Invierto a más de cinco años. Me preocupan los países con cambios de impuestos y las ampliaciones de capital. Explica siempre de qué depende el permiso de agua».</p>
+  <div class="field"><textarea id="instrucciones" name="instrucciones" rows="6" maxlength="{{ longest }}">{{ values.get("instrucciones", "") }}</textarea></div>
+  <p class="hint">Se envían a tu proveedor de IA con cada análisis, así que no escribas datos personales ni de tu cartera. Hasta {{ longest }} caracteres.</p>
+  <p>Las leen los agentes que opinan: geología, finanzas, riesgos, valoración y caja. No las reciben los que copian las cifras ni los que revisan, y no pueden saltarse la comprobación de las citas ni las cuentas del programa.</p>
+</section>
+<p class="row spaced"><button>Guardar</button> <button class="quiet" name="accion" value="quitar" formnovalidate>Quitar todos los ajustes</button></p>
+</form>
+<p class="hint">Los análisis ya hechos no cambian. Desde cada uno puedes ver sus cuentas con tus ajustes de hoy, gratis, o repetir solo la valoración.</p>
+{% endblock %}

@@ -1,0 +1,10 @@
+{# La caja de quien aún no produce. La usan la pantalla y el PDF, en los dos idiomas: los textos fijos salen de report.FUNDS y report.EXPLORER. #}
+{% from "_informe.html" import refs %}
+{% macro funds(m, paper) %}{% set t = m.t %}<section class="r-card g-card" id="dinero"><h2>{{ t.title }}</h2>
+<p>{{ t.lead }}</p>
+{% if m.stage.detalle %}<p class="hint">{{ t.basis }} {{ m.stage.detalle }}{{ refs(m.stage.cifras) }}</p>{% endif %}
+<dl class="facts g-facts">{% for name, value, why in m.facts %}<div><dt>{{ name }}</dt><dd>{{ value }}</dd><dd>{{ why }}</dd></div>{% endfor %}</dl>
+<div><h3>{{ t.warnings }}</h3><ul>{% for x in m.notices %}<li>{{ x }}</li>{% endfor %}</ul></div>
+<div class="scroll"><table class="r-stack"><thead><tr><th>{{ t.item }}</th><th class="n">{{ t.amount }}</th><th>{{ t.from }}</th></tr></thead><tbody>{% for kind, name, value, why, figures in m.rows %}<tr><th scope="row">{{ kind }}{% if name %}<small>{{ name }}</small>{% endif %}</th><td class="n">{{ value }}</td><td>{{ why }}{% if not paper %}{{ refs(figures) }}{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+{% if m.resources %}<h3>{{ t.resources }}</h3>
+<div class="scroll"><table class="r-stack"><thead><tr><th>{{ t.resource }}</th><th>{{ t.tonnes }}</th><th>{{ t.grade }}</th><th>{{ t.own }}</th><th>{{ t.held }}</th><th>{{ t.from }}</th></tr></thead><tbody>{% for name, kind, tonnes, grade, own, held, why, figures in m.resources %}<tr><th scope="row">{{ name }}<small>{{ kind }}</small></th><td data-k="{{ t.tonnes }}">{{ tonnes }}</td><td data-k="{{ t.grade }}">{{ grade }}</td><td data-k="{{ t.own }}">{{ own }}</td><td data-k="{{ t.held }}">{{ held }}</td><td>{{ why }}{% if not paper %}{{ refs(figures) }}{% endif %}</td></tr>{% endfor %}</tbody></table></div>{% endif %}</section>{% endmacro %}

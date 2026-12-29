@@ -1,0 +1,6 @@
+<form method="post" action="/ajustes/residencia" class="edit residence">
+  <input type="hidden" name="volver" value="{{ return_to }}">
+  <p><label>País de residencia fiscal <select name="pais">{% for k, v in countries.items() %}<option value="{{ k }}" {{ "selected" if k == user.tax_country }}>{{ v }}</option>{% endfor %}</select></label></p>
+  <fieldset class="zone"><legend>Tu zona fiscal en España</legend>{% for z in zones.values() %}<label class="check"><input type="radio" name="zona" value="{{ z.key }}" {{ "checked" if user.tax_region == z.key }}> <span>{{ z.name }}{% if z.common %}<small>El resto de España, también Canarias, Ceuta y Melilla</small>{% endif %}</span></label>{% endfor %}</fieldset>
+  <p><button>Guardar</button></p>
+</form>

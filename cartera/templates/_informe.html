@@ -1,0 +1,94 @@
+{# Portada del informe. La usan la pantalla y el PDF, en los dos idiomas: los textos fijos salen de report.TEXTS. #}
+{% from "_compania.html" import lassonde, headline with context %}
+{% macro refs(ids) %}{% for c in ids %} <a class="ref" href="#{{ c }}">{{ c }}</a>{% endfor %}{% endmacro %}
+{% macro mark(tone) %}<svg class="r-mark {{ {'bien': 'pro', 'mal': 'con', 'atención': 'eye'}.get(tone, 'gap') }}" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9.5"/>{% if tone == "bien" %}<path d="m7 11.5 3 3 5.5-6.5"/>{% elif tone == "mal" %}<path d="m8 8 6 6m0-6-6 6"/>{% elif tone == "atención" %}<path d="M11 6.5v5.5m0 3v.1"/>{% else %}<path d="M8.5 8.8a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.1.8-1.1 1.6m0 2.7v.1"/>{% endif %}</svg>{% endmacro %}
+{% macro tag(t, kind) %}<span class="r-tag {{ {'hecho': 'fact', 'estimación': 'guess', 'opinión': 'view'}.get(kind, 'sum') }}">{{ t[kind] }}</span>{% endmacro %}
+{% macro doubts(t, x) %}{% if x.sin_respaldo %} <strong class="r-doubt">{{ t.unbacked }}</strong>{% endif %}{% if x.dudas %} <strong class="r-doubt">{{ t.doubt }} {{ x.dudas|join("; ") }}</strong>{% endif %}{% endmacro %}
+{% macro points(t, items, tone) %}<ul class="r-points">{% for x in items %}<li>{{ mark(tone) }}<div><h3>{{ x.titulo }}</h3><p>{{ x.detalle }}{{ refs(x.cifras) }} {{ tag(t, x.tipo) }}{{ doubts(t, x) }}</p></div></li>{% endfor %}</ul>{% endmacro %}
+{% macro bar(name, value, share, soft=false) %}<div><span>{{ name }}<b>{{ value }}</b></span><svg viewBox="0 0 1000 8" preserveAspectRatio="none" aria-hidden="true"><rect width="{{ [share, 4]|max }}" height="8"{% if soft %} class="soft"{% endif %}/></svg></div>{% endmacro %}
+
+{% macro question(r, key) %}{% set x = r.p[key] %}<section class="r-card"><h2>{{ r.t[key] }}</h2>
+  <p class="r-answer">{{ mark(x.tono) }}{{ x.respuesta }}</p>
+  <p>{{ x.detalle }}{{ refs(x.cifras) }}{{ doubts(r.t, x) }}</p>
+  {% if x.barras %}{% set top = x.barras|map(attribute="valor")|max %}<div class="r-bars">{% for b in x.barras %}{{ bar(b.nombre, amount(b.valor, r.language) ~ " " ~ b.unidad, (b.valor / top * 1000)|int, not loop.first) }}{% endfor %}</div>{% endif %}
+  {{ tag(r.t, x.tipo) }}</section>{% endmacro %}
+
+{% macro ladder(r) %}{% set w = r.worth %}
+<div class="r-ladder">{% for x in w.rungs %}<div><span>{{ r.t[x.key] }}</span><svg viewBox="0 0 1000 32" preserveAspectRatio="none" aria-hidden="true"><path class="axis" d="M0 16H1000M{{ w.zero }} 6V26"/><rect x="{{ x.left }}" y="7" width="{{ x.width }}" height="18"{% if x.value < 0 %} class="under"{% endif %}/><path class="price" d="M{{ w.mark }} 0V32"/></svg><b{% if x.value < 0 %} class="down"{% endif %}>{{ number(x.value, 2, r.language) }}</b></div>{% endfor %}
+<p class="r-key"><i></i>{{ r.t.price_mark }} {{ number(w.price, 2, r.language) }} {{ r.a.currency }}</p></div>{% endmacro %}
+
+{% macro curve(c, t, language, currency) %}
+<svg class="r-curve" viewBox="0 0 {{ c.width }} {{ c.height }}" role="img" aria-label="{{ t.metal }}: {{ amount(c.price, language) }} USD. {{ t.with }} {{ number(c.value, 2, language) }} {{ currency }} {{ t.per_share }}">
+{% for y in c.ys %}<path class="grid{{ ' zero' if not y.value }}" d="M{{ c.left }} {{ y.at }}H{{ c.width - 14 }}"/><text x="{{ c.left - 8 }}" y="{{ y.at + 4 }}" text-anchor="end">{{ amount(y.value, language) }}</text>{% endfor %}
+{% for x in c.xs %}<text x="{{ x.at }}" y="{{ c.height - 6 }}" text-anchor="middle">{{ amount(x.value, language) }}</text>{% endfor %}
+<path class="share" d="M{{ c.left }} {{ c.share }}H{{ c.width - 14 }}"/><path class="line" d="{{ c.path }}"/>
+<text class="strong" x="{{ c.left + 6 }}" y="{{ c.share - 8 }}">{{ t.price }}, {{ number(c.share_price, 2, language) }} {{ currency }}</text>
+{% set end = c.dot[0] > c.width - 110 %}<circle cx="{{ c.dot[0] }}" cy="{{ c.dot[1] }}" r="7"/><text class="strong" x="{{ c.dot[0] - (12 if end else 0) }}" y="{{ c.dot[1] + (24 if c.dot[1] - c.share < 40 and c.dot[1] >= c.share else -14) }}" text-anchor="{{ 'end' if end else 'middle' }}">{{ number(c.value, 2, language) }} {{ currency }}</text>
+</svg>
+<p>{{ t.with }} <strong class="{{ 'down' if c.value < c.share_price else 'up' }}">{{ number(c.value, 2, language) }} {{ currency }}</strong> {{ t.per_share }} {% if c.implied is none %}{{ t.implied_none }}{% else %}{{ t.implied|replace("{p}", amount(c.implied, language)) }}{% endif %}.</p>{% endmacro %}
+
+{% macro sensitivity_title(r) %}{% if r.curve.implied is none %}{{ r.t.implied_none }}{% else %}{{ r.t.implied|replace("{p}", amount(r.curve.implied, r.language)) }}{% endif %}{% endmacro %}
+
+{% macro worth(r) %}{% set t, p, a, w = r.t, r.p, r.a, r.worth %}<div class="r-worth"><div class="between"><h2>{{ t.worth }}</h2>{% if w %}{{ tag(t, "calc") }}{% endif %}</div>
+  {% if w %}<dl class="r-pair"><div><dt>{{ t.price }}</dt><dd>{{ number(w.price, 2, r.language) }} <small>{{ a.currency }}</small></dd></div><div><dt>{{ t.base_value }}</dt><dd class="{{ 'up' if w.tone == 'bien' else 'down' if w.tone == 'mal' }}">{{ number(w.base, 2, r.language) }} <small>{{ a.currency }}</small></dd></div></dl>
+  {{ ladder(r) }}{% if p.alcance %}<p class="hint">{{ p.alcance }}</p>{% endif %}
+  {% elif r.idea and r.idea.rows %}{{ headline(r.idea, a.currency) }}
+  {% else %}<div class="r-none"><strong>{{ t.no_value }}</strong><p>{{ t.no_value_why }}</p>{% if r.idea %}<p>{{ r.idea.t.none }} {{ r.idea.missing }}</p>{% endif %}</div>{% endif %}</div>{% endmacro %}
+
+{# Lo que dice la portada en cuatro frases. #}
+{% macro chips(r) %}{% if r.p.proyectos %}<p class="chips">{% for m in r.p.proyectos|map(attribute="metales")|sum(start=[])|unique|list %}<span class="chip" data-metal="{{ m }}">{{ metal(m, r.language) }}</span>{% endfor %}</p>{% endif %}{% endmacro %}
+{% macro gist(r) %}<p class="r-lead">{{ r.p.conclusion }}</p>
+    <p>{{ r.p.que_hace }}</p>
+    <p><strong>{{ r.t.use }}</strong> {{ r.p.que_hacer }}{{ doubts(r.t, r.p) }}</p>{% endmacro %}
+
+{% macro front(r) %}
+{% if r.outdated %}<p class="note">{{ r.t.old }}</p>{% endif %}
+<section class="r-card r-hero">
+  <div class="r-who">
+    {{ chips(r) }}
+    <h1>{{ r.a.company }}</h1>
+    {{ gist(r) }}
+    {% if r.company and not r.company.missing %}{{ lassonde(r.company) }}{% endif %}
+  </div>
+  {{ worth(r) }}
+</section>
+{{ asks(r) }}
+{{ sides(r) }}
+{% endmacro %}
+
+{% macro asks(r) %}{% set t, a, w = r.t, r.a, r.worth %}<div class="r-four">{% for key in ("dinero", "pagos", "duracion") %}{{ question(r, key) }}{% endfor %}
+<section class="r-card"><h2>{{ t.barata }}</h2>
+  {% if w %}<p class="r-answer">{{ mark(w.tone) }}{{ t[w.answer] }}</p><p>{{ t[w.why]|replace("{gap}", number(w.gap, 0, r.language)) }}</p>
+  {% if w.base > 0 %}{% set top = [w.price, w.base]|max %}<div class="r-bars">{{ bar(t.price_short, number(w.price, 2, r.language) ~ " " ~ a.currency, (w.price / top * 1000)|int, true) }}{{ bar(t.value_short, number(w.base, 2, r.language) ~ " " ~ a.currency, (w.base / top * 1000)|int) }}</div>{% endif %}{{ tag(t, "calc") }}
+  {% elif r.idea and r.idea.rows %}<p class="r-answer">{{ mark("sin datos") }}{{ r.idea.answer }}</p><p>{{ r.idea.t.cheap_why }}</p>{{ tag(t, "estimación") }}
+  {% else %}<p class="r-answer">{{ mark("sin datos") }}{{ t.no_answer }}</p><p>{{ t.no_answer_why }}</p>{% endif %}</section></div>{% endmacro %}
+
+{% macro sides(r) %}{% set t, p = r.t, r.p %}<div class="r-two"><section class="r-card"><h2>{{ t.pro }}</h2>{{ points(t, p.a_favor, "bien") }}</section><section class="r-card"><h2>{{ t.con }}</h2>{{ points(t, p.en_contra, "mal") }}</section></div>{% endmacro %}
+
+{% macro rest(r) %}
+{{ projects(r) }}
+<div class="r-two">{{ dates(r) }}
+{{ missing(r) }}</div>
+{% endmacro %}
+
+{% macro projects(r) %}{% set t, p = r.t, r.p %}{% if p.proyectos %}<section class="r-card"><h2>{{ t.projects }}</h2><div class="scroll"><table class="r-stack"><thead><tr><th>{{ t.project }}</th><th>{{ t.status }}</th><th>{{ t.documents }}</th><th>{{ t.counted }}</th></tr></thead><tbody>
+{% for x in p.proyectos %}<tr><th scope="row">{{ x.nombre }}<small>{{ x.lugar }}</small></th><td>{{ x.situacion }}</td><td>{{ x.documentos }}{{ refs(x.cifras) }}{{ doubts(t, x) }}</td><td><strong class="{{ {'sí': 'up', 'no': 'r-warn'}.get(x.en_valor, '') }}">{{ t[x.en_valor] }}</strong></td></tr>{% endfor %}</tbody></table></div></section>{% endif %}{% endmacro %}
+
+{% macro dates(r) %}{% set t, p = r.t, r.p %}{% if p.hitos %}<section class="r-card"><h2>{{ t.dates }}</h2><ul class="r-dates">{% for x in p.hitos %}<li><strong>{{ x.fecha }}</strong><span>{{ x.hito }}{{ refs(x.cifras) }}{{ doubts(t, x) }}</span></li>{% endfor %}</ul></section>{% endif %}{% endmacro %}
+
+{% macro missing(r) %}{% set t, p = r.t, r.p %}{% if p.faltan %}<section class="r-card"><h2>{{ t.missing }}</h2><ul class="r-points">{% for x in p.faltan %}<li>{{ mark("sin datos") }}<div><h3>{{ x.titulo }}</h3><p>{{ x.detalle }}{{ refs(x.cifras) }}{% if x.dudas %}{{ doubts(t, {"dudas": x.dudas}) }}{% endif %}</p></div></li>{% endfor %}</ul></section>{% endif %}{% endmacro %}
+
+{% macro checks(c, t, language, currency, reasons=none) %}{% if c %}{% set rows = lines(c, t, language) %}
+{% if rows %}<section class="r-card" id="contrastes"><div class="between"><h2>{{ t.checks }}</h2>{{ tag(t, "calc") }}</div><p>{{ t.checks_why }}</p>
+<div class="scroll"><table class="r-stack"><thead><tr><th>{{ t.check }}</th><th>{{ t.each }}</th><th>{{ t.means }}</th></tr></thead><tbody>
+{% for x in rows %}<tr><th scope="row">{{ x.name }}</th><td>{% if x.value %}<strong>{{ x.value }}&nbsp;{{ currency }}</strong>{% else %}—{% endif %}</td><td>{{ x.text }}{% if x.warning %} <strong class="r-warn">{{ x.warning }}</strong>{% endif %}{% if reasons is not none and x.reason %} {{ x.reason }}{% endif %}{% if reasons is not none %}{{ refs(x.figures) }}{% endif %}</td></tr>{% endfor %}</tbody></table></div></section>{% endif %}
+{% if c.years %}<div class="r-two"><section class="r-card"><h2>{{ t.prices }}</h2><div class="scroll"><table><thead><tr><th>{{ t.year }}</th><th class="n">{{ t.oil }}</th><th class="n">{{ t.gas_usd }}</th>{% if c.years[0].gas_eur is not none %}<th class="n">{{ t.gas_eur }}</th>{% endif %}</tr></thead><tbody>
+{% for y in c.years %}<tr><td>{{ y.label }}{% if loop.last %} {{ t.onwards }}{% endif %}</td><td class="n">{{ number(y.oil, 2, language) }}</td><td class="n">{{ number(y.gas, 2, language) }}</td>{% if y.gas_eur is not none %}<td class="n">{{ number(y.gas_eur, 0, language) }}</td>{% endif %}</tr>{% endfor %}</tbody></table></div>{% for m in reasons or [] if m.supuesto in ("oil_price", "gas_price") or "recio" in m.supuesto or "rice" in m.supuesto %}<p class="hint">{{ m.motivo }}{{ refs(m.cifras) }}</p>{% endfor %}</section>
+{% if c.gas %}<section class="r-card"><h2>{{ t.gas_table }}</h2><div class="scroll"><table><thead><tr><th>€/MWh</th>{% for k in ("prudente", "base", "favorable") %}<th class="n">{{ t[k] }}</th>{% endfor %}</tr></thead><tbody>
+{% for euros, usd, row in c.gas %}<tr><td>{{ number(euros, 0, language) }}</td>{% for v in row %}<td class="n">{{ number(v, 2, language) }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div><p class="hint">{{ t.gas_table_why }} {{ gas_now(c, t, language) }}</p></section>{% endif %}</div>{% endif %}
+{% endif %}{% endmacro %}
+
+{% macro risks(r) %}{% set t = r.t %}<div class="scroll"><table class="r-stack"><thead><tr><th>{{ t.risk }}</th><th>{{ t.chance }}</th><th>{{ t.impact }}</th><th>{{ t.signal }}</th></tr></thead><tbody>{% set tone = {"alta": "down", "alto": "down", "media": "r-warn", "medio": "r-warn"} %}
+{% for x in r.p.riesgos %}<tr><th scope="row">{{ x.riesgo }}</th><td><strong class="{{ tone.get(x.probabilidad, 'up') }}">{{ t[x.probabilidad] }}</strong></td><td><strong class="{{ tone.get(x.impacto, 'up') }}">{{ t[x.impacto] }}</strong></td><td>{{ x.senal }}</td></tr>{% endfor %}</tbody></table></div>{% endmacro %}
+
+{% macro legend(t) %}<p class="r-legend">{% for k in ("hecho", "estimación", "opinión", "calc") %}{{ tag(t, k) }} {{ t[k ~ "_why"] }} {% endfor %}{{ t.disclaimer }}</p>{% endmacro %}

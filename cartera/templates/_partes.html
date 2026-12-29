@@ -1,0 +1,144 @@
+{% macro metals(names) %}<span class="chips">{% for m in names %}<span class="chip" data-metal="{{ m }}">{{ m }}</span>{% endfor %}</span>{% endmacro %}
+{% macro project_list(projects, track) %}<div class="project-list">
+  {% for p in projects %}
+    <article>
+      <div><h3>{{ p.name }}</h3><small>{{ p.country }}</small></div>
+      {{ metals(p.metals) }}
+      <div>{% if p.stage in track %}<svg class="track" viewBox="0 0 118 6" preserveAspectRatio="none" aria-hidden="true">{% for s in track %}<rect x="{{ loop.index0 * 20 }}" width="18" height="6" rx="1" {% if loop.index0 <= track.index(p.stage) %}class="on"{% endif %}/>{% endfor %}</svg>{% endif %}{{ p.stage }}</div>
+      <div>{% if p.stake is none %}<span class="soft">Participación sin dato</span>{% else %}{{ p.stake|qty }} % de participación{% endif %}
+        <small>{% if p.source.startswith("https://") %}<a href="{{ p.source }}" target="_blank" rel="noopener noreferrer">Fuente</a>, {% endif %}{{ "corregido" if p.edited else "consultado" }} el {{ p.checked|day }}</small></div>
+    </article>
+  {% endfor %}
+  </div>{% endmacro %}
+{% macro watch_note(watch) %}<div class="watching">
+  <form method="post" action="/seguimiento/{{ watch.id }}/nota" class="row"><label class="grow">En seguimiento desde el {{ watch.created_at|moment }}. Tu nota <textarea name="nota" rows="2" maxlength="2000" placeholder="Por qué la sigues y qué esperas">{{ watch.note }}</textarea></label><button class="quiet">Guardar nota</button></form>
+  {% set all = watchlists() %}{% if all|length > 1 %}<form method="post" action="/seguimiento/{{ watch.id }}/carteras" class="row"><fieldset class="checks"><legend>En qué carteras de seguimiento está</legend>{% for x in all %}<label><input type="checkbox" name="cartera" value="{{ x.id }}" {{ "checked" if x in watch.lists }}> {{ x.name|e }}</label>{% endfor %}</fieldset><button class="quiet">Guardar carteras</button></form>{% endif %}
+  <form method="post" action="/seguimiento/{{ watch.id }}/quitar"{% if watch.note %} data-confirma="Se borrará también tu nota, y no se puede recuperar."{% endif %}><button class="quiet">Dejar de seguir</button></form>
+</div>{% endmacro %}
+{% macro list_choice() %}{% set all = watchlists() %}{% if all|length > 1 %}<label>En la cartera <select name="cartera">{% for x in all %}<option value="{{ x.id }}">{{ x.name|e }}</option>{% endfor %}</select></label> {% endif %}{% endmacro %}
+{% macro follow_table(items, rows, pick=false, where=false) %}<div class="scroll"><table class="companies">
+<thead><tr>{% if pick %}<th><span class="sr">Marcar</span></th>{% endif %}<th>Compañía</th><th>Metales</th><th>Fase y países</th><th class="n">Precio</th><th class="n">Día</th><th class="n">Valor en bolsa<small>millones de USD</small></th><th class="n">Meses de dinero</th><th class="n" title="Personas que compran y que venden en mercado, 90 días">Insiders</th><th>Tu nota</th></tr></thead>
+<tbody>{% for f in items %}{% set r = rows.get(f.profile.key) %}<tr{% if r and r.quote and r.quote.live %} data-vivo="{{ r.key }}"{% endif %}>
+  {% if pick %}<td><input type="checkbox" form="marcadas" name="marcada" value="{{ f.watch.id }}" aria-label="Marcar {{ f.name }}"></td>{% endif %}
+  <td><a href="{{ f.link }}"><strong>{{ f.name }}</strong></a><small><span class="ticker">{{ tickers.all(f.listings) }}</span>{% if f.listings %} · {{ x_link(f.name, f.listings) }}{% endif %}</small>{% if f.held %}<small>En cartera</small>{% endif %}{% if where %}<small>{% for x in f.watch.lists %}<a href="/seguimiento?cartera={{ x.id }}">{{ x.name|e }}</a>{{ ", " if not loop.last }}{% endfor %}</small>{% endif %}</td>
+  <td>{% if f.profile.metals %}{{ metals(f.profile.metals) }}{% else %}<small>Fuera del catálogo</small>{% endif %}</td>
+  <td>{{ f.stages|first or "" }}<small>{{ f.profile.countries[:3]|join(", ") }}{% if f.profile.countries|length > 3 %} y {{ f.profile.countries|length - 3 }} más{% endif %}</small></td>
+  <td class="n">{% if r and r.quote %}<span data-campo="precio">{{ stock_price(r.quote) }} {{ r.quote.currency }}</span>{% if not r.quote.live %}<small>{{ r.quote.day|day }}</small>{% endif %}{% else %}—{% endif %}</td>
+  <td class="n">{% if r and r.quote and r.quote.change is not none %}<span class="{{ r.quote.change|tone }}" data-campo="cambio">{{ r.quote.change|move }}</span>{% else %}—{% endif %}</td>
+  <td class="n">{% if r and r.size is not none %}{{ r.size|millions }}{% else %}—{% endif %}</td>
+  <td class="n">{% if r %}{{ lasts(r) }}{% if r.accounts and not r.fresh and (r.earns or r.months is not none) %}<small class="warn">Dato antiguo</small>{% endif %}{% else %}—{% endif %}</td>
+  <td class="n">{% if r and r.covered %}<span class="{{ "up" if r.buyers }}">{{ r.buyers }}</span> / {{ r.sellers }}{% else %}—{% endif %}</td>
+  <td>{{ f.watch.note|truncate(140) }}</td>
+</tr>{% endfor %}</tbody></table></div>{% endmacro %}
+{% macro trend(way) %}{% if way %}<span class="trend {{ way }}">{{ {"up": "Alcista", "down": "Bajista", "flat": "Sin dirección"}[way] }}</span>{% endif %}{% endmacro %}
+{% macro reading_facts(r, unit, decimals=2) %}{% set long = r.frequency.long ~ " " ~ r.frequency.unit %}{% set p = r.points %}
+<dl class="facts reading">
+  <div><dt>Tendencia</dt><dd>{% if r.trend %}{{ trend(r.trend) }}{% else %}—{% endif %}</dd>
+    <dd>{% if r.trend == "up" %}El último dato y su media corta están por encima de la media larga.{% elif r.trend == "down" %}El último dato y su media corta están por debajo de la media larga.{% elif r.trend %}El último dato y sus medias no apuntan al mismo lado.{% else %}Hacen falta {{ long }} seguidas y hay {{ [r.count, r.frequency.long]|min }}{% if r.count >= r.frequency.long %}, pero faltan días sueltos{% endif %}.{% endif %}</dd></div>
+  <div><dt>Frente a su media de {{ long }}</dt><dd>{{ r.gap|move(p) }}</dd>
+    <dd>{% if r.long is not none %}La media está en {{ r.long|num(decimals) }} {{ unit }}.{% endif %}{% if r.cross %} La corta la cruzó {{ "al alza" if r.cross[1] else "a la baja" }} {% if r.frequency.unit == "meses" %}en {{ r.cross[0].strftime("%m/%Y") }}{% else %}el {{ r.cross[0]|day }}{% endif %}.{% endif %}</dd></div>
+  <div><dt>Impulso</dt>{% for k, label in [("1M", "1 mes"), ("3M", "3 meses"), ("6M", "6 meses"), ("1A", "1 año")] %}<dd class="step"><span>{{ label }}</span> {{ r.changes.get(k)|move(p) }}</dd>{% endfor %}</div>
+  <div><dt>Desde el máximo de un año</dt><dd>{{ r.from_high|move(p) }}</dd>
+    <dd>{% if r.high is not none %}En un año ha ido de {{ r.low|num(decimals) }} a {{ r.high|num(decimals) }} {{ unit }}.{% else %}Falta un año completo de datos.{% endif %}</dd></div>
+  {% if r.frequency.unit == "sesiones" %}<div><dt>Velocidad reciente (RSI)</dt><dd>{{ r.rsi|num(0) }}</dd>
+    <dd>{% if r.rsi is none %}Faltan sesiones seguidas para calcularlo.{% elif r.rsi > 70 %}Ha subido muy deprisa: a menudo descansa después.{% elif r.rsi < 30 %}Ha caído muy deprisa: a menudo rebota después.{% else %}Ritmo normal, entre 30 y 70.{% endif %}</dd></div>{% endif %}
+</dl>{% endmacro %}
+{% macro share_year(h, currency) %}<dl class="facts reading">
+  <div><dt>Entre qué precios ha cerrado</dt><dd>{% if h.maximo is none %}—{% else %}{{ h.minimo|price }} a {{ h.maximo|price }} {{ currency }}{% endif %}</dd>
+    <dd>{% if h.maximo is none %}Falta un año completo de datos.{% else %}Del {{ h.desde|isoday }} al {{ h.hasta|isoday }}.{% endif %}</dd></div>
+  <div><dt>Cuánto ha cambiado</dt><dd class="step"><span>3 meses</span> {{ h.cambio_3m|move }}</dd><dd class="step"><span>Todo el periodo</span> {{ h.cambio|move }}</dd></div>
+  <div><dt>Tendencia</dt><dd>{% if h.tendencia %}{{ trend(h.tendencia) }}{% else %}—{% endif %}</dd>
+    <dd>{% if h.tendencia %}Compara el precio con sus medias de 50 y 200 sesiones.{% else %}Faltan sesiones seguidas para calcularla.{% endif %}</dd></div>
+  <div><dt>Dinero negociado al día</dt><dd>{{ h.negociado_al_dia|num(0) }} {{ currency }}</dd>
+    <dd>Media de 3 meses. Hubo operaciones {{ h.dias_negociados }} de {{ h.dias_laborables }} días laborables. Cuanto menor, más cuesta vender sin bajar el precio.</dd></div>
+</dl>
+<p class="hint">Según EODHD y en una sola bolsa. Precios ajustados por agrupaciones de acciones y dividendos. Lo calcula el programa, lo reciben los agentes y no entra en las cuentas de la valoración.</p>{% endmacro %}
+{% macro mark(kind) %}<span class="service-mark" data-mark="{{ kind }}" aria-hidden="true">{{ marks[kind] }}</span>{% endmacro %}
+{% macro how_to(s) %}<dl class="how"><div><dt>Dónde se consigue</dt><dd>{{ s.where }}{% if s.site %} <a href="{{ s.site }}" target="_blank" rel="noopener noreferrer">Abrir la web de {{ s.title }}</a>{% endif %}</dd></div>
+  <div><dt>Precio</dt><dd>{{ s.price }}</dd></div></dl>{% endmacro %}
+{% macro unlock(key, fold=false) %}{% set o = offer(key) %}{% set s = o.service %}{% if o.manages or not fold %}
+{% if fold %}<details class="unlock"><summary><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M6 11h12v9H6ZM8.5 11V7.5a3.5 3.5 0 0 1 7 0V11"/></svg>{{ mark(o.mark) }}<strong>{{ s.feature }}</strong> <b class="cost">{{ s.tag }}</b> <span>Activar función</span></summary>
+{% else %}<section class="unlock"><p class="label"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M6 11h12v9H6ZM8.5 11V7.5a3.5 3.5 0 0 1 7 0V11"/></svg> Función apagada <b class="cost">{{ s.tag }}</b></p><h2>{{ s.feature }}</h2>{% endif %}
+  <p>{% if not fold %}{{ mark(o.mark) }}{% endif %}{{ s.title }}: {{ s.use }}</p>
+  {% if o.problem %}<p class="bad">{{ o.problem }}</p>{% endif %}
+  {% if o.manages %}{{ how_to(s) }}
+  <p><a class="button" href="/ajustes?abrir={{ s.key }}#{{ s.key }}">{{ "Revisar en Ajustes" if o.problem else "Activar función" }}</a></p>
+  {% else %}<p class="hint">Solo puede activarla quien administra esta instalación.</p>{% endif %}
+{% if fold %}</details>{% else %}</section>{% endif %}{% endif %}{% endmacro %}
+{% macro sec_state(sec, key=none) %}{% if not sec.configured %}{{ unlock("sec") }}
+{% elif sec.running %}<p role="status">Descargando de la SEC. La primera vez puede tardar varios minutos.</p>
+{% elif not sec.last %}<p>Todavía no se ha descargado nada. <a href="/seguimiento">Descárgalo en Seguimiento</a>.</p>
+{% elif sec.last.error %}<p class="bad">La actualización del {{ sec.last.created_at|moment }} falló. {{ sec.last.error }}</p>{% endif %}{% endmacro %}
+{% macro news_list(items, names=none) %}<ul class="feed">{% for n in items %}<li>
+  <a href="/noticias/{{ n.accession }}">{{ n.title or "Documento sin titular reconocido" }}</a>
+  <small>{% if names %}{{ names[n.company_key] }} (<span class="ticker">{{ tickers.of(n.company_key) }}</span>) · {% endif %}{{ n.filed_on|day }}{% for t in topics(n) %} · {{ t }}{% endfor %}</small></li>{% endfor %}</ul>{% endmacro %}
+{% macro trades_table(items, names=none) %}<div class="scroll"><table>
+<thead><tr><th>Fecha</th>{% if names %}<th>Compañía</th>{% endif %}<th>Quién</th><th>Operación</th><th class="n">Títulos</th><th class="n">Precio</th><th class="n">Le quedan</th><th></th></tr></thead>
+{% for t, f in items %}<tr>
+  <td>{{ t.trade_date|day }}</td>{% if names %}<td>{{ names[f.company_key] }}<small class="ticker">{{ tickers.of(f.company_key) }}</small></td>{% endif %}
+  <td>{{ t.person }}<small>{{ t.role }}</small></td>
+  <td>{% if t.code == "P" and not t.derivative %}<strong class="up">Compra</strong>{% elif t.code == "S" and not t.derivative %}<strong class="down">Venta</strong>{% else %}{{ codes.get(t.code, "Otra operación (" ~ t.code ~ ")") }}{% endif %}{% if t.derivative %}<small>{{ t.security }}</small>{% endif %}{% if t.planned %}<small>Plan fijado de antemano</small>{% endif %}{% if f.form.endswith("/A") %}<small>Corrige otro formulario</small>{% endif %}</td>
+  <td class="n">{{ t.shares|qty if t.shares is not none else "—" }}</td><td class="n">{{ t.price|num(2) if t.price else "—" }}</td><td class="n">{{ t.owned_after|qty if t.owned_after is not none else "—" }}</td>
+  <td><a href="{{ original(f) }}" target="_blank" rel="noopener noreferrer">Ver original</a></td>
+</tr>{% endfor %}</table></div>
+<p class="hint">El precio es el que declara el formulario, casi siempre en dólares de EE. UU.; el original avisa si es otra divisa.</p>{% endmacro %}
+{% macro company_news(d) %}<div class="panels">
+<section class="card big"><h2>Insiders</h2>
+  {% if d.trades %}{{ trades_table(d.trades) }}
+  {% elif d.sec.last and d.covered %}<p>Ningún movimiento en la SEC desde que se descargan datos. Los directivos de compañías canadienses y británicas suelen declararlos solo en su país.</p>
+  {% elif d.sec.last %}<p>Esta compañía no aparece en la SEC. Sus insiders declaran en su país.</p>{% endif %}
+  {{ sec_state(d.sec) }}
+</section>
+<section class="card side fit"><h2>Notas de prensa</h2>
+  {% if d.news %}{{ news_list(d.news) }}{% elif d.sec.last and d.covered %}<p>Ninguna en la SEC desde que se descargan datos.</p>{% elif d.sec.last %}<p>Esta compañía no publica en la SEC.</p>{% else %}<p>Sin datos todavía.</p>{% endif %}
+</section></div>{% endmacro %}
+{% macro x_link(name, listings) %}<a class="ext" href="{{ on_x(name, listings).url }}" target="_blank" rel="noopener noreferrer" aria-label="Buscar {{ name }} en X" title="Buscar su símbolo en X">Ver en X</a>{% endmacro %}
+{% macro official_links(links) %}{% if links %}<section class="card">
+  <h2>Dónde comprobarlo</h2>
+  <p class="hint">Se abren en tu navegador. La aplicación no descarga nada de ellos. Esas webs sí ven tu visita.</p>
+  <ul class="feed">{% for x in links %}<li><a href="{{ x.url }}" target="_blank" rel="noopener noreferrer">{{ x.name }}</a><small>{{ x.use }}</small></li>{% endfor %}</ul>
+</section>{% endif %}{% endmacro %}
+{% macro study_kind(a) %}{% if a.updates %}Actualización {{ a.updates }} desde el completo{% if a.full_on %} del {{ a.full_on|day }}{% endif %}{% else %}Completo{% endif %}{% endmacro %}
+{% macro studies_table(items) %}<div class="scroll"><table>
+<thead><tr><th>Fecha</th><th>IA</th><th>Tipo</th><th>Estado</th><th class="n">Valor por acción, base</th><th class="n">Coste máximo (USD)</th></tr></thead>
+{% for a in items %}{% set r = (a.steps.resultado or {}).base or {} %}<tr><td><a href="/analisis/{{ a.id }}">{{ a.created_at|moment }}</a></td><td>{{ a.model|model if a.model else "—" }}</td><td>{{ study_kind(a) }}</td><td>{{ {"draft": "Sin enviar", "running": "En marcha", "done": "Terminado", "failed": "Parado"}[a.status] }}</td><td class="n">{% if r.valor_por_accion %}{{ r.valor_por_accion|dec|num }} {{ a.currency }}{% else %}—{% endif %}</td><td class="n">{{ a.cost|num }}</td></tr>{% endfor %}
+</table></div>{% endmacro %}
+{% macro company_studies(items, key) %}{% set last = items|selectattr("status", "equalto", "done")|first %}<section class="card" id="analisis">
+  <div class="between"><h2>Análisis con agentes</h2><span>{% if last %}<a href="/analisis/{{ last.id }}#actualizar">Actualizar el último</a> · {% endif %}<a href="/analisis?clave={{ key|urlencode }}">{{ "Pedir otro completo" if items else "Pedir un análisis" }}</a></span></div>
+  {% if items %}{{ studies_table(items) }}{% else %}<p>Todavía no has pedido ninguno de esta compañía.</p>{% endif %}
+</section>{% endmacro %}
+{% macro documents(notes, slots, since, preselect) %}
+  {% if notes %}<fieldset class="picks"><legend>Notas de prensa que ya están descargadas de la SEC</legend>
+  {% for n in notes %}<label><input type="checkbox" name="nota" value="{{ n.accession }}" {{ "checked" if (n.filed_on >= since if since else loop.index <= preselect) }}> <span>{{ n.title or "Nota de prensa" }} <small>{{ n.filed_on|day }}, {{ n.body|length|num(0) }} caracteres{% if n.cut %}, recortada{% endif %}</small></span></label>{% endfor %}
+  </fieldset>{% endif %}
+  {% for n in range(1, slots + 1) %}
+  <details {{ "open" if n == 1 and not notes }}><summary>Documento {{ n }}{% if n > 1 or notes %} (opcional){% endif %}</summary>
+  <div class="edit">
+    <label>Título <input name="titulo{{ n }}" maxlength="200" placeholder="Estudio de viabilidad, resumen"></label>
+    <div class="row"><label>Fecha del documento <input type="date" name="fecha{{ n }}"></label><label>Dirección web <input type="url" name="url{{ n }}" maxlength="500" placeholder="https://"></label></div>
+    <label>Texto <textarea name="texto{{ n }}" rows="6"></textarea></label>
+  </div></details>
+  {% endfor %}
+{% endmacro %}
+{% macro provider_hint(s, company) %}{% if not s.local %}<p class="hint"><strong>Da una pista.</strong> {{ s.name }} recibe el nombre de {{ company }} y los documentos, no tu cartera, tu correo ni el precio que has pagado. Aun así, quien vea tus peticiones juntas podría deducir qué compañías sigues o tienes.</p>{% endif %}{% endmacro %}
+{% macro icon(kind) %}<svg class="icon {{ kind }}" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10"/>{% if kind == "pro" %}<path d="m5.5 10.5 3 3 6-7"/>{% elif kind == "con" %}<path d="m6.5 6.5 7 7m0-7-7 7"/>{% elif kind == "eye" %}<path d="M10 5v6m0 3.4v.1"/>{% elif kind == "gap" %}<path d="M7.4 7.6c0-3.4 5.3-3.2 5.2-.1 0 2-2.6 2-2.6 4m0 2.9v.1"/>{% else %}<path d="M6 10h8"/>{% endif %}</svg>{% endmacro %}
+
+{% macro stock_price(q) %}{{ q.price|num(2 if q.price >= 1 else 3) }}{% endmacro %}
+{% macro lasts(r) %}{% if r.earns %}Genera dinero{% elif r.months is not none %}{{ r.months if r.months <= 60 else "Más de 60" }}{% else %}—{% endif %}{% endmacro %}
+{% macro key_facts(r) %}{% if r %}{% set a = r.accounts %}<section class="card">
+  <div class="between"><h2>Datos clave</h2><div class="links">{% if r.quote and r.quote.live %}<a href="/alertas?para=cotiza:{{ r.key }}:{{ r.quote.market }}">Avisarme de su precio</a> {% endif %}<a href="/screener?{{ [("metal", r.metal), ("vista", "dinero")]|urlencode }}">Comparar con otras de {{ r.metal|lower }}</a></div></div>
+  <dl class="facts figures">
+    <div{% if r.quote and r.quote.live %} data-vivo="{{ r.key }}"{% endif %}><dt>Precio</dt><dd>{% if r.quote %}<span data-campo="precio">{{ stock_price(r.quote) }} {{ r.quote.currency }}</span>{% if r.quote.change is not none %} <span class="{{ r.quote.change|tone }}" data-campo="cambio">{{ r.quote.change|move }}</span>{% endif %}{% else %}—{% endif %}</dd><dd>{% if r.quote %}{{ r.quote.source }}, {{ r.quote.day|day }}{% else %}Sin fuente para donde cotiza, o sin descargar.{% endif %}</dd></div>
+    <div><dt>Valor en bolsa</dt><dd>{{ r.size|millions }}{% if r.size is not none %} M USD{% endif %}</dd><dd>{% if r.size is not none %}Con {{ a.shares|millions }} millones de acciones, a {{ a.shares_on|day }}.{% else %}Faltan el precio o las acciones.{% endif %}</dd></div>
+    <div><dt>Se negocia al día</dt><dd>{{ r.traded|thousands }}{% if r.traded is not none %} mil USD{% endif %}</dd><dd>{% if r.traded is not none %}Media de tres meses, hasta el {{ r.close.day|day }}, según EODHD y en una sola bolsa. Hubo operaciones {{ r.close.days }} de {{ r.close.weekdays }} días.{% else %}Sin dato todavía, o cotiza en una bolsa sin cubrir.{% endif %}</dd></div>
+    <div><dt>Caja</dt><dd>{{ r.cash|millions }}{% if r.cash is not none %} M USD{% endif %}</dd><dd>{% if a and r.cash is not none %}<a href="{{ original(a) }}" target="_blank" rel="noopener noreferrer">Cuentas en la SEC</a>, a {{ a.cash_on|day }}.{% if not r.fresh %} <span class="warn">Dato antiguo.</span>{% endif %}{% if r.backed is not none %} Es el {{ r.backed|pct }} de su valor en bolsa, sin restar deudas.{% endif %}{% else %}La SEC no tiene cuentas suyas recientes que se puedan leer.{% endif %}</dd></div>
+    <div><dt>Meses de dinero</dt><dd>{{ lasts(r) }}</dd><dd>{% if r.earns %}Su actividad da más de lo que gasta, inversión en minas incluida.{% elif r.months is not none %}Al ritmo de gasto de sus últimas cuentas, inversión en minas incluida.{% elif a and a.pace is not none %}Sus cuentas no separan lo invertido en minas.{% else %}Sin dato de gasto.{% endif %}</dd></div>
+    <div><dt>Acciones nuevas en un año</dt><dd>{{ r.dilution|move }}</dd><dd>{% if r.dilution is not none %}Más acciones reparten la compañía entre más dueños.{% else %}Sin dato, o cambio por una agrupación o fusión.{% endif %}</dd></div>
+    <div><dt>Insiders, 90 días</dt><dd>{% if r.covered %}{{ r.buyers }} compran, {{ r.sellers }} venden{% else %}—{% endif %}</dd><dd>{% if r.covered %}Personas con operaciones en mercado.{% else %}No publica en la SEC, o sin descargar.{% endif %}</dd></div>
+    <div><dt>Tu valoración</dt><dd>{{ r.gap|move }}</dd><dd>{% if r.study %}<a href="/analisis/{{ r.study.id }}">Análisis del {{ r.study.created_at|moment }}</a>, frente al precio {{ "de ahora" if r.gap_now else "de aquel día" }}.{% else %}Sin análisis terminado.{% endif %}</dd></div>
+    <div><dt>Precio de su metal</dt><dd>{% if r.trend %}{{ trend(r.trend) }}{% else %}—{% endif %}</dd><dd>{{ r.metal }}{% if not r.trend %}: sin dato reciente{% endif %}. <a href="/mercado">Mercado</a></dd></div>
+  </dl>
+  {% if r.reasons %}<details><summary>Qué ven las reglas de «Ideas»: {{ r.points|dec|signed }} {{ "punto" if r.points|abs == 1 else "puntos" }}</summary>
+  <ul class="reasons">{% for x in r.reasons|sort(attribute="points", reverse=true) %}<li><b class="{{ x.points|tone }}">{{ x.points|dec|signed }}</b><div>{{ x.text }}<small>{% if x.url.startswith("https://") %}<a href="{{ x.url }}" target="_blank" rel="noopener noreferrer">{{ x.source }}</a>{% elif x.url %}<a href="{{ x.url }}">{{ x.source }}</a>{% else %}{{ x.source }}{% endif %}</small></div></li>{% endfor %}</ul>
+  <p class="hint">Los puntos son un criterio sin comprobar, no una previsión.</p></details>{% endif %}
+</section>{% endif %}{% endmacro %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "_partes.html" import unlock, documents, provider_hint, share_year with context %}
+{% block title %}Analizar {{ company }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/panel.css">{% endblock %}
+{% block body %}
+<nav class="crumbs" aria-label="Análisis"><a href="/analisis">Elegir otra compañía</a></nav>
+<h1>Analizar {{ company }}</h1>
+{% for p in past if p.status == "done" %}{% if loop.first %}<p class="note">Ya tienes un análisis del {{ p.created_at|day }}. <a href="/analisis/{{ p.id }}#actualizar">Actualizarlo</a> suele costar menos.</p>{% endif %}{% endfor %}
+{% if not s %}{{ unlock("ia") }}{% else %}
+<form method="post" action="/analisis" class="card">
+  <input type="hidden" name="enviar" value="1">
+  <input type="hidden" name="{{ 'clave' if found else 'compania' }}" value="{{ found.key if found else company }}">
+  {% if search %}
+  {% if sites %}<p>Buscará y leerá los documentos oficiales en <strong>{{ sites|join(", ") }}</strong> y en la <strong>SEC</strong>: estudios, recursos, cuentas, presentación y noticias del último año.</p>{% endif %}
+  {% if not (found and found.sites) %}<label>Web oficial de la compañía <input name="web" maxlength="200" value="{{ sites|first or '' }}" placeholder="ejemplo.com"></label>
+  <p class="hint">No está en el catálogo, así que necesito su web. Comprueba que es la oficial.</p>{% endif %}
+  {% endif %}
+  <div class="row">
+    <label>Precio de la acción <input name="precio" inputmode="decimal" value="{{ found.price.close|plain if found and found.price else quote.close|plain if quote.close }}" required></label>
+    {% if currencies|length == 1 %}<input type="hidden" name="divisa" value="{{ currencies[0] }}"><span class="unit">{{ currencies[0] }}</span>
+    {% else %}<label>Divisa <select name="divisa">{% for c in currencies %}<option value="{{ c }}">{{ c }}</option>{% endfor %}</select></label>{% endif %}
+  </div>
+  <p class="hint">{% if found and found.price %}Último precio guardado, del {{ found.price.price_date|day }}. Cámbialo si ha variado.{% elif quote.close %}Cierre del {{ quote.day|day }}, según EODHD. Cámbialo si ha variado.{% elif quote.problem %}{{ quote.problem }} Escríbelo tú.{% elif not quotes_on %}Escríbelo tú, o activa EODHD para que se rellene solo.{% else %}No sé en qué bolsa buscarlo. Escríbelo tú.{% endif %}{% if "GBP" in currencies %} En Londres, en libras, no en peniques.{% endif %}</p>
+  {% if not quotes_on and not (found and found.price) %}{{ unlock("eodhd", true) }}{% endif %}
+  {% if quote.history %}<details><summary>La acción en el último año</summary>{{ share_year(quote.history, quote.currency) }}</details>{% endif %}
+  <details {{ "open" if not search }}><summary>{{ "Añadir documentos (opcional)" if search else "Documentos" }}</summary><div class="edit">
+    {% if search %}<label class="check"><input type="checkbox" name="buscar" value="1" checked> Buscar en la web oficial y en la SEC</label>{% endif %}
+    {{ documents(notes, slots, none, 5) }}
+    <p class="hint">Usa solo documentos públicos. {% if notes %}Las notas marcadas ya están en tu equipo y se añaden a lo que se encuentre.{% endif %}</p>
+  </div></details>
+  {{ provider_hint(s, company) }}
+  <div class="row"><button>Analizar</button><span class="hint">Costará unos {{ cost.high|num }} USD, aunque es una estimación. Se para antes de pasar de {{ s.limit|num }}. Tarda varios minutos.</span></div>
+  <p class="hint"><a href="/ajustes/analisis">Tus ajustes de análisis</a>: rentabilidad exigida, precio de los metales e instrucciones para la IA.</p>
+  <p class="hint">De ese coste, unos {{ cost.tables|num }} USD son para leer y comprobar los sondeos de una minera o las prospecciones de una petrolera. Si no los publica, no se gastan.</p>
+  {% if cost.high > s.limit %}<p class="note">Tu máximo por análisis es menor que el coste estimado. Podría quedarse sin esa parte o pararse a medias, con lo hecho guardado. Puedes subirlo en <a href="/ajustes?abrir=ia#ia">Ajustes</a>.</p>{% endif %}
+</form>
+{% endif %}
+{% endblock %}

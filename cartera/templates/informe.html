@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informe fiscal {{ r.year }}</title>
+<link rel="stylesheet" href="/static/informe.css">
+<script src="/static/informe.js" defer></script>
+</head>
+<body>
+{% set t = r.tax.tax %}
+{% set cost = "Coste actualizado" if t.zone.updates else "Coste" %}
+<div class="bar"><button id="imprimir">Guardar en PDF</button><span>En la ventana que se abre, elige «Guardar como PDF» como impresora.</span></div>
+<h1>Informe fiscal de {{ r.year }}</h1>
+<p class="soft">IRPF, {{ r.place }}. Importes en euros. {% if r.provisional %}Provisional: el ejercicio no ha terminado. {% endif %}Generado el {{ r.made.strftime("%d/%m/%Y a las %H:%M") }}.</p>
+<p class="soft">Cuentas: {{ r.accounts|join(", ") }}. Estimación a partir de las operaciones registradas; no es una declaración.</p>
+{% if r.tax.unknown %}<p class="bad">Incompleto: {{ r.tax.unknown }} {{ "venta" if r.tax.unknown == 1 else "ventas" }} sin calcular. El motivo está en el detalle.</p>{% endif %}
+
+<h2>Resumen</h2>
+<table class="short">
+<tr><td>Ganancias y pérdidas que computan, tras la regla de recompra</td><td class="n">{{ t.gains|num }}</td></tr>
+<tr><td>Pérdidas de años anteriores aplicadas a ganancias</td><td class="n">{{ (-t.carried)|num }}</td></tr>
+<tr><td>Dividendos e intereses brutos</td><td class="n">{{ t.income|num }}</td></tr>
+{% if t.exempt %}<tr><td>Dividendos exentos, hasta 1.500 € al año</td><td class="n">{{ (-t.exempt)|num }}</td></tr>{% endif %}{% if t.zone.cross %}<tr><td>Pérdidas aplicadas a dividendos e intereses (límite del 25 %)</td><td class="n">{{ (-t.crossed)|num }}</td></tr>{% endif %}
+<tr class="total"><td>Base del ahorro</td><td class="n">{{ t.base|num }}</td></tr>
+{% if t.tax is not none %}<tr><td>Cuota orientativa, sin otras rentas ni deducciones</td><td class="n">{{ t.tax|num }}</td></tr>{% endif %}
+<tr><td>Retenciones soportadas</td><td class="n">{{ r.countries|sum(attribute="withheld")|num }}</td></tr>
+</table>
+
+{% if t.carries %}<h2>Pérdidas pendientes tras el ejercicio</h2>
+<table class="short"><thead><tr><th>Año</th><th class="n">Importe</th><th>Último ejercicio para usarla</th></tr></thead>
+{% for c in t.carries %}<tr><td>{{ c.year }}</td><td class="n">{{ c.amount|num }}</td><td>{{ c.expires }}{% if c.expires == r.year %}, caduca con este ejercicio{% endif %}</td></tr>{% endfor %}</table>
+<p class="soft">Calculadas con estas operaciones. Prevalecen las declaraciones presentadas.</p>{% endif %}
+
+{% if r.deferred %}<h2>Pérdidas aplazadas por recompra al cierre</h2>
+<table class="short">{% for symbol, loss in r.deferred %}<tr><td>{{ symbol }}</td><td class="n">{{ loss|num }}</td></tr>{% endfor %}</table>{% endif %}
+
+{% if r.issuers %}<h2>Ventas agrupadas por valor</h2>
+<div class="scroll"><table><thead><tr><th>Valor</th><th>ISIN</th><th class="n">Transmisión</th><th class="n">Adquisición</th><th class="n">Resultado</th><th class="n">Aplazado</th><th class="n">Recuperado</th><th class="n">Computa</th></tr></thead>
+{% for i in r.issuers %}<tr><td>{{ i.symbol }}<small>{{ i.name }}</small></td><td>{{ i.isin }}</td><td class="n">{{ i.proceeds|num }}</td><td class="n">{{ i.cost|num }}</td><td class="n">{{ i.gain|num }}</td><td class="n">{{ i.blocked|num }}</td><td class="n">{{ i.released|num }}</td><td class="n">{{ i.counted|num }}</td></tr>{% endfor %}
+<tr class="total"><td>Total</td><td></td>{% for name in ["proceeds", "cost", "gain", "blocked", "released", "counted"] %}<td class="n">{{ r.issuers|sum(attribute=name)|num }}</td>{% endfor %}</tr></table></div>{% endif %}
+
+{% if r.sales %}<h2>Detalle de cada venta</h2>
+<div class="scroll"><table><thead><tr><th>Venta</th><th>Liquidación estimada</th><th>Valor</th><th class="n">Títulos</th><th class="n">Venta neta (divisa)</th><th class="n">{{ cost }} (divisa)</th><th class="n">Cambio BCE</th><th class="n">Venta (€)</th><th class="n">{{ cost }} (€)</th><th class="n">Resultado (€)</th><th class="n">Computa (€)</th></tr></thead>
+{% for x in r.sales %}{% set s = x.sale %}{% set ok = s.gain is not none %}
+<tr><td>{{ s.day|day }}</td><td>{{ s.settles|day }}</td><td>{{ s.symbol }}{% if s.problem %}<small>{{ s.problem }}</small>{% endif %}</td><td class="n">{{ s.quantity|qty }}</td><td class="n">{{ s.amount|num }} {{ s.currency }}{% if s.fees %}<small>Comisiones: {{ s.fees|num }}</small>{% endif %}</td><td class="n">{{ (s.native_cost if ok else none)|num }}</td><td class="n">{{ x.published|num(4) }}</td><td class="n">{{ (s.proceeds if ok else none)|num }}</td><td class="n">{{ (s.cost if ok else none)|num }}</td><td class="n">{{ s.gain|num }}</td>
+<td class="n">{{ s.counted|num }}{% if s.blocked %}<small>{{ s.blocked|num }} aplazados, plazo de {{ s.window.months }} meses</small>{% endif %}{% if s.released %}<small>{{ s.released|num }} recuperados</small>{% endif %}</td></tr>{% endfor %}</table></div>{% endif %}
+
+{% if r.lots %}<h2>Compras asignadas a cada venta (FIFO)</h2>
+<div class="scroll"><table><thead><tr><th>Venta</th><th>Valor</th><th>Compra</th><th class="n">Títulos</th><th class="n">Coste (divisa)</th><th class="n">Cambio BCE de la compra</th><th class="n">Coste con ese cambio (€)</th></tr></thead>
+{% for x in r.lots %}<tr><td>{{ x.sale.day|day }}</td><td>{{ x.sale.symbol }}</td><td>{{ x.lot.day|day }}</td><td class="n">{{ x.lot.quantity|qty }}</td><td class="n">{{ x.lot.cost|num }} {{ x.lot.currency }}{% if x.lot.fees %}<small>Comisiones: {{ x.lot.fees|num }}</small>{% endif %}{% if t.zone.updates %}<small>Coeficiente: {{ x.lot.update|num(3) }}</small>{% endif %}</td><td class="n">{{ x.published|num(4) }}</td><td class="n">{{ x.eur|num }}</td></tr>{% endfor %}</table></div>
+<p class="soft">Las comisiones ya están incluidas en los importes. Títulos ajustados a desdoblamientos y agrupaciones posteriores.</p>{% endif %}
+
+{% macro movements(items) %}<div class="scroll"><table><thead><tr><th>Fecha</th><th>Tipo</th><th>Valor</th><th>ISIN</th><th class="n">Importe (divisa)</th><th class="n">Cambio BCE</th><th class="n">Importe (€)</th></tr></thead>
+{% for i in items %}<tr><td>{{ i.entry.trade_date|day }}</td><td>{{ i.label }}</td><td>{{ i.entry.instrument.symbol if i.entry.instrument }}</td><td>{{ i.entry.instrument.isin or "" if i.entry.instrument }}</td><td class="n">{{ i.entry.amount|num }} {{ i.entry.currency }}</td><td class="n">{{ i.published|num(4) }}</td><td class="n">{{ i.eur|num }}</td></tr>{% endfor %}</table></div>{% endmacro %}
+{% if r.income %}<h2>Dividendos, intereses y retenciones</h2>
+<table class="short"><thead><tr><th>País del emisor, según el ISIN</th><th class="n">Bruto (€)</th><th class="n">Retenido (€)</th></tr></thead>
+{% for c in r.countries %}<tr><td>{{ c.country }}</td><td class="n">{{ c.gross|num }}</td><td class="n">{{ c.withheld|num }}</td></tr>{% endfor %}</table>
+<p></p>{{ movements(r.income) }}{% endif %}
+{% if r.costs %}<h2>Intereses pagados y gastos, no restados en el cálculo</h2>{{ movements(r.costs) }}{% endif %}
+
+<h2>Criterios aplicados</h2>
+<table><thead><tr><th>Regla</th><th>Qué se ha hecho</th><th>Apoyo</th></tr></thead>
+{% for a, b, c in r.criteria %}<tr><td>{{ a }}</td><td>{{ b }}</td><td>{{ c }}</td></tr>{% endfor %}</table>
+<h2>No incluido</h2><ul>{% for x in r.not_included %}<li>{{ x }}</li>{% endfor %}</ul>
+{% if r.tax.warnings %}<h2>Avisos</h2><ul>{% for w in r.tax.warnings %}<li>{{ w }}</li>{% endfor %}</ul>{% endif %}
+</body>
+</html>

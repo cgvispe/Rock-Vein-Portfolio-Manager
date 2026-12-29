@@ -1,0 +1,7 @@
+{# El semáforo de cada capítulo. En pantalla sirve además para cambiar de capítulo; en el PDF, `plain`, solo se lee. #}
+{% from "_informe.html" import mark with context %}
+{% macro lights(chapters, view, own, done) %}<nav class="a-lights" id="capitulos" aria-label="Capítulos">
+{% for key, c in chapters.items() %}<a href="{{ path }}?parte={{ key }}" data-parte="{{ key }}"{% if key == view %} aria-current="page"{% endif %}><b>{% if done %}{{ mark(c.tone) }}<span class="sr">{{ c.light }}</span> {% endif %}{{ c.name }}</b>{% if done %}<span>{{ c.text }}</span>{% endif %}{% if own and own[key if key != "resumen" else "conclusion"] %}<em>Con nota tuya</em>{% endif %}</a>
+{% endfor %}</nav>
+{% if done %}<p class="hint a-rule">El color lo pone el programa con reglas fijas, a partir de las cuentas y de lo que dicen los agentes. <a href="/guia#analisis">Cómo se decide</a></p>{% endif %}{% endmacro %}
+{% macro plain_lights(chapters) %}<div class="a-lights a-flat">{% for c in chapters %}<div><b>{{ mark(c.tone) }}<span class="sr">{{ c.light }}</span> {{ c.name }}</b><span>{{ c.text }}</span></div>{% endfor %}</div>{% endmacro %}

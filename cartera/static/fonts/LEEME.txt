@@ -1,0 +1,3 @@
+Inter 5.2.8 y Archivo 5.2.8 (paquetes @fontsource-variable de npm), con licencia SIL Open Font License 1.1.
+archivo-ancha.woff2 es la misma Archivo, con ancho variable; solo la usan la presentación y la entrada.
+El mapa ../mapa.svg sale de Natural Earth, que es de dominio público (paquete world-atlas 2.0.2).
