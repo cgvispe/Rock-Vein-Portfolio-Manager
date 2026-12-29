@@ -493,7 +493,7 @@ persona y el mismo correo sirven para las dos.
    El plan debe tener al menos 7 días. Lo que no se gasta caduca cada mes. No se puede cambiar de organización
    sin ayuda del servicio de soporte
    ([condiciones](https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans)).
-3. **Pon un límite de 20 USD al mes.** En la consola, crea un espacio de trabajo llamado «The Rock» y ponle ese
+3. **Pon un límite de 20 USD al mes.** En la consola, crea un espacio de trabajo llamado «Rock Vein» y ponle ese
    límite de gasto. Da para unos 10 a 20 análisis con Opus. Deja apagada la recarga automática.
 4. **Crea la clave** dentro de ese espacio, en «API keys». Solo se enseña una vez.
 5. **Escríbela en «Ajustes»**, en «Inteligencia artificial»:

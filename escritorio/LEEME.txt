@@ -1,26 +1,26 @@
-THE ROCK PARA WINDOWS
+ROCK VEIN PORTFOLIO MANAGER PARA WINDOWS
 
 1. Extrae la carpeta entera antes de abrir nada.
-2. Doble clic en «The Rock.cmd». Windows puede avisar porque no va firmada:
+2. Doble clic en «Rock Vein.cmd». Windows puede avisar porque no va firmada:
    «Más información» y «Ejecutar de todas formas».
 3. Pulsa «Entrar». Crea tu cuenta o mira la aplicación con una cartera inventada.
 
 TRAER TUS DATOS DE DOCKER, O VOLVER A UNA COPIA
-Cierra The Rock y arrastra el archivo .dump sobre «Restaurar copia.cmd».
+Cierra Rock Vein y arrastra el archivo .dump sobre «Restaurar copia.cmd».
 Las copias de Docker están en la carpeta «copias» de esa instalación. Entrarás con
 el mismo correo y la misma contraseña. Las claves de «Ajustes» no van en la copia:
 hay que escribirlas otra vez.
 
 ACTUALIZAR
-Cierra The Rock y cambia esta carpeta por la nueva. Tus datos no están aquí.
+Cierra Rock Vein y cambia esta carpeta por la nueva. Tus datos no están aquí.
 
 DÓNDE ESTÁN TUS DATOS
-%LOCALAPPDATA%\The Rock     La carpeta «copias» de dentro tiene una copia por día de uso.
+%LOCALAPPDATA%\Rock Vein     La carpeta «copias» de dentro tiene una copia por día de uso.
 Las alertas, las copias y la actualización diaria solo funcionan con la ventana abierta.
 
-THE ROCK FOR WINDOWS
+ROCK VEIN PORTFOLIO MANAGER FOR WINDOWS
 
-Extract the whole folder, then double-click "The Rock.cmd". Windows may warn you because it
+Extract the whole folder, then double-click "Rock Vein.cmd". Windows may warn you because it
 is not signed: "More info", "Run anyway". To bring your data from Docker or go back to a
-backup, close The Rock and drag the .dump file onto "Restaurar copia.cmd". To update, close
-The Rock and replace this folder: your data is in %LOCALAPPDATA%\The Rock.
+backup, close Rock Vein and drag the .dump file onto "Restaurar copia.cmd". To update, close
+Rock Vein and replace this folder: your data is in %LOCALAPPDATA%\Rock Vein.

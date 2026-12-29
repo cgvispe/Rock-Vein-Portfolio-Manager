@@ -1,6 +1,6 @@
 # Guide to the application
 
-The Rock keeps and analyses a portfolio of mining and oil companies. It runs on your own computer. It does not send buy or
+Rock Vein Portfolio Manager keeps and analyses a portfolio of mining and oil companies. It runs on your own computer. It does not send buy or
 sell orders and does not recommend buying or selling.
 
 ## Getting started [inicio]
@@ -312,7 +312,7 @@ Language of the screens and of what the AI writes, connection keys and AI usage.
 - They are in the **copias** folder, next to the app. They hold the portfolio unencrypted, but not the keys.
 - On the same computer they do not protect against a breakdown or theft: take them to an encrypted external drive now and then.
 - To go back to one, open the file **Restaurar.cmd**. Before changing anything it saves another backup of what there is.
-- In the Windows app they are in `%LOCALAPPDATA%\The Rock\copias`. To go back to one, or to bring one from Docker, close the
+- In the Windows app they are in `%LOCALAPPDATA%\Rock Vein\copias`. To go back to one, or to bring one from Docker, close the
   app and drag the file onto **Restaurar copia.cmd**. The keys have to be typed again.
 
 ### Connecting a service

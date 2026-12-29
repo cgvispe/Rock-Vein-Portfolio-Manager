@@ -9,9 +9,9 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-OUT = Path("salida/The Rock").resolve()
+OUT = Path("salida/Rock Vein").resolve()
 SHOTS = Path("capturas").resolve()
-HOME = Path(os.environ["LOCALAPPDATA"]) / "The Rock"
+HOME = Path(os.environ["LOCALAPPDATA"]) / "Rock Vein"
 LOG = HOME / "registro.txt"
 BIN = OUT / "pgsql" / "bin"
 
@@ -33,7 +33,7 @@ def screenshot(name: str) -> None:
 
 def running(name: str) -> int:
     return int(shell(f"@(Get-Process {name} -ErrorAction SilentlyContinue | "
-                     f"Where-Object Path -like '*The Rock*').Count") or 0)
+                     f"Where-Object Path -like '*Rock Vein*').Count") or 0)
 
 
 # El puerto de control solo se abre aquí: el programa que se entrega no lo tiene.
@@ -48,7 +48,7 @@ def launch(watched: bool = True) -> tuple[str, float]:
     if watched:
         subprocess.Popen([OUT / "python" / "pythonw.exe", "-c", WATCHED, OUT / "escritorio"])
     else:
-        subprocess.Popen(["cmd", "/c", str(OUT / "The Rock.cmd")])
+        subprocess.Popen(["cmd", "/c", str(OUT / "Rock Vein.cmd")])
     while time.monotonic() - began < 180:
         text = LOG.read_text("utf-8") if LOG.exists() else ""
         if ready := re.search(r"Lista en .*?(http://\S+)", text):
@@ -123,12 +123,12 @@ with sync_playwright() as p:
         " Measure-Object WorkingSet64 -Sum).Sum/1MB)"))
     print("Puertos:", shell(
         "Get-NetTCPConnection -State Listen | Where-Object { (Get-Process -Id $_.OwningProcess)"
-        ".Path -like '*The Rock*' } | ForEach-Object { \"$($_.LocalAddress):$($_.LocalPort)\" }"))
+        ".Path -like '*Rock Vein*' } | ForEach-Object { \"$($_.LocalAddress):$($_.LocalPort)\" }"))
     # Una segunda ventana no debe tocar la primera.
-    subprocess.Popen(["cmd", "/c", str(OUT / "The Rock.cmd")])
+    subprocess.Popen(["cmd", "/c", str(OUT / "Rock Vein.cmd")])
     time.sleep(6)
     screenshot("4-segunda-vez-abierta")
-    shell("Get-Process pythonw | Where-Object MainWindowTitle -eq 'The Rock' |"
+    shell("Get-Process pythonw | Where-Object MainWindowTitle -eq 'Rock Vein Portfolio Manager' |"
           " Sort-Object StartTime | Select-Object -Last 1 | Stop-Process -Force")
     assert page.goto(url + "/salud").ok
     close()

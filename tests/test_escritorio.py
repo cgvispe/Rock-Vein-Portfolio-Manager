@@ -1,6 +1,7 @@
 """Lo del lanzador de Windows que se puede probar sin Windows. El resto, en `probar.py`."""
 
 import re
+import runpy
 from datetime import date, timedelta
 
 import pytest
@@ -35,3 +36,12 @@ def test_a_few_copies_are_all_kept(count):
 def test_the_password_never_goes_in_the_command_line():
     at, password = abrir.access("postgresql://rock:secreta@127.0.0.1:5999/rock")
     assert password == "secreta" and "secreta" not in at and "5999" in at
+
+
+@pytest.mark.parametrize("before, after", [("", "Rock Vein"), ("The Rock/base", "The Rock"),
+                                           ("The Rock/otra", "Rock Vein")])
+def test_the_data_of_the_old_name_is_still_used(tmp_path, monkeypatch, before, after):
+    if before:
+        (tmp_path / before).mkdir(parents=True)
+    monkeypatch.setenv("LOCALAPPDATA", str(tmp_path))
+    assert runpy.run_path(abrir.__file__)["HOME"] == tmp_path / after

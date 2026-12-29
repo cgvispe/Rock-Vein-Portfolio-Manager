@@ -29,7 +29,7 @@
       </div>
       {% if s.fields|selectattr("advanced")|list %}<details><summary>Búsqueda de documentos</summary><div class="grid">{% for f in s.fields if f.advanced %}{{ key_field(f, c, again) }}{% endfor %}</div></details>{% endif %}
       {% if s.owner %}<p class="hint">Solo podrá usarla quien entre con {{ user.email }}.</p>{% endif %}
-      <p class="hint">{% if c.here %}Se usa lo guardado aquí, aunque <code>.env</code> diga otra cosa.{% elif c.env %}Ahora se usa lo de <code>.env</code>. Al guardar, pasa a valer lo de aquí y puedes borrar esas líneas de <code>.env</code>.{% endif %} {% if s.guide %}Los pasos, con más detalle: <code>{{ s.guide }}</code>.{% endif %}</p>
+      <p class="hint">{% if c.here %}Se usa lo guardado aquí, aunque <code>.env</code> diga otra cosa.{% elif c.env %}Ahora se usa lo de <code>.env</code>. Al guardar, pasa a valer lo de aquí y puedes borrar esas líneas de <code>.env</code>.{% endif %} {% if s.guide %}Los pasos, con más detalle: <code>{{ s.guide if language() == "es" else s.guide|replace("README.es.md", "README.md") }}</code>.{% endif %}</p>
       <div class="row"><label>Tu contraseña de la aplicación <input type="password" name="password" autocomplete="current-password" maxlength="200" required></label>
         <button {{ "disabled" if not writable }}>Guardar</button>
         {% if c.here and c.env %}<button class="quiet" name="accion" value="olvidar">Volver a usar .env</button>{% endif %}

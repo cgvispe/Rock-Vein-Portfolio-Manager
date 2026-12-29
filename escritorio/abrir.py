@@ -1,4 +1,4 @@
-"""Abre The Rock en una ventana de Windows, sin Docker.
+"""Abre Rock Vein en una ventana de Windows, sin Docker.
 
 Arranca un PostgreSQL incluido, que solo escucha en este equipo, y la misma aplicación que corre en
 Docker. Al cerrar la ventana lo para todo. Con `--restaurar ARCHIVO` vuelve a una copia, también a
@@ -24,10 +24,13 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 BIN = ROOT / "pgsql" / "bin"
-HOME = Path(os.environ.get("LOCALAPPDATA", "")) / "The Rock"
+HOME = Path(os.environ.get("LOCALAPPDATA", "")) / "Rock Vein"
+# Las primeras copias se llamaban «The Rock»: quien tenga ahí sus datos los sigue usando.
+if not HOME.exists() and (HOME.parent / "The Rock" / "base").exists():
+    HOME = HOME.parent / "The Rock"
 DATA = HOME / "base"
 COPIES = HOME / "copias"
-TITLE = "The Rock"
+TITLE = "Rock Vein Portfolio Manager"
 # Las mismas reglas que `copias.sh`.
 DAILY = re.compile(r"diaria-\d{4}-\d{2}-\d{2}\.dump")
 BEFORE = re.compile(r"antes-de-(actualizar|restaurar)-[0-9-]+\.dump")
@@ -77,7 +80,7 @@ def only_one() -> object:
     try:
         msvcrt.locking(file.fileno(), msvcrt.LK_NBLCK, 1)
     except OSError:
-        raise Problem("The Rock ya está abierta.") from None
+        raise Problem("Rock Vein ya está abierta.") from None
     return file
 
 
@@ -228,7 +231,7 @@ def restore(url: str, file: Path) -> None:
                 engine().dispose()
         except Exception as exc:
             conn.execute("drop database rock_nueva")
-            raise Problem("La copia no se puede leer o es de una versión más nueva de The Rock. "
+            raise Problem("La copia no se puede leer o es de una versión más nueva de Rock Vein. "
                           "Tus datos siguen como estaban.") from exc
         conn.execute("drop database if exists rock_vieja")
         with conn.transaction():

@@ -136,7 +136,7 @@ def test_downloads_news_and_trades_once(session, server):
     assert (buy.code, buy.acquired, buy.shares, buy.price) == ("P", True, 500, Decimal("42.5"))
     assert buy.planned and buy.owned_after == 1500
     assert (tax.code, tax.acquired, tax.price) == ("F", False, None) and option.derivative
-    assert server.agents == {"TheRockPortfolioManager contacto@example.com"}
+    assert server.agents == {"RockVeinPortfolioManager contacto@example.com"}
     before = len(server.asked)
     assert sec.run(session) is None
     assert all("edgar/data" not in p and ".idx" not in p for p in server.asked[before:])

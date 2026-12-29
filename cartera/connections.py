@@ -132,7 +132,7 @@ SERVICES = {s.key: s for s in (
         (
             Field("FLEX_TOKEN", "Clave Flex", secret=True),
             Field("FLEX_QUERY_ID", "Número de consulta"),
-        ), "FLEX_USER_EMAIL", "README.md",
+        ), "FLEX_USER_EMAIL", "README.es.md",
         group="brokers", feature="Tu cartera de Interactive Brokers, al día",
         where="En la web de Interactive Brokers, con tu usuario, en «Reporting» y «Flex Queries». "
               "Allí creas la consulta y, en «Flex Web Service Configuration», la clave. Al crearla "

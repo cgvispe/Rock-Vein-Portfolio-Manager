@@ -414,7 +414,7 @@ def update(session: Session, email: str, today: date) -> int:
     """Trae lo que falte. Cada día se guarda al acabarlo, así que un corte no pierde lo hecho."""
     new = 0
     with httpx.Client(
-        timeout=60, headers={"User-Agent": f"TheRockPortfolioManager {email}"}
+        timeout=60, headers={"User-Agent": f"RockVeinPortfolioManager {email}"}
     ) as client:
         known = match_companies(_json(_get(client, "/files/company_tickers.json", MAX_INDEX)))
         if not known:

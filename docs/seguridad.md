@@ -102,7 +102,7 @@ las dos rutas dan 404, porque la primera cuenta sería de quien llegase antes.
 
 ## Aplicación de escritorio
 
-Es la misma aplicación sin Docker, con un PostgreSQL propio (`escritorio/`). Todo queda en `%LOCALAPPDATA%\The Rock`, que
+Es la misma aplicación sin Docker, con un PostgreSQL propio (`escritorio/`). Todo queda en `%LOCALAPPDATA%\Rock Vein`, que
 Windows reserva al usuario.
 
 - PostgreSQL y la aplicación solo escuchan en `127.0.0.1`, en puertos libres que cambian cada vez. La contraseña de la

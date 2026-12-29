@@ -1,33 +1,106 @@
-# The Rock Portfolio Manager
+# Rock Vein Portfolio Manager
 
-Aplicación web para llevar y analizar una cartera de mineras y commodities.
+**English** · [Español](README.es.md)
 
-Cómo está hecha: [Arquitectura](#arquitectura) · [Architecture (English)](#architecture)
+An application to track and analyse a portfolio of mining, oil and commodity companies. It brings together what you hold at several brokers,
+studies each company with AI agents that cite their sources, and estimates Spanish income tax. It runs on your computer, and your data stays
+there. It does not send buy or sell orders.
 
-Código abierto con licencia [AGPL 3.0](LICENSE) · [Colaborar / Contributing](CONTRIBUTING.md)
+![Overview of an analysis: basic questions, arguments for and against, and the source of each figure](docs/img/analisis.en.png)
 
-Esta es la fase 1: importa Interactive Brokers y los CSV de
-DeGiro ([docs/degiro.md](docs/degiro.md)), admite apuntes manuales y por CSV (acciones,
-fondos y participaciones privadas), valora en euros y muestra un panel con la
-concentración por metal, país, fase y divisa, la evolución, el mapa de proyectos y una ficha por
-compañía. La evolución sale de los informes ya importados: con una sola fecha no hay línea que
-dibujar. El gráfico también muestra la rentabilidad sin contar aportaciones ni retiradas: ponderada
-por tiempo si hay informes seguidos y, si no, la TIR del periodo. El botón del ojo tapa importes y
-títulos en todas las pantallas para poder compartir capturas. «Fiscalidad» estima el IRPF de España según la zona fiscal elegida en «Ajustes»: ganancias por FIFO en
-euros, recompras, compensación y simulación de ventas, con un informe por ejercicio para el gestor en
-Excel y PDF. Sus reglas y dudas están en
-[docs/fiscalidad.md](docs/fiscalidad.md). «Análisis» estudia una compañía con un equipo de agentes de IA
-que se conecta al proveedor que elijas y está apagado de inicio: [docs/agentes.md](docs/agentes.md). No
-envía órdenes. El botón «Preguntar» abre un asistente que explica la aplicación y los análisis, sin ver la cartera:
-[docs/asistente.md](docs/asistente.md). El signo de interrogación abre la ayuda, en el idioma elegido:
-[docs/ayuda.md](docs/ayuda.md). «Mercado» resume metales, dólar, tipos, divisas y bolsas con sus medias y su impulso, y
-la tendencia de cada valor: [docs/mercado.md](docs/mercado.md).
+*Overview of the example analysis. The company and its figures are made up.*
 
-## Preparar el informe de Interactive Brokers
+- [What it does](#what-it-does)
+- [Before you use it](#before-you-use-it)
+- [Installation](#installation)
+- [First steps](#first-steps)
+- [Connections](#connections)
+- [Backups](#backups)
+- [Updating](#updating)
+- [Configuration](#configuration)
+- [Development](#development)
+- [Architecture](#architecture)
+- [Known limits](#known-limits)
+- [Contributing](#contributing)
+- [Licence](#licence)
 
-En Client Portal, crea una *Activity Flex Query* en XML, con fechas `yyyyMMdd`, y estas secciones:
+## What it does
 
-| Sección | Opciones | Campos imprescindibles |
+| Screen | What it is for |
+|---|---|
+| Portfolio | Value in euros, history, return and breakdown by metal, country, stage and currency, with a page for each company |
+| Analysis | A team of AI agents studies a company: geology, finances, risks and valuation. The program checks the quotes and does the calculations |
+| Screener | Filters a catalogue of more than 400 companies by metal, country, stage, cash and other signals |
+| Ideas | Goes through the catalogue with fixed rules, without AI, and suggests a few companies to start researching |
+| Market | Metals, the dollar, interest rates, currencies and stock markets, with their averages and momentum |
+| Watchlist | Follows companies you do not own, with their news and insider transactions |
+| Tax | Estimates Spanish income tax: FIFO gains, repurchases, loss offsetting and simulated sales, with a report in Excel and PDF |
+| Alerts | Warns you, inside the application, about prices, news, cash and concentration |
+
+It is available in English and Spanish. A button masks the amounts so you can share screenshots, and the question mark opens the help.
+
+This is a young project: check important figures before relying on them.
+
+## Before you use it
+
+- **This is not advice.** Nothing it shows is financial, tax or legal advice, or a recommendation to buy or sell. The AI analyses and the
+  calculations may contain errors. You make your own decisions and are responsible for them.
+- **Finnhub and EODHD prices are for your personal use.** Each person needs their own free key. Do not share the key or publish those prices,
+  including in screenshots, charts or reports. Any other use has to be arranged with them. Check their terms, which may change:
+  [EODHD](https://eodhd.com/help/personal-use) and [Finnhub](https://finnhub.io/terms-of-service).
+- **The other sources have their own terms too.** Read them before redistributing their data.
+- **AI costs money.** You pay the provider you choose. The application shows the estimated cost before sending and stops at a maximum per analysis.
+- **Protect your computer.** The application does not encrypt your data. Turn on disk encryption, such as BitLocker on Windows, before loading yours.
+
+The project is not affiliated with any of the companies or bodies named here.
+
+## Installation
+
+There are two ways. Both open the same application.
+
+### With Docker, on Windows, Mac or Linux
+
+You need [Docker Desktop](https://www.docker.com/products/docker-desktop/) running and [Git](https://git-scm.com/downloads). In a terminal:
+
+```sh
+git clone https://github.com/cgvispe/rock-vein-portfolio-manager.git
+cd rock-vein-portfolio-manager
+docker compose up -d --build
+```
+
+The first time takes a few minutes. Then open <http://localhost:8000>.
+
+- To stop it: `docker compose down`. Your data and keys are kept. With `-v` they are **deleted**.
+- If Docker Desktop opens when you log in, the application starts with it, unless you stopped it.
+
+### Without Docker, as a Windows application
+
+`escritorio/` builds a folder that opens with a double click, with its own PostgreSQL and a Windows window. 64-bit Windows only.
+
+1. On GitHub, fork this repository and enable *Actions* in your fork.
+2. Open *Actions → escritorio → Run workflow*. When it finishes, download the package at the bottom of the run.
+3. Extract the whole folder and follow `LEEME.txt`, which includes instructions in English.
+
+It is not signed, so Windows shows a warning the first time. While the window is closed there are no alerts, backups or daily updates.
+
+## First steps
+
+1. Press "Sign in" and create your account, with a password of 12 characters or more. It stays on your computer. If you only want to look
+   around, enter as a guest with a made-up portfolio.
+2. In "Settings", choose the language and your tax residence.
+3. Bring in your portfolio from "Import":
+   - **Interactive Brokers:** with a Flex report. The steps are just below.
+   - **DeGiro:** with the CSV files you download from its website ([docs/degiro.md](docs/degiro.md), in Spanish).
+   - **Other brokers and banks:** by hand or with a CSV template. It works for shares, funds and private holdings.
+4. Check in "Reconciliation" that the shares match those at your broker.
+
+After importing, delete the report from your downloads folder.
+
+### Preparing the Interactive Brokers report
+
+In Client Portal, create an *Activity Flex Query* in XML, with `yyyyMMdd` dates and these sections:
+
+| Section | Options | Essential fields |
 |---|---|---|
 | Trades | Executions | Transaction ID, Trade Date, Conid, Symbol, Asset Class, Currency, Quantity, Trade Price, Proceeds, IB Commission, IB Commission Currency, Taxes, Buy/Sell, ISIN, Multiplier |
 | Cash Transactions | Detail | Transaction ID, Type, Date/Time, Amount, Currency, Conid, Symbol, Asset Class, Description |
@@ -36,125 +109,111 @@ En Client Portal, crea una *Activity Flex Query* en XML, con fechas `yyyyMMdd`, 
 | Open Positions | Summary | Conid, Symbol, Asset Class, Currency, Quantity, Mark Price, Cost Basis Money, ISIN, Multiplier |
 | Cash Report | — | Currency, Ending Cash |
 
-Si falta un campo imprescindible, la importación se detiene y dice cuál. Para tener el historial
-completo, usa «Traer años anteriores» en «Cuadre», que necesita la descarga automática, o descarga
-un informe por año y súbelos todos.
+If an essential field is missing, the import stops and says which one. For the full history, upload one report per year or use "Fetch earlier
+years" in "Reconciliation", which needs the Interactive Brokers connection.
 
-## Probarla en tu ordenador
+## Connections
 
-Necesitas [Docker Desktop](https://www.docker.com/products/docker-desktop/) abierto. Desde una
-terminal en esta carpeta:
+They are all optional. You set them up in "Settings", which says where to get each one and what it costs.
 
-```sh
-docker compose up -d --build
-```
+| Connection | What for | What you need |
+|---|---|---|
+| Interactive Brokers | Downloading the portfolio every day and with the "Update" button | To be a client, a read-only Flex token and the query number |
+| AI | Analyses, reading press releases and the assistant | A Claude, OpenAI or Gemini key, or a compatible or local model |
+| US SEC | News, insiders and published accounts | A contact email, preferably not your personal one |
+| Finnhub | Live US prices | A free account and its key |
+| EODHD | Last close and money traded for each share | A free account and its key |
 
-Después abre <http://localhost:8000> y pulsa «Entrar» en la presentación. La primera vez se crea ahí la cuenta, con una
-contraseña de 12 caracteres o más; también se puede mirar de invitado, con una cartera inventada. Luego importa el informe
-Flex en XML desde «Importar». Otra cuenta en la misma instalación se crea desde la terminal, que pide la contraseña:
-`docker compose exec app python -m cartera.jobs create-user correo@example.com`.
+Currencies, metals and the other market data need no key.
 
-- Parar: `docker compose down`. Los datos y las claves se conservan. Con `-v` se borran.
-- Descarga automática de Interactive Brokers (opcional): en «Ajustes», abre «Interactive Brokers» y escribe
-  la clave Flex y el número de consulta. Después usa el botón «Actualizar» de «Cartera». Sin navegador: `docker compose run --rm actualizar`, que también sirve para actualizar solo divisas.
+The AI does not receive your portfolio. It receives the company you ask it to analyse and its documents, which may hint at what you own. The
+application shows you what it is about to send and asks you to confirm. What each service receives is in
+[docs/seguridad.md](docs/seguridad.md), in Spanish.
 
-- La cartera, las divisas y los datos públicos se actualizan al arrancar y cada día a partir de las 8:00, hora de
-  Madrid, mientras la aplicación está encendida (`jobs.keep_daily`).
-- Si Docker Desktop se abre al iniciar sesión, la aplicación arranca con él, salvo que la hayas parado.
+## Backups
 
-### Sin Docker, como aplicación de Windows
+The application saves the database once a day, and "Settings" shows the date of the latest backup. With Docker they go to the `copias`
+folder. In the Windows application, they are inside the data folder named in `LEEME.txt`.
 
-`escritorio/` monta una carpeta que se abre con doble clic, con su propio PostgreSQL y una ventana de Windows (WebView2).
-El código es el mismo que en Docker.
+- They contain your portfolio **unencrypted** and do not contain your keys. Do not upload or send them.
+- They are on the same disk as the data. Take one to an encrypted external disk from time to time.
+- It keeps the last 14 daily backups, the first one of each of the last 12 months, and the last five taken before updating and before
+  restoring.
 
-- Para obtenerla: en GitHub, *Actions → escritorio → Run workflow*. Al acabar, descarga `The-Rock-Windows`. Las
-  instrucciones van dentro, en `LEEME.txt`.
-- Para traer los datos de Docker, arrastra la última copia de la carpeta `copias` sobre `Restaurar copia.cmd`.
-- Con la ventana cerrada no hay alertas, copias ni actualización diaria.
-- Se actualiza cambiando la carpeta por la nueva. No está firmada, así que Windows avisa la primera vez.
-- Solo Windows de 64 bits. Lleva Python 3.14, porque de 3.13 ya no se publica versión para Windows; las pruebas pasan en
-  los dos.
+To go back to a backup:
 
-### Copias de seguridad
+- **Docker on Windows:** open `Restaurar.cmd`. It asks for the file and then for `SI` to confirm.
+- **Docker on another system:** `docker compose stop app && docker compose run --rm copias restaurar && docker compose up -d`.
+- **Windows application:** close the window and drag the backup onto `Restaurar copia.cmd`. This also brings your data over from Docker.
 
-El servicio `copias` guarda la base de datos una vez al día en la carpeta `copias`, y `Actualizar.cmd` hace otra antes
-de cambiar de versión: si no puede, no actualiza. Quedan las 14 últimas diarias, la primera de cada uno de los 12
-últimos meses y las cinco últimas de antes de actualizar y de antes de restaurar. «Ajustes» dice de cuándo es la última.
+The backup is first loaded into a separate database. If it cannot be read, your current data is left untouched.
 
-- Llevan la cartera sin cifrar y no llevan las claves. Git las ignora: no las subas ni las envíes.
-- Están en el mismo disco que los datos. Cópialas de vez en cuando a un disco externo cifrado.
-- Para volver a una, `Restaurar.cmd`. En otro sistema:
-  `docker compose stop app && docker compose run --rm copias restaurar && docker compose up -d`.
-- La copia se monta primero en una base aparte. Si no se puede leer, los datos actuales no se tocan.
+## Updating
 
-### Actualizar en Windows
+- **Docker on Windows:** double-click `Actualizar.cmd`. It makes a backup first and, if it cannot, it does not update. Your data and keys are kept.
+- **Docker on another system:** `git pull && docker compose run --rm copias ahora actualizar && docker compose up -d --build`.
+- **Windows application:** close the window and replace the folder with the new one. Your data is in a different folder.
 
-Con [Git para Windows](https://git-scm.com/downloads/win), basta con hacer doble clic en
-`Actualizar.cmd`. Conserva `.env` y los datos. La primera vez, desde PowerShell:
+## Configuration
 
-```sh
-winget install --id Git.Git -e --source winget
-```
+Connection keys are entered in "Settings" and take effect immediately. The first account created manages them, and each change asks for its
+password. They can also go in an `.env` file next to `compose.yaml`, which Git ignores; you then need to run `docker compose up -d`. What is
+saved in "Settings" takes precedence over `.env`.
 
-Cierra PowerShell, ábrelo de nuevo y ejecuta:
-
-```sh
-cd ~
-git clone https://github.com/cgvispe/the-rock-portfolio.git the-rock
-```
-
-Git abre el navegador para entrar en GitHub y Windows guarda el acceso cifrado. Copia tu `.env` a la
-carpeta `the-rock` y abre `Actualizar.cmd`. Los datos están en Docker, no en la carpeta, así que la
-carpeta anterior se puede borrar después: contiene una copia de tu clave.
-
-Antes de cargar datos reales, comprueba que el disco está cifrado (BitLocker o «Cifrado de
-dispositivo» en Windows). Después de importar, borra el informe de la carpeta de descargas. Qué
-guarda la aplicación y con quién se comunica está en [docs/seguridad.md](docs/seguridad.md).
-
-## Configuración
-
-Las claves de las conexiones se escriben en «Ajustes» y valen al momento, sin reiniciar. Las administra la
-primera cuenta creada, y cada cambio pide su contraseña. También se pueden poner en un archivo `.env` junto a
-`compose.yaml`, que Git ignora; entonces hay que ejecutar `docker compose up -d`. Lo guardado en «Ajustes» manda sobre
-`.env`. La primera vez que se guarda una conexión se copia también lo que tuviera en `.env`, y esas líneas se
-pueden borrar.
-
-Los conectores salen por grupos, con su precio y dónde se consiguen. Todo eso está en `cartera/connections.py`: uno
-nuevo solo necesita su grupo y esos textos. Donde falta un conector, la pantalla lo explica y lleva a él con la macro
-`unlock` de `_partes.html`. Las pestañas que no sirven sin el suyo van al final, con un candado (`cartera/tabs.py`).
-
-| Variable | Uso |
+| Variable | Use |
 |---|---|
 | `DATABASE_URL` | PostgreSQL |
-| `SESSION_SECRET` | Al menos 32 caracteres aleatorios; opcional en local |
-| `SETTINGS_FILE` | Archivo donde «Ajustes» guarda las claves. `compose.yaml` ya lo pone; sin él, «Ajustes» no deja escribirlas |
-| `FLEX_TOKEN`, `FLEX_QUERY_ID`, `FLEX_USER_EMAIL` | Botón «Actualizar» e importación diaria |
-| `AI_PROVIDER`, `AI_URL`, `AI_MODEL`, `AI_KEY`, `AI_USER_EMAIL`, `AI_PRICE_INPUT`, `AI_PRICE_OUTPUT`, `AI_MAX_USD`, `AI_SEARCH_MODEL`, `AI_SEARCH_PRICE_INPUT`, `AI_SEARCH_PRICE_OUTPUT` | Análisis con agentes; opcional, ver [docs/agentes.md](docs/agentes.md) |
-| `AI2_…`, `AI3_…` y siguientes, con los mismos nombres salvo los de búsqueda | Otras IA para comparar análisis; opcional. Es más cómodo «Añadir una IA» en «Ajustes» |
-| `SEC_CONTACT` | Noticias e insiders de la SEC; opcional, ver [docs/fuentes-noticias.md](docs/fuentes-noticias.md) |
-| `EODHD_KEY` | Último cierre y resumen de un año de la acción al pedir un análisis, y precio y dinero negociado en el screener; opcional, ver [docs/agentes.md](docs/agentes.md#precio-de-la-acción) |
-| `FINNHUB_KEY` | Cotización en EE. UU. para «Ideas»; opcional, ver [docs/ideas.md](docs/ideas.md#cotización) |
-| `COPIES_DIR` | Carpeta de las copias de seguridad, para decir en «Ajustes» de cuándo es la última. `compose.yaml` ya lo pone |
-| `ALLOWED_HOSTS` | Dominio de la aplicación; obligatorio fuera de local |
-| `OWN_COMPUTER=1` | En tu ordenador: crear la primera cuenta en pantalla e invitado. La ponen `compose.yaml` y el lanzador de Windows; apagado si falta, y sin `INSECURE_HTTP=1` no tiene efecto |
-| `INSECURE_HTTP=1` | Solo para desarrollo sin HTTPS |
+| `SESSION_SECRET` | At least 32 random characters; optional locally |
+| `SETTINGS_FILE` | File where "Settings" stores the keys. `compose.yaml` already sets it; without it, "Settings" does not let you enter them |
+| `FLEX_TOKEN`, `FLEX_QUERY_ID`, `FLEX_USER_EMAIL` | Interactive Brokers |
+| `AI_PROVIDER`, `AI_URL`, `AI_MODEL`, `AI_KEY`, `AI_USER_EMAIL`, `AI_PRICE_INPUT`, `AI_PRICE_OUTPUT`, `AI_MAX_USD`, `AI_SEARCH_MODEL`, `AI_SEARCH_PRICE_INPUT`, `AI_SEARCH_PRICE_OUTPUT` | AI analysis; see [docs/agentes.md](docs/agentes.md) |
+| `AI2_…`, `AI3_…` and so on, with the same names except the search ones | Other AIs to compare analyses. "Add an AI" in "Settings" is easier |
+| `SEC_CONTACT` | Contact email for the SEC; see [docs/fuentes-noticias.md](docs/fuentes-noticias.md) |
+| `EODHD_KEY` | EODHD; see [docs/agentes.md](docs/agentes.md#precio-de-la-acción) |
+| `FINNHUB_KEY` | Finnhub; see [docs/ideas.md](docs/ideas.md#cotización) |
+| `COPIES_DIR` | Backup folder, used to show in "Settings" the date of the latest one. `compose.yaml` already sets it |
+| `ALLOWED_HOSTS` | The application's domain; required outside your own computer |
+| `OWN_COMPUTER=1` | Allows creating the first account on screen and entering as a guest. Only for your own computer: on a server, the first account would go to whoever arrived first. It has no effect without `INSECURE_HTTP=1` |
+| `INSECURE_HTTP=1` | Allows use without HTTPS, only on your own computer |
 
-En un alojamiento, las claves van en su gestor de secretos, nunca en el repositorio.
+For now it is meant to be used on your own computer. Before hosting it on the Internet, read what is missing in
+[docs/seguridad.md](docs/seguridad.md), in Spanish.
+
+## Development
+
+The code, its comments and the `docs` folder are in Spanish. You need Python 3.12 or later and PostgreSQL 16.
 
 ```sh
 pip install --require-hashes -r requirements-dev.txt
 export PYTHONPATH=.
+export DATABASE_URL=postgresql://user:password@localhost:5432/rock
+export INSECURE_HTTP=1
 alembic upgrade head
-python -m cartera.jobs create-user correo@example.com
-uvicorn cartera.asgi:app       # actualiza los datos al arrancar y cada día
-python -m cartera.jobs daily   # lo mismo, a mano
+python -m cartera.jobs create-user email@example.com   # asks for a password
+uvicorn cartera.asgi:app                               # updates the data on start and every day
 ```
 
-Pruebas: `TEST_DATABASE_URL=postgresql://…/rock_test pytest`. Borran esa base; su nombre debe
-terminar en `_test`.
+To check a change, use an empty database whose name ends in `_test`, because the tests wipe it:
 
-Para cambiar o actualizar dependencias, edita `pyproject.toml` y ejecuta con
-[uv](https://docs.astral.sh/uv/) (añade `--upgrade` para subir versiones):
+```sh
+export TEST_DATABASE_URL=postgresql://user:password@localhost:5432/rock_test
+ruff check . && mypy cartera && pytest -q && pip-audit
+```
+
+### Code rules
+
+- Do not use real data: no reports, keys or screenshots. The tests use `tests/fixtures`, which is fictional.
+- Missing data is shown as missing and raises a warning. It is never silently estimated.
+- Amounts use `Decimal`, never floating point.
+- Ledger entries are not edited or deleted: they are voided.
+- Every query filters by user.
+- Texts are written in Spanish and then translated ([docs/idioma.md](docs/idioma.md)).
+- This README has a Spanish version, `README.es.md`. If you change one, change the other.
+- A new connection is added in `cartera/connections.py` and must meet the requirements in [docs/seguridad.md](docs/seguridad.md).
+
+### Dependencies
+
+They are pinned with hashes. Edit `pyproject.toml` and run with [uv](https://docs.astral.sh/uv/) (add `--upgrade` to raise versions):
 
 ```sh
 uv pip compile --universal --python-version 3.12 --generate-hashes pyproject.toml -o requirements.txt
@@ -162,254 +221,39 @@ uv pip compile --universal --python-version 3.12 --generate-hashes --extra dev -
 uv pip compile --python-platform windows --python-version 3.14 --generate-hashes -c requirements.txt pyproject.toml requirements-escritorio.in -o requirements-escritorio.txt
 ```
 
-## Catálogo de compañías
+### Company catalogue
 
-`cartera/data/catalogo.json` relaciona cada compañía con sus proyectos: metales (el principal primero),
-país, fase, participación, fuente y fecha de consulta. La aplicación reconoce cada valor por ISIN o por
-símbolo y mercado, siempre que el nombre también encaje; si no, por el nombre completo, y lo dice. Las correcciones del usuario se guardan en la
-base de datos y una versión nueva del catálogo no las toca.
+`cartera/data/catalogo.json` links each company to its projects: metals (main one first), country, stage, ownership, source and date checked.
+Each security is recognised by ISIN, by symbol and market, or by its full name. What a person corrects is stored in their database, and a new version
+of the catalogue leaves it alone. `cartera/data/webs.json` holds the official website of companies whose projects have not been checked yet; when
+you move one to the catalogue, remove it from there.
 
-Lo que no está en el catálogo se clasifica, por este orden, con:
+To add or review companies:
 
-1. Los proyectos del último análisis terminado de esa compañía.
-2. El nombre, solo en los fondos que dicen su metal («Physical Gold Trust»).
-3. El tipo de valor que declara el bróker: fondos, bonos, opciones…
+- Take the data from the company's own website or press releases and link to that page. Do not use SEDAR+, ASX or TSX: their terms do not allow
+  downloading or redistributing the data.
+- If the source does not give the ownership, leave out `stake`. If it does not give the stage, use `Sin dato`.
+- Keep the `key` values: users' corrections depend on them.
+- Do not add a company because it is in someone's portfolio: the git history would reveal it.
 
-El nombre de una compañía y el país de su ISIN no bastan: el primero solo se sugiere y hay que confirmarlo, y el
-segundo es su domicilio, no el de sus minas. «Valores» enseña de dónde sale cada dato. Lo que escribe el usuario manda
-siempre; si solo coincide con parte de lo que se sabe ahora, se usa lo más completo.
+### More documentation
 
-`cartera/data/webs.json` guarda la web oficial de compañías que todavía no tienen proyectos comprobados, para que
-«Análisis» no la pida. Al pasar una al catálogo, quítala de ahí.
+These documents are in Spanish.
 
-«Fertilizantes» reúne el fosfato y la potasa. «Grafeno» es un material que se fabrica: sus compañías no entran en
-«Ideas», y «Análisis» avisa antes de estudiarlas como mineras (`companies.MADE`).
-
-Para añadir o revisar compañías:
-
-- Toma los datos de la web o las notas de prensa de la propia compañía y enlaza esa página. No uses
-  SEDAR+, ASX ni TSX: sus condiciones no permiten descargar o redistribuir los datos.
-- Si la fuente no dice la participación, omite `stake`. Si no dice la fase, usa «Sin dato».
-- Conserva las claves (`key`): las correcciones de los usuarios dependen de ellas.
-- No añadas una compañía porque esté en la cartera de alguien: el historial de git lo revelaría.
-
-## Seguimiento
-
-En «Seguimiento» se vigilan compañías que no están en cartera. Se buscan en el catálogo por nombre, símbolo,
-metal o país, o se añaden a mano. La lista se guarda en tu base de datos y no se envía a ningún sitio.
-Las compañías de la cartera se siguen desde su ficha.
-
-Se pueden tener varias carteras de seguimiento, con el nombre que quieras. Una compañía puede estar en varias y
-su nota es la misma en todas. Las alertas, el screener y «Mercado» miran todas a la vez.
-
-## Alertas
-
-La campana avisa de precios, movimientos bruscos, insiders, notas de prensa, caja y concentración, solo dentro
-de la aplicación y mientras está encendida: [docs/alertas.md](docs/alertas.md).
-
-## Ideas
-
-«Ideas» repasa el catálogo con reglas fijas, sin IA ni conexiones, y propone unas pocas compañías con sus
-motivos, lo que las invalidaría y lo que falta por comprobar: [docs/ideas.md](docs/ideas.md).
-
-## Idiomas
-
-Español e inglés, a elegir en «Ajustes»: [docs/idioma.md](docs/idioma.md).
-
-## Arquitectura
-
-[Read this section in English](#architecture)
-
-The Rock es una aplicación web en Python que se ejecuta entera en el ordenador de cada persona, con Docker. Guarda la
-cartera en una base PostgreSQL local y solo se conecta a los servicios que aparecen en esta sección. No envía órdenes de compra o venta.
-
-### Componentes
-
-```mermaid
-flowchart LR
-  nav["<b>Navegador</b><br>HTML y JavaScript propio<br>localhost:8000"]
-  subgraph docker["Docker Compose, en tu ordenador"]
-    app["<b>app</b><br>FastAPI y Uvicorn<br>Pantallas, análisis,<br>alertas y tarea diaria"]
-    claves[("<b>Volumen ajustes</b><br>Claves de las conexiones")]
-    db[("<b>db</b><br>PostgreSQL 16<br>Sin salida a Internet")]
-    copias["<b>copias</b><br>Copia diaria de la base<br>Sin claves ni Internet"]
-    carpeta[/"<b>Carpeta copias</b><br>en tu disco"/]
-  end
-  subgraph internet["Internet"]
-    direction LR
-    ia["<b>Proveedor de IA</b><br>El que elijas; apagado de inicio"]
-    precios["<b>Cotizaciones</b><br>Finnhub y EODHD"]
-    publicos["<b>Datos públicos</b><br>BCE, SEC, bancos centrales<br>y otras fuentes"]
-    ibkr["<b>Interactive Brokers</b><br>Informe Flex, de solo lectura"]
-  end
-  nav <--> app
-  app <--> claves
-  app <--> db
-  copias <--> db
-  copias <--> carpeta
-  app --> internet
-```
-
-La aplicación para Windows (`escritorio/`) cambia Docker por un lanzador que arranca la misma `app` y un PostgreSQL
-incluido, hace las copias y abre la ventana.
-
-Las páginas se generan en el servidor con Jinja2, y unos pocos archivos JavaScript sin bibliotecas las actualizan. Hay
-otro contenedor, `actualizar`, que solo se lanza a mano para repetir la tarea diaria.
-
-| Pieza | Tecnología | Función |
-|---|---|---|
-| Servidor web | FastAPI, Uvicorn, Jinja2 | Rutas, sesión, plantillas y permisos |
-| Datos | PostgreSQL 16, SQLAlchemy 2, Alembic | Tablas, consultas y migraciones |
-| Conexiones | httpx, defusedxml | Descargas y lectura segura de XML |
-| Interfaz | HTML, CSS y JavaScript sin bibliotecas | Gráficos, mapa, buscador y precios en directo |
-| Datos incluidos | JSON y Markdown en `cartera/data` | Catálogo de compañías, traducción y ayuda |
-
-### Módulos
-
-Una flecha significa «usa». Son las dependencias principales. Los grupos solo sirven para explicarlo: en el código, todos los
-módulos están juntos en `cartera/`.
-
-```mermaid
-flowchart TD
-  entrada["<b>Entrada, acceso y ajustes</b><br>web, asgi, jobs, auth,<br>local, tabs, i18n, links,<br>connections, keys,<br>config, copies, handbook"]
-  fiscal["<b>Fiscalidad</b><br>tax, tax_es, tax_zones,<br>tax_report, xlsx"]
-  ideas["<b>Ideas y alertas</b><br>ideas, screener, watch,<br>alerts"]
-  informe["<b>Informe del análisis</b><br>report, report_company,<br>chapters, remarks"]
-  cartera["<b>Cartera e importación</b><br>flex, importing, degiro,<br>manual, companies,<br>tickers, portfolio,<br>panel, refresh"]
-  mercado["<b>Mercado y datos</b><br>fx, market,<br>market_sources, metals,<br>prices, live, closes,<br>quotes, symbols, sec,<br>accounts, funds,<br>technical"]
-  ia["<b>Análisis con IA</b><br>ai, gather, agents,<br>brief, notes, assistant,<br>studies, usage, criteria,<br>guidance, versus"]
-  base[("<b>Base de datos</b><br>models, db")]
-  cuentas["<b>Cuentas, sin IA</b><br>valuation, contrast,<br>venture, sensitivity,<br>supposition, geology,<br>assays, prospects,<br>outlook"]
-  entrada --> fiscal & ideas & informe
-  fiscal --> cartera
-  ideas --> cartera & mercado & ia
-  informe --> ia
-  cartera <--> mercado
-  ia --> mercado & cuentas
-  cartera & mercado --> base
-```
-
-`web` tiene todas las rutas y llama también a los demás grupos. `ai` es la única puerta al proveedor de IA, y `keys`, el único módulo que lee
-las claves de las conexiones.
-
-### Modelo de datos
-
-Lo de cada persona está separado de los datos públicos.
-
-```mermaid
-flowchart LR
-  subgraph persona["De cada persona"]
-    users["<b>users</b><br>acceso, idioma y zona fiscal"]
-    accounts["<b>accounts</b><br>una por bróker o banco"]
-    instruments["<b>instruments</b><br>valores de la persona"]
-    entries["<b>entries</b><br>apuntes"]
-    foto["broker_positions<br>broker_cash<br>broker_reports"]
-    prices["prices"]
-    analyses["<b>analyses</b><br>cada paso, en JSON"]
-    hijas["analysis_sources<br>ai_calls<br>study_notes"]
-    reglas["alert_rules"]
-    avisos["alerts"]
-    otras["watches, watchlists<br>watchlist_items, screens<br>idea_searches<br>project_edits<br>import_runs"]
-    notas["note_reviews"]
-  end
-  subgraph publicas["Públicas, iguales para todos"]
-    sec["<b>sec_filings</b><br>sec_companies<br>sec_accounts<br>insider_trades<br>sec_days, sec_runs"]
-    mercado["fx_rates, market_points<br>metal_prices"]
-    cotiza["company_prices<br>company_closes<br>price_runs"]
-    listas["symbols, symbol_lists"]
-  end
-  users --> accounts & instruments & analyses & reglas & otras & notas
-  accounts --> entries & foto
-  instruments --> entries & foto & prices
-  analyses --> hijas
-  reglas --> avisos
-  notas --> sec
-```
-
-- Los apuntes no se editan ni se borran: se anulan con `voided_at`.
-- `broker_positions` guarda lo que declara Interactive Brokers en cada fecha, y «Cuadre» lo compara con los apuntes.
-- El catálogo de compañías no es una tabla. Es un archivo JSON, y las tablas lo citan con `company_key`.
-- Las migraciones están en `migrations/versions` y se aplican solas al arrancar `app`.
-
-### De una petición a una pantalla
-
-1. Se rechaza todo dominio que no sea el de la aplicación, y se lee la sesión de una cookie firmada.
-2. Las peticiones que cambian algo deben venir de la propia página.
-3. Cada ruta identifica a la persona y sus consultas filtran por ella. Un identificador ajeno da error 404.
-4. El módulo que toca calcula el resultado y Jinja2 genera la página en español o en inglés.
-5. Si los importes están ocultos, se tapan en el servidor y no llegan al navegador.
-
-### Importar y calcular la cartera
-
-```mermaid
-flowchart LR
-  ib["<b>Interactive Brokers</b><br>descarga Flex o XML"] --> flex["<b>flex, importing</b><br>dice qué falta"]
-  dg["<b>DeGiro</b><br>tres archivos CSV"] --> degiro["<b>degiro</b><br>cuenta las líneas<br>que no reconoce"]
-  otros["<b>Otros brókers</b><br>formulario o CSV"] --> manual["<b>manual</b><br>valida números y fechas"]
-  flex & degiro & manual --> pg[("<b>PostgreSQL</b><br>apuntes, posiciones,<br>precios y divisas")]
-  pg --> c["<b>Cartera</b><br>en euros"]
-  pg --> q["<b>Cuadre</b><br>apuntes frente a<br>foto del bróker"]
-  pg --> f["<b>Fiscalidad</b><br>FIFO, IRPF, Excel y PDF"]
-```
-
-Repetir un archivo no duplica apuntes. Si uno ya guardado llega con otros importes, no se sobrescribe: se marca para revisar.
-
-### Datos externos
-
-| Dato | Origen | ¿Registro previo? | Cuándo se pide |
-|---|---|---|---|
-| Cartera | Interactive Brokers | Sí: ser cliente y crear una clave Flex | Al arrancar, cada día desde las 8:00 y con «Actualizar» |
-| Divisas | BCE | No | Al arrancar, cada día desde las 8:00 y con «Actualizar» |
-| Tipos, dólar, metales y bolsas | Banco de Polonia, Tesoro y Fed de EE. UU., Banco Mundial y OCDE | No | Al arrancar, cada día desde las 8:00 y con «Actualizar» |
-| Metales en directo | gold-api.com | No | Cada minuto; cada hora con el mercado cerrado |
-| Cotizaciones de EE. UU. | Finnhub | Sí: cuenta y clave gratuitas | Seguido con la bolsa abierta y una vez tras el cierre |
-| Cierre del catálogo | EODHD | Sí: cuenta y clave gratuitas | 15 compañías al día |
-| Noticias, insiders y cuentas | SEC | No: basta un correo de contacto | Al arrancar y cada 6 horas |
-| Lista de valores | OpenFIGI | No | Al arrancar y cada día, si tiene más de 30 días |
-
-Cada tarea reserva un bloqueo de PostgreSQL, así que la misma descarga no se hace dos veces a la vez. Ningún servicio recibe la
-cartera. Pedir a la IA un análisis de un valor propio da una pista de ella, y la pantalla lo avisa antes de enviar.
-
-### Analizar una compañía con IA
-
-La IA propone, y el programa comprueba y hace las cuentas.
-
-```mermaid
-%%{init: {"flowchart": {"wrappingWidth": 420}}}%%
-flowchart TD
-  a1["<b>1. Documentación</b><br>lee la web oficial y la SEC, solo con Claude<br><i>Programa: filtra direcciones y guarda solo lo citado</i>"]
-  a2["<b>2. Datos</b><br>saca las cifras, con fecha y cita literal<br><i>Programa: descarta la cifra si no encuentra la cita</i>"]
-  a3["<b>3. Sondeos o Prospecciones</b><br>copia las tablas publicadas<br><i>Programa: comprueba filas, calcula y dibuja</i>"]
-  a4["<b>4. Geología, Finanzas y Riesgos</b><br>tres informes; ninguno ve los otros dos<br><i>Programa: marca los hechos sin respaldo</i>"]
-  a5["<b>5. Compañía</b><br>fase, plazos, accionistas y dirección<br><i>Programa: busca citas falsas y contradicciones</i>"]
-  a6["<b>6. Valoración o Caja</b><br>propone los supuestos, no el resultado<br><i>Programa: hace las cuentas o devuelve los supuestos</i>"]
-  a7["<b>7. Contrario y Auditor</b><br>uno intenta tumbar el análisis; el otro lo revisa"]
-  a8["<b>8. Portada</b><br>lo resume<br><i>Programa: señala cifras sin origen</i>"]
-  a1 --> a2 --> a3 --> a4 --> a5 --> a6 --> a7 --> a8
-```
-
-El orden lo fija el programa, no un modelo. Solo el paso que busca documentos puede abrir páginas, y ningún agente ve la cartera. Cada paso se guarda al terminar, así
-que un análisis interrumpido sigue donde se quedó. Antes de cada petición se calcula el coste máximo y se para si pasaría
-del límite. Las notas propias de la persona no se envían a la IA. El detalle está en [docs/agentes.md](docs/agentes.md).
-
-### Protecciones
-
-- **Acceso:** contraseñas con scrypt, límite de intentos y sesión de 7 días. La aplicación solo se abre desde el propio ordenador.
-- **Claves:** en un archivo aparte de la base. Una vez guardadas no vuelven a la pantalla.
-- **Contenedores:** `app`, `copias` y `actualizar` funcionan sin permisos especiales. `db` y `copias` no tienen salida a Internet.
-- **Navegador:** la política de contenido solo permite archivos de la propia aplicación.
-- **Errores:** los registros llevan tipos y códigos, no importes, correos ni claves.
-- **Dominios nuevos:** `tests/test_privacy.py` falla si el código menciona uno sin aprobar.
-
-El detalle, con los riesgos aceptados, está en [docs/seguridad.md](docs/seguridad.md).
+| Topic | Document |
+|---|---|
+| AI analysis and assistant | [agentes.md](docs/agentes.md), [asistente.md](docs/asistente.md) |
+| Market data and its sources | [mercado.md](docs/mercado.md), [fuentes-precios.md](docs/fuentes-precios.md), [fuentes-noticias.md](docs/fuentes-noticias.md) |
+| Screener, ideas and alerts | [screener.md](docs/screener.md), [ideas.md](docs/ideas.md), [alertas.md](docs/alertas.md) |
+| Tax | [fiscalidad.md](docs/fiscalidad.md) |
+| Importing from DeGiro | [degiro.md](docs/degiro.md) |
+| Security and privacy | [seguridad.md](docs/seguridad.md) |
+| Help, languages and trademarks | [ayuda.md](docs/ayuda.md), [idioma.md](docs/idioma.md), [marcas.md](docs/marcas.md) |
 
 ## Architecture
 
-[Leer esta sección en español](#arquitectura)
-
-The Rock is a Python web application that runs entirely on each person's own computer, with Docker. It keeps the portfolio in a
-local PostgreSQL database and only connects to the services listed in this section. It does not send buy or sell orders. The code, its
-comments and the rest of the documentation are in Spanish.
+It is a Python web application that runs entirely on each person's own computer, with Docker or as a Windows application. It keeps the portfolio in a
+local PostgreSQL database and only connects to the services listed in this section. It does not send buy or sell orders.
 
 ### Components
 
@@ -583,44 +427,34 @@ would exceed the limit. The person's own notes are never sent to the AI. More de
 
 ### Safeguards
 
-- **Access:** scrypt passwords, a limit on attempts and 7-day sessions. The application can only be opened from the computer it runs on.
+- **Access:** scrypt passwords, a limit on attempts and 7-day sessions. The application can only be opened from the computer it runs on, where the first account is created on screen. A guest only sees a made-up portfolio and cannot change anything.
 - **Keys:** kept in a file apart from the database. Once saved, they are never shown again.
-- **Containers:** `app`, `copias` and `actualizar` run without special privileges. `db` and `copias` have no Internet access.
+- **Containers:** `app`, `copias` and `actualizar` run without special privileges. `db` and `copias` have no Internet access. The Windows application lacks that isolation: it runs with your user's permissions.
 - **Browser:** the content policy only allows the application's own files.
 - **Errors:** logs carry types and codes, not amounts, emails or keys.
 - **New domains:** `tests/test_privacy.py` fails if the code mentions one that has not been approved.
 
 More detail, including accepted risks, in Spanish, in [docs/seguridad.md](docs/seguridad.md).
 
-## Reglas del código
+## Known limits
 
-- Los apuntes no se editan ni se borran: se anulan.
-- Un dato que falta se muestra como ausente y genera un aviso. No se estima en silencio.
-- Los importes usan `Decimal`, nunca coma flotante.
-- Toda consulta filtra por usuario.
+- Tax only covers Spain. For other countries it calculates nothing.
+- News and insider transactions come only from the SEC. Companies that publish only in Canada, Australia or the United Kingdom do not have them.
+- Live prices are for the US only. The rest are closing prices.
+- The catalogue does not cover every listed mining and oil company, or all their minor projects.
+- The Interactive Brokers portfolio shows the positions the broker reports. "Reconciliation" warns if the imported transactions do not explain them.
+- The portfolio history comes from the imported reports: with only one there is no line to draw.
+- Concentration does not split a company's value among its projects: there is no reliable figure.
+- Cash in manual accounts is not tracked.
+- Connections that use keys belong to a single person per installation.
+- A forgotten password cannot be recovered.
 
-## Límites conocidos
+## Contributing
 
-- La cartera de Interactive Brokers muestra las posiciones que declara el bróker. El cuadre
-  avisa si las operaciones importadas no las explican.
-- El catálogo no cubre todas las mineras y petroleras cotizadas ni todos sus proyectos menores. «Valores» pregunta
-  solo por las que están en cartera y no se han podido clasificar.
-- La concentración no reparte el valor de una compañía entre sus proyectos: no hay un dato fiable.
-- El efectivo de las cuentas manuales no se lleva.
-- El límite de intentos de acceso se guarda en memoria: sirve para un solo proceso.
-
-## Licencia
-
-[GNU AGPL 3.0](LICENSE). Puedes usar, cambiar y compartir la aplicación. Si distribuyes una versión modificada, o la ofreces
-por Internet, tienes que ofrecer también su código con esta licencia. Las letras de `cartera/static/fonts` tienen la suya, la
-SIL Open Font License.
-
-La aplicación ordena y calcula información. No es asesoramiento financiero ni fiscal, y se ofrece sin garantía.
+Ideas, fixes and new companies for the catalogue are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md#contributing) first, and never upload
+real data from your portfolio.
 
 ## Licence
 
-[GNU AGPL 3.0](LICENSE). You may use, change and share the application. If you distribute a modified version, or offer it over
-the Internet, you must also offer its source code under this licence. The fonts in `cartera/static/fonts` have their own, the
-SIL Open Font License.
-
-The application organises and calculates information. It is not financial or tax advice, and it comes with no warranty.
+[GNU AGPL 3.0](LICENSE). You can use, change and share the application. If you distribute a modified version, or let others use it over a
+network, you must offer them its source code under the same licence. It comes with no warranty.

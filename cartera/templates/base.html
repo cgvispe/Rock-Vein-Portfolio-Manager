@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}{% endblock %} · The Rock</title>
+<title>{% block title %}{% endblock %} · Rock Vein</title>
 <link rel="stylesheet" href="/static/app.css">
 {% if script() %}<script type="application/json" id="textos">{{ script()|tojson }}</script>
 {% endif %}<script src="/static/idioma.js" defer></script>
@@ -16,7 +16,7 @@
 {% if user %}
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header>
-  <a class="brand" href="/"><svg aria-hidden="true" width="28" height="26" viewBox="0 0 28 26"><path d="M2 24 9 5l8-4 9 13-2 10Z" class="rock-a"/><path d="m9 5 8-4-2 11-9 4Z" class="rock-b"/><path d="m15 12 11 2-2 10H13Z" class="rock-c"/></svg>The Rock</a>
+  <a class="brand" href="/"><svg aria-hidden="true" width="28" height="26" viewBox="0 0 28 26"><path d="M2 24 9 5l8-4 9 13-2 10Z" class="rock-a"/><path d="m9 5 8-4-2 11-9 4Z" class="rock-b"/><path d="m15 12 11 2-2 10H13Z" class="rock-c"/></svg>Rock Vein</a>
   <nav aria-label="Principal">
     {% set here = request.url.path %}{% macro tab(url, label, state="") %}<a href="{{ url }}" {% if here == url or (url == "/" and here.startswith("/compania/")) or (url == "/screener" and (here == "/comparar" or here.startswith("/ficha/"))) or (url in ("/analisis", "/seguimiento", "/ideas", "/valores") and here.startswith(url ~ "/")) %}aria-current="page"{% endif %}{% if state %} class="off"{% endif %}>{{ label }}{% if state == "activar" %}<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24"><path d="M6 11h12v9H6ZM8.5 11V7.5a3.5 3.5 0 0 1 7 0V11"/></svg><span class="sr">(por activar)</span>{% elif state == "pronto" %} <small>Próximamente</small>{% endif %}</a>{% endmacro %}
     {% for t in tabs %}

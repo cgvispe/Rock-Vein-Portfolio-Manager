@@ -1,4 +1,4 @@
-# The Rock Portfolio Manager
+# Rock Vein Portfolio Manager
 
 La aplicación guarda la cartera real de una persona y se distribuirá a otras. Una fuga no se puede
 deshacer, así que la privacidad pesa más que la comodidad. Lee `docs/seguridad.md` antes de añadir
@@ -19,6 +19,8 @@ una dependencia, un servicio externo o un dato personal nuevo.
   `tests/test_i18n.py` dice cuáles faltan; las reglas están en `docs/idioma.md`.
 - La ayuda es `cartera/data/ayuda.md` y su inglés, `ayuda.en.md`: se enseña en `/guia` y es lo único que sabe
   el asistente. Si cambias lo que hace una pantalla o una conexión, cambia su apartado en los dos.
+- El README son dos: `README.md`, en inglés, y `README.es.md`, en español. Si cambias uno, cambia el otro. Un módulo, tabla,
+  contenedor o fuente nuevos van en su sección de arquitectura.
 - Las dependencias van fijadas con huella. Tras cambiar `pyproject.toml`, regenera los tres archivos
   con las órdenes del README.
 

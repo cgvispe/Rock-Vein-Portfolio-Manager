@@ -19,7 +19,7 @@
 <body>
 <div class="r-tools"><button id="imprimir">Guardar en PDF</button><span>En la ventana que se abre, elige «Guardar como PDF» como impresora.</span> <a href="{{ back }}">Volver al análisis</a></div>
 <main>
-<p class="r-brand"><svg aria-hidden="true" width="24" height="22" viewBox="0 0 28 26"><path d="M2 24 9 5l8-4 9 13-2 10Z" fill="#4d6a71"/><path d="m9 5 8-4-2 11-9 4Z" fill="#a9c4c0"/><path d="m15 12 11 2-2 10H13Z" fill="#35616b"/></svg><strong>The Rock</strong> {{ r.t.analysis }} {{ day(r.a.created_at, r.language) }}</p>
+<p class="r-brand"><svg aria-hidden="true" width="24" height="22" viewBox="0 0 28 26"><path d="M2 24 9 5l8-4 9 13-2 10Z" fill="#4d6a71"/><path d="m9 5 8-4-2 11-9 4Z" fill="#a9c4c0"/><path d="m15 12 11 2-2 10H13Z" fill="#35616b"/></svg><strong>Rock Vein Portfolio Manager</strong> {{ r.t.analysis }} {{ day(r.a.created_at, r.language) }}</p>
 {% if back.startswith("/analisis/ejemplo") %}<p class="note">{{ r.t.invented }}</p>{% endif %}
 {% if r.p.sin_traducir %}<p class="note">{{ r.p.sin_traducir }} {{ r.t.untranslated }}</p>{% endif %}
 {{ plain_lights(lights) }}

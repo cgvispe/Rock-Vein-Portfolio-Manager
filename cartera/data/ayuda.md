@@ -1,6 +1,6 @@
 # Guía de la aplicación
 
-The Rock lleva y analiza una cartera de mineras y petroleras. Se usa en el propio ordenador. No envía órdenes de
+Rock Vein Portfolio Manager lleva y analiza una cartera de mineras y petroleras. Se usa en el propio ordenador. No envía órdenes de
 compra o venta y no recomienda comprar ni vender.
 
 ## Primeros pasos [inicio]
@@ -317,7 +317,7 @@ Idioma de las pantallas y de lo que escribe la IA, claves de las conexiones y co
 - Están en la carpeta **copias**, junto a la aplicación. Llevan la cartera sin cifrar, pero no las claves.
 - En el mismo ordenador no protegen de una avería o un robo: llévalas de vez en cuando a un disco externo cifrado.
 - Para volver a una, abre el archivo **Restaurar.cmd**. Antes de cambiar nada guarda otra copia de lo que hay.
-- En la aplicación para Windows están en `%LOCALAPPDATA%\The Rock\copias`. Para volver a una, o para traer una de Docker,
+- En la aplicación para Windows están en `%LOCALAPPDATA%\Rock Vein\copias`. Para volver a una, o para traer una de Docker,
   cierra la aplicación y arrastra el archivo sobre **Restaurar copia.cmd**. Las claves hay que escribirlas otra vez.
 
 ### Conectar un servicio

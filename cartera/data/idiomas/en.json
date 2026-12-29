@@ -302,7 +302,8 @@
    "Borrar el análisis y sus documentos": "Delete the analysis and its documents"
   },
   "base.html": {
-   "· The Rock": "· The Rock",
+   "· Rock Vein": "· Rock Vein",
+   "Rock Vein": "Rock Vein",
    "Principal": "Main",
    "Salir": "Sign out",
    "Alertas": "Alerts",
@@ -695,7 +696,7 @@
    "Entrar": "Sign in",
    "Correo": "Email",
    "Contraseña": "Password",
-   "Entrar · The Rock": "Sign in · The Rock",
+   "Entrar · Rock Vein Portfolio Manager": "Sign in · Rock Vein Portfolio Manager",
    "Tu cartera te espera": "Your portfolio awaits",
    "Crea tu cuenta": "Create your account",
    "La cuenta y tus datos se quedan en este equipo. Guarda bien la contraseña: todavía no se puede recuperar.": "Your account and your data stay on this computer. Keep the password safe: it can't be recovered yet.",
@@ -1274,7 +1275,7 @@
    "Los análisis ya hechos no cambian. Desde cada uno puedes ver sus cuentas con tus ajustes de hoy, gratis, o repetir solo la valoración.": "Existing analyses do not change. From each one you can see its calculations with today’s settings, free of charge, or repeat only the valuation."
   },
   "bienvenida.html": {
-   "The Rock: tu cartera minera, por todas sus caras": "The Rock: your mining portfolio, from every side",
+   "Rock Vein Portfolio Manager: tu cartera minera, por todas sus caras": "Rock Vein Portfolio Manager: your mining portfolio, from every side",
    "Secciones": "Sections",
    "Cartera": "Portfolio",
    "Ideas": "Ideas",
@@ -1284,7 +1285,7 @@
    "Tu cartera minera, por todas sus caras": "Your mining portfolio, from every side",
    "Reúne tus mineras y petroleras, estudia cada compañía con agentes de IA y calcula los impuestos antes de vender.": "Bring together your miners and oil producers, study each company with AI agents and work out the tax before you sell.",
    "Ver cómo funciona": "See how it works",
-   "La roca de The Rock: cada cara lleva a una parte de la aplicación": "The Rock's rock: each face leads to a part of the application",
+   "La roca de Rock Vein: cada cara lleva a una parte de la aplicación": "Rock Vein's rock: each face leads to a part of the application",
    "Todo lo que tienes, en euros y en un sitio": "Everything you own, in euros and in one place",
    "Trae tus operaciones de Interactive Brokers y DeGiro. Los fondos y la cartera privada se apuntan a mano.": "Bring in your trades from Interactive Brokers and DeGiro. Funds and private holdings are entered by hand.",
    "Valor de la cartera": "Portfolio value",
@@ -1367,11 +1368,11 @@
    "La IA no ve tu cartera": "The AI does not see your portfolio",
    "Recibe documentos públicos de la compañía que pides, y solo cuando lo confirmas.": "It receives public documents about the company you ask for, and only when you confirm.",
    "Solo lee": "Read only",
-   "La conexión con tu bróker es de lectura. The Rock no puede enviar órdenes.": "The connection to your broker is read only. The Rock cannot send orders.",
+   "La conexión con tu bróker es de lectura. Rock Vein no puede enviar órdenes.": "The connection to your broker is read only. Rock Vein cannot send orders.",
    "Sin rastreo": "No tracking",
    "Ni analítica ni publicidad. Las claves se guardan aparte y no se vuelven a enseñar.": "No analytics and no advertising. Keys are stored separately and are never shown again.",
-   "Entrar en The Rock": "Sign in to The Rock",
-   "The Rock ordena y calcula información. No recomienda comprar ni vender, y sus estimaciones pueden fallar.": "The Rock organises and calculates information. It does not recommend buying or selling, and its estimates can be wrong."
+   "Entrar en Rock Vein": "Sign in to Rock Vein",
+   "Rock Vein ordena y calcula información. No recomienda comprar ni vender, y sus estimaciones pueden fallar.": "Rock Vein organises and calculates information. It does not recommend buying or selling, and its estimates can be wrong."
   },
   "_capitulos.html": {
    "Siguiente: {1}": "Next: {1}",
@@ -1536,7 +1537,7 @@
   "(en este equipo)": "(on this computer)",
   "Abrir para guardar en PDF": "Open to save as PDF",
   "Valor": "Security",
-  "The Rock": "The Rock",
+  "Rock Vein Portfolio Manager": "Rock Vein Portfolio Manager",
   "Cuadre": "Reconciliation",
   "Valores": "Securities",
   "Proyectos": "Projects",

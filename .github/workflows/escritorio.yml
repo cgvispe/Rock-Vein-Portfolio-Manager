@@ -87,7 +87,7 @@ jobs:
         run: |
           Get-ChildItem -Recurse -File salida | ForEach-Object {
             Set-Content -LiteralPath $_.FullName -Stream Zone.Identifier -Value "[ZoneTransfer]`nZoneId=3" }
-          $out = & "salida\The Rock\python\python.exe" -c "import clr" 2>&1 | Out-String
+          $out = & "salida\Rock Vein\python\python.exe" -c "import clr" 2>&1 | Out-String
           Write-Host "Sin corregir: $out"
           if ($out -notmatch "Python.Runtime.Loader.Initialize") { throw "No se reproduce el fallo" }
           exit 0
@@ -106,6 +106,6 @@ jobs:
           retention-days: 5
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: The-Rock-Windows
+          name: Rock-Vein-Windows
           path: salida
           retention-days: 14

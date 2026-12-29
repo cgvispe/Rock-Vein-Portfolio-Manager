@@ -1,7 +1,7 @@
 # Monta la carpeta que se descarga. Se ejecuta en Windows, en GitHub.
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"
-$out = "$PWD\salida\The Rock"
+$out = "$PWD\salida\Rock Vein"
 New-Item -ItemType Directory -Force "$out\app", "$out\escritorio" | Out-Null
 
 function Get-Checked($url, $hash, $file) {
@@ -35,7 +35,7 @@ Copy-Item "$crt\*.dll" "$out\pgsql\bin"
 
 Copy-Item -Recurse cartera, migrations "$out\app"
 Copy-Item escritorio\abrir.py "$out\escritorio"
-Copy-Item "escritorio\The Rock.cmd", "escritorio\Restaurar copia.cmd", escritorio\LEEME.txt, escritorio\LICENCIAS.txt $out
+Copy-Item "escritorio\Rock Vein.cmd", "escritorio\Restaurar copia.cmd", escritorio\LEEME.txt, escritorio\LICENCIAS.txt $out
 Copy-Item LICENSE "$out\LICENSE.txt"
 # Las licencias de PostgreSQL y de sus bibliotecas viajan con ellas.
 $to = New-Item -ItemType Directory "$out\licencias-postgresql"

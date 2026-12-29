@@ -1,7 +1,7 @@
 LICENCIAS / LICENCES
 
-The Rock Portfolio Manager: GNU AGPL 3.0, en / in LICENSE.txt.
-Código fuente / Source code: https://github.com/cgvispe/the-rock-portfolio
+Rock Vein Portfolio Manager: GNU AGPL 3.0, en / in LICENSE.txt.
+Código fuente / Source code: https://github.com/cgvispe/rock-vein-portfolio-manager
 
 Esta carpeta lleva también programas de otros, cada uno con su licencia.
 This folder also includes software by others, each under its own licence.

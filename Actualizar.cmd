@@ -5,7 +5,7 @@ rem Todo va en un bloque porque git puede reemplazar este archivo mientras se ej
 rem Descarga siempre main, aunque la carpeta se clonara desde otra rama.
 (
   cd /d "%~dp0"
-  where git >nul 2>&1 || (echo Falta Git. Mira «Actualizar» en README.md. & pause & exit /b 1)
+  where git >nul 2>&1 || (echo Falta Git. Mira «Actualizar» en README.es.md. & pause & exit /b 1)
   docker info >nul 2>&1 || (echo Abre Docker Desktop, espera a que arranque y repite. & pause & exit /b 1)
   echo Descargando la última versión...
   git pull --ff-only origin main || (echo No se ha podido descargar. La versión actual sigue instalada. & pause & exit /b 1)

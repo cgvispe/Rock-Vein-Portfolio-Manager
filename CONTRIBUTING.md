@@ -4,7 +4,7 @@
 
 Gracias por ayudar. Para un cambio pequeño, abre un pull request. Para uno grande, abre antes una incidencia y lo hablamos.
 
-1. Prepara el entorno y pasa la comprobación completa: están en el [README](README.md#configuración) y en [CLAUDE.md](CLAUDE.md).
+1. Prepara el entorno y pasa la comprobación completa: están en el [README](README.es.md#desarrollo) y en [CLAUDE.md](CLAUDE.md).
 2. Sigue las reglas de [CLAUDE.md](CLAUDE.md), que valen también para personas. Los textos nuevos van en español y en inglés.
 3. Un servicio externo o una dependencia nueva se propone primero en una incidencia: ver [docs/seguridad.md](docs/seguridad.md).
 
@@ -19,7 +19,7 @@ Lo que aportes se publica con la misma licencia que el proyecto, la [AGPL 3.0](L
 
 Thank you for helping. For a small change, open a pull request. For a large one, open an issue first so we can discuss it.
 
-1. Set up the environment and run the full check, described in the [README](README.md#configuración) and in [CLAUDE.md](CLAUDE.md) (in Spanish).
+1. Set up the environment and run the full check, described in the [README](README.md#development) and in [CLAUDE.md](CLAUDE.md) (in Spanish).
 2. Follow the rules in [CLAUDE.md](CLAUDE.md), which apply to people too. New texts go in Spanish and English.
 3. Propose any new external service or dependency in an issue first: see [docs/seguridad.md](docs/seguridad.md).
 
