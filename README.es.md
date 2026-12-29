@@ -75,11 +75,12 @@ La primera vez tarda unos minutos. Después abre <http://localhost:8000>.
 
 ### Sin Docker, como aplicación de Windows
 
-`escritorio/` monta una carpeta que se abre con doble clic, con su propio PostgreSQL y una ventana de Windows. Solo para Windows de 64 bits.
+Una carpeta que se abre con doble clic, con su propio PostgreSQL y una ventana de Windows. Solo para Windows de 64 bits.
 
-1. En GitHub, haz un *fork* de este repositorio y activa *Actions* en él.
-2. Abre *Actions → escritorio → Run workflow*. Al acabar, descarga el paquete que sale al pie de la ejecución.
-3. Extrae la carpeta entera y sigue `LEEME.txt`.
+1. Descarga `Rock-Vein-Windows.zip` de la [última versión](https://github.com/cgvispe/Rock-Vein-Portfolio-Manager/releases/latest).
+2. Extrae la carpeta entera y sigue `LEEME.txt`.
+
+GitHub la monta con el código de `escritorio/` y la prueba en Windows. Para montar la tuya, haz un *fork*, activa *Actions* y lanza «escritorio».
 
 No está firmada, así que Windows avisa la primera vez. Con la ventana cerrada no hay alertas, copias ni actualización diaria.
 

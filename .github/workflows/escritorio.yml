@@ -1,8 +1,13 @@
 name: escritorio
 # Monta la aplicación para Windows y la prueba allí. No va en cada subida porque tarda y gasta más
-# minutos: se lanza sola al tocar el escritorio y a mano («Run workflow») para sacar una versión.
+# minutos: se lanza sola al tocar el escritorio y a mano («Run workflow»). Con un número de versión deja
+# además un borrador en Releases, que publica una persona.
 on:
   workflow_dispatch:
+    inputs:
+      version:
+        description: "Versión para Releases, como v0.1.0. Vacío: solo probar"
+        default: ""
   pull_request:
     paths:
       - escritorio/**
@@ -78,6 +83,8 @@ jobs:
         with:
           python-version: "3.14"
       - run: escritorio\montar.ps1
+      # Antes de probarla: abrirla deja archivos dentro.
+      - run: Compress-Archive "salida\Rock Vein" Rock-Vein-Windows.zip
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: copia-linux
@@ -107,5 +114,32 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: Rock-Vein-Windows
-          path: salida
+          path: Rock-Vein-Windows.zip
           retention-days: 14
+
+  borrador:
+    if: github.event_name == 'workflow_dispatch' && inputs.version != ''
+    needs: ventana
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: Rock-Vein-Windows
+      - name: Crear el borrador
+        run: |
+          [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "La versión debe ser como v0.1.0"; exit 1; }
+          hash=$(sha256sum Rock-Vein-Windows.zip | cut -d' ' -f1)
+          cat > notas.md <<N
+          **Windows (64-bit).** Download \`Rock-Vein-Windows.zip\`, extract the whole folder and open \`Rock Vein.cmd\`. It is not signed, so Windows warns you the first time. Not financial or tax advice, and no warranty.
+
+          **Windows de 64 bits.** Descarga \`Rock-Vein-Windows.zip\`, extrae la carpeta entera y abre \`Rock Vein.cmd\`. No está firmada, así que Windows avisa la primera vez. No es asesoramiento financiero ni fiscal, y se ofrece sin garantía.
+
+          SHA-256: \`$hash\`
+          N
+          gh release create "$VERSION" Rock-Vein-Windows.zip --draft --target "$GITHUB_SHA" --title "$VERSION" --notes-file notas.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ inputs.version }}
