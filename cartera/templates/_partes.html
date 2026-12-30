@@ -4,7 +4,7 @@
     <article>
       <div><h3>{{ p.name }}</h3><small>{{ p.country }}</small></div>
       {{ metals(p.metals) }}
-      <div>{% if p.stage in track %}<svg class="track" viewBox="0 0 118 6" preserveAspectRatio="none" aria-hidden="true">{% for s in track %}<rect x="{{ loop.index0 * 20 }}" width="18" height="6" rx="1" {% if loop.index0 <= track.index(p.stage) %}class="on"{% endif %}/>{% endfor %}</svg>{% endif %}{{ p.stage }}</div>
+      <div>{% if p.stage in track %}<svg class="track" viewBox="0 0 118 6" preserveAspectRatio="none" aria-hidden="true">{% for s in track %}<rect x="{{ loop.index0 * 20 }}" width="18" height="6" rx="1" {% if loop.index0 <= track.index(p.stage) %}class="on"{% endif %}/>{% endfor %}</svg>{% endif %}{{ p.stage }}{% if p.stage_source %}<small><a href="{{ p.stage_source }}" target="_blank" rel="noopener noreferrer">Registro público</a></small>{% endif %}</div>
       <div>{% if p.stake is none %}<span class="soft">Participación sin dato</span>{% else %}{{ p.stake|qty }} % de participación{% endif %}
         <small>{% if p.source.startswith("https://") %}<a href="{{ p.source }}" target="_blank" rel="noopener noreferrer">Fuente</a>, {% endif %}{{ "corregido" if p.edited else "consultado" }} el {{ p.checked|day }}</small></div>
     </article>
@@ -70,8 +70,8 @@
 {% elif not sec.last %}<p>Todavía no se ha descargado nada. <a href="/seguimiento">Descárgalo en Seguimiento</a>.</p>
 {% elif sec.last.error %}<p class="bad">La actualización del {{ sec.last.created_at|moment }} falló. {{ sec.last.error }}</p>{% endif %}{% endmacro %}
 {% macro news_list(items, names=none) %}<ul class="feed">{% for n in items %}<li>
-  <a href="/noticias/{{ n.accession }}">{{ n.title or "Documento sin titular reconocido" }}</a>
-  <small>{% if names %}{{ names[n.company_key] }} (<span class="ticker">{{ tickers.of(n.company_key) }}</span>) · {% endif %}{{ n.filed_on|day }}{% for t in topics(n) %} · {{ t }}{% endfor %}</small></li>{% endfor %}</ul>{% endmacro %}
+  {% if n.link is defined %}<a href="{{ n.link }}" target="_blank" rel="noopener noreferrer">{{ n.title|e }}</a>{% else %}<a href="/noticias/{{ n.accession }}">{{ n.title or "Documento sin titular reconocido" }}</a>{% endif %}
+  <small>{% if names %}{{ names[n.company_key] }} (<span class="ticker">{{ tickers.of(n.company_key) }}</span>) · {% endif %}{{ n.filed_on|day }}{% if n.link is defined %} · {{ n.source }}{% if n.press %} · <span>Prensa</span>{% endif %}{% else %} · <span>SEC</span>{% for t in topics(n) %} · {{ t }}{% endfor %}{% endif %}</small></li>{% endfor %}</ul>{% endmacro %}
 {% macro trades_table(items, names=none) %}<div class="scroll"><table>
 <thead><tr><th>Fecha</th>{% if names %}<th>Compañía</th>{% endif %}<th>Quién</th><th>Operación</th><th class="n">Títulos</th><th class="n">Precio</th><th class="n">Le quedan</th><th></th></tr></thead>
 {% for t, f in items %}<tr>
@@ -89,10 +89,20 @@
   {% elif d.sec.last %}<p>Esta compañía no aparece en la SEC. Sus insiders declaran en su país.</p>{% endif %}
   {{ sec_state(d.sec) }}
 </section>
-<section class="card side fit"><h2>Notas de prensa</h2>
-  {% if d.news %}{{ news_list(d.news) }}{% elif d.sec.last and d.covered %}<p>Ninguna en la SEC desde que se descargan datos.</p>{% elif d.sec.last %}<p>Esta compañía no publica en la SEC.</p>{% else %}<p>Sin datos todavía.</p>{% endif %}
+<section class="card side fit"><h2>Noticias</h2>
+  {% if d.news %}{{ news_list(d.news) }}{% elif d.wires %}<p>Ninguna todavía. Los canales de noticias no cubren a todas las compañías: mira también sus registros oficiales.</p>{% elif d.sec.last and d.covered %}<p>Ninguna en la SEC desde que se descargan datos.</p>{% elif d.sec.last %}<p>Esta compañía no publica en la SEC.</p>{% else %}<p>Sin datos todavía.</p>{% endif %}
 </section></div>{% endmacro %}
 {% macro x_link(name, listings) %}<a class="ext" href="{{ on_x(name, listings).url }}" target="_blank" rel="noopener noreferrer" aria-label="Buscar {{ name }} en X" title="Buscar su símbolo en X">Ver en X</a>{% endmacro %}
+{% macro public_records(a) %}{% if a %}<section class="card" id="recursos">
+  <h2>Recursos y sondeos en Australia</h2>
+  {% if a.resources %}<div class="scroll"><table><thead><tr><th>Depósito</th><th>Categoría</th><th>Toneladas y ley</th><th>Metal contenido</th></tr></thead><tbody>
+  {% for r in a.resources %}<tr><td><strong>{{ r.place }}</strong><small>{{ r.state }}</small></td><td>{{ r.kinds|join(", ") }}</td><td>{% for x in r.grade %}<div>{{ x }}</div>{% endfor %}</td><td>{% for metal, amount in r.contained %}<div>{{ metal }}: {{ amount }}</div>{% endfor %}</td></tr>{% endfor %}</tbody></table></div>
+  <p class="hint">Son los primeros recursos que publicó de cada depósito, en 2025. Pueden haber cambiado, y la compañía puede tener otros anteriores que no salen aquí. Los inferidos son los menos seguros: no bastan para decidir una mina.</p>{% endif %}
+  {% if a.holes %}<div class="scroll"><table><thead><tr><th>Depósito</th><th>Tipo de sondeo</th><th>Tramo destacado</th></tr></thead><tbody>
+  {% for h in a.holes %}<tr><td><strong>{{ h.place }}</strong><small>{{ h.state }}</small></td><td>{{ h.kind }}</td><td>{{ h.cut }}</td></tr>{% endfor %}</tbody></table></div>
+  <p class="hint">Son tramos elegidos de 2025, no la media de los sondeos. La fuente no dice si la longitud es el ancho real.</p>{% endif %}
+  <p class="hint">Datos de {% for s in a.sources %}<a href="{{ s }}" target="_blank" rel="noopener noreferrer">Geoscience Australia</a>{% if not loop.last %}, {% endif %}{% endfor %}, © Commonwealth of Australia (Geoscience Australia) 2026, con licencia <a href="{{ a.licence }}" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Consultados el {{ a.checked|day }}, traducidos y sin comprobar con los anuncios de la compañía.</p>
+</section>{% endif %}{% endmacro %}
 {% macro official_links(links) %}{% if links %}<section class="card">
   <h2>Dónde comprobarlo</h2>
   <p class="hint">Se abren en tu navegador. La aplicación no descarga nada de ellos. Esas webs sí ven tu visita.</p>

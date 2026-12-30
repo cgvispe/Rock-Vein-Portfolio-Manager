@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ d.title }}{% endblock %}
+{% block wide %} class="full"{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/panel.css"><link rel="stylesheet" href="/static/analisis.css">{% endblock %}
+{% block body %}
+<nav class="crumbs" aria-label="Análisis"><a href="/analisis/{{ a.id }}{{ "?parte=documentos" if a.status == "done" }}">Volver al análisis de {{ a.company }}</a></nav>
+<h1>{{ d.title }}</h1>
+<p class="lead">{{ a.company }}{% if d.dated %} · {{ d.dated|day }}{% endif %}{% if d.url.startswith("https://") %} · <a href="{{ d.url }}" target="_blank" rel="noopener noreferrer">Ver el original</a>{% endif %}</p>
+{% if pdf %}<div class="a-acts"><a class="button" href="{{ file }}">Abrir el PDF</a> <a class="button quiet" href="{{ file }}?descargar=1">Descargar</a></div>
+{% elif not whole %}<p class="note">No hay copia del archivo original. Solo se guardó el texto que leyeron los agentes{% if d.url.startswith("https://") %}; para ver el resto, abre el original{% endif %}.</p>{% endif %}
+<section class="card"><h2>Lo que leyeron los agentes</h2>
+{% if pdf or whole %}<p class="hint">Son los fragmentos citados del documento. El análisis se basa solo en ellos.</p>{% endif %}
+{% for x in pieces %}<div class="a-piece">{% if x.page %}<p class="label">{% if pdf %}<a href="{{ file }}#page={{ x.page }}">Página {{ x.page }}</a>{% else %}Página {{ x.page }}{% endif %}</p>{% endif %}<div class="original">{{ x.text }}</div></div>{% endfor %}
+</section>
+{% if whole %}<section class="card"><h2>El texto de la web</h2>
+<p class="hint">Tal como se leyó para el análisis, sin imágenes. Si la página era muy larga, puede faltar el final.</p>
+<div class="original">{{ whole }}</div></section>{% endif %}
+{% endblock %}

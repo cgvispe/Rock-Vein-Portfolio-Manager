@@ -27,6 +27,7 @@ from . import (
     valuation,
     watch,
 )
+from . import sources as papers
 from .models import Analysis, AnalysisSource, Instrument, Price, SecFiling, Symbol, User
 
 CURRENCIES = {"CA": "CAD", "US": "USD", "AU": "AUD", "GB": "GBP"}
@@ -366,7 +367,7 @@ def update_of(
         },
     )
     old = [
-        AnalysisSource(title=s.title, url=s.url, dated=s.dated, body=s.body, carried=True)
+        papers.again(s, carried=True)
         for s in agents.sources_of(session, before)
     ]
     save(session, after, [*old, *documents], before)
@@ -388,7 +389,7 @@ def redo(session: Session, a: Analysis, rate: Decimal | None) -> Analysis:
             language=a.language, provider="", model="", steps={"base": snapshot(a), **again},
         )
         save(session, full, [
-            AnalysisSource(title=s.title, url=s.url, dated=s.dated, body=s.body, carried=False)
+            papers.again(s, carried=False)
             for s in sources
         ], a)
         return full
@@ -423,7 +424,7 @@ def second_opinion(session: Session, a: Analysis, slot: str) -> Analysis:
         },
     )
     save(session, again, [
-        AnalysisSource(title=s.title, url=s.url, dated=s.dated, body=s.body, carried=False)
+        papers.again(s, carried=False)
         for s in agents.sources_of(session, a)
     ])
     return again
@@ -463,7 +464,7 @@ def repeat(session: Session, a: Analysis, first: str) -> Analysis:
     else:
         again.steps = {**steps, "resultado": agents.results(a)}
     save(session, again, [
-        AnalysisSource(title=s.title, url=s.url, dated=s.dated, body=s.body, carried=s.carried)
+        papers.again(s, carried=s.carried)
         for s in agents.sources_of(session, a)
     ], a)
     return again

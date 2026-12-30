@@ -40,9 +40,10 @@
 {{ pager() }}{% endif %}
 {% if found.entries %}
 <div class="scroll"><table>
-<thead><tr><th>Fecha</th><th>Tipo</th><th>Valor</th><th>Cuenta</th><th class="n">Títulos</th><th class="n">Precio</th><th class="n">Importe neto</th><th></th></tr></thead>
+<thead><tr><th><input type="checkbox" data-todas="marcadas" aria-label="Seleccionar todas las de esta página" hidden></th><th>Fecha</th><th>Tipo</th><th>Valor</th><th>Cuenta</th><th class="n">Títulos</th><th class="n">Precio</th><th class="n">Importe neto</th><th></th></tr></thead>
 {% for e in found.entries %}
 <tr {% if e.voided_at %}class="void"{% endif %}>
+  <td>{% if not e.voided_at %}<input type="checkbox" form="marcadas" name="marcada" value="{{ e.id }}" aria-label="Seleccionar la operación del {{ e.trade_date|day }}">{% endif %}</td>
   <td>{{ e.trade_date|day }}</td><td>{{ kinds[e.kind] }}</td>
   <td>{% if e.instrument %}<a href="/compania/{{ e.instrument.id }}">{{ tickers.name(e.instrument) }}</a><small class="ticker">{{ ticker(e.instrument) }}</small>{% endif %}{% if e.note and not hidden %}<small>{{ e.note }}</small>{% endif %}
     {% if e.review and not e.voided_at %}<small class="flag">Por revisar: {{ e.review }}</small>{% endif %}</td>
@@ -56,6 +57,11 @@
 </tr>
 {% endfor %}
 </table></div>
+<form id="marcadas" method="post" action="/operaciones/marcadas" class="row picked">
+  <span class="soft" role="status">Seleccionadas: <span data-cuantas="marcadas">0</span></span>
+  <button class="quiet" name="accion" value="revisar">Marcar como revisadas</button>
+  <button class="quiet" name="accion" value="anular" data-confirma="Las operaciones seleccionadas dejarán de contar en la cartera y en los impuestos, y no se pueden recuperar.">Anular las seleccionadas</button>
+</form>
 {{ pager() }}
 {% else %}<p>No hay operaciones.</p>{% endif %}
 {% endblock %}

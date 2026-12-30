@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_partes.html" import metals, project_list, reading_facts, watch_note, list_choice, company_news, company_studies, official_links, key_facts with context %}
+{% from "_partes.html" import metals, project_list, reading_facts, watch_note, list_choice, company_news, company_studies, official_links, public_records, key_facts with context %}
 {% set name = profile.company.name if profile.company else (i.name or i.symbol) %}
 {% block title %}{{ name }}{% endblock %}
 {% block wide %} class="full"{% endblock %}
@@ -83,6 +83,7 @@
 </div>
 
 {{ key_facts(row) }}
+{{ public_records(australian) }}
 {% if i.asset_class == "STK" %}{{ company_studies(past, profile.key) }}{% endif %}
 {% if sec_data %}{{ company_news(sec_data) }}{% endif %}
 {{ official_links(links) }}

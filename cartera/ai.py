@@ -4,6 +4,8 @@ No hay ningún proveedor preferido ni ninguna dirección escrita aquí: todo sal
 módulo solo recibe texto ya preparado; qué texto se envía se decide en `agents.py` y `gather.py`.
 """
 
+import base64
+import binascii
 import json
 import re
 import time
@@ -38,6 +40,7 @@ CACHE_READ = Decimal("0.1")  # como mucho: algunos modelos cobran menos
 SEARCH_MODEL, SEARCH_IN, SEARCH_OUT = "claude-sonnet-5-6", Decimal(2), Decimal(10)
 SEARCH_PRICE = Decimal("0.01")  # USD por búsqueda
 SEARCH_OUTPUT = 16_000
+COPY_BYTES = 40_000_000  # de un documento más grande no se guarda copia
 CONTEXT = 1_000_000  # lo más que puede leer el modelo de una vez
 
 Read = Callable[[str], str]  # de dónde salen los ajustes
@@ -460,6 +463,14 @@ class Quote:
 
 
 @dataclass(frozen=True)
+class Copy:
+    """El documento que abrió el proveedor, como venía en su respuesta."""
+
+    kind: str  # pdf o txt
+    body: bytes = field(repr=False)
+
+
+@dataclass(frozen=True)
 class Browsed:
     text: str
     quotes: list[Quote]
@@ -471,6 +482,7 @@ class Browsed:
     cache_write: int = 0
     cache_read: int = 0
     searches: int = 0
+    copy: Copy | None = None  # la última página o PDF que se abrió
 
 
 def browse(
@@ -531,8 +543,30 @@ def browse(
     return Browsed(
         "".join(b.get("text") or "" for b in blocks if b.get("type") == "text"),
         _quotes(blocks), tokens_in, tokens_out, cost, "\n".join(_pages(blocks)), problem,
-        cache_write, cache_read, searched,
+        cache_write, cache_read, searched, _copy(blocks),
     )
+
+
+def _copy(blocks: list[dict]) -> Copy | None:
+    """El último documento abierto, sin pedirlo otra vez. Un PDF llega entero; una web, solo su
+    texto y hasta el máximo que se lee."""
+    for b in reversed(blocks):
+        content = b.get("content")
+        if b.get("type") != "web_fetch_tool_result" or not isinstance(content, dict):
+            continue
+        source = (content.get("content") or {}).get("source") or {}
+        data = source.get("data")
+        if not isinstance(data, str) or len(data) > COPY_BYTES * 4 // 3 + 4:
+            return None
+        if source.get("type") == "text":
+            text = data.replace("\x00", "").strip()
+            return Copy("txt", text.encode()) if text else None
+        try:
+            body = base64.b64decode(data, validate=True)
+        except (binascii.Error, ValueError):
+            return None
+        return Copy("pdf", body) if body.startswith(b"%PDF-") else None
+    return None
 
 
 def _pages(blocks: list[dict]) -> list[str]:

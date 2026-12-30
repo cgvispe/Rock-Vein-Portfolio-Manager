@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_partes.html" import metals, project_list, watch_note, list_choice, company_news, company_studies, official_links, key_facts with context %}
+{% from "_partes.html" import metals, project_list, watch_note, list_choice, company_news, company_studies, official_links, public_records, key_facts with context %}
 {% block title %}{{ title }}{% endblock %}
 {% block wide %} class="full"{% endblock %}
 {% block head %}<link rel="stylesheet" href="/static/panel.css"><script src="/static/panel.js" defer></script>{% if row and row.quote and row.quote.live %}<script src="/static/vivo.js" defer></script>{% endif %}
@@ -27,6 +27,7 @@
   <p class="lead">{{ profile.countries|join(", ") }}</p>{% else %}<p>Sin datos.</p>{% endif %}
 </section>
 </div>
+{{ public_records(australian) }}
 {{ company_studies(past, key) }}
 {{ company_news(sec_data) }}
 {{ official_links(links) }}

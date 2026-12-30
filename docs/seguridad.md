@@ -7,7 +7,8 @@ Revisado el 27 de diciembre de 2026 sobre la fase 1. Actualízalo cuando cambie 
 Correo, contraseña (solo su huella, con scrypt), país y zona de residencia fiscal, número de cuenta de Interactive Brokers,
 operaciones, posiciones, efectivo, notas, la lista de compañías en seguimiento, las búsquedas de ideas, las guardadas del screener, y las reglas de alerta con su historial. Todo está en la base de datos PostgreSQL de quien la
 instala. Si se usan los análisis, también guarda los documentos pegados y su resultado, hasta que se
-borran. Un análisis actualizado lleva una copia del anterior: borrar el primero no borra esa copia. Desde el 28/12/2026 guarda también el nombre, el cargo y la trayectoria de los directivos y accionistas que la propia compañía publica, y se borran con el análisis. Las lecturas de notas de prensa hechas con IA también se guardan, y revelan qué compañías interesaron.
+borran. De cada documento que lee la IA se guarda también la copia entera que viene en su respuesta (`source_copies`): este
+equipo no visita la web de la compañía. Solo la ve quien tiene el análisis, y se borra con el último que la usa. Un análisis actualizado lleva una copia del anterior: borrar el primero no borra esa copia. Desde el 28/12/2026 guarda también el nombre, el cargo y la trayectoria de los directivos y accionistas que la propia compañía publica, y se borran con el análisis. Las lecturas de notas de prensa hechas con IA también se guardan, y revelan qué compañías interesaron.
 El consumo de la IA se anota por pasos, sin el nombre de la compañía, y se conserva al borrar un análisis.
 Las claves no están en la base de datos: ver «Claves». Los documentos de la SEC son públicos y comunes a todos los usuarios. No hay analítica, publicidad ni fuentes externas.
 
@@ -30,11 +31,15 @@ casilla. Se borran con el análisis; un análisis actualizado lleva su propia co
 | EODHD (`eodhd.com`) | La clave y un símbolo por consulta: el de la compañía que se va a analizar, si no hay un precio guardado, y los de la vuelta al catálogo, 15 al día en un orden que no depende de la cartera, el seguimiento ni las búsquedas. Al pulsar «Comprobar» en Ajustes, cinco símbolos fijos. Nunca la lista de valores ni cantidades | Aprobado por el responsable el 27/12/2026. Apagado hasta configurarlo en «Ajustes» (`EODHD_KEY`) |
 | Finnhub (`finnhub.io`) | La clave y, siempre, la misma lista: los símbolos de todas las compañías del catálogo que cotizan en EE. UU. y 19 fondos de referencia (`cartera/funds.py`), así que no ve cuáles interesan. Sí ve a qué horas está en uso la aplicación, porque los precios se renuevan mientras está encendida, aunque no haya ninguna pantalla abierta | Aprobado por el responsable el 27/12/2026. Apagado hasta configurarlo en «Ajustes» (`FINNHUB_KEY`) |
 | gold-api.com (`api.gold-api.com`) | La dirección de Internet y siempre los mismos cinco metales, sin clave ni cuenta. No dice qué empresa la lleva. Ve a qué horas está encendida la aplicación, porque los precios se renuevan cada minuto | Aprobado por el responsable el 28/12/2026 |
+| Newsfile (`feeds.newsfilecorp.com`) y Mining Weekly (`www.miningweekly.com`) | La dirección de Internet y siempre los mismos canales públicos enteros, sin clave ni cuenta. Las compañías se buscan en local, así que no ven cuáles interesan. Ven a qué horas está encendida la aplicación y, si se pulsa una noticia, cuál se abre | Aprobados por el responsable el 30/12/2026. Encendidos; se apagan en «Ajustes» (`NEWS_FEEDS`) |
 | Proveedor de IA que elija el usuario | El nombre de la compañía, las direcciones oficiales que debe leer (también los archivos que esas webs guardan en su alojamiento), los documentos públicos que el usuario pega o la nota de prensa que elige y el trabajo de los agentes. Nunca la cartera, aunque pedir análisis de valores propios da una pista de ella, y se avisa antes de enviar. Solo al confirmar cada envío. Con el [asistente](asistente.md), además, lo que la persona escribe y el análisis abierto si deja marcada la casilla | Apagado hasta configurarlo en «Ajustes». El responsable eligió empezar por Claude y aprobó que lea la web oficial de cada compañía y la SEC (27/12/2026); los demás, pendientes de su aprobación |
 
 Las compañías se buscan en `cartera/data/catalogo.json`, que viene con la aplicación e incluye mineras y
 petroleras elegidas sin mirar la cartera de nadie. No sale ninguna consulta del equipo. Los enlaces «Ver fuente» sí
 abren la web de la compañía, pero solo si el usuario los pulsa, y esa web ve entonces su visita.
+
+Los recursos y sondeos de Australia (`cartera/data/australia.json`) también vienen con la aplicación y se buscan en
+local. Los enlaces a Geoscience Australia, a su licencia y al registro MINEDEX solo se abren si el usuario los pulsa.
 
 Lo mismo ocurre con los enlaces a SEDAR+, SEDI, ASX y RNS de cada ficha, y con los de Yahoo Finance, CEO.CA, X y Junior Mining Stocks: la
 aplicación no los consulta. Al pulsar uno, esa web ve qué compañía abres.
@@ -43,7 +48,7 @@ Las [alertas](alertas.md) se calculan en local con lo ya descargado y no se env�
 aplicación está encendida, la SEC se vuelve a consultar cada 6 horas, siempre para todo el catálogo.
 
 La lista de seguimiento tampoco sale, ni las búsquedas de [ideas](ideas.md) o del [screener](screener.md), que usan solo lo ya guardado. Finnhub recibe la lista
-entera del catálogo, no la de una búsqueda. Las fuentes estudiadas para noticias e insiders, con la SEC como única conectada, están en
+entera del catálogo, no la de una búsqueda. Las fuentes estudiadas para noticias e insiders, y cuáles están conectadas, están en
 [fuentes-noticias.md](fuentes-noticias.md).
 
 La presentación (`/bienvenida`) y la entrada son las únicas pantallas que se ven sin contraseña. No leen la base de
@@ -88,6 +93,8 @@ de datos: una copia de la base no lleva claves.
 - No van cifradas: las protege el cifrado del disco. Quien lleve la carpeta a otro sitio debe cifrar ese sitio.
 - El servicio que las hace solo llega a la base de datos: no tiene Internet ni ve las claves.
 - La aplicación ve la carpeta sin permiso de escritura, y solo mira los nombres para decir de cuándo es la última.
+- Los documentos de los análisis van sueltos en `copias/documentos`, una sola vez, y no en cada copia. Son públicos, pero
+  dicen qué compañías interesaron. Los que se borran de la aplicación duran ahí un año.
 - Borrar un análisis u otro dato no lo borra de las copias anteriores, que duran hasta un año.
 
 ## Primera cuenta e invitado

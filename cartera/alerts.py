@@ -35,6 +35,7 @@ from . import (
     sec,
     tickers,
     watch,
+    wires,
 )
 from .db import describe, engine
 from .models import (
@@ -621,7 +622,7 @@ def start() -> threading.Event:
         while not stop.wait(EVERY):
             for task in (
                 lambda: refresh_sec(datetime.now(UTC)), refresh_prices,
-                closes.keep_fresh, check_all,
+                closes.keep_fresh, wires.keep_fresh, check_all,
             ):
                 try:
                     task()

@@ -305,7 +305,7 @@ def test_used_notes_are_not_offered_again(client, session, provider, connected, 
     old, new = _note(session, 1, days=9), _note(session, 2)
     a = _done(client, session, provider, clave="cameco", nota=old.accession)
     page = client.get(f"/analisis/{a.id}").text
-    assert old.accession not in page and f'value="{new.accession}" checked' in page
+    assert f'value="{old.accession}"' not in page and f'value="{new.accession}" checked' in page
 
 
 def test_deleting_the_first_keeps_the_update(client, session, provider, connected, wait):  # noqa: F811

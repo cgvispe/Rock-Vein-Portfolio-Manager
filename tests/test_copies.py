@@ -180,3 +180,58 @@ def test_it_updates_once_a_day_and_retries(monkeypatch, caplog):
     threading.Event().wait(0.05)
     stop.set()
     assert len(calls) == 3 and "1234" not in caplog.text and "RuntimeError" in caplog.text
+
+
+ONE, TWO = "a" * 32, "b" * 32
+PDF = b"%PDF-1.7\n" + bytes(range(256)) * 4000
+
+
+def _documents(c):
+    c.execute("create table source_copies (id text primary key, kind text, body bytea)")
+    c.execute("create table analysis_sources (copy_id text)")
+    c.execute("insert into source_copies values (%s, 'pdf', %s), (%s, 'txt', %s)",
+              (ONE, PDF, TWO, "Señal".encode()))
+    c.execute("insert into analysis_sources values (%s)", (ONE,))
+
+
+def test_documents_are_copied_once_and_come_back(base, tmp_path):
+    with _connect(BASE) as c:
+        _documents(c)
+    for _ in range(2):
+        done = base("ahora", "actualizar")
+        assert done.returncode == 0 and not done.stderr
+    folder = tmp_path / "documentos"
+    assert {x.name for x in folder.iterdir()} == {f"{ONE}.pdf", f"{TWO}.txt"}
+    assert (folder / f"{ONE}.pdf").read_bytes() == PDF
+    dumps = sorted(tmp_path.glob("*.dump"))
+    assert len(dumps) == 2 and all(x.stat().st_size < 10_000 for x in dumps)
+    with _connect(BASE) as c:
+        c.execute("delete from source_copies")
+    done = base("restaurar", dumps[0].name)
+    assert done.returncode == 0 and not done.stderr
+    with _connect(BASE) as c:  # solo vuelven los que cita algún análisis
+        assert c.execute("select id, kind, body from source_copies").fetchall() == [
+            (ONE, "pdf", PDF)]
+
+
+def test_the_windows_application_copies_the_same_documents(base, tmp_path):
+    from escritorio import abrir
+
+    url = engine().url.set(drivername="postgresql", database=BASE)
+    text = url.render_as_string(hide_password=False)
+    folder = tmp_path / "documentos"
+    abrir.save_documents(text, folder)  # una base antigua no tiene documentos
+    assert not folder.exists()
+    with _connect(BASE) as c:
+        _documents(c)
+    abrir.save_documents(text, folder)
+    old = folder / f"{'c' * 32}.pdf"
+    old.touch()
+    os.utime(old, (0, 0))
+    abrir.save_documents(text, folder)
+    assert {x.name for x in folder.iterdir()} == {f"{ONE}.pdf", f"{TWO}.txt"}
+    with _connect(BASE) as c:
+        c.execute("delete from source_copies")
+    abrir.recover_documents(text, folder)
+    with _connect(BASE) as c:
+        assert c.execute("select id, body from source_copies").fetchall() == [(ONE, PDF)]

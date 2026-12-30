@@ -22,6 +22,8 @@ APPROVED_HOSTS = {
     "thedocs.worldbank.org", "sdmx.oecd.org",
     # Lista de valores y último cierre, aprobados por el responsable el 27/12/2026.
     "api.openfigi.com", "eodhd.com",
+    # Canales RSS de noticias, aprobados por el responsable el 30/12/2026.
+    "feeds.newsfilecorp.com", "www.miningweekly.com",
     "api.gold-api.com",  # metales en directo, aprobado por el responsable el 28/12/2026
 }
 # Solo se enlazan para que los abra el usuario. Están en un módulo que no puede conectarse.

@@ -1,5 +1,5 @@
 // Lo que comparten todas las pantallas: confirmar lo que no se puede deshacer, no enviar dos veces, seguir
-// donde se estaba al volver de un botón, cerrar los avisos y ordenar tablas.
+// donde se estaba al volver de un botón, cerrar los avisos, seleccionar varias filas y ordenar tablas.
 "use strict";
 
 (() => {
@@ -28,7 +28,7 @@
     const no = document.createElement("button"), yes = document.createElement("button");
     box.className = "sure";
     text.id = "seguro";
-    text.textContent = form.dataset.confirma;
+    text.textContent = button?.dataset.confirma || form.dataset.confirma;
     box.setAttribute("aria-labelledby", text.id);
     row.className = "row";
     no.type = yes.type = "button";
@@ -48,7 +48,7 @@
 
   document.addEventListener("submit", (e) => {
     const form = e.target;
-    if (form.dataset.confirma && !form.dataset.seguro) {
+    if ((e.submitter?.dataset.confirma || form.dataset.confirma) && !form.dataset.seguro) {
       e.preventDefault();
       ask(form, e.submitter);
       return;
@@ -67,6 +67,25 @@
   addEventListener("pageshow", () => {
     for (const b of document.querySelectorAll("[data-busy]")) { b.disabled = false; delete b.dataset.busy; }
   });
+
+  // --- Seleccionar todas las filas de una tabla y contar las seleccionadas ---
+  for (const all of document.querySelectorAll("[data-todas]")) {
+    const form = document.getElementById(all.dataset.todas);
+    const boxes = [...form.elements].filter((x) => x.type === "checkbox");
+    const count = document.querySelector(`[data-cuantas="${form.id}"]`);
+    const tell = () => {
+      const chosen = boxes.filter((x) => x.checked).length;
+      count.textContent = chosen;
+      all.checked = chosen > 0 && chosen === boxes.length;
+      all.indeterminate = chosen > 0 && chosen < boxes.length;
+      for (const b of form.querySelectorAll("button")) b.disabled = !chosen;
+    };
+    all.hidden = !boxes.length;
+    all.onchange = () => { for (const x of boxes) x.checked = all.checked; tell(); };
+    for (const x of boxes) x.addEventListener("change", tell);
+    addEventListener("pageshow", tell);  // al volver atrás, el navegador recuerda las casillas
+    tell();
+  }
 
   // --- Ordenar tablas por columnas. `data-v` manda sobre lo que se lee en la celda ---
   function value(cell) {

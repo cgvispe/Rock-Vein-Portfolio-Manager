@@ -345,6 +345,21 @@ class AnalysisSource(Base):
     dated: Mapped[date | None]
     body: Mapped[str] = mapped_column(Text)
     carried: Mapped[bool] = mapped_column(default=False, server_default=false())
+    # Sin clave ajena: las copias de seguridad guardan `source_copies` aparte y puede faltar alguna.
+    copy_id: Mapped[str | None] = mapped_column(String(32), index=True)
+
+
+class SourceCopy(Base):
+    """El documento entero, tal como lo abrió el proveedor de IA. Es público, pero solo se llega
+    a él desde un análisis propio. Los análisis que salen de otro comparten la misma copia.
+
+    La identifica un código al azar: un número se repetiría al volver a una copia de seguridad.
+    """
+
+    __tablename__ = "source_copies"
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    kind: Mapped[str] = mapped_column(String(3))  # pdf o txt
+    body: Mapped[bytes]
 
 
 class StudyNote(Base):
@@ -652,3 +667,33 @@ class Alert(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
+
+
+class WireNote(Base):
+    """Titular de una agencia o de la prensa que nombra a una compañía del catálogo.
+
+    Es público y común a todos los usuarios. El texto no se guarda.
+    """
+
+    __tablename__ = "wire_notes"
+    __table_args__ = (UniqueConstraint("link", "company_key"),)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    company_key: Mapped[str] = mapped_column(String(80), index=True)
+    link: Mapped[str] = mapped_column(String(500))
+    title: Mapped[str] = mapped_column(String(300))
+    source: Mapped[str] = mapped_column(String(40))
+    press: Mapped[bool]  # la escribe un periodista, no la compañía
+    published_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+    @property
+    def filed_on(self) -> date:
+        return self.published_at.date()
+
+
+class WireFeed(Base):
+    """Cuándo se leyó cada canal de noticias y qué falló."""
+
+    __tablename__ = "wire_feeds"
+    key: Mapped[str] = mapped_column(String(20), primary_key=True)
+    asked_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    error: Mapped[str | None] = mapped_column(String(300))

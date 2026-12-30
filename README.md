@@ -122,6 +122,7 @@ They are all optional. You set them up in "Settings", which says where to get ea
 | Interactive Brokers | Downloading the portfolio every day and with the "Update" button | To be a client, a read-only Flex token and the query number |
 | AI | Analyses, reading press releases and the assistant | A Claude, OpenAI or Gemini key, or a compatible or local model |
 | US SEC | News, insiders and published accounts | A contact email, preferably not your personal one |
+| News feeds | Headlines from Newsfile and Mining Weekly | Nothing: they come switched on and can be switched off |
 | Finnhub | Live US prices | A free account and its key |
 | EODHD | Last close and money traded for each share | A free account and its key |
 
@@ -138,6 +139,7 @@ folder. In the Windows application, they are inside the data folder named in `LE
 
 - They contain your portfolio **unencrypted** and do not contain your keys. Do not upload or send them.
 - They are on the same disk as the data. Take one to an encrypted external disk from time to time.
+- The documents of the analyses are kept separately, only once, in `copias/documentos`. If you move the backups, take that folder too.
 - It keeps the last 14 daily backups, the first one of each of the last 12 months, and the last five taken before updating and before
   restoring.
 
@@ -170,6 +172,7 @@ saved in "Settings" takes precedence over `.env`.
 | `AI_PROVIDER`, `AI_URL`, `AI_MODEL`, `AI_KEY`, `AI_USER_EMAIL`, `AI_PRICE_INPUT`, `AI_PRICE_OUTPUT`, `AI_MAX_USD`, `AI_SEARCH_MODEL`, `AI_SEARCH_PRICE_INPUT`, `AI_SEARCH_PRICE_OUTPUT` | AI analysis; see [docs/agentes.md](docs/agentes.md) |
 | `AI2_…`, `AI3_…` and so on, with the same names except the search ones | Other AIs to compare analyses. "Add an AI" in "Settings" is easier |
 | `SEC_CONTACT` | Contact email for the SEC; see [docs/fuentes-noticias.md](docs/fuentes-noticias.md) |
+| `NEWS_FEEDS` | `no` stops reading the news feeds |
 | `EODHD_KEY` | EODHD; see [docs/agentes.md](docs/agentes.md#precio-de-la-acción) |
 | `FINNHUB_KEY` | Finnhub; see [docs/ideas.md](docs/ideas.md#cotización) |
 | `COPIES_DIR` | Backup folder, used to show in "Settings" the date of the latest one. `compose.yaml` already sets it |
@@ -234,8 +237,15 @@ To add or review companies:
 - Take the data from the company's own website or press releases and link to that page. Do not use SEDAR+, ASX or TSX: their terms do not allow
   downloading or redistributing the data.
 - If the source does not give the ownership, leave out `stake`. If it does not give the stage, use `Sin dato`.
+- If the stage comes from a public register with an open licence, such as MINEDEX, its address goes in `stage_source`, not in
+  `source`: the analyses read `source` as the company's website.
 - Keep the `key` values: users' corrections depend on them.
 - Do not add a company because it is in someone's portfolio: the git history would reveal it.
+
+### Resources and drilling in Australia
+
+`cartera/data/australia.json` comes from the tables in Geoscience Australia's [2025 exploration review](https://www.ga.gov.au/amer2025),
+© Commonwealth of Australia (Geoscience Australia) 2026, under the CC BY 4.0 licence. It ships with the application, which does not connect to that site.
 
 ### More documentation
 
@@ -308,9 +318,9 @@ flowchart TD
   fiscal["<b>Tax</b><br>tax, tax_es, tax_zones,<br>tax_report, xlsx"]
   ideas["<b>Ideas and alerts</b><br>ideas, screener, watch,<br>alerts"]
   informe["<b>Analysis report</b><br>report, report_company,<br>chapters, remarks"]
-  cartera["<b>Portfolio and import</b><br>flex, importing, degiro,<br>manual, companies,<br>tickers, portfolio,<br>panel, refresh"]
-  mercado["<b>Market and data</b><br>fx, market,<br>market_sources, metals,<br>prices, live, closes,<br>quotes, symbols, sec,<br>accounts, funds,<br>technical"]
-  ia["<b>AI analysis</b><br>ai, gather, agents,<br>brief, notes, assistant,<br>studies, usage, criteria,<br>guidance, versus"]
+  cartera["<b>Portfolio and import</b><br>flex, importing, degiro,<br>manual, companies,<br>tickers, portfolio,<br>panel, refresh,<br>australia"]
+  mercado["<b>Market and data</b><br>fx, market,<br>market_sources, metals,<br>prices, live, closes,<br>quotes, symbols, sec,<br>wires, accounts, funds,<br>technical"]
+  ia["<b>AI analysis</b><br>ai, gather, agents,<br>brief, notes, assistant,<br>studies, sources, usage, criteria,<br>guidance, versus"]
   base[("<b>Database</b><br>models, db")]
   cuentas["<b>Calculations, no AI</b><br>valuation, contrast,<br>venture, sensitivity,<br>supposition, geology,<br>assays, prospects,<br>outlook"]
   entrada --> fiscal & ideas & informe
@@ -339,7 +349,7 @@ flowchart LR
     foto["broker_positions<br>broker_cash<br>broker_reports"]
     prices["prices"]
     analyses["<b>analyses</b><br>every step, as JSON"]
-    hijas["analysis_sources<br>ai_calls<br>study_notes"]
+    hijas["analysis_sources<br>source_copies<br>ai_calls<br>study_notes"]
     reglas["alert_rules"]
     avisos["alerts"]
     otras["watches, watchlists<br>watchlist_items, screens<br>idea_searches<br>project_edits<br>import_runs"]
@@ -347,6 +357,7 @@ flowchart LR
   end
   subgraph publicas["Public, the same for everyone"]
     sec["<b>sec_filings</b><br>sec_companies<br>sec_accounts<br>insider_trades<br>sec_days, sec_runs"]
+    canales["wire_notes<br>wire_feeds"]
     mercado["fx_rates, market_points<br>metal_prices"]
     cotiza["company_prices<br>company_closes<br>price_runs"]
     listas["symbols, symbol_lists"]
@@ -361,6 +372,7 @@ flowchart LR
 
 - Ledger entries are never edited or deleted: they are voided with `voided_at`.
 - `broker_positions` stores what Interactive Brokers reports on each date, and the "Cuadre" (reconciliation) screen compares it with the entries.
+- `source_copies` holds in full each document read for an analysis. Analyses that come from another one share the copy (`sources`).
 - The company catalogue is not a table. It is a JSON file, and tables refer to it through `company_key`.
 - Migrations live in `migrations/versions` and are applied automatically when `app` starts.
 
@@ -399,6 +411,7 @@ flagged for review.
 | US quotes | Finnhub | Yes: free account and key | Continuously while the market is open and once after the close |
 | Catalogue closing prices | EODHD | Yes: free account and key | 15 companies a day |
 | News, insiders and accounts | SEC | No: a contact email is enough | On start and every 6 hours |
+| News headlines | Newsfile and Mining Weekly | No | Newsfile every 20 minutes; Mining Weekly every 3 hours |
 | List of securities | OpenFIGI | No | On start and daily, if older than 30 days |
 
 Each task takes a PostgreSQL lock, so the same download never runs twice at once. No service receives the portfolio. Asking the AI to
@@ -411,7 +424,7 @@ The AI proposes; the program checks and does the calculations.
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 420}}}%%
 flowchart TD
-  a1["<b>1. Documentation</b><br>reads the official website and the SEC, Claude only<br><i>Program: filters addresses and keeps only what is quoted</i>"]
+  a1["<b>1. Documentation</b><br>reads the official website and the SEC, Claude only<br><i>Program: filters addresses and gives the agents only what is quoted</i>"]
   a2["<b>2. Data</b><br>extracts figures with their date and exact quote<br><i>Program: drops the figure if the quote is not found</i>"]
   a3["<b>3. Drill holes or Exploration</b><br>copies the published tables<br><i>Program: checks rows, calculates and draws</i>"]
   a4["<b>4. Geology, Finance and Risks</b><br>three reports; none sees the other two<br><i>Program: flags unsupported facts</i>"]
@@ -440,7 +453,7 @@ More detail, including accepted risks, in Spanish, in [docs/seguridad.md](docs/s
 ## Known limits
 
 - Tax only covers Spain. For other countries it calculates nothing.
-- News and insider transactions come only from the SEC. Companies that publish only in Canada, Australia or the United Kingdom do not have them.
+- Insider transactions come only from the SEC. News comes from the SEC, one newswire and one press website: many announcements made only in Canada, Australia or the United Kingdom are missing.
 - Live prices are for the US only. The rest are closing prices.
 - The catalogue does not cover every listed mining and oil company, or all their minor projects.
 - The Interactive Brokers portfolio shows the positions the broker reports. "Reconciliation" warns if the imported transactions do not explain them.

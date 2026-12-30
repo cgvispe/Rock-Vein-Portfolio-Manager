@@ -64,15 +64,23 @@ positions.
   missing, the IRR for the period, not annualised. The screen says which one it is.
 
 ## Watchlist (/seguimiento)
-Companies you watch without owning them, with a note of your own. It shows open-market insider transactions and press
-releases, which come from the US SEC and need a contact email in Settings.
+Companies you watch without owning them, with a note of your own. It shows open-market insider transactions and news.
+
+### Where the news comes from
+- **US SEC:** press releases and insiders. It needs a contact email in Settings.
+- **Newsfile:** a newswire where many Canadian companies publish. It needs nothing.
+- **Mining Weekly:** press about Australia and Europe. It is marked “Press”, because a journalist writes it and it is not
+  an official announcement by the company.
+- For Newsfile and press you see the headline, the date and the link to their website, for 180 days. Switch them off in
+  Settings, under “News feeds”.
 
 ### Using it
 - Search for the company by name, symbol, metal or country and press “Follow”. If it is not there, open “Add one that is not
   in the catalogue”. Those in your portfolio are followed from their page.
 - You write the note on the company page, and “Stop following” is next to it.
-- “Update news” downloads what is new from the SEC. The first time can take several minutes.
-- The AI can read a press release: open it and look for “Analyse this press release with AI”. It costs money.
+- “Update news” looks for what is new in all of them. The first SEC download can take several minutes. The others are read
+  on their own while the application is on, and if a website does not answer, the screen says so.
+- The AI can read a press release from the SEC: open it and look for “Analyse this press release with AI”. It costs money.
 
 ### Several watchlists
 - “New watchlist” creates one; open it and, further down, you can rename or delete it. “All” shows them together.
@@ -83,8 +91,15 @@ releases, which come from the US SEC and need a contact email in Settings.
 - Alerts, the screener and Market count the companies on every watchlist.
 
 ### What it does not cover
-Companies that only publish in Canada, Australia or the United Kingdom have no source: their page has links to the official
-registers.
+There is no free source with every announcement from Canada, Australia and the United Kingdom, so some news may be missing,
+and companies that only publish there have no insider trades. Their page has links to the official registers. Newsfile and
+press are only matched with companies in the catalogue, not with those you add by hand, and they do not trigger alerts.
+
+### Resources and drilling in Australia
+The page of some companies with projects in Australia shows the first resources they published for a deposit in 2025 and
+their highlighted drilling intervals. They are published by Geoscience Australia, the national geological survey, and come
+with the application. They are not all the company's resources and are not used in the analyses. If a company is not in
+those tables, the section does not appear.
 
 ## Screener (/screener)
 The whole catalogue in a table with filters. It does not use AI and costs nothing.
@@ -181,6 +196,13 @@ analysis takes several minutes, and you see the estimated cost before sending.
 - A mining company that only explores has no value per share, but an estimate based on assumptions, with the cash and the
   possible metal. An oil company with no production or reserves shows its cash and the prospects weighted by probability.
 
+### The documents read
+- “Documents read”, at the top of the analysis, shows each document with what the agents read from it. A PDF opens in full,
+  also at the page of each passage, and can be downloaded. For a web page, its text is kept.
+- The copies are in your installation. Keeping them costs nothing, and they are deleted with the analysis if no other uses them.
+- Analyses made before this feature do not have those copies: they show the passages read and the link to the original.
+  Nor do documents you paste or SEC releases, for which the text is kept.
+
 ### Your notes
 - “Write your conclusion”, in the Overview, saves your stance, what you think, what would change your mind and, if you like,
   your value per share, which appears next to the one in the analysis.
@@ -234,6 +256,8 @@ List of entries, with filters by security, date and status.
 - “Void” takes a transaction out of the calculations and leaves it in the list, crossed out. To correct a figure, void it and
   enter it again.
 - “To review” marks what the app could not interpret. Check it and press “Reviewed”.
+- To do several at once, tick their boxes, or the one in the header for the whole page, and press “Mark as reviewed” or
+  “Void the selected ones” at the foot of the list. The filter is kept.
 
 ## Securities (/valores)
 Each security with its metal, country, stage and projects. It is filled in automatically from the catalogue, the analyses
@@ -295,7 +319,8 @@ Language of the screens and of what the AI writes, connection keys and AI usage.
 ### Connections and data
 - Tax residence: country and, in Spain, region. “Tax” depends on it.
 - Connections, in three groups. Each one says where to get it and its price.
-  - Data providers: SEC (free, a contact email), EODHD and Finnhub (free key for personal use).
+  - Data providers: SEC (free, a contact email), EODHD and Finnhub (free key for personal use) and the
+    news feeds, which come switched on.
   - Brokers: Interactive Brokers (Flex key, read-only) and DeGiro, which has no key and is imported with files.
   - AI connectors: artificial intelligence, pay as you go and with an API key. A chat subscription does not work.
 - The AIs are a list. The main one makes the analyses; “Add an AI” lets you add up to ten to compare. They can be another model
@@ -310,6 +335,8 @@ Language of the screens and of what the AI writes, connection keys and AI usage.
 - While the app is running, a backup is saved every day, and another one before each update of the program. The latest 14 daily
   ones are kept, and one per month for a year.
 - They are in the **copias** folder, next to the app. They hold the portfolio unencrypted, but not the keys.
+- The documents of the analyses are kept separately, only once, in the **documentos** folder inside it. If you move the
+  backups somewhere else, take it too.
 - On the same computer they do not protect against a breakdown or theft: take them to an encrypted external drive now and then.
 - To go back to one, open the file **Restaurar.cmd**. Before changing anything it saves another backup of what there is.
 - In the Windows app they are in `%LOCALAPPDATA%\Rock Vein\copias`. To go back to one, or to bring one from Docker, close the
@@ -340,6 +367,8 @@ the amounts, the taxes or the other analyses, and it cannot change anything or s
   personal data in your instructions or in a question to the assistant.
 - Automatic downloads from the SEC, Finnhub and EODHD ask for catalogue data regardless of what you own, so as not to reveal
   it. When you prepare an analysis, EODHD may receive the symbol of that company.
+- The news feeds are read in full, the same for everyone, and the companies are looked up on your computer. Those websites
+  see your internet address, not which companies interest you. When you open a story they do see which one.
 - “See on X”, “View source” and the other links open other websites in your browser, and those websites do see your visit.
 
 ## If something is missing [problemas]

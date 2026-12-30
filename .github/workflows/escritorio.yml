@@ -124,14 +124,21 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: Rock-Vein-Windows
       - name: Crear el borrador
         run: |
           [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "La versión debe ser como v0.1.0"; exit 1; }
+          # Las novedades se escriben antes, en docs/versiones.
+          novedades="docs/versiones/$VERSION.md"
+          [[ -f "$novedades" ]] || { echo "Falta $novedades"; exit 1; }
           hash=$(sha256sum Rock-Vein-Windows.zip | cut -d' ' -f1)
-          cat > notas.md <<N
+          cp "$novedades" notas.md
+          cat >> notas.md <<N
           **Windows (64-bit).** Download \`Rock-Vein-Windows.zip\`, extract the whole folder and open \`Rock Vein.cmd\`. It is not signed, so Windows warns you the first time. Not financial or tax advice, and no warranty.
 
           **Windows de 64 bits.** Descarga \`Rock-Vein-Windows.zip\`, extrae la carpeta entera y abre \`Rock Vein.cmd\`. No está firmada, así que Windows avisa la primera vez. No es asesoramiento financiero ni fiscal, y se ofrece sin garantía.

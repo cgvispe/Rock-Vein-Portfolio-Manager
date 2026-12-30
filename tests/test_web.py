@@ -11,12 +11,14 @@ from cartera.models import (
     Alert,
     AlertRule,
     Analysis,
+    AnalysisSource,
     Entry,
     IdeaSearch,
     Instrument,
     NoteReview,
     Screen,
     SecFiling,
+    SourceCopy,
     StudyNote,
     User,
     Watch,
@@ -123,6 +125,10 @@ def test_users_cannot_touch_each_other(client, session, monkeypatch):
         status="draft", provider="", model="", steps={},
     )
     session.add(analysis)
+    session.flush()
+    copy = SourceCopy(id="a" * 32, kind="pdf", body=b"%PDF-privado")
+    paper = AnalysisSource(analysis_id=analysis.id, title="Leído", body="x", copy_id=copy.id)
+    session.add_all([copy, paper])
     watch = Watch(user_id=account.user_id, company_key="cameco", name="Seguida")
     watchlist = Watchlist(user_id=account.user_id, name="Cartera privada", watches=[watch])
     session.add_all([watch, watchlist])
@@ -158,6 +164,11 @@ def test_users_cannot_touch_each_other(client, session, monkeypatch):
     _login(client, "b@example.com")
     assert "ORO.F" not in client.get("/").text + client.get("/operaciones").text
     assert client.post(f"/operaciones/{entry.id}/anular").status_code == 404
+    for action in ("revisar", "anular"):
+        marked = {"accion": action, "marcada": entry.id}
+        assert client.post("/operaciones/marcadas", data=marked).status_code == 404
+    session.refresh(entry)
+    assert entry.voided_at is None
     assert "Mi búsqueda" not in client.get("/screener").text
     assert client.post(f"/screener/{screen.id}/vista").status_code == 404
     assert client.post(f"/screener/{screen.id}/borrar").status_code == 404
@@ -228,6 +239,8 @@ def test_users_cannot_touch_each_other(client, session, monkeypatch):
         f"/analisis/{analysis.id}/curva?metal=1&impuesto=30"
     ).status_code == 404
     assert client.get(f"/analisis/{analysis.id}/informe").status_code == 404
+    assert client.get(f"/analisis/{analysis.id}/documentos/{paper.id}").status_code == 404
+    assert client.get(f"/analisis/{analysis.id}/documentos/{paper.id}/archivo").status_code == 404
     assert client.get(f"/analisis/{analysis.id}/informe?tipo=completo").status_code == 404
     assert client.post(f"/analisis/{analysis.id}/portada").status_code == 404
     for part in ("conclusion", "geologia"):
@@ -264,3 +277,82 @@ def test_entries_can_be_paged_and_filtered(client, session, monkeypatch):
     assert "1 operación." not in client.get("/operaciones?valor=%25").text
     assert "no reconocida" in client.get("/operaciones?desde=ayer").text
     assert client.get("/operaciones?revisar=1").status_code == 200
+
+
+def _to_review(client, session, monkeypatch) -> list[int]:
+    monkeypatch.setattr(web.portfolio, "PAGE_SIZE", 4)
+    _login(client)
+    client.post("/importar/flex", files={"archivo": ("i.xml", FLEX)})
+    newest = select(Entry).order_by(Entry.trade_date.desc(), Entry.id.desc())
+    entries = session.scalars(newest).all()
+    for e in entries:
+        e.review = "Comprueba este apunte."
+    session.commit()
+    return [e.id for e in entries]
+
+
+def _pending(session) -> set[int]:
+    return set(session.scalars(select(Entry.id).where(Entry.review.is_not(None))))
+
+
+@pytest.mark.parametrize("action", ["revisada", "anular"])
+def test_filter_survives_an_action_on_an_entry(client, session, monkeypatch, action):
+    ids = _to_review(client, session, monkeypatch)
+    here = "/operaciones?revisar=1&desde=2020-01-01&pagina=2"
+    done = client.post(
+        f"/operaciones/{ids[4]}/{action}", headers={"referer": f"http://testserver{here}"},
+        follow_redirects=False,
+    )
+    assert done.headers["location"] == here
+
+
+@pytest.mark.parametrize("referer", [
+    "", "https://otra.example/operaciones?revisar=1", "http://testserver/valores?valor=1",
+])
+def test_an_action_from_elsewhere_goes_to_the_whole_list(client, session, monkeypatch, referer):
+    ids = _to_review(client, session, monkeypatch)
+    done = client.post(
+        f"/operaciones/{ids[0]}/revisada", headers={"referer": referer}, follow_redirects=False,
+    )
+    assert done.headers["location"] == "/operaciones"
+
+
+def test_several_entries_are_reviewed_at_once(client, session, monkeypatch):
+    ids = _to_review(client, session, monkeypatch)
+    here = "/operaciones?revisar=1"
+    assert client.get(here).text.count('name="marcada"') == 4
+    page = client.post(
+        "/operaciones/marcadas", data={"accion": "revisar", "marcada": ids[:3]},
+        headers={"referer": f"http://testserver{here}"},
+    )
+    assert str(page.url).endswith(here)
+    assert "Operaciones marcadas como revisadas: 3." in page.text and "6 operaciones" in page.text
+    assert _pending(session) == set(ids[3:])
+    again = client.post("/operaciones/marcadas", data={"accion": "revisar", "marcada": ids[:3]})
+    assert "Ninguna de las seleccionadas estaba por revisar." in again.text
+
+
+def test_several_entries_are_voided_at_once(client, session, monkeypatch):
+    ids = _to_review(client, session, monkeypatch)
+    page = client.post("/operaciones/marcadas", data={"accion": "anular", "marcada": ids[:2]}).text
+    assert "Operaciones anuladas: 2." in page
+    # Lo anulado ya no se puede seleccionar.
+    assert page.count('name="marcada"') == 2
+    gone = set(session.scalars(select(Entry.id).where(Entry.voided_at.is_not(None))))
+    assert gone == set(ids[:2])
+
+
+def test_nothing_selected_changes_nothing(client, session, monkeypatch):
+    ids = _to_review(client, session, monkeypatch)
+    page = client.post("/operaciones/marcadas", data={"accion": "revisar"}).text
+    assert "Selecciona antes alguna operación." in page
+    assert _pending(session) == set(ids)
+
+
+def test_emptying_the_last_page_shows_the_previous_one(client, session, monkeypatch):
+    ids = _to_review(client, session, monkeypatch)
+    page = client.post(
+        "/operaciones/marcadas", data={"accion": "revisar", "marcada": ids[8:]},
+        headers={"referer": "http://testserver/operaciones?revisar=1&pagina=3"},
+    ).text
+    assert "Página 2 de 2" in page and "No hay operaciones" not in page

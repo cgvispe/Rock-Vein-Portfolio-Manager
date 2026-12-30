@@ -113,6 +113,7 @@ class Project:
     edited: bool = False
     hidden: bool = False
     stake_source: str = ""  # solo si la participación sale de otra página
+    stage_source: str = ""  # registro público, si la fase no sale de la compañía. No es su web
     studied: bool = False  # sale de un análisis del usuario
 
 
@@ -180,6 +181,7 @@ def _project(data: dict) -> Project:
         data["key"], data["name"], tuple(data["metals"]), data["country"], data["stage"],
         None if stake is None else Decimal(str(stake)), data["source"],
         date.fromisoformat(data["checked"]), stake_source=data.get("stake_source", ""),
+        stage_source=data.get("stage_source", ""),
     )
 
 

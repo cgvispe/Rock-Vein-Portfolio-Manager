@@ -6,7 +6,7 @@ from decimal import Decimal
 
 import pytest
 
-from cartera import ai, connections, keys, prices, quotes, refresh, sec
+from cartera import ai, connections, keys, prices, quotes, refresh, sec, wires
 from cartera.models import User
 
 from .conftest import PASSWORD
@@ -167,3 +167,12 @@ def test_unknown_names_are_not_saved(store, client):  # noqa: F811
     _save(client, "sec", SEC_CONTACT="a@example.com", DATABASE_URL="otra", FLEX_TOKEN="x")
     assert set(json.loads(store.read_text())) == {"SEC_CONTACT"}
     assert _save(client, "nada").status_code == 404
+
+
+def test_the_news_feeds_can_be_switched_off_and_on_again(store, client, user):  # noqa: F811
+    _login(client)
+    assert wires.configured()
+    _save(client, "canales", NEWS_FEEDS="no")
+    assert not wires.configured()
+    _save(client, "canales", NEWS_FEEDS="")
+    assert wires.configured()
