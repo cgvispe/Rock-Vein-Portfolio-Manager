@@ -122,6 +122,7 @@ Todas son opcionales. Se configuran en «Ajustes», que dice dónde se consigue 
 | Interactive Brokers | Descargar la cartera cada día y con el botón «Actualizar» | Ser cliente, una clave Flex, de solo lectura, y el número de consulta |
 | IA | Análisis, lectura de notas de prensa y asistente | Una clave de Claude, OpenAI o Gemini, o un modelo compatible o local |
 | SEC de EE. UU. | Noticias, directivos y cuentas publicadas | Un correo de contacto; mejor uno que no sea el personal |
+| Canales de noticias | Titulares de Newsfile y Mining Weekly | Nada: vienen encendidos y se pueden apagar |
 | Finnhub | Precios de EE. UU. en directo | Una cuenta gratuita y su clave |
 | EODHD | Último cierre y dinero negociado de cada acción | Una cuenta gratuita y su clave |
 
@@ -137,6 +138,7 @@ En la aplicación de Windows, dentro de la carpeta de datos que indica `LEEME.tx
 
 - Llevan la cartera **sin cifrar** y no llevan las claves. No las subas ni las envíes.
 - Están en el mismo disco que los datos. Lleva una de vez en cuando a un disco externo cifrado.
+- Los documentos de los análisis van aparte, una sola vez, en `copias/documentos`. Si llevas las copias a otro sitio, lleva también esa carpeta.
 - Se conservan las 14 últimas diarias, la primera de cada uno de los 12 últimos meses y las cinco últimas de antes de actualizar y de
   antes de restaurar.
 
@@ -169,6 +171,7 @@ su contraseña. También se pueden poner en un archivo `.env` junto a `compose.y
 | `AI_PROVIDER`, `AI_URL`, `AI_MODEL`, `AI_KEY`, `AI_USER_EMAIL`, `AI_PRICE_INPUT`, `AI_PRICE_OUTPUT`, `AI_MAX_USD`, `AI_SEARCH_MODEL`, `AI_SEARCH_PRICE_INPUT`, `AI_SEARCH_PRICE_OUTPUT` | Análisis con IA; ver [docs/agentes.md](docs/agentes.md) |
 | `AI2_…`, `AI3_…` y siguientes, con los mismos nombres salvo los de búsqueda | Otras IA para comparar análisis. Es más cómodo «Añadir una IA» en «Ajustes» |
 | `SEC_CONTACT` | Correo de contacto para la SEC; ver [docs/fuentes-noticias.md](docs/fuentes-noticias.md) |
+| `NEWS_FEEDS` | `no` deja de leer los canales de noticias |
 | `EODHD_KEY` | EODHD; ver [docs/agentes.md](docs/agentes.md#precio-de-la-acción) |
 | `FINNHUB_KEY` | Finnhub; ver [docs/ideas.md](docs/ideas.md#cotización) |
 | `COPIES_DIR` | Carpeta de las copias, para decir en «Ajustes» de cuándo es la última. `compose.yaml` ya lo pone |
@@ -232,8 +235,15 @@ Para añadir o revisar compañías:
 - Toma los datos de la web o las notas de prensa de la propia compañía y enlaza esa página. No uses SEDAR+, ASX ni TSX: sus condiciones no
   permiten descargar o redistribuir los datos.
 - Si la fuente no dice la participación, omite `stake`. Si no dice la fase, usa «Sin dato».
+- Si la fase sale de un registro público con licencia abierta, como MINEDEX, su dirección va en `stage_source`, no en `source`:
+  los análisis leen `source` como web de la compañía.
 - Conserva las claves (`key`): las correcciones de los usuarios dependen de ellas.
 - No añadas una compañía porque esté en la cartera de alguien: el historial de git lo revelaría.
+
+### Recursos y sondeos de Australia
+
+`cartera/data/australia.json` sale de las tablas de la [revisión de la exploración de 2025](https://www.ga.gov.au/amer2025) de Geoscience
+Australia, © Commonwealth of Australia (Geoscience Australia) 2026, con licencia CC BY 4.0. Viene con la aplicación, que no se conecta a esa web.
 
 ### Más documentación
 
@@ -304,9 +314,9 @@ flowchart TD
   fiscal["<b>Fiscalidad</b><br>tax, tax_es, tax_zones,<br>tax_report, xlsx"]
   ideas["<b>Ideas y alertas</b><br>ideas, screener, watch,<br>alerts"]
   informe["<b>Informe del análisis</b><br>report, report_company,<br>chapters, remarks"]
-  cartera["<b>Cartera e importación</b><br>flex, importing, degiro,<br>manual, companies,<br>tickers, portfolio,<br>panel, refresh"]
-  mercado["<b>Mercado y datos</b><br>fx, market,<br>market_sources, metals,<br>prices, live, closes,<br>quotes, symbols, sec,<br>accounts, funds,<br>technical"]
-  ia["<b>Análisis con IA</b><br>ai, gather, agents,<br>brief, notes, assistant,<br>studies, usage, criteria,<br>guidance, versus"]
+  cartera["<b>Cartera e importación</b><br>flex, importing, degiro,<br>manual, companies,<br>tickers, portfolio,<br>panel, refresh,<br>australia"]
+  mercado["<b>Mercado y datos</b><br>fx, market,<br>market_sources, metals,<br>prices, live, closes,<br>quotes, symbols, sec,<br>wires, accounts, funds,<br>technical"]
+  ia["<b>Análisis con IA</b><br>ai, gather, agents,<br>brief, notes, assistant,<br>studies, sources, usage, criteria,<br>guidance, versus"]
   base[("<b>Base de datos</b><br>models, db")]
   cuentas["<b>Cuentas, sin IA</b><br>valuation, contrast,<br>venture, sensitivity,<br>supposition, geology,<br>assays, prospects,<br>outlook"]
   entrada --> fiscal & ideas & informe
@@ -335,7 +345,7 @@ flowchart LR
     foto["broker_positions<br>broker_cash<br>broker_reports"]
     prices["prices"]
     analyses["<b>analyses</b><br>cada paso, en JSON"]
-    hijas["analysis_sources<br>ai_calls<br>study_notes"]
+    hijas["analysis_sources<br>source_copies<br>ai_calls<br>study_notes"]
     reglas["alert_rules"]
     avisos["alerts"]
     otras["watches, watchlists<br>watchlist_items, screens<br>idea_searches<br>project_edits<br>import_runs"]
@@ -343,6 +353,7 @@ flowchart LR
   end
   subgraph publicas["Públicas, iguales para todos"]
     sec["<b>sec_filings</b><br>sec_companies<br>sec_accounts<br>insider_trades<br>sec_days, sec_runs"]
+    canales["wire_notes<br>wire_feeds"]
     mercado["fx_rates, market_points<br>metal_prices"]
     cotiza["company_prices<br>company_closes<br>price_runs"]
     listas["symbols, symbol_lists"]
@@ -357,6 +368,7 @@ flowchart LR
 
 - Los apuntes no se editan ni se borran: se anulan con `voided_at`.
 - `broker_positions` guarda lo que declara Interactive Brokers en cada fecha, y «Cuadre» lo compara con los apuntes.
+- `source_copies` guarda entero cada documento leído para un análisis. Los análisis que salen de otro comparten la copia (`sources`).
 - El catálogo de compañías no es una tabla. Es un archivo JSON, y las tablas lo citan con `company_key`.
 - Las migraciones están en `migrations/versions` y se aplican solas al arrancar `app`.
 
@@ -394,6 +406,7 @@ Repetir un archivo no duplica apuntes. Si uno ya guardado llega con otros import
 | Cotizaciones de EE. UU. | Finnhub | Sí: cuenta y clave gratuitas | Seguido con la bolsa abierta y una vez tras el cierre |
 | Cierre del catálogo | EODHD | Sí: cuenta y clave gratuitas | 15 compañías al día |
 | Noticias, insiders y cuentas | SEC | No: basta un correo de contacto | Al arrancar y cada 6 horas |
+| Titulares de noticias | Newsfile y Mining Weekly | No | Newsfile cada 20 minutos; Mining Weekly cada 3 horas |
 | Lista de valores | OpenFIGI | No | Al arrancar y cada día, si tiene más de 30 días |
 
 Cada tarea reserva un bloqueo de PostgreSQL, así que la misma descarga no se hace dos veces a la vez. Ningún servicio recibe la
@@ -406,7 +419,7 @@ La IA propone, y el programa comprueba y hace las cuentas.
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 420}}}%%
 flowchart TD
-  a1["<b>1. Documentación</b><br>lee la web oficial y la SEC, solo con Claude<br><i>Programa: filtra direcciones y guarda solo lo citado</i>"]
+  a1["<b>1. Documentación</b><br>lee la web oficial y la SEC, solo con Claude<br><i>Programa: filtra direcciones y pasa a los agentes solo lo citado</i>"]
   a2["<b>2. Datos</b><br>saca las cifras, con fecha y cita literal<br><i>Programa: descarta la cifra si no encuentra la cita</i>"]
   a3["<b>3. Sondeos o Prospecciones</b><br>copia las tablas publicadas<br><i>Programa: comprueba filas, calcula y dibuja</i>"]
   a4["<b>4. Geología, Finanzas y Riesgos</b><br>tres informes; ninguno ve los otros dos<br><i>Programa: marca los hechos sin respaldo</i>"]
@@ -435,7 +448,7 @@ El detalle, con los riesgos aceptados, está en [docs/seguridad.md](docs/segurid
 ## Límites conocidos
 
 - La fiscalidad solo cubre España. Para otros países no calcula nada.
-- Las noticias y los movimientos de directivos salen solo de la SEC. Las compañías que publican únicamente en Canadá, Australia o el Reino Unido no los tienen.
+- Los movimientos de directivos salen solo de la SEC. Las noticias, de la SEC, una agencia y una web de prensa: faltan muchos anuncios hechos solo en Canadá, Australia o el Reino Unido.
 - Los precios en directo son solo de EE. UU. Los demás son cierres.
 - El catálogo no cubre todas las mineras y petroleras cotizadas ni todos sus proyectos menores.
 - La cartera de Interactive Brokers muestra las posiciones que declara el bróker. «Cuadre» avisa si las operaciones importadas no las explican.

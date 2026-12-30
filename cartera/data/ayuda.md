@@ -63,15 +63,23 @@ Valor en euros, evolución, exposición por metal, país, fase y divisa, mapa de
   la TIR del periodo sin anualizar. La pantalla dice cuál es.
 
 ## Seguimiento (/seguimiento)
-Compañías que se vigilan sin tenerlas, con una nota propia. Enseña operaciones de insiders en mercado y notas de
-prensa, que salen de la SEC de EE. UU. y necesitan un correo de contacto en Ajustes.
+Compañías que se vigilan sin tenerlas, con una nota propia. Enseña operaciones de insiders en mercado y noticias.
+
+### De dónde salen las noticias
+- **SEC de EE. UU.:** notas de prensa e insiders. Necesita un correo de contacto en Ajustes.
+- **Newsfile:** agencia en la que publican muchas compañías de Canadá. No necesita nada.
+- **Mining Weekly:** prensa sobre Australia y Europa. Sale con la palabra «Prensa», porque lo escribe un periodista y no
+  es un anuncio oficial de la compañía.
+- De Newsfile y la prensa se enseñan el titular, la fecha y el enlace a su web, durante 180 días. Se apagan en
+  Ajustes, en «Canales de noticias».
 
 ### Usarlo
 - Busca la compañía por nombre, símbolo, metal o país y pulsa «Seguir». Si no está, abre «Añadir una que no está en
   el catálogo». Las de tu cartera se siguen desde su ficha.
 - La nota se escribe en la ficha de la compañía, y «Dejar de seguir» está al lado.
-- «Actualizar noticias» descarga lo nuevo de la SEC. La primera vez puede tardar varios minutos.
-- Una nota de prensa se puede leer con la IA: ábrela y busca «Analizar esta nota con la IA». Cuesta dinero.
+- «Actualizar noticias» busca lo nuevo en todas. La primera descarga de la SEC puede tardar varios minutos. Las demás se
+  leen solas mientras la aplicación está encendida, y si una web no responde, la pantalla lo dice.
+- Una nota de prensa de la SEC se puede leer con la IA: ábrela y busca «Analizar esta nota con la IA». Cuesta dinero.
 
 ### Varias carteras de seguimiento
 - «Nueva cartera» crea una; al abrirla, abajo se cambia su nombre o se borra. «Todas» las enseña juntas.
@@ -82,7 +90,15 @@ prensa, que salen de la SEC de EE. UU. y necesitan un correo de contacto en Ajus
 - Las alertas, el screener y Mercado cuentan las compañías de todas las carteras de seguimiento.
 
 ### Qué no cubre
-Las que solo publican en Canadá, Australia o Reino Unido no tienen fuente: en su ficha hay enlaces a sus registros.
+No hay una fuente gratuita con todos los anuncios de Canadá, Australia y Reino Unido, así que pueden faltar noticias, y
+las compañías que solo publican allí no tienen insiders. En su ficha hay enlaces a sus registros. Newsfile y la
+prensa solo se cruzan con las compañías del catálogo, no con las que añades a mano, y no entran en las alertas.
+
+### Recursos y sondeos en Australia
+La ficha de algunas compañías con proyectos en Australia enseña los primeros recursos que publicaron de un depósito en 2025
+y sus tramos de sondeo destacados. Los publica Geoscience Australia, el servicio geológico del país, y vienen con la
+aplicación. No son todos sus recursos ni entran en los análisis. Si una compañía no sale en esas tablas, el apartado no
+aparece.
 
 ## Screener (/screener)
 El catálogo entero en una tabla con filtros. No usa IA ni cuesta dinero.
@@ -182,6 +198,13 @@ necesita. Un análisis tarda varios minutos, y el coste estimado se ve antes de 
 - Una minera que solo explora no lleva valor por acción, sino una estimación por supuestos, con la caja y el metal
   posible. Una petrolera sin producción ni reservas enseña la caja y las prospecciones ponderadas.
 
+### Los documentos leídos
+- «Documentos leídos», en la cabecera del análisis, enseña cada documento con lo que leyeron de él los agentes. Si era
+  un PDF, se abre entero, también por la página de cada fragmento, y se puede descargar. De una web se guarda el texto.
+- Las copias están en tu instalación. Guardarlas no cuesta nada, y se borran con el análisis si ningún otro las usa.
+- Los análisis anteriores a esta función no tienen esas copias: enseñan los fragmentos leídos y el
+  enlace al original. Tampoco las tienen los documentos que pegas ni las notas de la SEC, de los que se guarda el texto.
+
 ### Tus notas
 - «Escribir tu conclusión», en el Resumen, guarda tu postura, lo que piensas, qué te haría cambiar de opinión y, si
   quieres, tu valor por acción, que sale junto al del análisis.
@@ -236,6 +259,8 @@ Lista de movimientos, con filtros por valor, fecha y estado.
 - «Anular» quita una operación de las cuentas y la deja en la lista, tachada. Para corregir un dato, anula y vuelve a
   apuntarla.
 - «Por revisar» señala lo que la aplicación no ha sabido interpretar. Compruébalo y pulsa «Revisada».
+- Para hacerlo con varias a la vez, marca su casilla, o la de la cabecera para toda la página, y pulsa «Marcar como
+  revisadas» o «Anular las seleccionadas» al pie de la lista. El filtro se conserva.
 
 ## Valores (/valores)
 Cada valor con su metal, país, fase y proyectos. Se rellena solo con el catálogo, los análisis y el informe del
@@ -300,7 +325,8 @@ Idioma de las pantallas y de lo que escribe la IA, claves de las conexiones y co
 ### Conexiones y datos
 - Residencia fiscal: país y, en España, zona. De ella depende «Fiscalidad».
 - Conexiones, en tres grupos. Cada una dice dónde se consigue y su precio.
-  - Proveedores de datos: SEC (gratis, un correo de contacto), EODHD y Finnhub (clave gratuita para uso personal).
+  - Proveedores de datos: SEC (gratis, un correo de contacto), EODHD y Finnhub (clave gratuita para uso personal) y
+    los canales de noticias, que ya vienen encendidos.
   - Brókers: Interactive Brokers (clave Flex, solo lectura) y DeGiro, que no lleva clave y se importa con archivos.
   - Conectores de IA: inteligencia artificial, de pago por uso y con clave de API. Una suscripción de chat no sirve.
 - Las IA son una lista. La principal hace los análisis; con «Añadir una IA» se suman hasta diez para comparar. Pueden
@@ -315,6 +341,8 @@ Idioma de las pantallas y de lo que escribe la IA, claves de las conexiones y co
 - Mientras la aplicación está encendida se guarda una copia al día, y otra antes de cada actualización del programa.
   Quedan las 14 últimas diarias y una por mes durante un año.
 - Están en la carpeta **copias**, junto a la aplicación. Llevan la cartera sin cifrar, pero no las claves.
+- Los documentos de los análisis van aparte, una sola vez, en la carpeta **documentos** de dentro. Si mueves las copias a
+  otro sitio, llévala también.
 - En el mismo ordenador no protegen de una avería o un robo: llévalas de vez en cuando a un disco externo cifrado.
 - Para volver a una, abre el archivo **Restaurar.cmd**. Antes de cambiar nada guarda otra copia de lo que hay.
 - En la aplicación para Windows están en `%LOCALAPPDATA%\Rock Vein\copias`. Para volver a una, o para traer una de Docker,
@@ -344,6 +372,8 @@ cartera, los importes, los impuestos ni los demás análisis, y no puede cambiar
   escribas datos personales en tus instrucciones ni en una pregunta al asistente.
 - Las descargas automáticas de la SEC, Finnhub y EODHD piden datos del catálogo sin mirar cuáles tienes, para no
   revelarlo. Al preparar un análisis, EODHD sí puede recibir el símbolo de esa compañía.
+- Los canales de noticias se leen enteros, iguales para todos, y las compañías se buscan en tu equipo. Esas webs ven tu
+  dirección de Internet, no qué compañías te interesan. Al abrir una noticia sí ven cuál abres.
 - «Ver en X», «Ver fuente» y los demás enlaces abren otras webs en tu navegador, y esas webs sí ven tu visita.
 
 ## Si algo no sale [problemas]

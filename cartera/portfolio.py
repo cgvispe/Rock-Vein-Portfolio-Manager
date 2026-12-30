@@ -417,6 +417,9 @@ def list_entries(session: Session, user: User, wanted: EntryFilter) -> EntryPage
         select(func.count(), func.min(Entry.trade_date))
         .select_from(Entry).join(Entry.account).outerjoin(Entry.instrument).where(*where)
     ).one()
+    pages = max(1, -(-total // PAGE_SIZE))
+    # Al revisar lo que quedaba en la última página, esa página deja de existir.
+    wanted.page = min(wanted.page, pages)
     entries = session.scalars(
         select(Entry)
         .join(Entry.account).outerjoin(Entry.instrument).where(*where)
@@ -424,4 +427,4 @@ def list_entries(session: Session, user: User, wanted: EntryFilter) -> EntryPage
         .order_by(Entry.trade_date.desc(), Entry.id.desc())
         .limit(PAGE_SIZE).offset((wanted.page - 1) * PAGE_SIZE)
     )
-    return EntryPage(list(entries), total, oldest, max(1, -(-total // PAGE_SIZE)))
+    return EntryPage(list(entries), total, oldest, pages)

@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% from "_partes.html" import study_kind, provider_hint, share_year with context %}
-{% from "_detalle.html" import searched with context %}
+{% from "_detalle.html" import searched, papers with context %}
 {% from "_criterios.html" import chosen as criteria_list with context %}
 {% from "_informe.html" import chips, legend with context %}
 {% from "_semaforo.html" import lights with context %}
@@ -15,7 +15,7 @@
   {% if report %}{{ chips(report) }}{% endif %}
   <h1>{{ a.company }}</h1>
   <p class="hint">{% if a.company_key and tickers.of(a.company_key) %}<strong class="ticker">{{ tickers.of(a.company_key) }}</strong> {% endif %}{% if not example %}{{ study_kind(a) }}, preparado el {{ a.created_at|day }}.{% if a.model %} Hecho por <strong>{{ a.model|model }}</strong>{% if started %}, con los primeros agentes de {{ started }}{% endif %}.{% endif %}{% endif %}</p></div>
-{% if a.status == "done" %}<div class="a-acts"><a class="button quiet" href="{{ path }}?parte=exportar" data-parte="exportar">Exportar en PDF</a>{% if own_notes is not none %} <a class="button quiet" href="{{ path }}?parte=notas" data-parte="notas">Mis notas</a>{% endif %}{% if rivals %} <a class="button quiet" href="/analisis/comparar?a={{ a.id }}">Comparar resultados</a>{% endif %}
+{% if a.status == "done" %}<div class="a-acts"><a class="button quiet" href="{{ path }}?parte=exportar" data-parte="exportar">Exportar en PDF</a>{% if own_notes is not none %} <a class="button quiet" href="{{ path }}?parte=documentos" data-parte="documentos">Documentos leídos</a> <a class="button quiet" href="{{ path }}?parte=notas" data-parte="notas">Mis notas</a>{% endif %}{% if rivals %} <a class="button quiet" href="/analisis/comparar?a={{ a.id }}">Comparar resultados</a>{% endif %}
   {% if not example %}<details class="menu"><summary>Más acciones</summary><div>
     <a href="{{ path }}?parte=actualizar" data-parte="actualizar">Actualizar este análisis</a>
     <a href="{{ path }}?parte=otra-ia" data-parte="otra-ia">Pedir la opinión de otra IA</a>
@@ -52,6 +52,7 @@
 </section>
 <ol class="team">{% if order %}{% set f = st.fuentes %}<li class="{{ 'finished' if f and not f.pendientes }}"><strong>Documentación</strong> {% if not f %}Buscando{% elif f.pendientes %}{{ f.leidos|length }} leídos, faltan {{ f.pendientes|length }}{% else %}{{ f.leidos|length }} documentos leídos{% endif %}</li>{% endif %}{% for r in roles %}{% set table = st.prospectos if oil else st.sondeos %}{% if r.key == "geologia" and (table or not st.geologia) %}<li class="{{ 'finished' if table }}"><strong>{{ "Prospecciones" if oil else "Sondeos" }}</strong> {{ "Terminado" if table else "Pendiente" }}</li>{% endif %}<li class="{{ 'finished' if r.key in st }}"><strong>{{ r.name }}</strong> {{ "Terminado" if r.key in st else "Pendiente" }}</li>{% if r.key == "riesgos" and not oil %}<li class="{{ 'finished' if st.compania }}"><strong>Compañía</strong> {{ "Terminado" if st.compania else "Pendiente" }}</li>{% endif %}{% endfor %}<li class="{{ 'finished' if st.portada }}"><strong>Portada</strong> {{ "Terminada" if st.portada else "Pendiente" }}</li></ol>
 {% if st.fuentes and not st.datos and not running %}<section class="card">{{ searched(st.fuentes, sources, true) }}</section>{% endif %}
+{% if sources and not running %}<section class="card"><h2>Documentos leídos</h2>{{ papers(a, sources, copies) }}</section>{% endif %}
 {% endif %}
 {% if a.status == "done" %}
 <dl class="a-key"><div><dt>Cotización</dt><dd>{{ a.share_price|num }} <small>{{ a.currency }}</small></dd></div>

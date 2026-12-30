@@ -2,8 +2,8 @@
 
 Primero se buscan los documentos y luego se lee cada uno por separado, siempre en la web oficial de
 la compañía y en la SEC. Lo hacen los servidores del proveedor de IA: este equipo no visita esas
-webs. De cada documento solo se guardan los fragmentos que la API extrae de él, nunca un resumen
-del modelo, y son lo único que ven los agentes.
+webs. Los agentes solo ven los fragmentos que la API extrae de cada documento, nunca un resumen del
+modelo. El documento entero viene en la misma respuesta y se guarda aparte, para consultarlo.
 
 Muchas webs guardan sus PDF en el alojamiento de su proveedor, con otro dominio. Se aceptan solo los
 de `FILES`, y solo si la web oficial enlaza el archivo o redirige a él.
@@ -20,6 +20,7 @@ from urllib.parse import urlsplit
 from sqlalchemy.orm import Session
 
 from . import ai, companies, usage
+from . import sources as papers
 from .models import Analysis, AnalysisSource
 
 MAX_DOCUMENTS = 10
@@ -261,6 +262,7 @@ def run(
         while state["pendientes"]:
             document = state["pendientes"][0]
             quotes: list[ai.Quote] = []
+            copy: ai.Copy | None = None
             reason = "Se abrió, pero no dio ningún fragmento que citar."
             if analysis.cost + worst > settings.limit * (1 - RESERVE):
                 reason = "No se leyó para no pasar del gasto máximo."
@@ -268,7 +270,7 @@ def run(
                 reply = _browse(
                     session, analysis, s, read.format(url=document["url"]), [*sites, *FILES], 0, 1
                 )
-                quotes = reply.quotes
+                quotes, copy = reply.quotes, reply.copy
                 if reply.problem:
                     reason = PROBLEMS.get(reply.problem, "No se pudo abrir.")
             state = {**state, "pendientes": state["pendientes"][1:]}
@@ -279,7 +281,7 @@ def run(
                 session.add(AnalysisSource(
                     analysis_id=analysis.id, title=document["titulo"], url=document["url"],
                     dated=date.fromisoformat(document["fecha"]) if document["fecha"] else None,
-                    body=body[:60_000], carried=False,
+                    body=body[:60_000], carried=False, copy_id=papers.keep(session, copy),
                 ))
                 state["leidos"] = [*state["leidos"], document["url"]]
             else:

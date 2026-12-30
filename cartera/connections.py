@@ -12,7 +12,7 @@ from typing import Any
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from . import ai, config, keys, prices, refresh, sec
+from . import ai, config, keys, prices, refresh, sec, wires
 from .models import Analysis, User
 
 MAX_LENGTH = 300
@@ -58,7 +58,7 @@ class Service:
 # Las letras de cada distintivo. Son propias y no imitan ningún logotipo: ver docs/marcas.md.
 MARKS = {
     "ia": "IA", ai.ANTHROPIC: "Cl", ai.OPENAI: "Oa", ai.GEMINI: "Ge", ai.COMPATIBLE: "Lo",
-    "ibkr": "Ib", "degiro": "Dg", "sec": "SEC", "eodhd": "Eo", "finnhub": "Fh",
+    "ibkr": "Ib", "degiro": "Dg", "sec": "SEC", "canales": "Nt", "eodhd": "Eo", "finnhub": "Fh",
 }
 
 # En este orden se enseñan en Ajustes.
@@ -155,6 +155,17 @@ SERVICES = {s.key: s for s in (
         guide="docs/fuentes-noticias.md",
         group="datos", feature="Noticias, insiders y cuentas publicadas en la SEC",
         where="No hay que registrarse. Basta con escribir un correo de contacto.",
+        price="Es gratis.", tag="Gratis",
+    ),
+    Service(
+        "canales", "Canales de noticias",
+        "Titulares de Newsfile y Mining Weekly sobre las compañías.",
+        (Field("NEWS_FEEDS", "Lectura de los canales",
+               options=(("", "Encendida"), (wires.OFF, "Apagada"))),),
+        guide="docs/fuentes-noticias.md",
+        group="datos", feature="Titulares de agencias y de prensa",
+        where="No hay que registrarse. Se leen los canales públicos enteros, iguales para todos, y "
+              "las compañías se buscan en tu equipo.",
         price="Es gratis.", tag="Gratis",
     ),
     Service(
@@ -308,6 +319,8 @@ def _state(service: Service, user: User) -> tuple[bool, str]:
         value = keys.get("SEC_CONTACT")
         return bool(sec.contact()), "El contacto no es un correo." if value and not (
             sec.contact()) else ""
+    if service.key == "canales":
+        return wires.configured(), ""
     if service.key == "finnhub":
         off = prices.off(user)
         return off is None, OTHER_EMAIL if off == "correo" else ""

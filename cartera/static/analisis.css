@@ -119,3 +119,6 @@
 @media (max-width:760px) { .a-lights:not(.a-flat) { display:flex; flex-wrap:nowrap; overflow-x:auto; padding-bottom:6px; } .a-lights a { flex:0 0 176px; } .a-key { gap:12px 28px; } }
 @media (max-width:560px) { .a-flat { grid-template-columns:repeat(2, 1fr); } }
 @media print { .a-flat { grid-template-columns:repeat(6, 1fr); gap:5px; margin-bottom:10px; } .a-flat div { padding:6px 7px; gap:1px; } .a-lights b { font-size:9pt; gap:4px; } .a-flat .r-mark { width:14px; height:14px; } .a-lights div > span { font-size:8.2pt; line-height:1.25; } }
+.a-papers { list-style:none; margin:0 0 12px; padding:0; } .a-papers li { padding:12px 0; border-top:1px solid var(--line); overflow-wrap:anywhere; } .a-papers li:first-child { border-top:0; } .a-papers small { display:block; margin-top:2px; color:var(--soft); font-size:14px; }
+.a-piece + .a-piece { margin-top:16px; padding-top:16px; border-top:1px solid var(--line); } .a-piece .label { margin:0 0 4px; }
+.a-acts + .card { margin-top:18px; }

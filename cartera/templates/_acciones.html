@@ -1,5 +1,6 @@
 {# Lo que se puede hacer con un análisis terminado. Cada apartado se abre desde la cabecera. #}
 {% from "_partes.html" import studies_table, documents with context %}
+{% from "_detalle.html" import papers with context %}
 {% set st = a.steps %}
 {% macro with_notes() %}{% if own_notes and own_notes.written %}<label class="check"><input type="checkbox" name="notas" value="1"> Incluir mis notas</label>{% endif %}{% endmacro %}
 {% if a.status == "done" %}<section class="a-part" id="parte-exportar"{{ " hidden" if view != "exportar" }}>
@@ -16,6 +17,11 @@
   </div>
   <p class="hint">Exportar no cuesta nada ni envía nada. {% if not whole or st.portada and not translated %}{% if s %}{{ s.name }} traduce una sola vez y queda guardado. Si una traducción cambia una cifra, ese texto se queda en el idioma original.{% else %}Para traducir hace falta la conexión con la IA, que está apagada.{% endif %}{% endif %}</p>
 </section>
+</section>{% endif %}
+
+{% if a.status == "done" and not example %}<section class="a-part" id="parte-documentos" aria-labelledby="titulo-documentos"{{ " hidden" if view != "documentos" }}><h2 class="a-title" id="titulo-documentos" tabindex="-1">Documentos leídos</h2>
+<section class="r-card">{{ papers(a, sources, copies) }}
+<p class="hint">Las copias están en tu instalación, así que se abren aunque la compañía retire el original. Se borran con el análisis.</p></section>
 </section>{% endif %}
 
 {% if a.status == "done" and not example %}<section class="a-part" id="parte-actualizar"{{ " hidden" if view != "actualizar" }}>

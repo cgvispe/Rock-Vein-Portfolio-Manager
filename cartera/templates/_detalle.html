@@ -6,6 +6,9 @@
 {% macro searched(f, sources, open=false) %}<details {{ "open" if open }}><summary>Qué se buscó: {{ f.leidos|length }} documentos leídos{% if f.fallidos %}, {{ f.fallidos|length }} sin leer{% endif %}</summary>
   <ul>{% for d in sources if d.url in f.leidos %}<li><a href="{{ d.url }}" target="_blank" rel="noopener noreferrer">{{ d.title }}</a>{% if d.dated %}, {{ d.dated|day }}{% endif %}</li>{% endfor %}{% for d in f.fallidos %}<li><a href="{{ d.url }}" target="_blank" rel="noopener noreferrer">{{ d.titulo }}</a>. {{ d.motivo }}</li>{% endfor %}{% for d in f.pendientes %}<li><a href="{{ d.url }}" target="_blank" rel="noopener noreferrer">{{ d.titulo }}</a>. Todavía sin leer.</li>{% endfor %}</ul>
   {{ bullets("No se encontró", f.faltan) }}</details>{% endmacro %}
+{# Cada documento, con lo que se guardó de él. #}
+{% macro papers(a, sources, copies) %}<ul class="a-papers">{% for d in sources %}{% set kind = copies.get(d.copy_id) %}<li><a href="/analisis/{{ a.id }}/documentos/{{ d.id }}">{{ d.title }}</a>
+  <small>{% if d.dated %}{{ d.dated|day }} · {% endif %}{% if kind == "pdf" %}PDF completo{% elif kind == "txt" %}Texto de la web{% else %}Solo el texto que leyeron los agentes{% endif %}{% if d.carried %} · De un análisis anterior{% endif %}{% if d.url.startswith("https://") %} · <a href="{{ d.url }}" target="_blank" rel="noopener noreferrer">Ver el original</a>{% endif %}</small></li>{% endfor %}</ul>{% endmacro %}
 
 {% macro highlights(top) %}<div class="points">
   {% for kind, name, items in [("pro", "A favor", top.good), ("con", "En contra", top.bad), ("eye", "Por vigilar", top.watch), ("gap", "Dato que falta", top.missing)] if items %}

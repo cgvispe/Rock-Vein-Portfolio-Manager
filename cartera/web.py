@@ -39,6 +39,7 @@ from . import (
     ai,
     alerts,
     assistant,
+    australia,
     auth,
     brief,
     chapters,
@@ -87,7 +88,9 @@ from . import (
     valuation,
     versus,
     watch,
+    wires,
 )
+from . import sources as papers
 from .db import describe, get_session
 from .models import (
     ENTRY_KINDS,
@@ -388,6 +391,13 @@ def create_app() -> FastAPI:
             }
         )
 
+    def came_from(request: Request) -> str:
+        """La pantalla de la aplicación desde la que se envió el formulario, con sus filtros."""
+        origin = urlsplit(request.headers.get("referer", ""))
+        if origin.netloc != request.headers.get("host"):
+            return ""
+        return "/" + origin.path.lstrip("/") + ("?" + origin.query if origin.query else "")
+
     def back(request: Request, to: str, message: str, ok: bool = True) -> Response:
         request.session["flash"] = {"text": message[:600], "ok": ok}
         return RedirectResponse(to, 303)
@@ -443,7 +453,8 @@ def create_app() -> FastAPI:
     def sec_data(session: Session, key: str) -> dict:
         return {
             "sec": sec.status(session), "covered": sec.covered(session, key),
-            "news": sec.news(session, [key]), "trades": sec.trades(session, [key]),
+            "news": wires.together(sec.news(session, [key]), wires.notes(session, [key]), 10),
+            "trades": sec.trades(session, [key]), "wires": wires.configured(),
         }
 
     def company_page(
@@ -460,6 +471,7 @@ def create_app() -> FastAPI:
             watch=followed, track=companies.TRACK,
             past=studies.history(session, user, {key}, name),
             sec_data=sec_data(session, profile.key),
+            australian=australia.about(name, listings),
             links=links.official(name, listings) + links.ceo(listings)
             + [links.x(name, listings)],
         )
@@ -539,10 +551,7 @@ def create_app() -> FastAPI:
 
     def remember(request: Request, cookie: str, value: str) -> Response:
         """Guarda una preferencia del navegador, sin datos personales, y vuelve a donde estaba."""
-        origin, to = urlsplit(request.headers.get("referer", "")), "/"
-        if origin.netloc == request.headers.get("host"):
-            to += origin.path.lstrip("/") + ("?" + origin.query if origin.query else "")
-        response = RedirectResponse(to, 303)
+        response = RedirectResponse(came_from(request) or "/", 303)
         response.set_cookie(
             cookie, value, max_age=365 * 24 * 3600, httponly=True, samesite="lax",
             secure=config.https_only(),
@@ -620,6 +629,11 @@ def create_app() -> FastAPI:
             sec_data=sec_data(session, profile.key) if profile.company else None,
             row=screener.one(session, user, profile.key, today) if profile.company else None,
             live=live_quotes(session, user).get(profile.key) if profile.company else None,
+            australian=australia.about(
+                profile.company.name if profile.company else instrument.name,
+                profile.company.listings if profile.company
+                else [(companies.market(instrument) or "", instrument.symbol)],
+            ) if instrument.asset_class == "STK" else None,
             links=links.official(
                 name := profile.company.name if profile.company
                 else instrument.name or instrument.symbol,
@@ -691,7 +705,10 @@ def create_app() -> FastAPI:
             names = own_names(session, user, items)
         return page(
             request, "seguimiento.html", names=names, sec=sec.status(session),
-            news=sec.news(session, names, 20),
+            news=wires.together(
+                sec.news(session, names, 20), wires.notes(session, names, 20), 20
+            ),
+            wires=wires.status(session),
             trades=sec.trades(session, names, 20, market_only=True),
             user=user, items=items, rows=followed_rows(session, user, items),
             text=buscar.strip(),
@@ -1304,6 +1321,40 @@ def create_app() -> FastAPI:
         session.commit()
         return back(request, "/operaciones", "Operación guardada.")
 
+    def same_entries(request: Request) -> str:
+        """La lista de operaciones, con el filtro y la página que se estaban viendo."""
+        here = came_from(request)
+        return here if urlsplit(here).path == "/operaciones" else "/operaciones"
+
+    @app.post("/operaciones/marcadas")
+    def mark_entries(
+        request: Request, accion: Literal["revisar", "anular"] = Form(),
+        marcada: list[int] = Form([], max_length=2000), user: User = Depends(current_user),
+        session: Session = Depends(get_session),
+    ):
+        """Da por revisadas o anula las operaciones marcadas en la tabla."""
+        to, ids = same_entries(request), set(marcada)
+        if not ids:
+            return back(request, to, "Selecciona antes alguna operación.", False)
+        found = session.scalars(
+            select(Entry).join(Entry.account).where(Account.user_id == user.id, Entry.id.in_(ids))
+        ).all()
+        if len(found) != len(ids):
+            raise HTTPException(404)
+        live_ones = [e for e in found if e.voided_at is None]
+        if accion == "anular":
+            for e in live_ones:
+                e.voided_at = datetime.now(UTC)
+            session.commit()
+            return back(request, to, f"Operaciones anuladas: {len(live_ones)}.")
+        pending = [e for e in live_ones if e.review]
+        if not pending:
+            return back(request, to, "Ninguna de las seleccionadas estaba por revisar.", False)
+        for e in pending:
+            e.review = None
+        session.commit()
+        return back(request, to, f"Operaciones marcadas como revisadas: {len(pending)}.")
+
     @app.post("/operaciones/{entry_id}/anular")
     def void_entry(
         request: Request, entry_id: int, user: User = Depends(current_user),
@@ -1312,7 +1363,8 @@ def create_app() -> FastAPI:
         entry = own_entry(session, user, entry_id)
         entry.voided_at = entry.voided_at or datetime.now(UTC)
         session.commit()
-        return back(request, "/operaciones", "Operación anulada. Sigue visible en el historial.")
+        return back(
+            request, same_entries(request), "Operación anulada. Sigue visible en el historial.")
 
     @app.post("/operaciones/{entry_id}/revisada")
     def reviewed(
@@ -1321,7 +1373,7 @@ def create_app() -> FastAPI:
     ):
         own_entry(session, user, entry_id).review = None
         session.commit()
-        return back(request, "/operaciones", "Marcada como revisada.")
+        return back(request, same_entries(request), "Marcada como revisada.")
 
     @app.get("/importar")
     def import_form(
@@ -2012,6 +2064,7 @@ def create_app() -> FastAPI:
         own = remarks.Own(remarks.of(session, user, a)) if done else None
         return page(
             request, "analisis_ver.html", user=user, a=a, sources=sources, example=example,
+            copies={} if example else papers.kinds(session, sources),
             roles=agents.team(oil, agents.is_venture(a.steps)), oil=oil,
             scenarios=agents.SCENARIOS, chosen=chosen, calc=calc,
             problem=problem, fields=fields, labels=labels, steps=valuation.STEPS,
@@ -2070,7 +2123,7 @@ def create_app() -> FastAPI:
         elif not asked and sums:
             asked = "valoracion"
         can = [*shown, *(["exportar"] if a.status == agents.DONE else [])]
-        can += ["notas", "actualizar", "otra-ia"] if done else []
+        can += ["documentos", "notas", "actualizar", "otra-ia"] if done else []
         can += ["historial"] if past > 1 else []
         return asked if asked in can else shown[0] if shown else ""
 
@@ -2479,6 +2532,45 @@ def create_app() -> FastAPI:
             request, user, session, analysis, agents.sources_of(session, analysis), False
         )
 
+    def own_document(
+        session: Session, user: User, analysis_id: int, source_id: int
+    ) -> tuple[Analysis, AnalysisSource]:
+        analysis = own_analysis(session, user, analysis_id)
+        source = session.get(AnalysisSource, source_id)
+        if source is None or source.analysis_id != analysis.id:
+            raise HTTPException(404)
+        return analysis, source
+
+    @app.get("/analisis/{analysis_id}/documentos/{source_id}")
+    def show_document(
+        request: Request, analysis_id: int, source_id: int, user: User = Depends(current_user),
+        session: Session = Depends(get_session),
+    ):
+        analysis, source = own_document(session, user, analysis_id, source_id)
+        copy = papers.copy_of(session, source)
+        return page(
+            request, "documento.html", user=user, a=analysis, d=source,
+            pieces=papers.pieces(source), pdf=copy is not None and copy.kind == "pdf",
+            whole=copy.body.decode() if copy and copy.kind == "txt" else "",
+            file=f"/analisis/{analysis.id}/documentos/{source.id}/archivo",
+        )
+
+    @app.get("/analisis/{analysis_id}/documentos/{source_id}/archivo")
+    def document_file(
+        analysis_id: int, source_id: int, descargar: bool = False,
+        user: User = Depends(current_user), session: Session = Depends(get_session),
+    ):
+        """El PDF guardado. El texto de una web se enseña en su página, nunca como archivo."""
+        source = own_document(session, user, analysis_id, source_id)[1]
+        copy = papers.copy_of(session, source)
+        if copy is None or copy.kind != "pdf":
+            raise HTTPException(404)
+        name = quote(f"{source.title[:100]}.pdf", safe="")
+        return Response(copy.body, media_type="application/pdf", headers={
+            "Content-Disposition":
+                f"{'attachment' if descargar else 'inline'}; filename*=UTF-8''{name}",
+        })
+
     @app.post("/analisis/{analysis_id}/notas/{part}")
     async def save_note(
         request: Request, analysis_id: int, part: str, user: User = Depends(current_user),
@@ -2552,17 +2644,23 @@ def create_app() -> FastAPI:
             return back(
                 request, f"/analisis/{analysis.id}", "Espera a que termine para borrarlo.", False
             )
-        session.delete(analysis)  # sus documentos se borran con él
-        session.commit()
+        papers.remove(session, analysis)
         return back(request, "/analisis", "Análisis y documentos borrados.")
 
     @app.post("/noticias/actualizar")
     def update_news(request: Request, user: User = Depends(current_user)):
-        if sec.contact() is None:
-            return back(request, "/seguimiento", "La conexión con la SEC está apagada.", False)
-        if sec.start() is None:
-            return back(request, "/seguimiento", "Ya hay una descarga en marcha.")
-        return RedirectResponse("/seguimiento", 303)
+        if sec.contact() is None and not wires.configured():
+            return back(request, "/seguimiento", "Las fuentes de noticias están apagadas.", False)
+        reading = wires.start(asked=True)
+        if sec.contact() and sec.start():
+            return RedirectResponse("/seguimiento", 303)
+        if reading is None:
+            return back(
+                request, "/seguimiento", "Las noticias ya están al día o se están descargando."
+            )
+        return back(
+            request, "/seguimiento", "Buscando noticias. Vuelve a abrir esta pantalla en un minuto."
+        )
 
     def filing_named(session: Session, accession: str) -> tuple[SecFiling, str]:
         """Un documento público y el nombre de su compañía."""

@@ -93,9 +93,11 @@ Lo aprobó el responsable el 27/12/2026. Solo funciona con Claude; con otro prov
    dominio: se aceptan los de la lista `FILES` de `cartera/gather.py`, solo si la web oficial los enlaza o
    redirige a ellos, y nunca se busca ahí. Si la compañía no está en el catálogo y no parece minera ni petrolera, se para
    antes de leer y lo dice, porque los agentes y las cuentas están hechos para esos dos negocios.
-2. Lee cada documento por separado, también los PDF. De él solo se guardan los fragmentos que la API de Claude
+2. Lee cada documento por separado, también los PDF. A los agentes solo les llegan los fragmentos que la API de Claude
    **extrae del original**, con su página ([citas](https://platform.claude.com/docs/en/build-with-claude/citations)).
-   Lo que Sonnet resume se descarta.
+   Lo que Sonnet resume se descarta. La misma respuesta trae el documento entero: se guarda en `source_copies`
+   (`cartera/sources.py`) para consultarlo desde «Documentos leídos», sin otra conexión ni más coste. Un PDF llega
+   completo; de una web llega el texto, hasta el máximo que se lee. No se guarda copia si pasa de 40 MB.
 3. Los siete agentes trabajan solo con esos fragmentos. Después se ve qué se leyó, qué no se pudo leer y qué no
    se encontró. Si no se pudo leer nada, se para sin gastar en los agentes, enseña el motivo de cada documento
    y permite repetir la búsqueda, con su coste.

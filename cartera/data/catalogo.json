@@ -193,6 +193,195 @@
   ]
  },
  {
+  "key": "activex",
+  "name": "ActivEX",
+  "listings": [
+   [
+    "AU",
+    "AIV"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "gilberton",
+    "name": "Gilberton",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://www.activex.com.au",
+    "checked": "2026-12-30",
+    "stage_source": "https://www.ga.gov.au/amer2025/maiden-mineral-resources"
+   }
+  ]
+ },
+ {
+  "key": "adavale-resources",
+  "name": "Adavale Resources",
+  "listings": [
+   [
+    "AU",
+    "ADD"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "parkes",
+    "name": "Parkes",
+    "metals": [
+     "Oro",
+     "Cobre"
+    ],
+    "country": "Australia",
+    "stage": "Estudio económico",
+    "stake": 72.5,
+    "source": "https://www.adavaleresources.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "kabanga-jirani",
+    "name": "Kabanga Jirani",
+    "metals": [
+     "Níquel"
+    ],
+    "country": "Tanzania",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.adavaleresources.com",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "adaven",
+  "name": "Adaven",
+  "listings": [
+   [
+    "AU",
+    "ADA"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "quinn",
+    "name": "Quinn",
+    "metals": [
+     "Otros metales"
+    ],
+    "country": "Estados Unidos",
+    "stage": "Sin dato",
+    "stake": 100,
+    "source": "https://adaven.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "splinter-rock",
+    "name": "Splinter Rock",
+    "metals": [
+     "Tierras raras"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": 100,
+    "source": "https://adaven.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "gulf-creek",
+    "name": "Gulf Creek",
+    "metals": [
+     "Cobre",
+     "Zinc"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": 100,
+    "source": "https://adaven.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "advance-metals",
+  "name": "Advance Metals",
+  "listings": [
+   [
+    "AU",
+    "AVM"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "yoquivo",
+    "name": "Yoquivo",
+    "metals": [
+     "Plata",
+     "Oro"
+    ],
+    "country": "México",
+    "stage": "Recurso definido",
+    "stake": 100,
+    "source": "https://www.advancemetals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "gavilanes",
+    "name": "Gavilanes",
+    "metals": [
+     "Plata"
+    ],
+    "country": "México",
+    "stage": "Sin dato",
+    "stake": 100,
+    "source": "https://www.advancemetals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "guadalupe-y-calvo",
+    "name": "Guadalupe y Calvo",
+    "metals": [
+     "Oro",
+     "Plata"
+    ],
+    "country": "México",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.advancemetals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "myrtleford",
+    "name": "Myrtleford",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.advancemetals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "beaufort",
+    "name": "Beaufort",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.advancemetals.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "advantage-energy",
   "name": "Advantage Energy",
   "listings": [
@@ -253,6 +442,56 @@
     "stake": null,
     "source": "https://adytonresources.com/",
     "checked": "2026-12-28"
+   }
+  ]
+ },
+ {
+  "key": "aeris-resources",
+  "name": "Aeris Resources",
+  "listings": [
+   [
+    "AU",
+    "AIS"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "tritton",
+    "name": "Tritton",
+    "metals": [
+     "Cobre"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://aerisresources.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "cracow",
+    "name": "Cracow",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://aerisresources.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "jaguar",
+    "name": "Jaguar",
+    "metals": [
+     "Zinc",
+     "Cobre"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://aerisresources.com.au",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -658,6 +897,108 @@
     "stake": null,
     "source": "https://alaskasilver.com/",
     "checked": "2026-12-28"
+   }
+  ]
+ },
+ {
+  "key": "albion-resources",
+  "name": "Albion Resources",
+  "listings": [
+   [
+    "AU",
+    "ALB"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "gidgee",
+    "name": "Gidgee",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.albionresources.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "yandal-west",
+    "name": "Yandal West",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.albionresources.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "leinster",
+    "name": "Leinster",
+    "metals": [
+     "Níquel"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.albionresources.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "alchemy-resources",
+  "name": "Alchemy Resources",
+  "listings": [
+   [
+    "AU",
+    "ALY"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "cobar-basin",
+    "name": "Cobar Basin",
+    "metals": [
+     "Oro",
+     "Otros metales"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": 80,
+    "source": "https://alchemyresources.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "west-lynn",
+    "name": "West Lynn",
+    "metals": [
+     "Níquel",
+     "Cobalto",
+     "Otros metales"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": 80,
+    "source": "https://alchemyresources.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "bryah-basin",
+    "name": "Bryah Basin",
+    "metals": [
+     "Oro",
+     "Otros metales"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": 20,
+    "source": "https://alchemyresources.com.au",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -1305,6 +1646,45 @@
   ]
  },
  {
+  "key": "antares-metals",
+  "name": "Antares Metals",
+  "listings": [
+   [
+    "AU",
+    "AM5"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "mt-isa-north",
+    "name": "Mt Isa North",
+    "metals": [
+     "Cobre",
+     "Uranio"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.antaresmetals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "carlingup",
+    "name": "Carlingup",
+    "metals": [
+     "Litio",
+     "Níquel"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.antaresmetals.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "antipa-minerals",
   "name": "Antipa Minerals",
   "listings": [
@@ -1596,6 +1976,88 @@
   ]
  },
  {
+  "key": "ardea-resources",
+  "name": "Ardea Resources",
+  "listings": [
+   [
+    "AU",
+    "ARL"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "kalgoorlie-nickel",
+    "name": "Kalgoorlie Nickel",
+    "metals": [
+     "Níquel",
+     "Cobalto"
+    ],
+    "country": "Australia",
+    "stage": "Estudio económico",
+    "stake": null,
+    "source": "https://ardearesources.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "argent-minerals",
+  "name": "Argent Minerals",
+  "listings": [
+   [
+    "AU",
+    "ARD"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "kempfield",
+    "name": "Kempfield",
+    "metals": [
+     "Plata",
+     "Oro",
+     "Plomo",
+     "Zinc"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": 100,
+    "source": "https://argentminerals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "pine-ridge",
+    "name": "Pine Ridge",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://argentminerals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "copperhead",
+    "name": "Copperhead",
+    "metals": [
+     "Cobre",
+     "Plata",
+     "Zinc",
+     "Níquel",
+     "Cobalto"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://argentminerals.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "argenta-silver",
   "name": "Argenta Silver",
   "listings": [
@@ -1806,6 +2268,44 @@
   ]
  },
  {
+  "key": "aruma-resources",
+  "name": "Aruma Resources",
+  "listings": [
+   [
+    "AU",
+    "AAJ"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "tillex",
+    "name": "Tillex",
+    "metals": [
+     "Cobre",
+     "Plata"
+    ],
+    "country": "Canadá",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://arumaresources.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "salmon-gums",
+    "name": "Salmon Gums",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://arumaresources.com",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "asante-gold",
   "name": "Asante Gold",
   "listings": [
@@ -1932,6 +2432,31 @@
   ]
  },
  {
+  "key": "astral-resources",
+  "name": "Astral Resources",
+  "listings": [
+   [
+    "AU",
+    "AAR"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "mandilla",
+    "name": "Mandilla",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://astralresources.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "atex-resources",
   "name": "ATEX Resources",
   "listings": [
@@ -1954,6 +2479,32 @@
     "stake": 100,
     "source": "https://www.atexresources.com/",
     "checked": "2026-12-27"
+   }
+  ]
+ },
+ {
+  "key": "athena-resources",
+  "name": "Athena Resources",
+  "listings": [
+   [
+    "AU",
+    "AHN"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "byro",
+    "name": "Byro",
+    "metals": [
+     "Hierro"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://www.athenaresources.com.au",
+    "checked": "2026-12-30",
+    "stage_source": "https://www.ga.gov.au/amer2025/maiden-mineral-resources"
    }
   ]
  },
@@ -1995,6 +2546,33 @@
     "stake": null,
     "source": "https://www.atlanticlithium.com.au/",
     "checked": "2026-12-27"
+   }
+  ]
+ },
+ {
+  "key": "audalia-resources",
+  "name": "Audalia Resources",
+  "listings": [
+   [
+    "AU",
+    "ACP"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "medcalf",
+    "name": "Medcalf",
+    "metals": [
+     "Titanio y circonio",
+     "Hierro",
+     "Otros metales"
+    ],
+    "country": "Australia",
+    "stage": "Estudio económico",
+    "stake": null,
+    "source": "https://www.audalia.com.au",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -2222,6 +2800,206 @@
     "stake": null,
     "source": "https://www.aurania.com/",
     "checked": "2026-12-28"
+   }
+  ]
+ },
+ {
+  "key": "aureka",
+  "name": "Aureka",
+  "listings": [
+   [
+    "AU",
+    "AKA"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "fiddlers-creek",
+    "name": "Fiddlers Creek",
+    "metals": [
+     "Oro",
+     "Plata"
+    ],
+    "country": "Australia",
+    "stage": "Producción",
+    "stake": null,
+    "source": "https://www.aureka.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "st-arnaud",
+    "name": "St Arnaud",
+    "metals": [
+     "Oro",
+     "Plata"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://www.aureka.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "stawell-corridor",
+    "name": "Stawell Corridor",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.aureka.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "jubilee",
+    "name": "Jubilee",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.aureka.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "aurelia-metals",
+  "name": "Aurelia Metals",
+  "listings": [
+   [
+    "AU",
+    "AMI"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "great-cobar",
+    "name": "Great Cobar",
+    "metals": [
+     "Cobre"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://aureliametals.com",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "australian-gold-and-copper",
+  "name": "Australian Gold and Copper",
+  "listings": [
+   [
+    "AU",
+    "AGC"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "cargelligo",
+    "name": "Cargelligo",
+    "metals": [
+     "Oro",
+     "Otros metales"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.austgoldcopper.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "moorefield",
+    "name": "Moorefield",
+    "metals": [
+     "Oro",
+     "Otros metales"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.austgoldcopper.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "gundagai",
+    "name": "Gundagai",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.austgoldcopper.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "australian-rare-earths",
+  "name": "Australian Rare Earths",
+  "listings": [
+   [
+    "AU",
+    "AR3"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "koppamurra",
+    "name": "Koppamurra",
+    "metals": [
+     "Tierras raras"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.ar3.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "overland",
+    "name": "Overland",
+    "metals": [
+     "Uranio"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.ar3.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "triggs-bore",
+    "name": "Triggs Bore",
+    "metals": [
+     "Uranio"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.ar3.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "hamilton-creek",
+    "name": "Hamilton Creek",
+    "metals": [
+     "Uranio"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.ar3.com.au",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -2582,6 +3360,58 @@
   ]
  },
  {
+  "key": "ballard-mining",
+  "name": "Ballard Mining",
+  "listings": [
+   [
+    "AU",
+    "BM1"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "mt-ida-gold",
+    "name": "Mt Ida Gold",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://ballardmining.com.au",
+    "checked": "2026-12-30",
+    "stage_source": "https://www.ga.gov.au/amer2025/maiden-mineral-resources"
+   }
+  ]
+ },
+ {
+  "key": "ballymore-resources",
+  "name": "Ballymore Resources",
+  "listings": [
+   [
+    "AU",
+    "BMR"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "dittmer",
+    "name": "Dittmer",
+    "metals": [
+     "Oro",
+     "Otros metales"
+    ],
+    "country": "Australia",
+    "stage": "Desarrollo",
+    "stake": null,
+    "source": "https://ballymoreresources.com",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "bannerman-energy",
   "name": "Bannerman Energy",
   "listings": [
@@ -2803,6 +3633,80 @@
     "stake": null,
     "source": "https://www.barrick.com/English/news/news-details/2026/q2-2026-results/default.aspx",
     "checked": "2026-12-27"
+   }
+  ]
+ },
+ {
+  "key": "barton-gold",
+  "name": "Barton Gold",
+  "listings": [
+   [
+    "AU",
+    "BGD"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "tunkillia",
+    "name": "Tunkillia",
+    "metals": [
+     "Oro",
+     "Plata"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://bartongold.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "challenger",
+    "name": "Challenger",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://bartongold.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "tarcoola",
+    "name": "Tarcoola",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://bartongold.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "wudinna",
+    "name": "Wudinna",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://bartongold.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "tolmer",
+    "name": "Tolmer",
+    "metals": [
+     "Plata"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://bartongold.com.au",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -3073,10 +3977,11 @@
      "Oro"
     ],
     "country": "Australia",
-    "stage": "Sin dato",
+    "stage": "Recurso definido",
     "stake": 100,
     "source": "https://benzmining.com/",
-    "checked": "2026-12-27"
+    "checked": "2026-12-27",
+    "stage_source": "https://www.ga.gov.au/amer2025/significant-drill-results-precious-metals-and-other-commodities"
    }
   ]
  },
@@ -3153,6 +4058,44 @@
     "stake": null,
     "source": "https://birchcliffenergy.com/",
     "checked": "2026-12-27"
+   }
+  ]
+ },
+ {
+  "key": "black-canyon",
+  "name": "Black Canyon",
+  "listings": [
+   [
+    "AU",
+    "BCA"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "wandanya",
+    "name": "Wandanya",
+    "metals": [
+     "Otros metales",
+     "Hierro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.blackcanyon.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "balfour",
+    "name": "Balfour",
+    "metals": [
+     "Otros metales"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.blackcanyon.com.au",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -3499,6 +4442,109 @@
   ]
  },
  {
+  "key": "broken-hill-gold",
+  "name": "Broken Hill Gold",
+  "listings": [
+   [
+    "AU",
+    "BH6"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "white-dam",
+    "name": "White Dam",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://brokenhillgold.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "broken-hill-mines",
+  "name": "Broken Hill Mines",
+  "listings": [
+   [
+    "AU",
+    "BHM"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "rasp",
+    "name": "Rasp",
+    "metals": [
+     "Plata",
+     "Plomo",
+     "Zinc"
+    ],
+    "country": "Australia",
+    "stage": "Producción",
+    "stake": null,
+    "source": "https://brokenhillmines.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "pinnacles",
+    "name": "Pinnacles",
+    "metals": [
+     "Plomo",
+     "Zinc",
+     "Plata"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://brokenhillmines.com",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "bubalus-resources",
+  "name": "Bubalus Resources",
+  "listings": [
+   [
+    "AU",
+    "BUS"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "avon-plains",
+    "name": "Avon Plains",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.bubalusresources.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "nolans-east",
+    "name": "Nolans East",
+    "metals": [
+     "Tierras raras"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.bubalusresources.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "bunker-hill-mining",
   "name": "Bunker Hill Mining",
   "listings": [
@@ -3560,6 +4606,55 @@
     "stake": null,
     "source": "https://bunkerhillsilver.com/",
     "checked": "2026-12-27"
+   }
+  ]
+ },
+ {
+  "key": "burley-minerals",
+  "name": "Burley Minerals",
+  "listings": [
+   [
+    "AU",
+    "BUR"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "broad-flat-well",
+    "name": "Broad Flat Well",
+    "metals": [
+     "Hierro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://burleyminerals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "cane-bore",
+    "name": "Cane Bore",
+    "metals": [
+     "Hierro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://burleyminerals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "chubb",
+    "name": "Chubb",
+    "metals": [
+     "Litio"
+    ],
+    "country": "Canadá",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://burleyminerals.com.au",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -4130,6 +5225,161 @@
   ]
  },
  {
+  "key": "cannindah-resources",
+  "name": "Cannindah Resources",
+  "listings": [
+   [
+    "AU",
+    "CAE"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "mount-cannindah",
+    "name": "Mount Cannindah",
+    "metals": [
+     "Cobre",
+     "Oro",
+     "Molibdeno"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://www.cannindah.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "canterbury-resources",
+  "name": "Canterbury Resources",
+  "listings": [
+   [
+    "AU",
+    "CBY"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "briggs",
+    "name": "Briggs",
+    "metals": [
+     "Cobre",
+     "Molibdeno",
+     "Plata"
+    ],
+    "country": "Australia",
+    "stage": "Estudio económico",
+    "stake": null,
+    "source": "https://www.canterburyresources.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "morobe",
+    "name": "Morobe",
+    "metals": [
+     "Oro",
+     "Cobre"
+    ],
+    "country": "Papúa Nueva Guinea",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.canterburyresources.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "bismarck",
+    "name": "Bismarck",
+    "metals": [
+     "Cobre",
+     "Oro"
+    ],
+    "country": "Papúa Nueva Guinea",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.canterburyresources.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "peenam",
+    "name": "Peenam",
+    "metals": [
+     "Cobre",
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": 100,
+    "source": "https://www.canterburyresources.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "jack-shay",
+    "name": "Jack Shay",
+    "metals": [
+     "Cobre",
+     "Molibdeno"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": 100,
+    "source": "https://www.canterburyresources.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "caprice-resources",
+  "name": "Caprice Resources",
+  "listings": [
+   [
+    "AU",
+    "CRS"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "island-gold",
+    "name": "Island Gold",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.capriceresources.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "comet",
+    "name": "Comet",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.capriceresources.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "cuddingwarra",
+    "name": "Cuddingwarra",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.capriceresources.com",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "capricorn-metals",
   "name": "Capricorn Metals",
   "listings": [
@@ -4313,6 +5563,46 @@
   ]
  },
  {
+  "key": "caspin-resources",
+  "name": "Caspin Resources",
+  "listings": [
+   [
+    "AU",
+    "CPN"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "bygoo",
+    "name": "Bygoo",
+    "metals": [
+     "Otros metales"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://www.caspin.com.au",
+    "checked": "2026-12-30",
+    "stage_source": "https://www.ga.gov.au/amer2025/maiden-mineral-resources"
+   },
+   {
+    "key": "yarawindah-brook",
+    "name": "Yarawindah Brook",
+    "metals": [
+     "Platino y paladio",
+     "Níquel",
+     "Cobre"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.caspin.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "cassiar-gold",
   "name": "Cassiar Gold",
   "listings": [
@@ -4383,6 +5673,96 @@
     "stake": null,
     "source": "https://catalystmetals.com.au/",
     "checked": "2026-12-27"
+   }
+  ]
+ },
+ {
+  "key": "cauldron-energy",
+  "name": "Cauldron Energy",
+  "listings": [
+   [
+    "AU",
+    "CXU"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "yanrey",
+    "name": "Yanrey",
+    "metals": [
+     "Uranio"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://www.cauldronenergy.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "cazaly-resources",
+  "name": "Cazaly Resources",
+  "listings": [
+   [
+    "AU",
+    "CAZ"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "goongarrie",
+    "name": "Goongarrie",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.cazalyresources.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "halls-creek",
+    "name": "Halls Creek",
+    "metals": [
+     "Cobre",
+     "Zinc",
+     "Plata"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://www.cazalyresources.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "mt-venn",
+    "name": "Mt Venn",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.cazalyresources.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "abenab-north",
+    "name": "Abenab North",
+    "metals": [
+     "Cobre",
+     "Otros metales",
+     "Tierras raras"
+    ],
+    "country": "Namibia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.cazalyresources.com.au",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -4653,6 +6033,33 @@
   ]
  },
  {
+  "key": "charger-metals",
+  "name": "Charger Metals",
+  "listings": [
+   [
+    "AU",
+    "CHR"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "lake-johnston",
+    "name": "Lake Johnston",
+    "metals": [
+     "Litio",
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": 100,
+    "source": "https://chargermetals.com.au",
+    "checked": "2026-12-30",
+    "stage_source": "https://www.ga.gov.au/amer2025/maiden-mineral-resources"
+   }
+  ]
+ },
+ {
   "key": "chesapeake-gold",
   "name": "Chesapeake Gold",
   "listings": [
@@ -4725,6 +6132,44 @@
     "stake": null,
     "source": "https://www.cnx.com/",
     "checked": "2026-12-27"
+   }
+  ]
+ },
+ {
+  "key": "cobra-resources",
+  "name": "Cobra Resources",
+  "listings": [
+   [
+    "GB",
+    "COBR"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "boland",
+    "name": "Boland",
+    "metals": [
+     "Tierras raras"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.cobraplc.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "manna-hill",
+    "name": "Manna Hill",
+    "metals": [
+     "Cobre",
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.cobraplc.com",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -5002,6 +6447,46 @@
   ]
  },
  {
+  "key": "coppercorp-resources",
+  "name": "CopperCorp Resources",
+  "listings": [
+   [
+    "CA",
+    "CPER"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "skyline",
+    "name": "Skyline",
+    "metals": [
+     "Cobre",
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": 100,
+    "source": "https://www.coppercorpinc.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "amc",
+    "name": "AMC",
+    "metals": [
+     "Cobre",
+     "Oro",
+     "Otros metales"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": 100,
+    "source": "https://www.coppercorpinc.com",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "coppernico-metals",
   "name": "Coppernico Metals",
   "listings": [
@@ -5028,6 +6513,31 @@
   ]
  },
  {
+  "key": "core-lithium",
+  "name": "Core Lithium",
+  "listings": [
+   [
+    "AU",
+    "CXO"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "finniss",
+    "name": "Finniss",
+    "metals": [
+     "Litio"
+    ],
+    "country": "Australia",
+    "stage": "Producción",
+    "stake": null,
+    "source": "https://corelithium.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "cornish-metals",
   "name": "Cornish Metals",
   "listings": [
@@ -5049,6 +6559,47 @@
     "stake": 100,
     "source": "https://cornishmetals.com/",
     "checked": "2026-12-27"
+   }
+  ]
+ },
+ {
+  "key": "cosmo-metals",
+  "name": "Cosmo Metals",
+  "listings": [
+   [
+    "AU",
+    "CMO"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "bingara",
+    "name": "Bingara",
+    "metals": [
+     "Oro",
+     "Antimonio",
+     "Cobre"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://cosmometals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "nundle",
+    "name": "Nundle",
+    "metals": [
+     "Oro",
+     "Antimonio",
+     "Cobre"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://cosmometals.com.au",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -5086,6 +6637,45 @@
     "stake": null,
     "source": "https://www.coyotecopper.com/",
     "checked": "2026-12-28"
+   }
+  ]
+ },
+ {
+  "key": "critica",
+  "name": "Critica",
+  "listings": [
+   [
+    "AU",
+    "CRI"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "jupiter",
+    "name": "Jupiter",
+    "metals": [
+     "Tierras raras",
+     "Metales raros"
+    ],
+    "country": "Australia",
+    "stage": "Estudio económico",
+    "stake": null,
+    "source": "https://critica.limited",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "mt-lindsay",
+    "name": "Mt Lindsay",
+    "metals": [
+     "Wolframio",
+     "Otros metales"
+    ],
+    "country": "Australia",
+    "stage": "Estudio económico",
+    "stake": null,
+    "source": "https://critica.limited",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -5164,6 +6754,45 @@
   ]
  },
  {
+  "key": "dart-mining",
+  "name": "Dart Mining",
+  "listings": [
+   [
+    "AU",
+    "DTM"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "dorchap",
+    "name": "Dorchap",
+    "metals": [
+     "Litio"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.dartmining.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "unicorn",
+    "name": "Unicorn",
+    "metals": [
+     "Molibdeno",
+     "Cobre",
+     "Plata"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.dartmining.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "dateline-resources",
   "name": "Dateline Resources",
   "listings": [
@@ -5209,6 +6838,43 @@
     "stake": 100,
     "source": "https://datelineresources.com.au/",
     "checked": "2026-12-27"
+   }
+  ]
+ },
+ {
+  "key": "delta-lithium",
+  "name": "Delta Lithium",
+  "listings": [
+   [
+    "AU",
+    "DLI"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "mt-ida",
+    "name": "Mt Ida",
+    "metals": [
+     "Litio"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://deltalithium.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "yinnetharra",
+    "name": "Yinnetharra",
+    "metals": [
+     "Litio"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://deltalithium.com.au",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -5514,6 +7180,34 @@
   ]
  },
  {
+  "key": "dreadnought-resources",
+  "name": "Dreadnought Resources",
+  "listings": [
+   [
+    "AU",
+    "DRE"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "central-yilgarn",
+    "name": "Central Yilgarn",
+    "metals": [
+     "Oro",
+     "Hierro",
+     "Litio",
+     "Níquel"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://dreadnoughtresources.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "dryden-gold",
   "name": "Dryden Gold",
   "listings": [
@@ -5672,6 +7366,115 @@
     "stake": null,
     "source": "https://eastplats.com",
     "checked": "2026-12-28"
+   }
+  ]
+ },
+ {
+  "key": "ecr-minerals",
+  "name": "ECR Minerals",
+  "listings": [
+   [
+    "GB",
+    "ECR"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "lolworth",
+    "name": "Lolworth",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.ecrminerals.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "blue-mountain",
+    "name": "Blue Mountain",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.ecrminerals.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "raglan",
+    "name": "Raglan",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.ecrminerals.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "creswick",
+    "name": "Creswick",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.ecrminerals.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "bailieston",
+    "name": "Bailieston",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.ecrminerals.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "tambo",
+    "name": "Tambo",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.ecrminerals.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "tuckanarra",
+    "name": "Tuckanarra",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": 80,
+    "source": "https://www.ecrminerals.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "salt-bush",
+    "name": "Salt Bush",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Desarrollo",
+    "stake": null,
+    "source": "https://www.ecrminerals.com",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -5946,6 +7749,122 @@
     "stake": 100,
     "source": "https://www.emeraldresources.com.au/",
     "checked": "2026-12-27"
+   }
+  ]
+ },
+ {
+  "key": "emmerson-resources",
+  "name": "Emmerson Resources",
+  "listings": [
+   [
+    "AU",
+    "ERM"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "tennant-creek",
+    "name": "Tennant Creek",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://emmersonresources.com.au",
+    "checked": "2026-12-30",
+    "stage_source": "https://www.ga.gov.au/amer2025/maiden-mineral-resources"
+   }
+  ]
+ },
+ {
+  "key": "empire-metals",
+  "name": "Empire Metals",
+  "listings": [
+   [
+    "GB",
+    "EEE"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "pitfield",
+    "name": "Pitfield",
+    "metals": [
+     "Titanio y circonio"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://empiremetals.com",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "empire-resources",
+  "name": "Empire Resources",
+  "listings": [
+   [
+    "AU",
+    "ERL"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "yuinmery",
+    "name": "Yuinmery",
+    "metals": [
+     "Cobre",
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": 100,
+    "source": "https://resourcesempire.com.au",
+    "checked": "2026-12-30",
+    "stage_source": "https://www.ga.gov.au/amer2025/maiden-mineral-resources"
+   },
+   {
+    "key": "penny-s",
+    "name": "Penny's",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": 100,
+    "source": "https://resourcesempire.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "encounter-resources",
+  "name": "Encounter Resources",
+  "listings": [
+   [
+    "AU",
+    "ENR"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "aileron",
+    "name": "Aileron",
+    "metals": [
+     "Metales raros",
+     "Tierras raras"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://encounterresources.com.au",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -6547,6 +8466,57 @@
   ]
  },
  {
+  "key": "everest-metals",
+  "name": "Everest Metals",
+  "listings": [
+   [
+    "AU",
+    "EMC"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "mt-dimer",
+    "name": "Mt Dimer",
+    "metals": [
+     "Oro",
+     "Plata"
+    ],
+    "country": "Australia",
+    "stage": "Desarrollo",
+    "stake": null,
+    "source": "https://www.everestmetals.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "mt-edon",
+    "name": "Mt Edon",
+    "metals": [
+     "Metales raros"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.everestmetals.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "revere",
+    "name": "Revere",
+    "metals": [
+     "Oro",
+     "Otros metales"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.everestmetals.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "evolution-mining",
   "name": "Evolution Mining",
   "listings": [
@@ -6694,6 +8664,67 @@
     "stake": null,
     "source": "https://www.excellonresources.com/",
     "checked": "2026-12-27"
+   }
+  ]
+ },
+ {
+  "key": "falcon-metals",
+  "name": "Falcon Metals",
+  "listings": [
+   [
+    "AU",
+    "FAL"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "blue-moon",
+    "name": "Blue Moon",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": 100,
+    "source": "https://www.falconmetals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "pyramid-hill",
+    "name": "Pyramid Hill",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.falconmetals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "farrelly",
+    "name": "Farrelly",
+    "metals": [
+     "Titanio y circonio"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.falconmetals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "errabiddy",
+    "name": "Errabiddy",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": 51,
+    "source": "https://www.falconmetals.com.au",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -7003,10 +9034,11 @@
      "Níquel"
     ],
     "country": "Australia",
-    "stage": "Sin dato",
+    "stage": "Parada",
     "stake": null,
     "source": "https://www.first-quantum.com/what-we-do/development-projects/",
-    "checked": "2026-12-28"
+    "checked": "2026-12-28",
+    "stage_source": "https://minedex.dmirs.wa.gov.au/Web/common/jump.jsp?jumpType=SITE&id=S0018838"
    },
    {
     "key": "pyhasalmi",
@@ -7061,6 +9093,67 @@
   ]
  },
  {
+  "key": "first-tin",
+  "name": "First Tin",
+  "listings": [
+   [
+    "GB",
+    "1SN"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "taronga",
+    "name": "Taronga",
+    "metals": [
+     "Otros metales"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://firsttin.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "tellerhauser",
+    "name": "Tellerhäuser",
+    "metals": [
+     "Otros metales"
+    ],
+    "country": "Alemania",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://firsttin.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "gottesberg",
+    "name": "Gottesberg",
+    "metals": [
+     "Otros metales"
+    ],
+    "country": "Alemania",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://firsttin.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "auersberg",
+    "name": "Auersberg",
+    "metals": [
+     "Otros metales"
+    ],
+    "country": "Alemania",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://firsttin.com",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "fitzroy-minerals",
   "name": "Fitzroy Minerals",
   "listings": [
@@ -7096,6 +9189,91 @@
     "stake": null,
     "source": "https://fitzroyminerals.com/",
     "checked": "2026-12-28"
+   }
+  ]
+ },
+ {
+  "key": "forrestania-resources",
+  "name": "Forrestania Resources",
+  "listings": [
+   [
+    "AU",
+    "FRS"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "coolgardie",
+    "name": "Coolgardie",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.forrestaniaresources.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "eastern-goldfields",
+    "name": "Eastern Goldfields",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.forrestaniaresources.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "forrestania",
+    "name": "Forrestania",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.forrestaniaresources.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "mt-dimer",
+    "name": "Mt Dimer",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.forrestaniaresources.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "southern-cross",
+    "name": "Southern Cross",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.forrestaniaresources.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "westonia",
+    "name": "Westonia",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.forrestaniaresources.com.au",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -7957,6 +10135,46 @@
   ]
  },
  {
+  "key": "galileo-mining",
+  "name": "Galileo Mining",
+  "listings": [
+   [
+    "AU",
+    "GAL"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "norseman",
+    "name": "Norseman",
+    "metals": [
+     "Platino y paladio",
+     "Níquel",
+     "Cobre",
+     "Cobalto"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.galileomining.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "fraser-range",
+    "name": "Fraser Range",
+    "metals": [
+     "Níquel"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.galileomining.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "galleon-gold",
   "name": "Galleon Gold",
   "listings": [
@@ -8030,6 +10248,55 @@
     "stake": 90,
     "source": "https://www.galwaymetalsinc.com/",
     "checked": "2026-12-28"
+   }
+  ]
+ },
+ {
+  "key": "gbm-resources",
+  "name": "GBM Resources",
+  "listings": [
+   [
+    "AU",
+    "GBZ"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "twin-hills",
+    "name": "Twin Hills",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": 100,
+    "source": "https://www.gbmr.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "yandan",
+    "name": "Yandan",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": 100,
+    "source": "https://www.gbmr.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "mt-coolon",
+    "name": "Mt Coolon",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": 100,
+    "source": "https://www.gbmr.com.au",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -8179,10 +10446,11 @@
      "Oro"
     ],
     "country": "Australia",
-    "stage": "Sin dato",
+    "stage": "Producción",
     "stake": null,
     "source": "https://genesisminerals.com.au/",
-    "checked": "2026-12-27"
+    "checked": "2026-12-27",
+    "stage_source": "https://minedex.dmirs.wa.gov.au/Web/common/jump.jsp?jumpType=SITE&id=S0000357"
    },
    {
     "key": "redcliffe",
@@ -8191,10 +10459,11 @@
      "Oro"
     ],
     "country": "Australia",
-    "stage": "Sin dato",
+    "stage": "Producción",
     "stake": null,
     "source": "https://genesisminerals.com.au/",
-    "checked": "2026-12-27"
+    "checked": "2026-12-27",
+    "stage_source": "https://minedex.dmirs.wa.gov.au/Web/common/jump.jsp?jumpType=SITE&id=S0236968"
    },
    {
     "key": "ulysses",
@@ -8215,10 +10484,11 @@
      "Oro"
     ],
     "country": "Australia",
-    "stage": "Sin dato",
+    "stage": "Producción",
     "stake": null,
     "source": "https://genesisminerals.com.au/",
-    "checked": "2026-12-27"
+    "checked": "2026-12-27",
+    "stage_source": "https://minedex.dmirs.wa.gov.au/Web/common/jump.jsp?jumpType=SITE&id=S0004457"
    },
    {
     "key": "bardoc",
@@ -8305,6 +10575,45 @@
     "stake": null,
     "source": "https://www.gfgresources.com",
     "checked": "2026-12-28"
+   }
+  ]
+ },
+ {
+  "key": "gilmore-metals",
+  "name": "Gilmore Metals",
+  "listings": [
+   [
+    "AU",
+    "GLM"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "lachlan",
+    "name": "Lachlan",
+    "metals": [
+     "Oro",
+     "Cobre"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://gilmoremetals.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "enmore",
+    "name": "Enmore",
+    "metals": [
+     "Oro",
+     "Cobre"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://gilmoremetals.com",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -8408,6 +10717,43 @@
     "stake": 100,
     "source": "https://www.goldencariboo.com",
     "checked": "2026-12-28"
+   }
+  ]
+ },
+ {
+  "key": "golden-horse-minerals",
+  "name": "Golden Horse Minerals",
+  "listings": [
+   [
+    "AU",
+    "GHM"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "hopes-hill",
+    "name": "Hopes Hill",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://goldenhorseminerals.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "sorrel",
+    "name": "Sorrel",
+    "metals": [
+     "Cobre"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": 100,
+    "source": "https://goldenhorseminerals.com",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -8642,6 +10988,79 @@
   ]
  },
  {
+  "key": "gorilla-gold-mines",
+  "name": "Gorilla Gold Mines",
+  "listings": [
+   [
+    "AU",
+    "GG8"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "comet-vale",
+    "name": "Comet Vale",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": 100,
+    "source": "https://gorillagold8.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "mulwarrie",
+    "name": "Mulwarrie",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": 100,
+    "source": "https://gorillagold8.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "vivien",
+    "name": "Vivien",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://gorillagold8.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "lakeview",
+    "name": "Lakeview",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://gorillagold8.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "labyrinth",
+    "name": "Labyrinth",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Canadá",
+    "stage": "Recurso definido",
+    "stake": 100,
+    "source": "https://gorillagold8.com",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "gr-silver-mining",
   "name": "GR Silver Mining",
   "listings": [
@@ -8753,6 +11172,55 @@
     "stake": null,
     "source": "https://www.greatboulder.com.au/",
     "checked": "2026-12-27"
+   }
+  ]
+ },
+ {
+  "key": "great-southern-mining",
+  "name": "Great Southern Mining",
+  "listings": [
+   [
+    "AU",
+    "GSN"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "duketon",
+    "name": "Duketon",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://gsml.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "east-laverton",
+    "name": "East Laverton",
+    "metals": [
+     "Níquel"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://gsml.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "mon-ami",
+    "name": "Mon Ami",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://gsml.com.au",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -8882,6 +11350,108 @@
     "stake": null,
     "source": "https://greenlandresources.ca/",
     "checked": "2026-12-28"
+   }
+  ]
+ },
+ {
+  "key": "greentech-metals",
+  "name": "GreenTech Metals",
+  "listings": [
+   [
+    "AU",
+    "GRE"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "whundo",
+    "name": "Whundo",
+    "metals": [
+     "Cobre",
+     "Oro",
+     "Zinc"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": 100,
+    "source": "https://greentechmetals.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "munni-munni",
+    "name": "Munni Munni",
+    "metals": [
+     "Platino y paladio",
+     "Cobre",
+     "Níquel"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": 70,
+    "source": "https://greentechmetals.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "ruth-well",
+    "name": "Ruth Well",
+    "metals": [
+     "Níquel"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": 100,
+    "source": "https://greentechmetals.com",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "greenvale-energy",
+  "name": "Greenvale Energy",
+  "listings": [
+   [
+    "AU",
+    "GRV"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "oasis",
+    "name": "Oasis",
+    "metals": [
+     "Uranio"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://greenvaleenergy.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "douglas-river",
+    "name": "Douglas River",
+    "metals": [
+     "Uranio"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://greenvaleenergy.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "elkedra-henbury",
+    "name": "Elkedra-Henbury",
+    "metals": [
+     "Uranio"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://greenvaleenergy.com.au",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -9484,6 +12054,144 @@
   ]
  },
  {
+  "key": "hastings-technology-metals",
+  "name": "Hastings Technology Metals",
+  "listings": [
+   [
+    "AU",
+    "HAS"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "yangibana",
+    "name": "Yangibana",
+    "metals": [
+     "Tierras raras",
+     "Metales raros"
+    ],
+    "country": "Australia",
+    "stage": "Desarrollo",
+    "stake": 40,
+    "source": "https://hastingstechmetals.com",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "havilah-resources",
+  "name": "Havilah Resources",
+  "listings": [
+   [
+    "AU",
+    "HAV"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "kalkaroo",
+    "name": "Kalkaroo",
+    "metals": [
+     "Cobre",
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Estudio económico",
+    "stake": 20,
+    "source": "https://havilah-resources.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "coburn",
+    "name": "Coburn",
+    "metals": [
+     "Cobre",
+     "Cobalto"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": 20,
+    "source": "https://havilah-resources.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "frome-basin",
+    "name": "Frome Basin",
+    "metals": [
+     "Uranio"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://havilah-resources.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "grants",
+    "name": "Grants",
+    "metals": [
+     "Hierro"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://havilah-resources.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "maldorky",
+    "name": "Maldorky",
+    "metals": [
+     "Hierro"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://havilah-resources.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "hawthorn-resources",
+  "name": "Hawthorn Resources",
+  "listings": [
+   [
+    "AU",
+    "HAW"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "anglo-saxon",
+    "name": "Anglo Saxon",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.hawthornresources.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "mount-bevan",
+    "name": "Mount Bevan",
+    "metals": [
+     "Hierro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.hawthornresources.com",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "hecla-mining",
   "name": "Hecla Mining",
   "listings": [
@@ -9916,6 +12624,55 @@
   ]
  },
  {
+  "key": "horseshoe-metals",
+  "name": "Horseshoe Metals",
+  "listings": [
+   [
+    "AU",
+    "HOR"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "horseshoe-lights",
+    "name": "Horseshoe Lights",
+    "metals": [
+     "Cobre"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://horseshoemetals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "kumarina",
+    "name": "Kumarina",
+    "metals": [
+     "Cobre"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://horseshoemetals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "glenloth",
+    "name": "Glenloth",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://horseshoemetals.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "hot-chili",
   "name": "Hot Chili",
   "listings": [
@@ -10258,6 +13015,34 @@
   ]
  },
  {
+  "key": "iltani-resources",
+  "name": "Iltani Resources",
+  "listings": [
+   [
+    "AU",
+    "ILT"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "herberton",
+    "name": "Herberton",
+    "metals": [
+     "Plata",
+     "Metales raros",
+     "Plomo",
+     "Zinc"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://iltaniresources.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "iluka-resources",
   "name": "Iluka Resources",
   "listings": [
@@ -10404,6 +13189,136 @@
   ]
  },
  {
+  "key": "indiana-resources",
+  "name": "Indiana Resources",
+  "listings": [
+   [
+    "AU",
+    "IDA"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "gawler-craton",
+    "name": "Gawler Craton",
+    "metals": [
+     "Oro",
+     "Otros metales",
+     "Tierras raras"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": 100,
+    "source": "https://www.indianaresources.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "industrial-minerals",
+  "name": "Industrial Minerals",
+  "listings": [
+   [
+    "AU",
+    "IND"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "laverton",
+    "name": "Laverton",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.industmin.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "pippingarra",
+    "name": "Pippingarra",
+    "metals": [
+     "Otros metales"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://www.industmin.com",
+    "checked": "2026-12-30",
+    "stage_source": "https://www.ga.gov.au/amer2025/maiden-mineral-resources"
+   }
+  ]
+ },
+ {
+  "key": "inflection-resources",
+  "name": "Inflection Resources",
+  "listings": [
+   [
+    "CA",
+    "AUCU"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "trangie",
+    "name": "Trangie",
+    "metals": [
+     "Oro",
+     "Cobre"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.inflectionresources.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "nyngan",
+    "name": "Nyngan",
+    "metals": [
+     "Oro",
+     "Cobre"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.inflectionresources.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "endurance",
+    "name": "Endurance",
+    "metals": [
+     "Cobre",
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.inflectionresources.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "fortitude",
+    "name": "Fortitude",
+    "metals": [
+     "Cobre",
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.inflectionresources.com",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "integra-resources",
   "name": "Integra Resources",
   "listings": [
@@ -10522,6 +13437,31 @@
     "stake": null,
     "source": "https://www.inventusmining.com",
     "checked": "2026-12-28"
+   }
+  ]
+ },
+ {
+  "key": "investigator-resources",
+  "name": "Investigator Resources",
+  "listings": [
+   [
+    "AU",
+    "IVR"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "paris",
+    "name": "Paris",
+    "metals": [
+     "Plata"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://investres.com.au",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -11003,6 +13943,130 @@
   ]
  },
  {
+  "key": "kaiser-reef",
+  "name": "Kaiser Reef",
+  "listings": [
+   [
+    "AU",
+    "KAU"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "henty",
+    "name": "Henty",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Producción",
+    "stake": null,
+    "source": "https://kaiserreef.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "maldon",
+    "name": "Maldon",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://kaiserreef.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "kalgoorlie-gold-mining",
+  "name": "Kalgoorlie Gold Mining",
+  "listings": [
+   [
+    "AU",
+    "KAL"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "pinjin",
+    "name": "Pinjin",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.kalgoldmining.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "central-yandal",
+    "name": "Central Yandal",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.kalgoldmining.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "la-mascotte",
+    "name": "La Mascotte",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.kalgoldmining.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "lake-rebecca",
+    "name": "Lake Rebecca",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.kalgoldmining.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "kantra-copper",
+  "name": "Kantra Copper",
+  "listings": [
+   [
+    "AU",
+    "KAN"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "kanmantoo",
+    "name": "Kanmantoo",
+    "metals": [
+     "Cobre",
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Producción",
+    "stake": null,
+    "source": "https://kantra.com",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "karnalyte-resources",
   "name": "Karnalyte Resources",
   "listings": [
@@ -11208,6 +14272,123 @@
   ]
  },
  {
+  "key": "kingsland-minerals",
+  "name": "Kingsland Minerals",
+  "listings": [
+   [
+    "AU",
+    "KNG"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "leliyn",
+    "name": "Leliyn",
+    "metals": [
+     "Grafeno"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": 100,
+    "source": "https://www.kingslandminerals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "cleo",
+    "name": "Cleo",
+    "metals": [
+     "Uranio"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://www.kingslandminerals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "allamber",
+    "name": "Allamber",
+    "metals": [
+     "Cobre",
+     "Uranio"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.kingslandminerals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "shoobridge",
+    "name": "Shoobridge",
+    "metals": [
+     "Oro",
+     "Uranio"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.kingslandminerals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "woolgni",
+    "name": "Woolgni",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.kingslandminerals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "lake-johnston",
+    "name": "Lake Johnston",
+    "metals": [
+     "Níquel",
+     "Litio"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.kingslandminerals.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "kingston-resources",
+  "name": "Kingston Resources",
+  "listings": [
+   [
+    "AU",
+    "KSN"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "mineral-hill",
+    "name": "Mineral Hill",
+    "metals": [
+     "Oro",
+     "Cobre",
+     "Plomo",
+     "Zinc",
+     "Plata"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": 100,
+    "source": "https://kingstonresources.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "kinross-gold",
   "name": "Kinross Gold",
   "listings": [
@@ -11397,6 +14578,83 @@
   ]
  },
  {
+  "key": "koba-resources",
+  "name": "Koba Resources",
+  "listings": [
+   [
+    "AU",
+    "KOB"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "yarramba",
+    "name": "Yarramba",
+    "metals": [
+     "Uranio"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.kobaresources.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "stannary-hills",
+    "name": "Stannary Hills",
+    "metals": [
+     "Otros metales",
+     "Wolframio"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.kobaresources.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "mt-garnet",
+    "name": "Mt Garnet",
+    "metals": [
+     "Otros metales",
+     "Wolframio"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.kobaresources.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "blackpine",
+    "name": "Blackpine",
+    "metals": [
+     "Cobalto",
+     "Cobre"
+    ],
+    "country": "Estados Unidos",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.kobaresources.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "colson",
+    "name": "Colson",
+    "metals": [
+     "Cobalto",
+     "Cobre"
+    ],
+    "country": "Estados Unidos",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.kobaresources.com",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "kobo-resources",
   "name": "Kobo Resources",
   "listings": [
@@ -11552,6 +14810,56 @@
     "stake": null,
     "source": "https://www.kosmosenergy.com/",
     "checked": "2026-12-27"
+   }
+  ]
+ },
+ {
+  "key": "kula-gold",
+  "name": "Kula Gold",
+  "listings": [
+   [
+    "AU",
+    "KGD"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "mt-palmer",
+    "name": "Mt Palmer",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": 80,
+    "source": "https://www.kulagold.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "marvel-loch",
+    "name": "Marvel Loch",
+    "metals": [
+     "Oro",
+     "Litio"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.kulagold.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "wozi",
+    "name": "Wozi",
+    "metals": [
+     "Metales raros"
+    ],
+    "country": "Malaui",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.kulagold.com.au",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -11712,6 +15020,62 @@
   ]
  },
  {
+  "key": "larvotto-resources",
+  "name": "Larvotto Resources",
+  "listings": [
+   [
+    "AU",
+    "LRV"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "hillgrove",
+    "name": "Hillgrove",
+    "metals": [
+     "Antimonio",
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Producción",
+    "stake": null,
+    "source": "https://larvottoresources.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "mt-isa",
+    "name": "Mt Isa",
+    "metals": [
+     "Cobre",
+     "Oro",
+     "Cobalto"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://larvottoresources.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "eyre",
+    "name": "Eyre",
+    "metals": [
+     "Tierras raras",
+     "Oro",
+     "Níquel",
+     "Litio",
+     "Platino y paladio"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://larvottoresources.com",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "latin-metals",
   "name": "Latin Metals",
   "listings": [
@@ -11858,6 +15222,94 @@
   ]
  },
  {
+  "key": "leeuwin-metals",
+  "name": "Leeuwin Metals",
+  "listings": [
+   [
+    "AU",
+    "LM1"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "marda",
+    "name": "Marda",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://www.leeuwinmetals.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "west-pilbara",
+    "name": "West Pilbara",
+    "metals": [
+     "Hierro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.leeuwinmetals.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "forrestania-lake-johnston",
+    "name": "Forrestania-Lake Johnston",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.leeuwinmetals.com",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "lefroy-exploration",
+  "name": "Lefroy Exploration",
+  "listings": [
+   [
+    "AU",
+    "LEX"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "lefroy",
+    "name": "Lefroy",
+    "metals": [
+     "Oro",
+     "Cobre",
+     "Níquel"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://lefroyex.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "lake-johnston",
+    "name": "Lake Johnston",
+    "metals": [
+     "Níquel"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://lefroyex.com",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "legacy-gold-mines",
   "name": "Legacy Gold Mines",
   "listings": [
@@ -11879,6 +15331,165 @@
     "stake": null,
     "source": "https://www.legacygoldmines.com/",
     "checked": "2026-12-28"
+   }
+  ]
+ },
+ {
+  "key": "legacy-iron-ore",
+  "name": "Legacy Iron Ore",
+  "listings": [
+   [
+    "AU",
+    "LCY"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "mt-bevan",
+    "name": "Mt Bevan",
+    "metals": [
+     "Hierro",
+     "Litio"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.legacyiron.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "legacy-minerals",
+  "name": "Legacy Minerals",
+  "listings": [
+   [
+    "AU",
+    "LGM"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "mt-carrington",
+    "name": "Mt Carrington",
+    "metals": [
+     "Oro",
+     "Plata",
+     "Cobre"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://legacyminerals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "thomson",
+    "name": "Thomson",
+    "metals": [
+     "Oro",
+     "Cobre"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://legacyminerals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "bauloora",
+    "name": "Bauloora",
+    "metals": [
+     "Oro",
+     "Plata"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://legacyminerals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "rockley",
+    "name": "Rockley",
+    "metals": [
+     "Cobre",
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://legacyminerals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "black-range",
+    "name": "Black Range",
+    "metals": [
+     "Oro",
+     "Plata"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://legacyminerals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "glenlogan",
+    "name": "Glenlogan",
+    "metals": [
+     "Cobre",
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://legacyminerals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "fontenoy",
+    "name": "Fontenoy",
+    "metals": [
+     "Platino y paladio",
+     "Níquel",
+     "Cobre"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://legacyminerals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "cobar",
+    "name": "Cobar",
+    "metals": [
+     "Oro",
+     "Cobre",
+     "Plomo",
+     "Zinc"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://legacyminerals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "harden",
+    "name": "Harden",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://legacyminerals.com.au",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -11941,6 +15552,69 @@
     "stake": 100,
     "source": "https://libertygold.ca/",
     "checked": "2026-12-27"
+   }
+  ]
+ },
+ {
+  "key": "lightning-minerals",
+  "name": "Lightning Minerals",
+  "listings": [
+   [
+    "AU",
+    "L1M"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "mt-turner",
+    "name": "Mt Turner",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": 100,
+    "source": "https://www.lightningminerals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "warby",
+    "name": "Warby",
+    "metals": [
+     "Wolframio"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.lightningminerals.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "linq-minerals",
+  "name": "LinQ Minerals",
+  "listings": [
+   [
+    "AU",
+    "LNQ"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "gilmore",
+    "name": "Gilmore",
+    "metals": [
+     "Cobre",
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": 100,
+    "source": "https://www.linqminerals.com",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -12085,6 +15759,173 @@
     "stake": null,
     "source": "https://www.lode-gold.com",
     "checked": "2026-12-28"
+   }
+  ]
+ },
+ {
+  "key": "lode-resources",
+  "name": "Lode Resources",
+  "listings": [
+   [
+    "AU",
+    "LDR"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "montezuma",
+    "name": "Montezuma",
+    "metals": [
+     "Plata",
+     "Antimonio"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://loderesources.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "webbs-consol",
+    "name": "Webbs Consol",
+    "metals": [
+     "Plata",
+     "Zinc",
+     "Plomo",
+     "Cobre"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://loderesources.com",
+    "checked": "2026-12-30",
+    "stage_source": "https://www.ga.gov.au/amer2025/maiden-mineral-resources"
+   }
+  ]
+ },
+ {
+  "key": "lodestar-minerals",
+  "name": "Lodestar Minerals",
+  "listings": [
+   [
+    "AU",
+    "LSR"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "ned-s-creek",
+    "name": "Ned's Creek",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": 100,
+    "source": "https://www.lodestarminerals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "darwin",
+    "name": "Darwin",
+    "metals": [
+     "Cobre",
+     "Oro"
+    ],
+    "country": "Chile",
+    "stage": "Sin dato",
+    "stake": 100,
+    "source": "https://www.lodestarminerals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "los-loros",
+    "name": "Los Loros",
+    "metals": [
+     "Cobre",
+     "Molibdeno",
+     "Oro"
+    ],
+    "country": "Chile",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.lodestarminerals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "virgin-mountain",
+    "name": "Virgin Mountain",
+    "metals": [
+     "Tierras raras"
+    ],
+    "country": "Estados Unidos",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.lodestarminerals.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "lord-resources",
+  "name": "Lord Resources",
+  "listings": [
+   [
+    "AU",
+    "LRD"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "ilgarari",
+    "name": "Ilgarari",
+    "metals": [
+     "Cobre"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://lordresources.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "horse-rocks",
+    "name": "Horse Rocks",
+    "metals": [
+     "Litio"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://lordresources.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "jingjing",
+    "name": "Jingjing",
+    "metals": [
+     "Litio"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://lordresources.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "jarama",
+    "name": "Jarama",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://lordresources.com",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -12263,6 +16104,92 @@
   ]
  },
  {
+  "key": "lunnon-metals",
+  "name": "Lunnon Metals",
+  "listings": [
+   [
+    "AU",
+    "LM8"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "lady-herial",
+    "name": "Lady Herial",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://lunnonmetals.com.au",
+    "checked": "2026-12-30",
+    "stage_source": "https://www.ga.gov.au/amer2025/maiden-mineral-resources"
+   },
+   {
+    "key": "baker",
+    "name": "Baker",
+    "metals": [
+     "Níquel"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://lunnonmetals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "foster",
+    "name": "Foster",
+    "metals": [
+     "Níquel"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://lunnonmetals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "silver-lake",
+    "name": "Silver Lake",
+    "metals": [
+     "Níquel"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://lunnonmetals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "fisher",
+    "name": "Fisher",
+    "metals": [
+     "Níquel"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://lunnonmetals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "jan",
+    "name": "Jan",
+    "metals": [
+     "Níquel"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://lunnonmetals.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "lynas-rare-earths",
   "name": "Lynas Rare Earths",
   "listings": [
@@ -12284,6 +16211,70 @@
     "stake": null,
     "source": "https://lynasrareearths.com/",
     "checked": "2026-12-27"
+   }
+  ]
+ },
+ {
+  "key": "magmatic-resources",
+  "name": "Magmatic Resources",
+  "listings": [
+   [
+    "AU",
+    "MAG"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "wellington-north",
+    "name": "Wellington North",
+    "metals": [
+     "Oro",
+     "Cobre"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.magmaticresources.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "myall",
+    "name": "Myall",
+    "metals": [
+     "Cobre",
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.magmaticresources.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "parkes",
+    "name": "Parkes",
+    "metals": [
+     "Oro",
+     "Cobre"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.magmaticresources.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "weebo",
+    "name": "Weebo",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.magmaticresources.com",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -12362,6 +16353,67 @@
     "stake": null,
     "source": "https://magnamining.com",
     "checked": "2026-12-28"
+   }
+  ]
+ },
+ {
+  "key": "magnetite-mines",
+  "name": "Magnetite Mines",
+  "listings": [
+   [
+    "AU",
+    "MGT"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "razorback",
+    "name": "Razorback",
+    "metals": [
+     "Hierro"
+    ],
+    "country": "Australia",
+    "stage": "Desarrollo",
+    "stake": 100,
+    "source": "https://www.magnetitemines.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "muster-dam",
+    "name": "Muster Dam",
+    "metals": [
+     "Hierro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.magnetitemines.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "ironback-hill",
+    "name": "Ironback Hill",
+    "metals": [
+     "Tierras raras"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.magnetitemines.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "manna-hill",
+    "name": "Manna Hill",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.magnetitemines.com",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -12533,6 +16585,134 @@
   ]
  },
  {
+  "key": "maritana-minerals",
+  "name": "Maritana Minerals",
+  "listings": [
+   [
+    "AU",
+    "MRT"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "black-swan",
+    "name": "Black Swan",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Desarrollo",
+    "stake": null,
+    "source": "https://maritanaminerals.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "marmota",
+  "name": "Marmota",
+  "listings": [
+   [
+    "AU",
+    "MEU"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "greenewood",
+    "name": "Greenewood",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.marmota.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "campfire-bore",
+    "name": "Campfire Bore",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.marmota.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "maronan-metals",
+  "name": "Maronan Metals",
+  "listings": [
+   [
+    "AU",
+    "MMA"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "maronan",
+    "name": "Maronan",
+    "metals": [
+     "Cobre",
+     "Oro",
+     "Plata",
+     "Plomo"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://maronanmetals.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "marquee-resources",
+  "name": "Marquee Resources",
+  "listings": [
+   [
+    "AU",
+    "MQR"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "mt-clement",
+    "name": "Mt Clement",
+    "metals": [
+     "Antimonio",
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://www.marqueeresources.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "redlings",
+    "name": "Redlings",
+    "metals": [
+     "Tierras raras"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://www.marqueeresources.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "matador-resources",
   "name": "Matador Resources",
   "listings": [
@@ -12567,6 +16747,31 @@
     "stake": null,
     "source": "https://www.matadorresources.com/",
     "checked": "2026-12-27"
+   }
+  ]
+ },
+ {
+  "key": "matsa-resources",
+  "name": "Matsa Resources",
+  "listings": [
+   [
+    "AU",
+    "MAT"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "lake-carey",
+    "name": "Lake Carey",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Producción",
+    "stake": null,
+    "source": "https://www.matsa.com.au",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -12748,6 +16953,68 @@
   ]
  },
  {
+  "key": "mclaren-minerals",
+  "name": "McLaren Minerals",
+  "listings": [
+   [
+    "AU",
+    "MML"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "mclaren",
+    "name": "McLaren",
+    "metals": [
+     "Titanio y circonio"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://www.mclarenminerals.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "medallion-metals",
+  "name": "Medallion Metals",
+  "listings": [
+   [
+    "AU",
+    "MM8"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "ravensthorpe-gold",
+    "name": "Ravensthorpe Gold",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Producción",
+    "stake": null,
+    "source": "https://medallionmetals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "forrestania-gold",
+    "name": "Forrestania Gold",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://medallionmetals.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "meeka-metals",
   "name": "Meeka Metals",
   "listings": [
@@ -12823,6 +17090,93 @@
     "stake": null,
     "source": "https://meridianmining.co/cabacal/",
     "checked": "2026-12-27"
+   }
+  ]
+ },
+ {
+  "key": "metal-bank",
+  "name": "Metal Bank",
+  "listings": [
+   [
+    "AU",
+    "MBK"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "livingstone",
+    "name": "Livingstone",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.metalbank.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "whiteheads",
+    "name": "Whiteheads",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.metalbank.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "millennium",
+    "name": "Millennium",
+    "metals": [
+     "Cobre",
+     "Cobalto",
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.metalbank.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "8-mile",
+    "name": "8 Mile",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.metalbank.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "wild-irishman",
+    "name": "Wild Irishman",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.metalbank.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "eidsvold",
+    "name": "Eidsvold",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.metalbank.com.au",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -13284,6 +17638,69 @@
     "stake": null,
     "source": "https://midnightsunmining.com/",
     "checked": "2026-12-27"
+   }
+  ]
+ },
+ {
+  "key": "mila-resources",
+  "name": "Mila Resources",
+  "listings": [
+   [
+    "GB",
+    "MILA"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "yarrol",
+    "name": "Yarrol",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.milaresources.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "mt-steadman",
+    "name": "Mt Steadman",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.milaresources.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "monal",
+    "name": "Monal",
+    "metals": [
+     "Cobre",
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.milaresources.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "kathleen-valley",
+    "name": "Kathleen Valley",
+    "metals": [
+     "Oro",
+     "Litio"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.milaresources.com",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -13838,10 +18255,11 @@
      "Oro"
     ],
     "country": "Australia",
-    "stage": "Sin dato",
+    "stage": "Parada",
     "stake": null,
     "source": "https://www.monumentmining.com",
-    "checked": "2026-12-28"
+    "checked": "2026-12-28",
+    "stage_source": "https://minedex.dmirs.wa.gov.au/Web/common/jump.jsp?jumpType=SITE&id=S0020383"
    }
   ]
  },
@@ -13867,6 +18285,71 @@
     "stake": null,
     "source": "https://www.geniusmetals.com",
     "checked": "2026-12-28"
+   }
+  ]
+ },
+ {
+  "key": "mount-hope-mining",
+  "name": "Mount Hope Mining",
+  "listings": [
+   [
+    "AU",
+    "MHM"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "mount-hope",
+    "name": "Mount Hope",
+    "metals": [
+     "Cobre",
+     "Otros metales"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.mounthopemining.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "mt-solitary",
+    "name": "Mt Solitary",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.mounthopemining.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "mount-ridley-mines",
+  "name": "Mount Ridley Mines",
+  "listings": [
+   [
+    "AU",
+    "MRD"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "grass-patch",
+    "name": "Grass Patch",
+    "metals": [
+     "Tierras raras",
+     "Metales raros"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://www.mtridleymines.com.au",
+    "checked": "2026-12-30",
+    "stage_source": "https://www.ga.gov.au/amer2025/maiden-mineral-resources"
    }
   ]
  },
@@ -13993,6 +18476,32 @@
   ]
  },
  {
+  "key": "nagambie-resources",
+  "name": "Nagambie Resources",
+  "listings": [
+   [
+    "AU",
+    "NAG"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "nagambie",
+    "name": "Nagambie",
+    "metals": [
+     "Antimonio",
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": 100,
+    "source": "https://www.nagambieresources.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "nanoxplore",
   "name": "NanoXplore",
   "listings": [
@@ -14014,6 +18523,57 @@
     "stake": null,
     "source": "https://nanoxplore.ca",
     "checked": "2026-12-28"
+   }
+  ]
+ },
+ {
+  "key": "native-mineral-resources",
+  "name": "Native Mineral Resources",
+  "listings": [
+   [
+    "AU",
+    "NMR"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "blackjack",
+    "name": "Blackjack",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Producción",
+    "stake": null,
+    "source": "https://www.nmresources.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "neometals",
+  "name": "Neometals",
+  "listings": [
+   [
+    "AU",
+    "NMT"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "barrambie-gold",
+    "name": "Barrambie Gold",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://www.neometals.com.au",
+    "checked": "2026-12-30",
+    "stage_source": "https://www.ga.gov.au/amer2025/maiden-mineral-resources"
    }
   ]
  },
@@ -14155,6 +18715,56 @@
   ]
  },
  {
+  "key": "new-age-exploration",
+  "name": "New Age Exploration",
+  "listings": [
+   [
+    "AU",
+    "NAE"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "wagyu",
+    "name": "Wagyu",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.nae.net.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "wallah",
+    "name": "Wallah",
+    "metals": [
+     "Plata"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.nae.net.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "lammerlaw",
+    "name": "Lammerlaw",
+    "metals": [
+     "Oro",
+     "Antimonio"
+    ],
+    "country": "Nueva Zelanda",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.nae.net.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "new-age-metals",
   "name": "New Age Metals",
   "listings": [
@@ -14241,6 +18851,31 @@
     "stake": 100,
     "source": "https://newfoundgold.ca/",
     "checked": "2026-12-27"
+   }
+  ]
+ },
+ {
+  "key": "new-murchison-gold",
+  "name": "New Murchison Gold",
+  "listings": [
+   [
+    "AU",
+    "NMG"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "garden-gully",
+    "name": "Garden Gully",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Producción",
+    "stake": null,
+    "source": "https://newmurchgold.com.au",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -14715,6 +19350,56 @@
   ]
  },
  {
+  "key": "nexus-minerals",
+  "name": "Nexus Minerals",
+  "listings": [
+   [
+    "AU",
+    "NXM"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "wallbrook",
+    "name": "Wallbrook",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.nexus-minerals.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "pinnacles",
+    "name": "Pinnacles",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": 100,
+    "source": "https://www.nexus-minerals.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "bethanga",
+    "name": "Bethanga",
+    "metals": [
+     "Cobre",
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.nexus-minerals.com",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "ngex-minerals",
   "name": "NGEx Minerals",
   "listings": [
@@ -14944,6 +19629,31 @@
     "stake": null,
     "source": "https://www.northpeakresources.com",
     "checked": "2026-12-28"
+   }
+  ]
+ },
+ {
+  "key": "north-stawell-minerals",
+  "name": "North Stawell Minerals",
+  "listings": [
+   [
+    "AU",
+    "NSM"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "stawell-corridor",
+    "name": "Stawell Corridor",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.northstawellminerals.com",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -15208,6 +19918,55 @@
   ]
  },
  {
+  "key": "norwest-minerals",
+  "name": "Norwest Minerals",
+  "listings": [
+   [
+    "AU",
+    "NWM"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "bulgera",
+    "name": "Bulgera",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Estudio económico",
+    "stake": 100,
+    "source": "https://www.norwestminerals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "bali",
+    "name": "Bali",
+    "metals": [
+     "Cobre"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": 100,
+    "source": "https://www.norwestminerals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "marriott",
+    "name": "Marriott",
+    "metals": [
+     "Níquel"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": 100,
+    "source": "https://www.norwestminerals.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "novagold-resources",
   "name": "NovaGold Resources",
   "listings": [
@@ -15233,6 +19992,31 @@
     "stake": 60,
     "source": "https://www.novagold.com/projects/donlin-gold/",
     "checked": "2026-12-27"
+   }
+  ]
+ },
+ {
+  "key": "novo-resources",
+  "name": "Novo Resources",
+  "listings": [
+   [
+    "AU",
+    "NVO"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "belltopper",
+    "name": "Belltopper",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://novoresources.com",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -15457,6 +20241,95 @@
     "stake": null,
     "source": "https://www.ongoldresources.com",
     "checked": "2026-12-28"
+   }
+  ]
+ },
+ {
+  "key": "ora-banda-mining",
+  "name": "Ora Banda Mining",
+  "listings": [
+   [
+    "AU",
+    "OBM"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "davyhurst",
+    "name": "Davyhurst",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Producción",
+    "stake": null,
+    "source": "https://orabandamining.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "orbit-resources",
+  "name": "Orbit Resources",
+  "listings": [
+   [
+    "AU",
+    "OBT"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "lewis-ponds",
+    "name": "Lewis Ponds",
+    "metals": [
+     "Oro",
+     "Plata",
+     "Otros metales"
+    ],
+    "country": "Australia",
+    "stage": "Estudio económico",
+    "stake": null,
+    "source": "https://orbitresources.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "narraburra",
+    "name": "Narraburra",
+    "metals": [
+     "Tierras raras"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://orbitresources.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "ordell-minerals",
+  "name": "Ordell Minerals",
+  "listings": [
+   [
+    "AU",
+    "ORD"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "barimaia",
+    "name": "Barimaia",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://www.ordellminerals.com.au",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -15775,6 +20648,43 @@
     "stake": null,
     "source": "https://osiskometals.com/",
     "checked": "2026-12-27"
+   }
+  ]
+ },
+ {
+  "key": "ozaurum-resources",
+  "name": "OzAurum Resources",
+  "listings": [
+   [
+    "AU",
+    "OZM"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "mulgabbie-north",
+    "name": "Mulgabbie North",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Estudio económico",
+    "stake": 100,
+    "source": "https://ozaurumresources.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "patricia",
+    "name": "Patricia",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": 100,
+    "source": "https://ozaurumresources.com",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -16332,6 +21242,31 @@
   ]
  },
  {
+  "key": "pantoro-gold",
+  "name": "Pantoro Gold",
+  "listings": [
+   [
+    "AU",
+    "PNR"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "norseman",
+    "name": "Norseman",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Producción",
+    "stake": null,
+    "source": "https://pantoro.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "paramount-resources",
   "name": "Paramount Resources",
   "listings": [
@@ -16367,6 +21302,81 @@
     "stake": null,
     "source": "https://www.paramountres.com/",
     "checked": "2026-12-27"
+   }
+  ]
+ },
+ {
+  "key": "patronus-resources",
+  "name": "Patronus Resources",
+  "listings": [
+   [
+    "AU",
+    "PTN"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "cardinia",
+    "name": "Cardinia",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": 100,
+    "source": "https://patronusresources.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "leonora",
+    "name": "Leonora",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://patronusresources.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "pine-creek",
+    "name": "Pine Creek",
+    "metals": [
+     "Oro",
+     "Otros metales"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://patronusresources.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "pc-gold",
+  "name": "PC Gold",
+  "listings": [
+   [
+    "AU",
+    "PC2"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "spring-hill",
+    "name": "Spring Hill",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Estudio económico",
+    "stake": 100,
+    "source": "https://www.pcgold.com.au",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -16416,6 +21426,31 @@
     "stake": null,
     "source": "https://pdigold.com/",
     "checked": "2026-12-27"
+   }
+  ]
+ },
+ {
+  "key": "peel-mining",
+  "name": "Peel Mining",
+  "listings": [
+   [
+    "AU",
+    "PEX"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "south-cobar",
+    "name": "South Cobar",
+    "metals": [
+     "Cobre"
+    ],
+    "country": "Australia",
+    "stage": "Desarrollo",
+    "stake": null,
+    "source": "https://www.peelmining.com.au",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -16746,6 +21781,43 @@
   ]
  },
  {
+  "key": "pilbara-gold",
+  "name": "Pilbara Gold",
+  "listings": [
+   [
+    "AU",
+    "PGL"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "mt-york",
+    "name": "Mt York",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Estudio económico",
+    "stake": 100,
+    "source": "https://pilbaragold.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "roe-hills",
+    "name": "Roe Hills",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://pilbaragold.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "pirate-gold",
   "name": "Pirate Gold",
   "listings": [
@@ -17053,6 +22125,132 @@
   ]
  },
  {
+  "key": "prodigy-gold",
+  "name": "Prodigy Gold",
+  "listings": [
+   [
+    "AU",
+    "PRX"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "tanami-north",
+    "name": "Tanami North",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://prodigygold.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "tanami-west",
+    "name": "Tanami West",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://prodigygold.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "twin-bonanza",
+    "name": "Twin Bonanza",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://prodigygold.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "ptr-minerals",
+  "name": "PTR Minerals",
+  "listings": [
+   [
+    "AU",
+    "PTR"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "rosewood",
+    "name": "Rosewood",
+    "metals": [
+     "Titanio y circonio"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.ptrminerals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "woomera",
+    "name": "Woomera",
+    "metals": [
+     "Cobre",
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.ptrminerals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "arcoona",
+    "name": "Arcoona",
+    "metals": [
+     "Cobre",
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.ptrminerals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "mabel-creek",
+    "name": "Mabel Creek",
+    "metals": [
+     "Cobre",
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.ptrminerals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "comet",
+    "name": "Comet",
+    "metals": [
+     "Tierras raras",
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.ptrminerals.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "puma-exploration",
   "name": "Puma Exploration",
   "listings": [
@@ -17224,6 +22422,32 @@
   ]
  },
  {
+  "key": "qmines",
+  "name": "QMines",
+  "listings": [
+   [
+    "AU",
+    "QML"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "mt-chalmers",
+    "name": "Mt Chalmers",
+    "metals": [
+     "Cobre",
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Estudio económico",
+    "stake": null,
+    "source": "https://qmines.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "radisson-mining-resources",
   "name": "Radisson Mining Resources",
   "listings": [
@@ -17383,6 +22607,136 @@
   ]
  },
  {
+  "key": "rarex",
+  "name": "RareX",
+  "listings": [
+   [
+    "AU",
+    "REE"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "cummins-range",
+    "name": "Cummins Range",
+    "metals": [
+     "Tierras raras",
+     "Metales raros"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://rarex.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "reach-resources",
+  "name": "Reach Resources",
+  "listings": [
+   [
+    "AU",
+    "RR1"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "murchison-south",
+    "name": "Murchison South",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Desarrollo",
+    "stake": null,
+    "source": "https://reachresources.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "red-hill-minerals",
+  "name": "Red Hill Minerals",
+  "listings": [
+   [
+    "AU",
+    "RHI"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "onslow-iron",
+    "name": "Onslow Iron",
+    "metals": [
+     "Hierro"
+    ],
+    "country": "Australia",
+    "stage": "Regalías",
+    "stake": null,
+    "source": "https://www.redhillminerals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "sandstone",
+    "name": "Sandstone",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Regalías",
+    "stake": null,
+    "source": "https://www.redhillminerals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "pannawonica",
+    "name": "Pannawonica",
+    "metals": [
+     "Hierro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": 100,
+    "source": "https://www.redhillminerals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "west-pilbara",
+    "name": "West Pilbara",
+    "metals": [
+     "Oro",
+     "Otros metales"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.redhillminerals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "curnamona",
+    "name": "Curnamona",
+    "metals": [
+     "Zinc",
+     "Plomo",
+     "Plata",
+     "Cobre",
+     "Oro",
+     "Uranio"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.redhillminerals.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "red-metal-resources",
   "name": "Red Metal Resources",
   "listings": [
@@ -17407,6 +22761,32 @@
     "stake": null,
     "source": "https://www.redmetalresources.com",
     "checked": "2026-12-28"
+   }
+  ]
+ },
+ {
+  "key": "redcastle-resources",
+  "name": "Redcastle Resources",
+  "listings": [
+   [
+    "AU",
+    "RC1"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "redcastle",
+    "name": "Redcastle",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://www.redcastle.net.au",
+    "checked": "2026-12-30",
+    "stage_source": "https://www.ga.gov.au/amer2025/maiden-mineral-resources"
    }
   ]
  },
@@ -17594,6 +22974,57 @@
   ]
  },
  {
+  "key": "rimfire-pacific-mining",
+  "name": "Rimfire Pacific Mining",
+  "listings": [
+   [
+    "AU",
+    "RIM"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "fifield",
+    "name": "Fifield",
+    "metals": [
+     "Metales raros"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://www.rimfire.com.au",
+    "checked": "2026-12-30",
+    "stage_source": "https://www.ga.gov.au/amer2025/maiden-mineral-resources"
+   },
+   {
+    "key": "green-view",
+    "name": "Green View",
+    "metals": [
+     "Cobalto"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": 100,
+    "source": "https://www.rimfire.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "east-cowal",
+    "name": "East Cowal",
+    "metals": [
+     "Cobre",
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": 100,
+    "source": "https://www.rimfire.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "rio-silver",
   "name": "Rio Silver",
   "listings": [
@@ -17657,6 +23088,83 @@
     "stake": null,
     "source": "https://www.rio2.com/",
     "checked": "2026-12-27"
+   }
+  ]
+ },
+ {
+  "key": "riversgold",
+  "name": "Riversgold",
+  "listings": [
+   [
+    "AU",
+    "RGL"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "northern-zone",
+    "name": "Northern Zone",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.riversgold.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "saint-john",
+    "name": "Saint John",
+    "metals": [
+     "Cobre",
+     "Oro",
+     "Antimonio",
+     "Plata"
+    ],
+    "country": "Canadá",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.riversgold.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "tambourah",
+    "name": "Tambourah",
+    "metals": [
+     "Cobre",
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.riversgold.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "wodgina",
+    "name": "Wodgina",
+    "metals": [
+     "Hierro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.riversgold.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "onslow-south",
+    "name": "Onslow South",
+    "metals": [
+     "Uranio"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.riversgold.com.au",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -17954,6 +23462,151 @@
     "stake": null,
     "source": "https://www.rubelliteenergy.com/",
     "checked": "2026-12-27"
+   }
+  ]
+ },
+ {
+  "key": "rumble-resources",
+  "name": "Rumble Resources",
+  "listings": [
+   [
+    "AU",
+    "RTR"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "western-queen",
+    "name": "Western Queen",
+    "metals": [
+     "Oro",
+     "Wolframio"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": 100,
+    "source": "https://rumbleresources.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "earaheedy",
+    "name": "Earaheedy",
+    "metals": [
+     "Zinc",
+     "Plomo",
+     "Plata"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://rumbleresources.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "fraser-range",
+    "name": "Fraser Range",
+    "metals": [
+     "Oro",
+     "Níquel",
+     "Cobre"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": 100,
+    "source": "https://rumbleresources.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "munarra-gully",
+    "name": "Munarra Gully",
+    "metals": [
+     "Oro",
+     "Cobre"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://rumbleresources.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "lamil",
+    "name": "Lamil",
+    "metals": [
+     "Oro",
+     "Cobre"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://rumbleresources.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "sabre-resources",
+  "name": "Sabre Resources",
+  "listings": [
+   [
+    "AU",
+    "SBR"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "sherlock-bay",
+    "name": "Sherlock Bay",
+    "metals": [
+     "Níquel",
+     "Cobre",
+     "Cobalto"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.sabresources.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "east-tennant-ridge",
+    "name": "East Tennant Ridge",
+    "metals": [
+     "Cobre",
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.sabresources.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "north-arunta",
+    "name": "North Arunta",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.sabresources.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "ngalia",
+    "name": "Ngalia",
+    "metals": [
+     "Uranio",
+     "Tierras raras"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.sabresources.com",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -18729,6 +24382,106 @@
   ]
  },
  {
+  "key": "sky-metals",
+  "name": "Sky Metals",
+  "listings": [
+   [
+    "AU",
+    "SKY"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "tallebung",
+    "name": "Tallebung",
+    "metals": [
+     "Otros metales",
+     "Wolframio",
+     "Plata"
+    ],
+    "country": "Australia",
+    "stage": "Estudio económico",
+    "stake": null,
+    "source": "https://skymetals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "doradilla",
+    "name": "Doradilla",
+    "metals": [
+     "Otros metales"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://skymetals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "narriah",
+    "name": "Narriah",
+    "metals": [
+     "Otros metales"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://skymetals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "cullarin",
+    "name": "Cullarin",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://skymetals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "caledonian",
+    "name": "Caledonian",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://skymetals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "kangiara",
+    "name": "Kangiara",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://skymetals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "galwadgere",
+    "name": "Galwadgere",
+    "metals": [
+     "Oro",
+     "Cobre"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://skymetals.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "snowline-gold",
   "name": "Snowline Gold",
   "listings": [
@@ -19142,6 +24895,31 @@
   ]
  },
  {
+  "key": "star-minerals",
+  "name": "Star Minerals",
+  "listings": [
+   [
+    "AU",
+    "SMS"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "tumblegum-south",
+    "name": "Tumblegum South",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Producción",
+    "stake": null,
+    "source": "https://www.starminerals.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "starcore-international-mines",
   "name": "Starcore International Mines",
   "listings": [
@@ -19216,6 +24994,84 @@
     "stake": null,
     "source": "https://starcore.com",
     "checked": "2026-12-28"
+   }
+  ]
+ },
+ {
+  "key": "stavely-minerals",
+  "name": "Stavely Minerals",
+  "listings": [
+   [
+    "AU",
+    "SVY"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "stavely",
+    "name": "Stavely",
+    "metals": [
+     "Cobre",
+     "Oro",
+     "Plata"
+    ],
+    "country": "Australia",
+    "stage": "Estudio económico",
+    "stake": 100,
+    "source": "https://www.stavely.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "ararat",
+    "name": "Ararat",
+    "metals": [
+     "Cobre",
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.stavely.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "hawkstone",
+    "name": "Hawkstone",
+    "metals": [
+     "Níquel",
+     "Cobre"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.stavely.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "stellar-resources",
+  "name": "Stellar Resources",
+  "listings": [
+   [
+    "AU",
+    "SRZ"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "heemskirk",
+    "name": "Heemskirk",
+    "metals": [
+     "Otros metales"
+    ],
+    "country": "Australia",
+    "stage": "Estudio económico",
+    "stake": null,
+    "source": "https://stellarresources.com.au",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -19332,6 +25188,44 @@
     "stake": null,
     "source": "https://www.sunriseem.com/",
     "checked": "2026-12-27"
+   }
+  ]
+ },
+ {
+  "key": "sunshine-metals",
+  "name": "Sunshine Metals",
+  "listings": [
+   [
+    "AU",
+    "SHN"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "liontown",
+    "name": "Liontown",
+    "metals": [
+     "Oro",
+     "Otros metales"
+    ],
+    "country": "Australia",
+    "stage": "Desarrollo",
+    "stake": 100,
+    "source": "https://shnmetals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "sybil",
+    "name": "Sybil",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://shnmetals.com.au",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -19463,6 +25357,45 @@
   ]
  },
  {
+  "key": "talisman-mining",
+  "name": "Talisman Mining",
+  "listings": [
+   [
+    "AU",
+    "TLM"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "lachlan-fold",
+    "name": "Lachlan Fold",
+    "metals": [
+     "Oro",
+     "Otros metales"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.talismanmining.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "macquarie-arc",
+    "name": "Macquarie Arc",
+    "metals": [
+     "Cobre",
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": 100,
+    "source": "https://www.talismanmining.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "talon-metals",
   "name": "Talon Metals",
   "listings": [
@@ -19580,6 +25513,137 @@
   ]
  },
  {
+  "key": "tanami-gold",
+  "name": "Tanami Gold",
+  "listings": [
+   [
+    "AU",
+    "TAM"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "central-tanami",
+    "name": "Central Tanami",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": 50,
+    "source": "https://tanami.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "tartana-minerals",
+  "name": "Tartana Minerals",
+  "listings": [
+   [
+    "AU",
+    "TAT"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "tartana",
+    "name": "Tartana",
+    "metals": [
+     "Cobre"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://www.tartanaminerals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "queen-grade",
+    "name": "Queen Grade",
+    "metals": [
+     "Zinc"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://www.tartanaminerals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "cardross",
+    "name": "Cardross",
+    "metals": [
+     "Oro",
+     "Cobre",
+     "Plata"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://www.tartanaminerals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "mountain-maid",
+    "name": "Mountain Maid",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://www.tartanaminerals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "nightflower",
+    "name": "Nightflower",
+    "metals": [
+     "Plata",
+     "Plomo",
+     "Zinc",
+     "Antimonio",
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.tartanaminerals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "ok-mines",
+    "name": "OK Mines",
+    "metals": [
+     "Cobre",
+     "Oro",
+     "Zinc"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": 100,
+    "source": "https://www.tartanaminerals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "daisy-bell",
+    "name": "Daisy Bell",
+    "metals": [
+     "Otros metales",
+     "Wolframio"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.tartanaminerals.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "teck-resources",
   "name": "Teck Resources",
   "listings": [
@@ -19685,6 +25749,167 @@
     "stake": null,
     "source": "https://www.tectonicmetals.com/",
     "checked": "2026-12-27"
+   }
+  ]
+ },
+ {
+  "key": "tennant-minerals",
+  "name": "Tennant Minerals",
+  "listings": [
+   [
+    "AU",
+    "TMS"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "barkly",
+    "name": "Barkly",
+    "metals": [
+     "Cobre",
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://tennantminerals.com",
+    "checked": "2026-12-30",
+    "stage_source": "https://www.ga.gov.au/amer2025/maiden-mineral-resources"
+   }
+  ]
+ },
+ {
+  "key": "terra-metals",
+  "name": "Terra Metals",
+  "listings": [
+   [
+    "AU",
+    "TM1"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "dante",
+    "name": "Dante",
+    "metals": [
+     "Platino y paladio",
+     "Oro",
+     "Cobre",
+     "Níquel",
+     "Titanio y circonio",
+     "Otros metales"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": 100,
+    "source": "https://terrametals.com.au",
+    "checked": "2026-12-30",
+    "stage_source": "https://www.ga.gov.au/amer2025/maiden-mineral-resources"
+   }
+  ]
+ },
+ {
+  "key": "terrain-minerals",
+  "name": "Terrain Minerals",
+  "listings": [
+   [
+    "AU",
+    "TMX"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "smokebush",
+    "name": "Smokebush",
+    "metals": [
+     "Oro",
+     "Plata",
+     "Metales raros",
+     "Tierras raras"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": 100,
+    "source": "https://www.terrainminerals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "biloela",
+    "name": "Biloela",
+    "metals": [
+     "Cobre",
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Exploración",
+    "stake": null,
+    "source": "https://www.terrainminerals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "carlindie",
+    "name": "Carlindie",
+    "metals": [
+     "Litio",
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.terrainminerals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "lort-river",
+    "name": "Lort River",
+    "metals": [
+     "Tierras raras"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.terrainminerals.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "tg-metals",
+  "name": "TG Metals",
+  "listings": [
+   [
+    "AU",
+    "TG6"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "van-uden",
+    "name": "Van Uden",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Desarrollo",
+    "stake": null,
+    "source": "https://tgmetals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "lake-johnston",
+    "name": "Lake Johnston",
+    "metals": [
+     "Litio"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://tgmetals.com.au",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -19867,6 +26092,43 @@
   ]
  },
  {
+  "key": "torque-metals",
+  "name": "Torque Metals",
+  "listings": [
+   [
+    "AU",
+    "TOR"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "ritz-gold",
+    "name": "Ritz Gold",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": 100,
+    "source": "https://torquemetals.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "south-kalgoorlie",
+    "name": "South Kalgoorlie",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://torquemetals.com",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "tourmaline-oil",
   "name": "Tourmaline Oil",
   "listings": [
@@ -20014,6 +26276,46 @@
   ]
  },
  {
+  "key": "true-north-copper",
+  "name": "True North Copper",
+  "listings": [
+   [
+    "AU",
+    "TNC"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "mt-oxide",
+    "name": "Mt Oxide",
+    "metals": [
+     "Cobre",
+     "Cobalto",
+     "Plata"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": 100,
+    "source": "https://truenorthcopper.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "cloncurry",
+    "name": "Cloncurry",
+    "metals": [
+     "Cobre",
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Estudio económico",
+    "stake": null,
+    "source": "https://truenorthcopper.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "trx-gold",
   "name": "TRX Gold",
   "listings": [
@@ -20105,6 +26407,57 @@
     "stake": null,
     "source": "https://www.tullowoil.com/",
     "checked": "2026-12-27"
+   }
+  ]
+ },
+ {
+  "key": "tungsten-mining",
+  "name": "Tungsten Mining",
+  "listings": [
+   [
+    "AU",
+    "TGN"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "mt-mulgine",
+    "name": "Mt Mulgine",
+    "metals": [
+     "Wolframio"
+    ],
+    "country": "Australia",
+    "stage": "Estudio económico",
+    "stake": null,
+    "source": "https://tungstenmining.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "watershed",
+    "name": "Watershed",
+    "metals": [
+     "Wolframio"
+    ],
+    "country": "Australia",
+    "stage": "Desarrollo",
+    "stake": null,
+    "source": "https://tungstenmining.com",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "hatches-creek",
+    "name": "Hatches Creek",
+    "metals": [
+     "Wolframio",
+     "Cobre"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://tungstenmining.com",
+    "checked": "2026-12-30",
+    "stage_source": "https://www.ga.gov.au/amer2025/maiden-mineral-resources"
    }
   ]
  },
@@ -20317,6 +26670,57 @@
   ]
  },
  {
+  "key": "venus-metals",
+  "name": "Venus Metals",
+  "listings": [
+   [
+    "AU",
+    "VMC"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "henderson",
+    "name": "Henderson",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.venusmetals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "sandstone",
+    "name": "Sandstone",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.venusmetals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "youanmi",
+    "name": "Youanmi",
+    "metals": [
+     "Titanio y circonio",
+     "Otros metales",
+     "Hierro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.venusmetals.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "verde-agritech",
   "name": "Verde AgriTech",
   "listings": [
@@ -20415,6 +26819,32 @@
     "stake": null,
     "source": "https://www.vermilionenergy.com/",
     "checked": "2026-12-27"
+   }
+  ]
+ },
+ {
+  "key": "victory-metals",
+  "name": "Victory Metals",
+  "listings": [
+   [
+    "AU",
+    "VTM"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "north-stanmore",
+    "name": "North Stanmore",
+    "metals": [
+     "Tierras raras",
+     "Metales raros"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://victorymetalsaustralia.com",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -20532,6 +26962,83 @@
   ]
  },
  {
+  "key": "wa1-resources",
+  "name": "WA1 Resources",
+  "listings": [
+   [
+    "AU",
+    "WA1"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "luni",
+    "name": "Luni",
+    "metals": [
+     "Metales raros"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://wa1.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "arunta-west",
+    "name": "Arunta West",
+    "metals": [
+     "Cobre",
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://wa1.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "hidden-valley",
+    "name": "Hidden Valley",
+    "metals": [
+     "Cobre",
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://wa1.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "waratah-minerals",
+  "name": "Waratah Minerals",
+  "listings": [
+   [
+    "AU",
+    "WTM"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "spur",
+    "name": "Spur",
+    "metals": [
+     "Oro",
+     "Cobre"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://waratahminerals.com",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "wesdome-gold-mines",
   "name": "Wesdome Gold Mines",
   "listings": [
@@ -20606,6 +27113,107 @@
   ]
  },
  {
+  "key": "west-coast-silver",
+  "name": "West Coast Silver",
+  "listings": [
+   [
+    "AU",
+    "WCE"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "elizabeth-hill",
+    "name": "Elizabeth Hill",
+    "metals": [
+     "Plata"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": 70,
+    "source": "https://www.westcoastsilver.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "errabiddy",
+    "name": "Errabiddy",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.westcoastsilver.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "binti-binti",
+    "name": "Binti Binti",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.westcoastsilver.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "west-cobar-metals",
+  "name": "West Cobar Metals",
+  "listings": [
+   [
+    "AU",
+    "WC1"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "bulla-park",
+    "name": "Bulla Park",
+    "metals": [
+     "Cobre",
+     "Antimonio",
+     "Plata"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://westcobarmetals.com.au",
+    "checked": "2026-12-30",
+    "stage_source": "https://www.ga.gov.au/amer2025/maiden-mineral-resources"
+   },
+   {
+    "key": "salazar",
+    "name": "Salazar",
+    "metals": [
+     "Metales raros"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://westcobarmetals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "mystique",
+    "name": "Mystique",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://westcobarmetals.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
   "key": "west-red-lake-gold-mines",
   "name": "West Red Lake Gold Mines",
   "listings": [
@@ -20671,6 +27279,135 @@
     "stake": null,
     "source": "https://www.westerncopperandgold.com/",
     "checked": "2026-12-27"
+   }
+  ]
+ },
+ {
+  "key": "western-mines-group",
+  "name": "Western Mines Group",
+  "listings": [
+   [
+    "AU",
+    "WMG"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "mulga-tank",
+    "name": "Mulga Tank",
+    "metals": [
+     "Níquel",
+     "Cobalto",
+     "Cobre",
+     "Platino y paladio"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://www.westernmines.com.au",
+    "checked": "2026-12-30",
+    "stage_source": "https://www.ga.gov.au/amer2025/maiden-mineral-resources"
+   },
+   {
+    "key": "jasper-hill",
+    "name": "Jasper Hill",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.westernmines.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "melita",
+    "name": "Melita",
+    "metals": [
+     "Oro",
+     "Cobre",
+     "Plomo",
+     "Zinc"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.westernmines.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "westgold-resources",
+  "name": "Westgold Resources",
+  "listings": [
+   [
+    "AU",
+    "WGX"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "cue",
+    "name": "Cue",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Producción",
+    "stake": null,
+    "source": "https://westgold.com.au/gold-operations",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "fortnum",
+    "name": "Fortnum",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Producción",
+    "stake": null,
+    "source": "https://westgold.com.au/gold-operations",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "meekatharra",
+    "name": "Meekatharra",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Producción",
+    "stake": null,
+    "source": "https://westgold.com.au/gold-operations",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "beta-hunt",
+    "name": "Beta Hunt",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Producción",
+    "stake": null,
+    "source": "https://westgold.com.au/gold-operations",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "higginsville",
+    "name": "Higginsville",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Producción",
+    "stake": null,
+    "source": "https://westgold.com.au/gold-operations",
+    "checked": "2026-12-30"
    }
   ]
  },
@@ -20816,6 +27553,105 @@
     "stake": null,
     "source": "https://www.wcap.ca/",
     "checked": "2026-12-27"
+   }
+  ]
+ },
+ {
+  "key": "wildcat-resources",
+  "name": "Wildcat Resources",
+  "listings": [
+   [
+    "AU",
+    "WC8"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "tabba-tabba",
+    "name": "Tabba Tabba",
+    "metals": [
+     "Litio",
+     "Metales raros"
+    ],
+    "country": "Australia",
+    "stage": "Estudio económico",
+    "stake": 100,
+    "source": "https://wildcatresources.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "bolt-cutter",
+    "name": "Bolt Cutter",
+    "metals": [
+     "Litio"
+    ],
+    "country": "Australia",
+    "stage": "Recurso definido",
+    "stake": null,
+    "source": "https://wildcatresources.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "mt-adrah",
+    "name": "Mt Adrah",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://wildcatresources.com.au",
+    "checked": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "key": "win-metals",
+  "name": "WIN Metals",
+  "listings": [
+   [
+    "AU",
+    "WIN"
+   ]
+  ],
+  "isins": [],
+  "projects": [
+   {
+    "key": "radio-gold",
+    "name": "Radio Gold",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.winmetals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "butchers-creek",
+    "name": "Butchers Creek",
+    "metals": [
+     "Oro"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.winmetals.com.au",
+    "checked": "2026-12-30"
+   },
+   {
+    "key": "mt-edwards",
+    "name": "Mt Edwards",
+    "metals": [
+     "Níquel"
+    ],
+    "country": "Australia",
+    "stage": "Sin dato",
+    "stake": null,
+    "source": "https://www.winmetals.com.au",
+    "checked": "2026-12-30"
    }
   ]
  },

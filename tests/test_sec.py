@@ -202,6 +202,7 @@ def test_filing_about_another_company(session, server):
 
 def test_off_without_contact(client, session, monkeypatch, server, capsys):  # noqa: F811
     _login(client)
+    monkeypatch.setenv("NEWS_FEEDS", "no")
     for value in ("", "no-es-un-correo", "a@b.es\nX: y"):
         monkeypatch.setenv("SEC_CONTACT", value)
         assert sec.contact() is None

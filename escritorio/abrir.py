@@ -127,7 +127,8 @@ def copy(url: str, name: str) -> None:
     at, password = access(url)
     part = COPIES / f".a-medias-{name}"
     try:
-        need("pg_dump", "--format=custom", "--no-owner", f"--file={part}", *at, "rock",
+        need("pg_dump", "--format=custom", "--no-owner",
+             "--exclude-table-data=source_copies", f"--file={part}", *at, "rock",
              password=password)
         need("pg_restore", "--list", str(part))
         part.replace(COPIES / name)
@@ -135,12 +136,57 @@ def copy(url: str, name: str) -> None:
         part.unlink(missing_ok=True)
     for old in surplus([x.name for x in COPIES.iterdir()]):
         (COPIES / old).unlink(missing_ok=True)
+    save_documents(url, COPIES / "documentos")
+
+
+def save_documents(url: str, folder: Path) -> None:
+    """Los documentos de los análisis van una sola vez, sueltos: ocupan mucho y no cambian.
+
+    Los borrados de la aplicación duran un año, como las copias.
+    """
+    import psycopg
+
+    with psycopg.connect(url) as conn:
+        # Una base de una versión anterior no los tiene.
+        if not conn.execute("select to_regclass('source_copies')").fetchone()[0]:
+            return
+        folder.mkdir(exist_ok=True)
+        names = {f"{key}.{kind}": key for key, kind in conn.execute(
+            "select id, kind from source_copies where id ~ '^[0-9a-f]{32}$' "
+            "and kind in ('pdf', 'txt')")}
+        for name, key in names.items():
+            if not (folder / name).exists():
+                part = folder / ".a-medias"
+                part.write_bytes(conn.execute(
+                    "select body from source_copies where id = %s", (key,)).fetchone()[0])
+                part.replace(folder / name)
+    for file in folder.iterdir():
+        if file.name not in names and time.time() - file.stat().st_mtime > 366 * 86400:
+            file.unlink()
+
+
+def recover_documents(url: str, folder: Path) -> None:
+    """Devuelve a una base recién montada los documentos que citan sus análisis."""
+    import psycopg
+
+    with psycopg.connect(url) as conn:
+        for (key,) in conn.execute(
+            "select copy_id from analysis_sources where copy_id ~ '^[0-9a-f]{32}$' "
+            "except select id from source_copies"
+        ).fetchall():
+            for kind in ("pdf", "txt"):
+                file = folder / f"{key}.{kind}"
+                if file.is_file():
+                    conn.execute("insert into source_copies (id, kind, body) values (%s, %s, %s)",
+                                 (key, kind, file.read_bytes()))
 
 
 def copy_today(url: str) -> None:
     name = f"diaria-{date.today()}.dump"
     if not (COPIES / name).exists():
         copy(url, name)
+    else:
+        save_documents(url, COPIES / "documentos")
 
 
 def copy_before(url: str, reason: str) -> None:
@@ -227,6 +273,7 @@ def restore(url: str, file: Path) -> None:
 
             try:
                 migrate()  # falla si la copia es de una versión más nueva que esta
+                recover_documents(url + "_nueva", file.parent / "documentos")
             finally:
                 engine().dispose()
         except Exception as exc:

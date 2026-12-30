@@ -147,7 +147,25 @@
    "En la cartera": "On the watchlist",
    "Marcar": "Select",
    "Marcar {1}": "Select {1}",
-   "Se borrará también tu nota, y no se puede recuperar.": "Your note will be deleted too, and it cannot be recovered."
+   "Se borrará también tu nota, y no se puede recuperar.": "Your note will be deleted too, and it cannot be recovered.",
+   "Registro público": "Public register",
+   "Recursos y sondeos en Australia": "Resources and drilling in Australia",
+   "Depósito": "Deposit",
+   "Categoría": "Category",
+   "Toneladas y ley": "Tonnes and grade",
+   "Metal contenido": "Contained metal",
+   "Tipo de sondeo": "Type of drilling",
+   "Tramo destacado": "Highlighted interval",
+   "Son los primeros recursos que publicó de cada depósito, en 2025. Pueden haber cambiado, y la compañía puede tener otros anteriores que no salen aquí. Los inferidos son los menos seguros: no bastan para decidir una mina.": "These are the first resources it published for each deposit, in 2025. They may have changed, and the company may have earlier ones that are not shown here. Inferred resources are the least certain: they are not enough to decide on a mine.",
+   "Son tramos elegidos de 2025, no la media de los sondeos. La fuente no dice si la longitud es el ancho real.": "These are selected intervals from 2025, not the average of the drilling. The source does not say whether the length is the true width.",
+   "Datos de": "Data from",
+   "Geoscience Australia": "Geoscience Australia",
+   ", © Commonwealth of Australia (Geoscience Australia) 2026, con licencia": ", © Commonwealth of Australia (Geoscience Australia) 2026, licensed under",
+   "CC BY 4.0": "CC BY 4.0",
+   ". Consultados el {1}, traducidos y sin comprobar con los anuncios de la compañía.": ". Checked on {1} and not verified against the company's announcements.",
+   "Prensa": "Press",
+   "Noticias": "News",
+   "Ninguna todavía. Los canales de noticias no cubren a todas las compañías: mira también sus registros oficiales.": "None yet. The news feeds do not cover every company: check its official registers too."
   },
   "ajustes.html": {
    "Idioma": "Language",
@@ -806,6 +824,12 @@
    "Revisada": "Reviewed",
    "Anular": "Void",
    "No hay operaciones.": "There are no transactions.",
+   "Seleccionar todas las de esta página": "Select all on this page",
+   "Seleccionar la operación del {1}": "Select the transaction of {1}",
+   "Seleccionadas:": "Selected:",
+   "Marcar como revisadas": "Mark as reviewed",
+   "Anular las seleccionadas": "Void the selected ones",
+   "Las operaciones seleccionadas dejarán de contar en la cartera y en los impuestos, y no se pueden recuperar.": "The selected transactions will no longer count in the portfolio or in taxes, and they cannot be recovered.",
    "La operación dejará de contar en la cartera y en los impuestos, y no se puede recuperar.": "The transaction will no longer count in the portfolio or in taxes, and it cannot be recovered."
   },
   "proyecto.html": {
@@ -857,7 +881,9 @@
    "Solo operaciones en mercado de las compañías de «{1}».": "Only open-market transactions in the companies on “{1}”.",
    "Ya está aquí": "Already here",
    "Esta cartera está vacía. Busca una compañía aquí arriba": "This watchlist is empty. Search for a company above",
-   "Se borrará esta cartera de seguimiento y no se puede recuperar.": "This watchlist will be deleted and cannot be recovered."
+   "Se borrará esta cartera de seguimiento y no se puede recuperar.": "This watchlist will be deleted and cannot be recovered.",
+   "Última lectura de {1}: {2}.": "Last read from {1}: {2}.",
+   "Noticias": "News"
   },
   "valores.html": {
    "Participación": "Stake",
@@ -1144,7 +1170,11 @@
    "Documento": "Document",
    "Nueva": "New",
    "{1} cifras descartadas porque no se pudieron comprobar": "{1} figures discarded because they could not be verified",
-   "Valor": "Value"
+   "Valor": "Value",
+   "PDF completo": "Full PDF",
+   "Texto de la web": "Text of the web page",
+   "Solo el texto que leyeron los agentes": "Only the text the agents read",
+   "· De un análisis anterior": "· From an earlier analysis"
   },
   "informe_completo.html": {
    "{1}, informe completo, {2}": "{1}, full report, {2}",
@@ -1479,7 +1509,8 @@
    "Rehacerlo entero con los mismos documentos": "Redo it in full with the same documents",
    "Historial de {1}": "History of {1}",
    "{1} análisis": "{1} analyses",
-   "Comparar resultados": "Compare results"
+   "Comparar resultados": "Compare results",
+   "Las copias están en tu instalación, así que se abren aunque la compañía retire el original. Se borran con el análisis.": "The copies are in your installation, so they open even if the company takes the original down. They are deleted with the analysis."
   },
   "_notas.html": {
    "Escrita el {1}": "Written on {1}",
@@ -1503,6 +1534,18 @@
    "Con nota tuya": "With your note",
    "El color lo pone el programa con reglas fijas, a partir de las cuentas y de lo que dicen los agentes.": "The program sets the colour with fixed rules, from the calculations and what the agents say.",
    "Cómo se decide": "How it is decided"
+  },
+  "documento.html": {
+   "Volver al análisis de {1}": "Back to the analysis of {1}",
+   "Abrir el PDF": "Open the PDF",
+   "Descargar": "Download",
+   "No hay copia del archivo original. Solo se guardó el texto que leyeron los agentes": "There is no copy of the original file. Only the text the agents read was kept",
+   "; para ver el resto, abre el original": "; to see the rest, open the original",
+   "Lo que leyeron los agentes": "What the agents read",
+   "Son los fragmentos citados del documento. El análisis se basa solo en ellos.": "These are the passages quoted from the document. The analysis relies only on them.",
+   "Página {1}": "Page {1}",
+   "El texto de la web": "The text of the web page",
+   "Tal como se leyó para el análisis, sin imágenes. Si la página era muy larga, puede faltar el final.": "As it was read for the analysis, without images. If the page was very long, the end may be missing."
   }
  },
  "comunes": {
@@ -1559,7 +1602,9 @@
   "Fase": "Stage",
   "Colores": "Colours",
   "En esta página": "On this page",
-  "Tus compañías": "Your companies"
+  "Tus compañías": "Your companies",
+  "Documentos leídos": "Documents read",
+  "Ver el original": "See the original"
  },
  "navegador": {
   "Nada con esas palabras. Prueba con otras o pregunta al asistente.": "Nothing with those words. Try others or ask the assistant.",
@@ -2058,6 +2103,10 @@
   "Operación guardada.": "Transaction saved.",
   "Operación anulada. Sigue visible en el historial.": "Transaction voided. It stays visible in the history.",
   "Marcada como revisada.": "Marked as reviewed.",
+  "Selecciona antes alguna operación.": "Select a transaction first.",
+  "Operaciones anuladas: {1}.": "Transactions voided: {1}.",
+  "Ninguna de las seleccionadas estaba por revisar.": "None of the selected ones needed review.",
+  "Operaciones marcadas como revisadas: {1}.": "Transactions marked as reviewed: {1}.",
   "{1} apuntes nuevos, {2} ya guardados, {3} posiciones y {4} por revisar.": "{1} new entries, {2} already saved, {3} positions and {4} to review.",
   "{1} operaciones nuevas y {2} ya guardadas.": "{1} new transactions and {2} already saved.",
   "{1}: compra guardada. Si te equivocas, anúlala en Operaciones.": "{1}: purchase saved. If you made a mistake, void it in Transactions.",
@@ -2098,7 +2147,6 @@
   "Primero hace falta la portada.": "The front page is needed first.",
   "Elige un idioma de la lista.": "Choose a language from the list.",
   "Espera a que termine para borrarlo.": "Wait for it to finish before deleting it.",
-  "La conexión con la SEC está apagada.": "The SEC connection is off.",
   "Esta nota no tiene texto que analizar.": "This press release has no text to analyse.",
   "Faltan el nombre o el símbolo.": "The name or the symbol is missing.",
   "Participación": "Stake",
@@ -2554,7 +2602,21 @@
   "Escribe un correo válido.": "Enter a valid email.",
   "Las dos contraseñas no coinciden.": "The two passwords don't match.",
   "La contraseña debe tener al menos 12 caracteres.": "The password must have at least 12 characters.",
-  "Estás de invitado: puedes mirarlo todo, pero para guardar o conectar algo necesitas tu cuenta.": "You are browsing as a guest: you can look at everything, but to save or connect something you need your own account."
+  "Estás de invitado: puedes mirarlo todo, pero para guardar o conectar algo necesitas tu cuenta.": "You are browsing as a guest: you can look at everything, but to save or connect something you need your own account.",
+  "Canales de noticias": "News feeds",
+  "Titulares de Newsfile y Mining Weekly sobre las compañías.": "Headlines from Newsfile and Mining Weekly about the companies.",
+  "Titulares de agencias y de prensa": "Newswire and press headlines",
+  "No hay que registrarse. Se leen los canales públicos enteros, iguales para todos, y las compañías se buscan en tu equipo.": "No sign-up needed. The public feeds are read in full, the same for everyone, and the companies are looked up on your computer.",
+  "Lectura de los canales": "Reading the feeds",
+  "Encendida": "On",
+  "Buscando noticias. Vuelve a abrir esta pantalla en un minuto.": "Looking for news. Open this screen again in a minute.",
+  "Las fuentes de noticias están apagadas.": "The news sources are off.",
+  "Las noticias ya están al día o se están descargando.": "The news is already up to date or being downloaded.",
+  "Mining Weekly": "Mining Weekly",
+  "No se entiende su respuesta.": "Its response cannot be understood.",
+  "No admite la lectura desde esta conexión.": "It does not accept reading from this connection.",
+  "Respondió con el error {1}.": "It answered with error {1}.",
+  "Su respuesta es demasiado grande.": "Its response is too large."
  },
  "trozos": {
   "Una nota de prensa reciente parece anunciar un problema": "A recent press release seems to announce a problem",
@@ -3081,6 +3143,7 @@
   "Centro de Alberta": "Central Alberta",
   "Clearwater y Mannville": "Clearwater and Mannville",
   "Complejo de Costa de Marfil": "Ivory Coast complex",
+  "Guadalupe y Calvo": "Guadalupe y Calvo",
   "Cooper y Eromanga": "Cooper and Eromanga",
   "Minas de potasa de Saskatchewan": "Saskatchewan potash mines",
   "Mina de potasio de Brasil": "Brazil potassium mine",
@@ -3177,6 +3240,31 @@
   "Verde": "Green",
   "Ámbar": "Amber",
   "Rojo": "Red",
-  "Gris": "Grey"
+  "Gris": "Grey",
+  "Medidos": "Measured",
+  "Indicados": "Indicated",
+  "Inferidos": "Inferred",
+  "Reservas probables": "Probable reserves",
+  "Exploración inicial": "Early exploration",
+  "Para ampliar recursos": "To expand resources",
+  "Para afianzar recursos": "To upgrade resources",
+  "Australia Occidental": "Western Australia",
+  "Nueva Gales del Sur": "New South Wales",
+  "Queensland": "Queensland",
+  "Australia Meridional": "South Australia",
+  "Victoria": "Victoria",
+  "Tasmania": "Tasmania",
+  "Territorio del Norte": "Northern Territory",
+  "Niobio": "Niobium",
+  "Fosfato": "Phosphate",
+  "Indio": "Indium",
+  "Galio": "Gallium",
+  "Escandio": "Scandium",
+  "Bismuto": "Bismuth",
+  "Vanadio": "Vanadium",
+  "Óxido de titanio": "Titanium dioxide",
+  "Óxidos de tierras raras": "Rare earth oxides",
+  "Arenas minerales": "Mineral sands",
+  "Sílice de gran pureza": "High-purity silica"
  }
 }
