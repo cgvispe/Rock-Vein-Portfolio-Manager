@@ -21,7 +21,7 @@ class Fund:
         return PREFIX + self.symbol
 
 
-METALS, ENERGY, MINERS, STOCKS = "Metales", "Energía", "Mineras", "Bolsas y dólar"
+METALS, ENERGY, MINERS, STOCKS = "Fondos de metales", "Energía", "Mineras", "Bolsas y dólar"
 FUTURES = "Con contratos de futuros"
 FUNDS = {f.key: f for f in (
     Fund("GLD", METALS, "Oro", "Guarda lingotes"),

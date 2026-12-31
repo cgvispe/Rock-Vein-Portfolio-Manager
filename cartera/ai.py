@@ -483,20 +483,26 @@ class Browsed:
     cache_read: int = 0
     searches: int = 0
     copy: Copy | None = None  # la última página o PDF que se abrió
+    # Dirección de cada página abierta y su texto, que en un PDF va vacío.
+    opened: dict[str, str] = field(default_factory=dict)
 
 
 def browse(
-    s: Settings, system: str, prompt: str, domains: list[str], searches: int, fetches: int
+    s: Settings, system: str, prompt: str, domains: list[str], searches: int, fetches: int,
+    files: Sequence[str] = (),
 ) -> Browsed:
     """Busca o lee páginas, solo en esos dominios. Lo hacen los servidores del proveedor.
+
+    En los de `files` se pueden abrir archivos, pero no buscar.
 
     Las citas las extrae la API del documento leído: no son texto que haya escrito el modelo.
     """
     # `direct` evita que el modelo ejecute código para filtrar las páginas.
     common = {"allowed_domains": domains, "allowed_callers": ["direct"]}
+    readable = {**common, "allowed_domains": [*domains, *files]}
     tools: list[dict[str, Any]] = [{
         "type": "web_fetch_20260318", "name": "web_fetch", "max_uses": fetches,
-        "max_content_tokens": 60_000, "citations": {"enabled": True}, **common,
+        "max_content_tokens": 60_000, "citations": {"enabled": True}, **readable,
     }]
     if searches:
         tools.append({
@@ -543,7 +549,7 @@ def browse(
     return Browsed(
         "".join(b.get("text") or "" for b in blocks if b.get("type") == "text"),
         _quotes(blocks), tokens_in, tokens_out, cost, "\n".join(_pages(blocks)), problem,
-        cache_write, cache_read, searched, _copy(blocks),
+        cache_write, cache_read, searched, _copy(blocks), _opened(blocks),
     )
 
 
@@ -578,6 +584,18 @@ def _pages(blocks: list[dict]) -> list[str]:
             if source.get("type") == "text":
                 pages.append(source.get("data") or "")
     return pages
+
+
+def _opened(blocks: list[dict]) -> dict[str, str]:
+    out = {}
+    for b in blocks:
+        content = b.get("content")
+        if b.get("type") == "web_fetch_tool_result" and isinstance(content, dict) and (
+            url := content.get("url")
+        ):
+            source = (content.get("content") or {}).get("source") or {}
+            out[str(url)] = str(source.get("data") or "") if source.get("type") == "text" else ""
+    return out
 
 
 def _quotes(blocks: list[dict]) -> list[Quote]:

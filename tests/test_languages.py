@@ -104,7 +104,8 @@ def test_no_spanish_is_left(client, session):  # noqa: F811
     watched = session.scalars(select(Watch)).all()
     paths = [
         "/", "/operaciones", "/importar", "/cuadre", "/valores", "/fiscalidad", "/analisis",
-        "/mercado", "/seguimiento", "/seguimiento?buscar=copper", "/ideas", "/ajustes", "/alertas",
+        "/mercado", "/sesion", "/seguimiento", "/seguimiento?buscar=copper",
+        "/ideas", "/ajustes",
         f"/compania/{holding.id}", f"/valores/{holding.id}/proyecto",
         *(f"/seguimiento/{w.id}" for w in watched),
         *(f"/seguimiento?cartera={x}&buscar=copper" for x in both),
@@ -274,8 +275,8 @@ def test_live_prices_follow_the_screen(client, session, user, monkeypatch):  # n
     quote = client.get("/cotizaciones").json()["hudbay"]
     shown = [quote[x] for x in ("precio", "cambio", "hora")]
     assert shown == ["1,003.00 USD", "+0.3%", "2 min ago"]
-    piece = client.get("/mercado/ahora").text
-    assert "Holds bullion" in piece and "2 min ago" in piece
+    piece = client.get("/mercado/directo").text
+    assert "Holds bullion" in piece and "Gold funds" not in piece
     assert not _left(piece) and not _left(client.get("/mercado").text)
     i18n.use("en")
     end = datetime(2027, 1, 5, 17, tzinfo=UTC)

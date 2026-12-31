@@ -1,6 +1,8 @@
 """Cotizaciones con un servidor simulado y un catálogo ficticio."""
 
+import json
 import logging
+import re
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 
@@ -8,8 +10,8 @@ import httpx
 import pytest
 from sqlalchemy import select
 
-from cartera import companies, funds, ideas, jobs, links, live, prices, studies, web
-from cartera.models import Analysis, CompanyPrice, FxRate, PriceRun, Symbol, User, Watch
+from cartera import companies, funds, ideas, jobs, links, live, prices, studies, trail, web
+from cartera.models import Analysis, CompanyPrice, FxRate, PricePoint, PriceRun, Symbol, User, Watch
 
 from .conftest import TODAY
 from .test_ideas import _accounts, _company, _project, world  # noqa: F401
@@ -292,27 +294,47 @@ def test_old_runs_are_forgotten(finnhub, session):
     assert len(session.scalars(select(PriceRun)).all()) == 1
 
 
-def test_board(finnhub, session):
+def test_feed(finnhub, session):
     now = _at("2027-01-05T12:00")
     _live(session, "obra", 3, now - timedelta(minutes=2), now - timedelta(minutes=1))
     _live(session, "plan", -2, now - timedelta(minutes=16), now - timedelta(minutes=1))
-    _live(session, "mina", 50, now - timedelta(days=1))  # de otro día: no se compara
     _live(session, GOLD.key, 1, now - timedelta(minutes=16), now - timedelta(minutes=1))
     session.commit()
-    b = live.board(session, now)
-    assert (b.lively, b.lag, b.quoted) == (True, 1, 2)
-    assert [m.company.key for m in b.up] == ["obra"] and [m.company.key for m in b.down] == ["plan"]
-    assert b.groups[funds.METALS][0][1].change == Decimal("0.01")
-    later = live.board(session, now + timedelta(hours=8))
-    assert (later.lively, later.lag) == (False, None)
+    data = live.feed(session, now, True)
+    assert (data["bolsa"]["vivo"], data["bolsa"]["retraso"], data["bolsa"]["seguidos"]) == (
+        True, 60, 0)
+    assert set(data["valores"]) == {"obra", "plan", GOLD.key}
+    assert data["valores"]["obra"]["precio"] == 103 and data["valores"]["obra"]["previo"] == 100
+    assert "enlace" not in data["valores"][GOLD.key]
+    assert data["sesiones"]["bolsa"] == [
+        _at(f"2027-01-05T{x}").timestamp() * 1000 for x in ("09:30", "16:00")]
+    # Después, solo lo recibido desde entonces.
+    row = session.get(CompanyPrice, ("obra", "US"))
+    row.heard_at = now
+    session.commit()
+    after = live.feed(session, now, True, now - timedelta(seconds=5))
+    assert set(after["valores"]) == {"obra"} and after["bolsa"]["seguidos"] == 1
+    later = live.feed(session, now + timedelta(hours=8), True)["bolsa"]
+    assert (later["vivo"], later["retraso"]) == (False, None)
+    assert later["abre"] == _at("2027-01-06T09:30").timestamp() * 1000
     # Los fondos no son compañías.
     assert GOLD.key not in prices.recent(session, now.date())
+
+
+@pytest.mark.parametrize("now, opened, following", [
+    ("2027-01-05T12:00", "2027-01-05", "2027-01-06"),
+    ("2027-01-05T08:00", "2027-01-04", "2027-01-05"),
+    ("2027-01-09T12:00", "2027-01-08", "2027-01-11"),  # sábado
+])
+def test_bell(now, opened, following):
+    assert live.bell(_at(now))[0] == _at(f"{opened}T09:30")
+    assert live.next_bell(_at(now)) == _at(f"{following}T09:30")
 
 
 def test_live_pages(finnhub, session, user, client, monkeypatch):  # noqa: F811
     asked = []
     monkeypatch.setattr(prices, "keep_fresh", lambda s: asked.append(1))
-    for path in ("/cotizaciones", "/mercado/ahora"):
+    for path in ("/cotizaciones", "/mercado/directo", "/mercado/recorrido?valor=obra"):
         assert client.get(path).url.path == "/entrar"
     _login(client)
     now = datetime.now(UTC)
@@ -323,19 +345,54 @@ def test_live_pages(finnhub, session, user, client, monkeypatch):  # noqa: F811
     session.commit()
     page = client.get("/mercado").text
     assert not asked  # abrir la pantalla no espera a nadie: lo pide ella después
-    assert 'data-vivo="obra"' in page and 'data-vivo="plan"' not in page
-    assert "Otras 1 no tienen precio" in page and "en directo" in page
-    piece = client.get("/mercado/ahora").text
-    assert "+3,0 %" in piece and "−2,0 %" in piece and "GLD" in piece and "<html" not in piece
-    quotes = client.get("/cotizaciones").json()
+    mine = json.loads(re.search(r'id="mias">(.*?)</script>', page)[1])
+    assert [m["key"] for m in mine] == ["obra"]
+    assert "sigues, 1 no tienen precio en directo" in page
     # Se manda la lista entera: lo que sigue el usuario no cambia la respuesta.
+    assert set(client.get("/mercado/directo").json()["valores"]) == {"obra", "plan", GOLD.key}
+    quotes = client.get("/cotizaciones").json()
     assert set(quotes) == {"obra", "plan"} and len(asked) == 2
     assert quotes["obra"] == {"precio": "103,00 USD", "cambio": "+3,0 %", "tono": "up",
                               "hora": "hace 2 min"}
     monkeypatch.setenv("AI_USER_EMAIL", "otra@example.com")
     assert client.get("/cotizaciones").json() == {} and len(asked) == 2
-    assert client.get("/mercado/ahora").status_code == 404
-    assert "/mercado/ahora" not in client.get("/mercado").text
+    assert client.get("/mercado/directo").json()["valores"] == {} and len(asked) == 2
+    assert client.get("/mercado/recorrido?valor=obra").status_code == 404
+    page = client.get("/mercado").text
+    assert json.loads(re.search(r'id="feed">(.*?)</script>', page)[1])["valores"] == {}
+
+
+def test_keeps_what_the_channel_brought(finnhub, session):
+    """Una vuelta no pisa una operación posterior ni pregunta por lo que ya llega solo."""
+    after = datetime.fromtimestamp(STAMP, UTC) + timedelta(minutes=1)
+    _live(session, "obra", 3, after)
+    session.commit()
+    finnhub[0]["OBRA"] = httpx.Response(200, json={"c": 1.65, "pc": 1.5, "t": STAMP})
+    prices.run(session)
+    row = session.get(CompanyPrice, ("obra", "US"), populate_existing=True)
+    assert (row.price, row.at, row.previous) == (103, after, Decimal("1.5"))
+    now = _at("2027-01-05T12:00")
+    row.heard_at, row.asked_at = now, now
+    session.commit()
+    assert prices._heard(session, "US", now) == {"obra"}
+    assert not prices._heard(session, "US", now + timedelta(minutes=3))
+    row.asked_at = now - timedelta(days=1)  # falta el cierre de ayer: hay que preguntarlo
+    session.commit()
+    assert not prices._heard(session, "US", now)
+
+
+def test_path_of_the_day(finnhub, session):
+    now = datetime.now(UTC).replace(second=0, microsecond=0)
+    for minutes, price in ((3, 1), (2, 2), (2, 3), (9000, 9)):
+        trail.note(session, "obra", Decimal(price), now - timedelta(minutes=minutes))
+    session.commit()
+    found = trail.read(session, ["obra"], now - timedelta(hours=1), now)["obra"]
+    assert [p for _, p in found] == [1, 3]
+    assert len(session.scalars(select(PricePoint)).all()) == 2  # lo viejo no se guarda
+    assert trail.thin(found, now - timedelta(hours=1), now, 2) == found[-1:]
+    session.add(PricePoint(key="obra", minute=now - timedelta(days=9), price=1))
+    trail.tidy(session)
+    assert len(session.scalars(select(PricePoint)).all()) == 2
 
 
 def test_ago():

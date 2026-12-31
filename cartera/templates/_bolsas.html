@@ -1,0 +1,56 @@
+{% macro quoted(x) %}<tr>
+  <td><strong>{{ x.name }}</strong><small{% if x.stale %} class="warn"{% endif %}>{{ x.day|day }}</small></td>
+  <td>{% if x.path %}<svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="{{ x.path }}"/></svg>{% endif %}</td>
+  <td class="n"><strong>{{ x.value|num(x.decimals) }}</strong> <small>{{ x.unit }}</small></td>
+  <td class="n {{ x.change|tone if x.unit != "t" }}">{{ x.change|move }}{% if x.before %}<small>desde el {{ x.before|day }}</small>{% endif %}</td>
+</tr>{% endmacro %}
+<script type="application/json" id="horarios">{{ clock.data|tojson }}</script>
+<section class="card bourses" id="bolsas-metales">
+  <div class="between"><h2>Bolsas de metales</h2><p id="abiertas">Abiertas ahora: {{ clock.open }} de {{ clock.venues|length }}</p></div>
+  <div class="clock">
+  {% for x in clock.venues %}
+    <article data-bolsa="{{ x.venue.key }}" class="{{ "on" if x.open }}">
+      <div><h3>{{ x.venue.name }}</h3><small>{{ x.venue.metals }}</small></div>
+      <div class="hours"><svg viewBox="0 0 1000 10" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+      <p><strong>{{ "Abierta" if x.open else "Cerrada" }}</strong>{% if x.until %} <small>Cambia el {{ x.until|moment }}</small>{% endif %}</p>
+    </article>
+  {% endfor %}
+    <div class="axis" aria-hidden="true"><span>0:00</span><span>6:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+  </div>
+  <p class="lead">Próximas subastas de referencia en Londres (LBMA): {% for x in clock.auctions %}<span class="auction"><strong>{{ x.metals }}</strong> {{ x.at|moment }}</span> {% endfor %}</p>
+  <p class="hint">Hora peninsular española. La franja es el día de hoy.</p>
+  {% if clock.doubt %}<p class="hint warn">Hoy alguna bolsa tiene un horario especial de fin de año: puede cerrar antes de lo que se indica.</p>{% endif %}
+  {% if clock.outdated %}<p class="hint warn">Los festivos de este año todavía no se han revisado: una bolsa puede estar cerrada aunque aquí salga abierta.</p>{% endif %}
+</section>
+
+<div class="winds">
+<section class="card bourses">
+  <h2>Cierres en Londres y litio</h2>
+  {% if board.prices %}<div class="scroll"><table class="quoted"><thead><tr><th>Metal</th><th>Recorrido</th><th class="n">Precio</th><th class="n">Cambio</th></tr></thead><tbody>{% for x in board.prices %}{{ quoted(x) }}{% endfor %}</tbody></table></div>
+  <p class="hint">Precio al contado de cada día en la Bolsa de Metales de Londres. El litio es carbonato para baterías puesto en un puerto de Sudamérica.</p>
+  {% else %}<p>Todavía no hay cierres guardados. Se descargan con la próxima actualización.</p>{% endif %}
+</section>
+<section class="card bourses">
+  <h2>Inventarios de cobre</h2>
+  {% if board.stocks %}{% if board.stock is not none %}<p class="lead">Las tres bolsas suman {{ board.stock|num(0) }} toneladas.</p>{% endif %}
+  <div class="scroll"><table class="quoted"><thead><tr><th>Bolsa</th><th>Recorrido</th><th class="n">Guardado</th><th class="n">Cambio</th></tr></thead><tbody>{% for x in board.stocks %}{{ quoted(x) }}{% endfor %}</tbody></table></div>
+  <p class="hint">Cobre en los almacenes de cada bolsa. Si baja, suele faltar metal a corto plazo; si sube, suele sobrar. También cambia cuando se traslada de un país a otro. Shanghái lo publica una vez por semana.</p>
+  {% else %}<p>Todavía no hay inventarios guardados. Se descargan con la próxima actualización.</p>{% endif %}
+</section>
+</div>
+{% if board.prices or board.stocks %}<p class="hint source">Fuente: Comisión Chilena del Cobre (Cochilco), boletín «La Rueda». Los precios se los facilita LSEG y el litio, el Banco Central de Chile.</p>{% endif %}
+
+<section class="card bourses" id="apuestas">
+  <h2>Qué apuestan los fondos en Nueva York</h2>
+  {% if board.bets %}<div class="scroll"><table class="quoted bets"><thead><tr><th>Metal</th><th class="n">A que sube</th><th class="n">A que baja</th><th class="n">Diferencia</th><th class="n">Cambio en la semana</th><th>Frente al último año</th></tr></thead>
+  <tbody>{% for x in board.bets %}<tr>
+    <td><strong>{{ x.name }}</strong><small{% if x.stale %} class="warn"{% endif %}>{{ x.day|day }}</small></td>
+    <td class="n">{{ x.up|num(0) }}</td><td class="n">{{ x.down|num(0) }}</td>
+    <td class="n"><strong>{{ x.net|signed }}</strong><small>{{ x.share|move }} del total</small></td>
+    <td class="n">{% if x.change is not none %}{{ x.change|signed }}{% else %}—{% endif %}</td>
+    <td>{% if x.place is not none %}<svg class="place" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect y="4" width="100" height="2"/><rect class="at" x="{{ (x.place * 97)|round(1) }}" width="3" height="10"/></svg><small>{{ "Cerca de su máximo" if x.place >= 0.9 else "Cerca de su mínimo" if x.place <= 0.1 else "En la parte alta" if x.place > 0.6 else "En la parte baja" if x.place < 0.4 else "Hacia la mitad" }}</small>{% else %}<small>Faltan datos</small>{% endif %}</td>
+  </tr>{% endfor %}</tbody></table></div>
+  <p class="hint">Contratos de futuros de los fondos que gestionan dinero ajeno. Una posición extrema no dice hacia dónde irá el precio: solo que muchos ya han apostado lo mismo y que un cambio de opinión puede moverlo con fuerza.</p>
+  <p class="hint">Fuente: CFTC, el supervisor de futuros de EE. UU. Foto de un día a la semana, publicada unos días después.</p>
+  {% else %}<p>Todavía no hay posiciones guardadas. Se descargan con la próxima actualización.</p>{% endif %}
+</section>

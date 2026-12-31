@@ -1,5 +1,5 @@
 {% macro metals(names) %}<span class="chips">{% for m in names %}<span class="chip" data-metal="{{ m }}">{{ m }}</span>{% endfor %}</span>{% endmacro %}
-{% macro project_list(projects, track) %}<div class="project-list">
+{% macro project_list(projects, track, spots=()) %}<div class="project-list">
   {% for p in projects %}
     <article>
       <div><h3>{{ p.name }}</h3><small>{{ p.country }}</small></div>
@@ -7,9 +7,15 @@
       <div>{% if p.stage in track %}<svg class="track" viewBox="0 0 118 6" preserveAspectRatio="none" aria-hidden="true">{% for s in track %}<rect x="{{ loop.index0 * 20 }}" width="18" height="6" rx="1" {% if loop.index0 <= track.index(p.stage) %}class="on"{% endif %}/>{% endfor %}</svg>{% endif %}{{ p.stage }}{% if p.stage_source %}<small><a href="{{ p.stage_source }}" target="_blank" rel="noopener noreferrer">Registro público</a></small>{% endif %}</div>
       <div>{% if p.stake is none %}<span class="soft">Participación sin dato</span>{% else %}{{ p.stake|qty }} % de participación{% endif %}
         <small>{% if p.source.startswith("https://") %}<a href="{{ p.source }}" target="_blank" rel="noopener noreferrer">Fuente</a>, {% endif %}{{ "corregido" if p.edited else "consultado" }} el {{ p.checked|day }}</small></div>
+      {% set spot = spots[loop.index0] if spots %}{% if spot and spot.known %}<details><summary>Geología, recursos y otros datos</summary><dl>{% for name, value in spot.facts %}{% if name %}<div><dt>{{ name|e }}</dt><dd>{{ value|e }}</dd></div>{% else %}<div class="from">{{ value|e }}</div>{% endif %}{% endfor %}</dl>{% if spot.source %}<a href="{{ spot.source }}" target="_blank" rel="noopener noreferrer">Ver los recursos en su web</a>{% endif %}{% if spot.review %} <a href="{{ spot.review }}">Ver las frases y los documentos</a>{% endif %}</details>{% endif %}
     </article>
   {% endfor %}
   </div>{% endmacro %}
+{% macro places(profile, spots, mine) %}{% if spots|selectattr("at")|list %}<h2>Dónde están</h2>
+  <script type="application/json" id="spots">{{ spots|tojson }}</script><div id="spot-map" class="spots"></div>
+  {% set lost = spots|rejectattr("at")|map(attribute="name")|list %}{% if lost %}<p class="hint">Sin ubicación conocida: {{ lost|join(", ") }}.</p>{% endif %}
+  {% elif profile.countries %}<h2>Países</h2><div id="map" class="map" data-countries="{{ profile.countries|tojson|forceescape }}"></div>
+  <p class="lead">{{ profile.countries|join(", ") }}</p>{% else %}<h2>Países</h2><p>Sin datos.</p>{% endif %}{% if mine and spots %}<p><a href="/ubicaciones?compania={{ profile.key|urlencode }}">Completar ubicaciones y datos</a></p>{% endif %}{% endmacro %}
 {% macro watch_note(watch) %}<div class="watching">
   <form method="post" action="/seguimiento/{{ watch.id }}/nota" class="row"><label class="grow">En seguimiento desde el {{ watch.created_at|moment }}. Tu nota <textarea name="nota" rows="2" maxlength="2000" placeholder="Por qué la sigues y qué esperas">{{ watch.note }}</textarea></label><button class="quiet">Guardar nota</button></form>
   {% set all = watchlists() %}{% if all|length > 1 %}<form method="post" action="/seguimiento/{{ watch.id }}/carteras" class="row"><fieldset class="checks"><legend>En qué carteras de seguimiento está</legend>{% for x in all %}<label><input type="checkbox" name="cartera" value="{{ x.id }}" {{ "checked" if x in watch.lists }}> {{ x.name|e }}</label>{% endfor %}</fieldset><button class="quiet">Guardar carteras</button></form>{% endif %}
@@ -92,6 +98,24 @@
 <section class="card side fit"><h2>Noticias</h2>
   {% if d.news %}{{ news_list(d.news) }}{% elif d.wires %}<p>Ninguna todavía. Los canales de noticias no cubren a todas las compañías: mira también sus registros oficiales.</p>{% elif d.sec.last and d.covered %}<p>Ninguna en la SEC desde que se descargan datos.</p>{% elif d.sec.last %}<p>Esta compañía no publica en la SEC.</p>{% else %}<p>Sin datos todavía.</p>{% endif %}
 </section></div>{% endmacro %}
+{% macro company_videos(s, action) %}{% if s %}<section class="card" id="videos">
+  <h2>Vídeos de YouTube</h2>
+  <form method="post" action="{{ action }}" class="row"><label class="grow">Qué buscar en YouTube <input name="texto" maxlength="100" value="{{ s.text }}" required></label><button>Buscar vídeos</button></form>
+  <p class="hint">Al pulsar, Google recibe ese texto, qué favoritos tienes de esta compañía, tu clave y tu dirección de Internet. Nada más, y solo entonces.</p>
+  {% if s.last and s.last.error %}<p class="bad" role="status">La última búsqueda falló. <span>{{ s.last.error }}</span></p>{% endif %}
+  {% if s.last or s.favorites %}<nav class="lists" aria-label="Orden y filtro de los vídeos">
+    <a href="?videos=recientes{{ "&favoritos=1" if s.only }}#videos" {% if s.order == "recientes" %}aria-current="true"{% endif %}>Más recientes</a>
+    <a href="?videos=relevantes{{ "&favoritos=1" if s.only }}#videos" {% if s.order == "relevantes" %}aria-current="true"{% endif %}>Más relevantes</a>
+    <a class="apart" href="?videos={{ s.order }}{{ "&favoritos=1" if not s.only }}#videos" {% if s.only %}aria-current="true"{% endif %}>Solo favoritos <b>{{ s.favorites }}</b></a></nav>
+  {% if s.items %}<ul class="feed videos">{% for v in s.items %}<li>
+    <a class="thumb" href="{{ on_youtube(v.youtube_id) }}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">{% if v.id in s.pictures %}<img src="/videos/{{ v.id }}/miniatura" width="160" height="90" alt="" loading="lazy">{% endif %}</a>
+    <div><a href="{{ on_youtube(v.youtube_id) }}" target="_blank" rel="noopener noreferrer">{% if v.title %}{{ v.title|e }}{% else %}Vídeo guardado, sin datos recientes{% endif %}</a>
+    <small>{% if v.title %}{{ v.channel|e }} · {{ v.published_at|day }}{% if v.seconds %} · <span title="Duración">{{ v.seconds|clock }}</span>{% endif %}{% else %}Pulsa «Buscar vídeos» para recuperar su título. Si sigue así, ya no está en YouTube.{% endif %}</small></div>
+    <form method="post" action="/videos/{{ v.id }}/favorito"><button class="quiet star" aria-pressed="{{ "true" if v.favorite else "false" }}" aria-label="Favorito: {{ (v.title or v.youtube_id)|e }}" title="{{ "Quitar de favoritos" if v.favorite else "Marcar como favorito" }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="m12 3 2.8 5.8 6.2.8-4.5 4.4 1.1 6.2L12 17.2l-5.6 3 1.1-6.2L3 9.6l6.200-.8Z"/></svg></button></form></li>{% endfor %}</ul>
+  {% elif s.only %}<p>Todavía no has marcado ninguno. Usa la estrella de cada vídeo.</p>
+  {% elif s.last.asked_at %}<p>Sin vídeos guardados con esa búsqueda. Prueba con otras palabras o vuelve a buscar.</p>{% endif %}{% endif %}
+  <p class="hint">{% if s.last and s.last.asked_at %}Buscado el {{ s.last.asked_at|moment }}. {% endif %}Los resultados y su orden son de YouTube, sin comprobar: puede haber opiniones pagadas o vídeos de otra compañía. <a href="{{ youtube_terms }}" target="_blank" rel="noopener noreferrer">Condiciones de YouTube</a> · <a href="{{ google_privacy }}" target="_blank" rel="noopener noreferrer">Privacidad de Google</a></p>
+</section>{% else %}<div id="videos">{{ unlock("youtube", fold=true) }}</div>{% endif %}{% endmacro %}
 {% macro x_link(name, listings) %}<a class="ext" href="{{ on_x(name, listings).url }}" target="_blank" rel="noopener noreferrer" aria-label="Buscar {{ name }} en X" title="Buscar su símbolo en X">Ver en X</a>{% endmacro %}
 {% macro public_records(a) %}{% if a %}<section class="card" id="recursos">
   <h2>Recursos y sondeos en Australia</h2>

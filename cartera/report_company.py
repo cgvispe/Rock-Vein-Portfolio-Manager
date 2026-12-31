@@ -555,6 +555,14 @@ def _study(x: dict[str, Any], t: dict[str, str], language: str) -> Study:
         t["silent"].format(names="; ".join(silent)) if silent else "")
 
 
+def key_figures(x: dict[str, Any], language: str) -> list[list[str]]:
+    """Lo principal de un estudio económico, en dos o tres palabras, para el mapa de proyectos."""
+    study = _study(x, STUDY[language], language)
+    names = [STUDY[language][k] for k in ("van_despues", "tir_despues", "inversion", "vida")]
+    facts = [[name, value] for name, value, _ in study.facts if name in names]
+    return [["", study.title], *facts] if facts else []
+
+
 def company(a: Analysis, language: str) -> View | None:
     """None en una petrolera y en los análisis anteriores a esta sección."""
     if agents.COMPANY.key not in a.steps:

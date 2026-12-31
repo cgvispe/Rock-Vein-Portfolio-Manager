@@ -11,6 +11,7 @@
 {% if sec.configured %}<p class="hint">Se bajan los documentos de todas las compañías del catálogo, para no revelar cuáles te interesan.</p>{% endif %}
 {% if wires.last %}<p>Última lectura de {{ wires.sources|join(", ") }}: {{ wires.last|moment }}.</p>{% endif %}
 {% for source, error in wires.failed.items() %}<p class="warn">{{ source }}: <span>{{ error }}</span></p>{% endfor %}</div>
+{% if followed %}<a class="button" href="/sesion">Sesión en vivo</a>{% endif %}
 </section>
 <nav class="lists" aria-label="Carteras de seguimiento">
   {% if lists %}<a href="/seguimiento" {% if not chosen %}aria-current="page"{% endif %}>Todas <b>{{ followed }}</b></a>{% for x in lists %}<a href="/seguimiento?cartera={{ x.id }}" {% if x == chosen %}aria-current="page"{% endif %}>{{ x.name|e }} <b>{{ sizes[x.id] }}</b></a>{% endfor %}{% endif %}

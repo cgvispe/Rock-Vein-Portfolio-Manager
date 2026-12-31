@@ -16,7 +16,7 @@ OTHERS=5  # de las de antes de actualizar, y de las de antes de restaurar
 save() {
   find "$DIR" -maxdepth 1 -name '.a-medias-*' -mmin +60 -delete
   part=$(mktemp "$DIR/.a-medias-XXXXXX")
-  if pg_dump --format=custom --no-owner --exclude-table-data=source_copies --file="$part" && pg_restore --list "$part" >/dev/null
+  if pg_dump --format=custom --no-owner --exclude-table-data=source_copies --exclude-table-data=video_images --file="$part" && pg_restore --list "$part" >/dev/null
   then mv "$part" "$DIR/$1"; echo "Copia hecha: $1"
   else rm -f "$part"; echo "No se ha podido hacer la copia." >&2; return 1
   fi

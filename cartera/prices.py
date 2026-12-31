@@ -1,8 +1,9 @@
 """Cotización de las compañías del catálogo y de los fondos de referencia.
 
-Se pide siempre el precio de todas las que cotizan en el mercado de cada fuente. Este módulo no
-consulta la cartera ni la lista de seguimiento: las peticiones son las mismas para cualquiera. Solo
-se guarda el último precio. Para cubrir otro mercado se añade una fuente a `SOURCES`.
+Se pide siempre el precio de todas las que cotizan en el mercado de cada fuente, menos el de las que
+ya están llegando por el canal continuo (`stream`). Este módulo no consulta la cartera ni la lista
+de seguimiento: las peticiones son las mismas para cualquiera. Se guardan el último precio y su
+recorrido de unos días (`trail`). Para cubrir otro mercado se añade una fuente a `SOURCES`.
 
 `keep_fresh` da vueltas a la lista mientras la bolsa está abierta; la llaman las pantallas
 abiertas y, cada minuto, la revisión de alertas.
@@ -24,7 +25,7 @@ from sqlalchemy import delete, func, select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
-from . import companies, funds, keys, refresh
+from . import companies, funds, keys, refresh, trail
 from .db import describe, engine
 from .models import CompanyPrice, PriceRun, User
 
@@ -37,6 +38,7 @@ EVERY = timedelta(seconds=30)  # entre el final de una vuelta y la siguiente
 CAREFUL = timedelta(minutes=2)  # si algo ha fallado; el límite de Finnhub es por minuto
 SLOW = timedelta(minutes=15)  # si no llega nada nuevo: festivo, clave rechazada o avería
 LIVELY = timedelta(minutes=20)
+HEARD = timedelta(minutes=2)  # lo recibido por el canal hace menos no se vuelve a pedir
 KEEP = timedelta(days=7)  # el registro de vueltas crece deprisa
 FINNHUB = "https://finnhub.io/api/v1/quote"
 
@@ -150,12 +152,40 @@ def symbols(market: str) -> list[tuple[str, str]]:
     return out + ([(f.key, f.symbol) for f in funds.FUNDS.values()] if market == "US" else [])
 
 
+def _heard(session: Session, market: str, now: datetime) -> set[str]:
+    """Las que llegan por el canal y ya tienen el cierre anterior, que el canal no da."""
+    opened = datetime.combine(now.astimezone(NEW_YORK).date(), OPENS, NEW_YORK)
+    return set(session.scalars(select(CompanyPrice.company_key).where(
+        CompanyPrice.market == market, CompanyPrice.heard_at > now - HEARD,
+        CompanyPrice.asked_at >= opened, CompanyPrice.previous.is_not(None),
+    )))
+
+
+def _save(session: Session, source: Source, key: str, found: Quote) -> None:
+    fresh = {
+        "price": found.price, "day": found.at.astimezone(NEW_YORK).date(), "at": found.at,
+        "high": found.high, "low": found.low,
+    }
+    row = session.get(CompanyPrice, (key, source.market), populate_existing=True)
+    if row and row.at and row.at > found.at:
+        fresh = {}  # el canal ha traído una operación posterior mientras tanto
+    session.merge(CompanyPrice(
+        company_key=key, market=source.market, currency=source.currency, source=source.name,
+        previous=found.previous, asked_at=datetime.now(UTC), **fresh,
+    ))
+    trail.note(session, key, found.price, found.at)
+    session.commit()
+
+
 def _update(
     session: Session, client: httpx.Client, source: Source, count: Counter[str]
 ) -> None:
     """Guarda los precios y anota en `count` los guardados, los que no hay y los que fallan."""
     row = 0
+    heard = _heard(session, source.market, datetime.now(UTC))
     for key, symbol in symbols(source.market):
+        if key in heard:
+            continue
         if count.total():
             _pause(source.pause)
         try:
@@ -170,13 +200,7 @@ def _update(
         if found is None:
             count["missing"] += 1
             continue
-        session.merge(CompanyPrice(
-            company_key=key, market=source.market, price=found.price,
-            day=found.at.astimezone(NEW_YORK).date(), currency=source.currency,
-            source=source.name, previous=found.previous, high=found.high, low=found.low,
-            at=found.at, asked_at=datetime.now(UTC),
-        ))
-        session.commit()
+        _save(session, source, key, found)
         count["saved"] += 1
 
 
@@ -205,7 +229,7 @@ def run(session: Session) -> str | None:
                 error = (
                     f"{source.name} no ha contestado bien en {count['failed']} de las consultas."
                 )
-            elif not count["saved"]:
+            elif count["missing"] and not count["saved"]:
                 error = f"{source.name} no ha dado ningún precio con esta clave."
         except Exception as exc:
             session.rollback()
@@ -213,6 +237,7 @@ def run(session: Session) -> str | None:
         session.add(PriceRun(
             source=source.name, saved=count["saved"], missing=count["missing"], error=error,
         ))
+        trail.tidy(session)
         session.execute(delete(PriceRun).where(PriceRun.created_at < datetime.now(UTC) - KEEP))
         session.commit()
         errors += [error] if error else []

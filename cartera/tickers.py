@@ -94,6 +94,16 @@ class Tickers:
     def all(self, listings: Iterable[tuple[str, str]]) -> str:
         return ", ".join(join(s, self.place(m, s)) for m, s in listings)
 
+    def traded(
+        self, listings: Iterable[tuple[str, str]], instrument: Instrument | None = None,
+    ) -> list[tuple[str, str]]:
+        """Bolsa y símbolo de donde se sabe en qué bolsa cotiza, primero la del valor propio."""
+        out = [(self.place(m, s), s, m) for m, s in listings]
+        if instrument is not None:
+            out.insert(0, (
+                place(instrument), instrument.symbol, companies.market(instrument) or ""))
+        return [(where, s) for where, s, m in out if where and where != country(m)]
+
     def of(self, key: str, market: str = "") -> str:
         """El primero de una compañía, o el de `market`. Vacío si no se conoce."""
         if key.startswith("valor:"):

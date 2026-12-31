@@ -33,7 +33,9 @@ from . import (
     refresh,
     screener,
     sec,
+    stream,
     tickers,
+    videos,
     watch,
     wires,
 )
@@ -611,6 +613,7 @@ def refresh_prices() -> bool:
     """Para que los avisos de precio no dependan de tener una pantalla abierta."""
     with Session(engine()) as session:
         metals.keep_fresh(session)
+        stream.keep_open()
         return prices.keep_fresh(session)
 
 
@@ -622,7 +625,7 @@ def start() -> threading.Event:
         while not stop.wait(EVERY):
             for task in (
                 lambda: refresh_sec(datetime.now(UTC)), refresh_prices,
-                closes.keep_fresh, wires.keep_fresh, check_all,
+                closes.keep_fresh, wires.keep_fresh, videos.tidy, check_all,
             ):
                 try:
                     task()

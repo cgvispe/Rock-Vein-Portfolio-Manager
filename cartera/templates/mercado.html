@@ -2,25 +2,44 @@
 {% from "_partes.html" import trend, reading_facts, unlock with context %}
 {% block title %}Mercado{% endblock %}
 {% block wide %} class="full"{% endblock %}
-{% block head %}<link rel="stylesheet" href="/static/panel.css"><script src="/static/panel.js" defer></script><script src="/static/mercado.js" defer></script><script src="/static/vivo.js" defer></script>
+{% block head %}<link rel="stylesheet" href="/static/panel.css"><link rel="stylesheet" href="/static/mercado.css"><script src="/static/panel.js" defer></script><script src="/static/mercado.js" defer></script><script src="/static/precios.js" defer></script><script src="/static/directo.js" defer></script><script src="/static/reloj.js" defer></script>
 {% endblock %}
 {% block body %}
 <h1>Mercado</h1>
-<nav class="jump" aria-label="En esta página"><a href="#metales">Metales en directo</a>{% if not quotes_off %}<a href="#ahora">Ahora mismo</a>{% if mine %}<a href="#mias">Tus compañías</a>{% endif %}{% endif %}<a href="#pulso">Pulso del mercado</a>{% if items %}<a href="#serie">Gráficas</a>{% endif %}{% if own %}<a href="#tendencias">Tendencia de tus valores</a>{% endif %}</nav>
-<p class="note bad" data-parado hidden>Los precios han dejado de actualizarse: la aplicación no contesta o tu sesión ha caducado. Vuelve a cargar la página.</p>
-<section class="card" id="metales" data-trozo="/mercado/metales">{% include "_metales.html" %}</section>
-{% if quotes_off %}{{ unlock("finnhub") }}
-{% else %}
-<section class="card" id="ahora" data-trozo="/mercado/ahora">{% include "_ahora.html" %}</section>
-{% if mine %}<section class="card" id="mias">
-  <h2>Tus compañías en EE. UU.</h2>
-  <div class="scroll"><table>
-  <thead><tr><th>Compañía</th><th class="n">Precio</th><th class="n">Hoy</th><th>Última operación</th></tr></thead>
-  <tbody>{% for x in mine %}<tr data-vivo="{{ x.key }}"><td><a href="{{ x.link }}"><strong>{{ x.name }}</strong></a><small class="ticker">{{ tickers.of(x.key, "US") }}</small></td>
-    <td class="n" data-campo="precio">{{ x.quote.precio }}</td><td class="n {{ x.quote.tono }}" data-campo="cambio">{{ x.quote.cambio }}</td><td data-campo="hora">{{ x.quote.hora }}</td></tr>{% endfor %}</tbody></table></div>
-  <p class="hint">Las que tienes o sigues y cotizan en EE. UU., en dólares, aunque las hayas comprado en otra bolsa.{% if unquoted %} Otras {{ unquoted }} no tienen precio en directo: todavía no hay una fuente para Canadá, Australia ni el Reino Unido.{% endif %}</p>
-</section>{% endif %}
-{% endif %}
+<nav class="jump" aria-label="En esta página"><a href="/sesion">Tus valores en la sesión</a><a href="#directo">En directo</a><a href="#bolsas-metales">Bolsas de metales</a><a href="#pulso">Pulso del mercado</a>{% if items %}<a href="#serie">Gráficas</a>{% endif %}{% if own %}<a href="#tendencias">Tendencia de tus valores</a>{% endif %}</nav>
+{% include "_franja.html" %}
+<script type="application/json" id="mias">{{ mine|tojson }}</script>
+<section class="monitor" id="directo" aria-label="Precios en directo">
+  <div class="strip"><p id="bolsa"></p><p id="metales"></p><button type="button" class="quiet" id="pausa" aria-pressed="false">Pausar</button></div>
+  <div class="desk">
+    <article class="pane wide">
+      <div class="between top"><div><h2 id="nombre"></h2><p class="figure"><b id="precio"></b> <strong id="cambio"></strong></p></div>
+        <div class="seg" id="ventana" role="group" aria-label="Periodo de la gráfica"></div></div>
+      <div class="chart" id="vivo"></div>
+      <p class="hint" id="detalle"></p>
+    </article>
+    <article class="pane"><h2>Últimos cambios</h2><ol class="tape" id="cinta"></ol><p class="hint" id="quieto">Aquí aparece cada precio nuevo, con su hora, según llega.</p></article>
+  </div>
+  <div class="boards" id="tablas"></div>
+  <article class="pane" id="catalogo" hidden>
+    <div class="between"><h2>Catálogo en EE. UU.</h2><span class="scale"><small>Bajan</small><i></i><small>Suben</small></span></div>
+    <div class="mosaic" id="mosaico"></div>
+  </article>
+  {% if m.far %}<p class="hint warn">Desconfía del precio del oro: se separa demasiado del oficial.</p>{% endif %}
+  {% for x in m.odd %}<p class="hint warn">{{ x.name }}: no se enseña, porque el precio recibido no se parece al último dato oficial.</p>{% endfor %}
+  <details class="note"><summary>De dónde sale cada precio</summary>
+  <ul>
+    <li>Cada cambio es un precio real recibido, con la hora que da su fuente. Si no llega ninguno nuevo, nada se mueve.</li>
+    <li><strong>Metales:</strong> precio al contado, de gold-api.com, que lo renueva cada 30 segundos. La variación se mide desde el último precio que la aplicación guardó en la sesión anterior, así que puede no ser el del cierre. Cada sesión empieza a las 17:00 de Nueva York.</li>
+    {% if m.official and m.gap is not none %}<li>El oro del Banco Nacional de Polonia, del {{ m.official.day|day }}, era de {{ m.official.price|num(0) }} USD por onza. Diferencia con el de ahora: {{ m.gap|move }}.</li>{% endif %}
+    {% if not quotes_off %}<li><strong>Bolsa de EE. UU.:</strong> precios de Finnhub, solo para tu uso personal. Unos 50 valores, siempre los mismos, pueden llegar operación a operación; el resto se pregunta por vueltas y tarda uno o dos minutos.</li>
+    <li><strong>Fondos:</strong> cotizan en EE. UU. y siguen a cada metal, sector o país. Fíjate en la variación del día: su precio no es el del metal, y los de futuros se van separando de él con los meses.</li>{% endif %}
+    <li><strong>Gráficas:</strong> un punto por minuto desde que la aplicación está encendida. Un hueco es un rato sin precios.</li>
+    {% if unquoted %}<li>De las compañías que tienes o sigues, {{ unquoted }} no tienen precio en directo: todavía no hay una fuente para Canadá, Australia ni el Reino Unido.</li>{% endif %}
+  </ul></details>
+</section>
+{% if quotes_off %}{{ unlock("finnhub") }}{% endif %}
+{% include "_bolsas.html" %}
 {% if not items %}
 <h2 id="pulso">Pulso del mercado</h2>
 <p class="note">Todavía no hay datos de mercado guardados. Se descargan solos al arrancar la aplicación o al pulsar «Actualizar» en Cartera; la primera vez puede tardar unos minutos.</p>

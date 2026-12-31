@@ -14,7 +14,7 @@ os.environ["ALLOWED_HOSTS"] = "testserver"
 
 from sqlalchemy.orm import Session  # noqa: E402
 
-from cartera import auth, metals, refresh, symbols, wires  # noqa: E402
+from cartera import auth, metals, refresh, stream, symbols, wires  # noqa: E402
 from cartera.db import engine  # noqa: E402
 from cartera.models import Base, FxRate, User  # noqa: E402
 
@@ -37,6 +37,8 @@ def no_market_downloads(monkeypatch):
     monkeypatch.setattr(refresh, "update_market", lambda session: {})
     monkeypatch.setattr(metals, "start", lambda: None)
     monkeypatch.setattr(metals, "_failed", None)
+    monkeypatch.setattr(stream, "start", lambda: None)
+    monkeypatch.setattr(stream, "_state", stream._State())
     monkeypatch.setattr(wires, "start", lambda asked=False: None)
     monkeypatch.setattr(symbols, "update", lambda session, today: 0)
 

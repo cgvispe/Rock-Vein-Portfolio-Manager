@@ -54,7 +54,30 @@ positions.
 - Selecting a metal, country, stage or currency filters the screen. The filter is removed at the top.
 - Selecting a company opens its page: price, transactions, where the result comes from, trend, projects, analyses and news.
   From there you can follow it or “Create a price alert”.
+- “Where the projects are” has two views. “Countries” colours the countries and filters when you select one. “Projects” places
+  each project: hovering shows its stage, metals, deposit type, geological setting, rocks, age and measured, indicated and
+  inferred resources, as far as each is known, plus the figures of the economic study if your latest analysis found them. Resources are those
+  the company publishes, with a link to its website; some give only their own share, and that is shown. Zoom with the buttons, a double click or, after selecting the map, the wheel; a circle with a number groups
+  several. The location of two in five projects in the catalogue is included; the rest are listed as “No known location”.
 - The table of positions is sorted by selecting a column heading.
+
+### Completing a project
+“Complete locations and data”, next to the map, lists the projects not yet placed of the companies you hold and follow. You can also
+get there from each company's page.
+
+- **Location by hand:** type the latitude and longitude, for example copied from a map, and select “Save”. Decimals, degrees, minutes and
+  seconds, and UTM with its zone are accepted. “Search on Google Maps” opens its website with the project's name and country; there,
+  right-clicking the point copies its coordinates. If the point falls outside the project's country, it is not saved. Leave it blank to remove it.
+- **With the AI:** this is optional, needs Claude connected and only searches when you select “Search for what is missing”: location, deposit type, geology,
+  resources and reserves. It shows the estimated cost first. It reads each company's official website and the SEC, not SEDAR+ or ASX, which do not allow programs.
+- Each item is saved only if it is written in the document, with its sentence, its link and its date if stated. If the tonnes, grade and
+  content do not agree, it is discarded. Check them: the AI may have picked another area of the same property. “Remove” deletes one.
+- Resources are estimated mineralisation; reserves are the part a study considers profitable to mine. They are shown separately and not
+  added up, because many companies include reserves within resources. A project in exploration has no reserves.
+- **What the AI receives:** the names of the companies you hold or follow with projects not yet located or missing data, and the names of those
+  projects. It is not told which you own, and no quantities or amounts are sent. From a company's page, only that one is sent.
+- What you type takes priority over the catalogue, and the catalogue over what the AI finds. What is not found can be
+  searched for again after three months, or sooner from the company's page.
 
 ### What each figure means
 - “Unrealised” is in the currency of each security and does not include dividends. The total result adds up sales, dividends
@@ -81,6 +104,16 @@ Companies you watch without owning them, with a note of your own. It shows open-
 - “Update news” looks for what is new in all of them. The first SEC download can take several minutes. The others are read
   on their own while the application is on, and if a website does not answer, the screen says so.
 - The AI can read a press release from the SEC: open it and look for “Analyse this press release with AI”. It costs money.
+
+### YouTube videos
+- On the page of a company in your portfolio or watchlist, “Search videos” brings analyses, interviews and podcasts from
+  YouTube, including third-party ones. It needs a free Google key in Settings.
+- The search suggests the name and, if known, the symbol with its exchange. You can change the text. If videos about another company appear, add a word, such as its metal.
+- “Most recent” and “Most relevant” are the two orders YouTube offers. The star marks a favourite, and “Favourites only”
+  leaves just those.
+- Thumbnails are downloaded when you search. Results are deleted after 30 days, because YouTube requires it. Favourites stay, but without a title or picture until you search
+  again.
+- Each search uses two of the 100 free queries a day.
 
 ### Several watchlists
 - “New watchlist” creates one; open it and, further down, you can rename or delete it. “All” shows them together.
@@ -139,7 +172,19 @@ filter to know where to start, and its points are a criterion not tested against
 Describes where metals, the dollar, rates, currencies and stock markets are heading. It does not predict.
 
 ### Using it
-- Gold, silver, platinum, palladium and copper refresh every minute, with no key. Live US prices need the free Finnhub key.
+- At the top, live prices: a large chart, the latest changes and tables of metals, energy, miners, stock markets and your
+  companies. Press a row or a catalogue tile to see it on the chart, over 15 minutes, 1 hour or the session.
+- A figure lights up when its price changes. Each one carries its time and nothing moves without a new price. “Pause”
+  holds it still.
+- Gold, silver, platinum, palladium and copper refresh every 30 seconds, with no key. US prices need the free Finnhub key:
+  up to 50 fixed securities stream continuously and the rest come every minute or two. Canada, Australia and the United
+  Kingdom have no live price.
+- If the day’s chart starts late, the application was off: the path is saved while it is running.
+- Under “Metals exchanges”, one bar per exchange shows when it opens and closes today, in Madrid time, with the next London
+  auctions below. Holidays are reviewed up to the end of 2027; after that, the screen warns you.
+- Below are the London closes and lithium, the copper held in the warehouses of three exchanges and what funds are betting
+  on in New York. They need no key: they refresh once a day and with “Update”. Each day’s closes are published in the early
+  afternoon, and fund positions once a week.
 - Choose an indicator and a period to see its chart with both averages. Each block says whether it helps or hurts miners.
 - The trend of a security of yours needs 200 sessions of saved prices.
 
@@ -148,6 +193,24 @@ Describes where metals, the dollar, rates, currencies and stock markets are head
   one; downward, both are below; no direction, if they disagree.
 - Momentum: how much it has changed over 1, 3, 6 and 12 months. RSI: from 0 to 100, the speed of the move over some 14
   sessions; above 70 is a very fast rise and below 30, a very fast fall.
+- Inventories: when they fall, metal is usually short in the near term; when they rise, there is usually a surplus. They
+  also change when copper is moved from one country to another.
+- Difference: fund contracts betting on a rise minus those betting on a fall. “Against the last year” places it between its
+  low and its high. An extreme position does not say where the price will go.
+
+## Your securities in the session (/sesion)
+What you own and what you follow, live, one by one. Open it with “Live session” in Portfolio and Watchlist, or from Market.
+
+### Using it
+- At the top, how much your portfolio moves in the session, as a percentage and in money, with its chart. It only counts the
+  shares with a live price, and says what part of the portfolio they are. Currency moves are left out.
+- Below, one card per security: price, change, path of the day, low and high, weight and contribution. Filter by portfolio or
+  watchlist and order by move, gain, weight or name.
+- Only what is listed in the US has a live price, with the free Finnhub key. If you bought the share in Canada, it shows the
+  US one, in dollars.
+- “Streaming” arrives within seconds; “In rounds”, every minute or two.
+- “No live price” lists the rest, with their latest known close and the reason.
+- There is no volume: the free source does not give the day’s total.
 
 ## Analysis (/analisis)
 A team of AI agents studies a company. You need to connect an AI in Settings. There is an example that does not need it. An
@@ -247,7 +310,7 @@ and Melilla), Navarre, Álava, Bizkaia or Gipuzkoa. With no region chosen it cal
   of dividends a year are exempt.
 
 ## Transactions (/operaciones)
-List of entries, with filters by security, date and status.
+List of entries, with filters by security, type, date and status. “Type” takes several at once.
 
 ### Adding or removing
 - To enter something by hand you need a manual account, created in Import. Then open “Add a transaction”.
@@ -319,8 +382,8 @@ Language of the screens and of what the AI writes, connection keys and AI usage.
 ### Connections and data
 - Tax residence: country and, in Spain, region. “Tax” depends on it.
 - Connections, in three groups. Each one says where to get it and its price.
-  - Data providers: SEC (free, a contact email), EODHD and Finnhub (free key for personal use) and the
-    news feeds, which come switched on.
+  - Data providers: SEC (free, a contact email), EODHD and Finnhub (free key for personal use),
+    YouTube (free Google key) and the news feeds, which come switched on.
   - Brokers: Interactive Brokers (Flex key, read-only) and DeGiro, which has no key and is imported with files.
   - AI connectors: artificial intelligence, pay as you go and with an API key. A chat subscription does not work.
 - The AIs are a list. The main one makes the analyses; “Add an AI” lets you add up to ten to compare. They can be another model
@@ -363,12 +426,15 @@ the amounts, the taxes or the other analyses, and it cannot change anything or s
 - The portfolio, the amounts and the taxes are stored in your installation. The app has no advertising and does not track what
   you do.
 - The connection with the broker only reads: it cannot send orders.
-- The AI receives public documents about the company you ask for and your analysis settings, never the portfolio. Do not write
+- The AI receives public documents about the company you ask for and your analysis settings, never the portfolio. If you ask it
+  to locate projects on the map, it receives the names of your companies with projects not yet located, without saying which you own. Do not write
   personal data in your instructions or in a question to the assistant.
 - Automatic downloads from the SEC, Finnhub and EODHD ask for catalogue data regardless of what you own, so as not to reveal
   it. When you prepare an analysis, EODHD may receive the symbol of that company.
 - The news feeds are read in full, the same for everyone, and the companies are looked up on your computer. Those websites
   see your internet address, not which companies interest you. When you open a story they do see which one.
+- YouTube only receives something when you press “Search videos”: the text you see, your favourites for that company, your key
+  and your internet address. Google can work out which companies interest you, but not whether you own them or how much.
 - “See on X”, “View source” and the other links open other websites in your browser, and those websites do see your visit.
 
 ## If something is missing [problemas]

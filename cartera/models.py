@@ -13,6 +13,7 @@ from sqlalchemy import (
     Column,
     DateTime,
     Double,
+    Float,
     ForeignKey,
     Numeric,
     String,
@@ -121,6 +122,48 @@ class ProjectEdit(Base):
     stake: Mapped[Decimal | None] = mapped_column(Numeric(6, 3))
     source: Mapped[str] = mapped_column(String(500), default="")
     updated_on: Mapped[date]
+
+
+class ProjectPlace(Base):
+    """Dónde está un proyecto, según el usuario o según un documento que encontró la IA.
+
+    Sin coordenadas, se buscó y no se encontró: así no se vuelve a pagar por lo mismo.
+    """
+
+    __tablename__ = "project_places"
+    __table_args__ = (UniqueConstraint("user_id", "company_key", "project_key"),)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    company_key: Mapped[str] = mapped_column(String(80))
+    project_key: Mapped[str] = mapped_column(String(80))
+    country: Mapped[str] = mapped_column(String(60))  # si el proyecto cambia de país, no vale
+    latitude: Mapped[float | None] = mapped_column(Float)
+    longitude: Mapped[float | None] = mapped_column(Float)
+    origin: Mapped[str] = mapped_column(String(4))  # mano o ia
+    source: Mapped[str] = mapped_column(String(500), default="")
+    quote: Mapped[str] = mapped_column(String(600), default="")
+    updated_on: Mapped[date]
+
+
+class ProjectFact(Base):
+    """Un dato de geología, recursos o reservas que la IA copió de un documento oficial.
+
+    La clase «visto» no es un dato: apunta el día de la última búsqueda.
+    """
+
+    __tablename__ = "project_facts"
+    __table_args__ = (UniqueConstraint("user_id", "company_key", "project_key", "kind"),)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    company_key: Mapped[str] = mapped_column(String(80))
+    project_key: Mapped[str] = mapped_column(String(80))
+    kind: Mapped[str] = mapped_column(String(8))  # las de `findings`
+    country: Mapped[str] = mapped_column(String(60))  # si el proyecto cambia de país, no vale
+    value: Mapped[dict] = mapped_column(JSON)
+    dated: Mapped[date | None]
+    source: Mapped[str] = mapped_column(String(500))
+    quote: Mapped[str] = mapped_column(String(900))
+    found_on: Mapped[date]
 
 
 watchlist_items = Table(
@@ -485,11 +528,21 @@ class CompanyPrice(Base):
     # Cuándo se cruzó ese precio en la bolsa, y cuándo se preguntó por él.
     at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     asked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    heard_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # por el canal
 
     @property
     def change(self) -> Decimal | None:
         """Variación del día, en tanto por uno."""
         return self.price / self.previous - 1 if self.previous else None
+
+
+class PricePoint(Base):
+    """El recorrido de unos días: el último precio real de cada minuto. Igual para todos."""
+
+    __tablename__ = "price_points"
+    key: Mapped[str] = mapped_column(String(80), primary_key=True)
+    minute: Mapped[datetime] = mapped_column(DateTime(timezone=True), primary_key=True)
+    price: Mapped[Decimal] = mapped_column(Amount)
 
 
 class MetalPrice(Base):
@@ -697,3 +750,46 @@ class WireFeed(Base):
     key: Mapped[str] = mapped_column(String(20), primary_key=True)
     asked_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     error: Mapped[str | None] = mapped_column(String(300))
+
+
+class VideoSearch(Base):
+    """La última búsqueda de vídeos de una persona sobre una compañía."""
+
+    __tablename__ = "video_searches"
+    __table_args__ = (UniqueConstraint("user_id", "company_key"),)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    company_key: Mapped[str] = mapped_column(String(80))
+    text: Mapped[str] = mapped_column(String(100))
+    asked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # la que fue bien
+    error: Mapped[str] = mapped_column(String(300), default="")
+
+
+class Video(Base):
+    """Un vídeo encontrado en YouTube. `newest` y `relevant` son su puesto en cada lista."""
+
+    __tablename__ = "videos"
+    __table_args__ = (UniqueConstraint("user_id", "company_key", "youtube_id"),)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    company_key: Mapped[str] = mapped_column(String(80))
+    youtube_id: Mapped[str] = mapped_column(String(11))
+    title: Mapped[str] = mapped_column(String(200))  # vacío: sin datos recientes
+    channel: Mapped[str] = mapped_column(String(200))
+    published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    seconds: Mapped[int | None]  # lo que dura
+    newest: Mapped[int | None]
+    relevant: Mapped[int | None]
+    favorite: Mapped[bool]
+    fetched_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class VideoImage(Base):
+    """La miniatura de un vídeo, aparte para no leerla con la lista. No entra en las copias."""
+
+    __tablename__ = "video_images"
+    video_id: Mapped[int] = mapped_column(
+        ForeignKey("videos.id", ondelete="CASCADE"), primary_key=True
+    )
+    body: Mapped[bytes]
+    fetched_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))

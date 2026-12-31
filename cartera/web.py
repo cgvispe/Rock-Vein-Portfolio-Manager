@@ -41,6 +41,7 @@ from . import (
     assistant,
     australia,
     auth,
+    bourses,
     brief,
     chapters,
     closes,
@@ -48,9 +49,11 @@ from . import (
     config,
     connections,
     contrast,
+    coordinates,
     copies,
     criteria,
     degiro,
+    findings,
     flex,
     fx,
     gather,
@@ -62,11 +65,14 @@ from . import (
     links,
     live,
     local,
+    locate,
     manual,
     market,
     metals,
+    mine,
     notes,
     panel,
+    places,
     portfolio,
     prices,
     quotes,
@@ -76,6 +82,7 @@ from . import (
     report_company,
     screener,
     sec,
+    stream,
     studies,
     symbols,
     tabs,
@@ -86,7 +93,9 @@ from . import (
     tickers,
     usage,
     valuation,
+    venues,
     versus,
+    videos,
     watch,
     wires,
 )
@@ -107,6 +116,7 @@ from .models import (
     Screen,
     SecFiling,
     User,
+    Video,
     Watch,
     Watchlist,
 )
@@ -130,7 +140,7 @@ STEP_NAMES = {
         *agents.ROLES, agents.DRILLS, agents.PROSPECTS, agents.COMPANY, agents.VENTURE)},
     usage.FRONT: "Portada del informe",
     usage.TRANSLATION: "Traducir el informe", usage.NOTE: "Notas de prensa",
-    usage.HELP: "Preguntas al asistente",
+    usage.HELP: "Preguntas al asistente", usage.PLACE: "Completar proyectos",
     usage.OLD: "Sin reparto por pasos",
 }
 
@@ -251,6 +261,7 @@ def live_text(found: CompanyPrice) -> dict[str, str]:
 
 templates.env.filters["ago"] = ago
 templates.env.filters["dec"] = Decimal
+templates.env.filters["clock"] = videos.clock
 templates.env.globals["marks"] = connections.MARKS
 templates.env.filters["model"] = ai.model_name
 templates.env.filters["company"] = versus.title
@@ -281,6 +292,8 @@ templates.env.globals.update(
     lines=report.lines, gas_now=report.gas_now, metal=report.metal,
     languages=brief.LANGUAGES, columns=manual.COLUMNS,
     tell=alerts.tell, on_x=links.x, unusual_volume=links.UNUSUAL_VOLUME,
+    on_youtube=links.youtube, youtube_terms=links.YOUTUBE_TERMS,
+    google_privacy=links.GOOGLE_PRIVACY,
     interface=i18n.LANGUAGES, language=i18n.language, script=i18n.script,
     ticker=tickers.own, topics=sec.topics, original=sec.original, codes=sec.CODES,
 )
@@ -432,6 +445,12 @@ def create_app() -> FastAPI:
             raise HTTPException(404)
         return found
 
+    def own_video(session: Session, user: User, video_id: int) -> Video:
+        found = session.get(Video, video_id)
+        if found is None or found.user_id != user.id:
+            raise HTTPException(404)
+        return found
+
     def own_list(session: Session, user: User, list_id: int) -> Watchlist:
         found = session.get(Watchlist, list_id)
         if found is None or found.user_id != user.id:
@@ -457,6 +476,36 @@ def create_app() -> FastAPI:
             "trades": sec.trades(session, [key]), "wires": wires.configured(),
         }
 
+    def keys_of(instrument: Instrument, profile: companies.Profile) -> set[str]:
+        """Todas las claves con las que se ha podido guardar algo de ese valor."""
+        return {profile.key, companies.own_key(instrument), companies.free_key(
+            companies.market(instrument) or "", instrument.symbol)}
+
+    def video_shelf(
+        request: Request, session: Session, user: User, known: Collection[str], name: str,
+        listings: Sequence[tuple[str, str]], key: str, instrument: Instrument | None = None,
+    ) -> videos.Shelf | None:
+        if not videos.configured():
+            return None
+        params = request.query_params
+        traded = tickers.Tickers(session, user).traded(listings, instrument)
+        return videos.shelf(
+            session, user, known, videos.suggestion(name, traded, companies.is_miner(key)),
+            params.get("videos", ""), bool(params.get("favoritos")),
+        )
+
+    def find_videos(
+        request: Request, session: Session, user: User, key: str, known: Collection[str],
+        text: str, to: str,
+    ) -> Response:
+        """Busca y vuelve a la ficha, que dice si ha ido bien."""
+        if not videos.configured():
+            raise HTTPException(404)
+        if not (wanted := videos.clean(text)):
+            return back(request, f"{to}#videos", "Escribe qué vídeos quieres buscar.", False)
+        videos.search(session, user, key, known, wanted)
+        return RedirectResponse(f"{to}#videos", 303)
+
     def company_page(
         request: Request, session: Session, user: User, key: str, profile: companies.Profile,
         name: str, listings: Sequence[tuple[str, str]], followed: Watch | None,
@@ -471,9 +520,13 @@ def create_app() -> FastAPI:
             watch=followed, track=companies.TRACK,
             past=studies.history(session, user, {key}, name),
             sec_data=sec_data(session, profile.key),
-            australian=australia.about(name, listings),
+            australian=(sheet := australia.about(name, listings)),
+            spots=places.payload(profile, sheet, places.studied(session, user).get(key)),
             links=links.official(name, listings) + links.ceo(listings)
             + [links.x(name, listings)],
+            shelf=video_shelf(
+                request, session, user, {key, profile.key}, name, listings, profile.key
+            ) if followed else None,
         )
 
     def user_accounts(session: Session, user: User, kind: str | None = None) -> list[Account]:
@@ -583,10 +636,18 @@ def create_app() -> FastAPI:
         book = panel.Book(session, user)
         history, held = panel.build(book, data), panel.positions(data)
         followed = watch.build(session, user, {x.instrument.id for x in held})
+        read = places.studied(session, user)
+        projects = {
+            x.instrument.id: places.payload(
+                profile, australia.about(profile.company.name, profile.company.listings)
+                if profile.company and "Australia" in profile.countries else None,
+                read.get(profile.key),
+            ) for x in held if (profile := x.rows[0].profile)
+        }
         return page(
             request, "cartera.html", user=user, p=data, r=refresh.status(session, user),
             held=held, history=history,
-            chart=panel.payload(book, history, data, held, hides(request)),
+            chart=panel.payload(book, history, data, held, hides(request), projects),
             totals={m.instrument.id: m.amount for m in history.periods[panel.ALL].moves}
             if history.periods else {},
             followed=(watched := [f for f in followed if not f.held]),
@@ -622,18 +683,20 @@ def create_app() -> FastAPI:
             if instrument.asset_class == "STK" else None,
             past=studies.history(
                 session, user,
-                {profile.key, companies.own_key(instrument), companies.free_key(
-                    companies.market(instrument) or "", instrument.symbol)},
+                keys_of(instrument, profile),
                 profile.company.name if profile.company else instrument.name or instrument.symbol,
             ),
             sec_data=sec_data(session, profile.key) if profile.company else None,
             row=screener.one(session, user, profile.key, today) if profile.company else None,
             live=live_quotes(session, user).get(profile.key) if profile.company else None,
-            australian=australia.about(
+            australian=(sheet := australia.about(
                 profile.company.name if profile.company else instrument.name,
                 profile.company.listings if profile.company
                 else [(companies.market(instrument) or "", instrument.symbol)],
-            ) if instrument.asset_class == "STK" else None,
+            ) if instrument.asset_class == "STK" else None),
+            spots=places.payload(
+                profile, sheet, places.studied(session, user).get(profile.key)
+            ),
             links=links.official(
                 name := profile.company.name if profile.company
                 else instrument.name or instrument.symbol,
@@ -641,7 +704,52 @@ def create_app() -> FastAPI:
                 else [(companies.market(instrument) or "", instrument.symbol)],
             ) + links.ceo(listings) + [links.x(name, listings)]
             if instrument.asset_class == "STK" else [],
+            shelf=video_shelf(
+                request, session, user, keys_of(instrument, profile), name, listings, profile.key,
+                instrument,
+            ) if instrument.asset_class == "STK" else None,
         )
+
+    @app.post("/compania/{instrument_id}/videos")
+    def instrument_videos(
+        request: Request, instrument_id: int, texto: str = Form("", max_length=300),
+        user: User = Depends(current_user), session: Session = Depends(get_session),
+    ):
+        instrument = own_instrument(session, user, instrument_id)
+        profile = companies.profile(instrument, companies.edits(session, user))
+        return find_videos(
+            request, session, user, profile.key, keys_of(instrument, profile), texto,
+            f"/compania/{instrument.id}",
+        )
+
+    @app.post("/seguimiento/{watch_id}/videos")
+    def followed_videos(
+        request: Request, watch_id: int, texto: str = Form("", max_length=300),
+        user: User = Depends(current_user), session: Session = Depends(get_session),
+    ):
+        key = own_watch(session, user, watch_id).company_key
+        return find_videos(request, session, user, key, {key}, texto, f"/seguimiento/{watch_id}")
+
+    @app.get("/videos/{video_id}/miniatura")
+    def video_picture(
+        video_id: int, user: User = Depends(current_user), session: Session = Depends(get_session),
+    ):
+        body = videos.picture(session, own_video(session, user, video_id))
+        if body is None:
+            raise HTTPException(404)
+        return Response(body, media_type="image/jpeg", headers={
+            "Cache-Control": "private,max-age=86400",
+        })
+
+    @app.post("/videos/{video_id}/favorito")
+    def favorite_video(
+        request: Request, video_id: int, user: User = Depends(current_user),
+        session: Session = Depends(get_session),
+    ):
+        video = own_video(session, user, video_id)
+        video.favorite = not video.favorite
+        session.commit()
+        return RedirectResponse(f"{came_from(request) or '/seguimiento'}#videos", 303)
 
     @app.post("/compania/{instrument_id}/seguir")
     def follow_instrument(
@@ -678,8 +786,7 @@ def create_app() -> FastAPI:
         return {k: live_text(p) for k, p in prices.recent(session, date.today()).items()}
 
     def followed_by(session: Session, user: User) -> list[watch.Followed]:
-        held = {r.instrument.id for r in portfolio.build(session, user, date.today()).rows}
-        return watch.build(session, user, held)
+        return watch.build(session, user, held_ids(session, user))
 
     def followed_rows(
         session: Session, user: User, items: list[watch.Followed]
@@ -1216,30 +1323,28 @@ def create_app() -> FastAPI:
             prices.keep_fresh(session)
         return live_quotes(session, user)
 
-    @app.get("/mercado/ahora")
-    def market_now(
-        request: Request, user: User = Depends(current_user),
-        session: Session = Depends(get_session),
-    ):
-        if not prices.allowed(user):
-            raise HTTPException(404)
-        prices.keep_fresh(session)
-        return renderers[i18n.language()].TemplateResponse(
-            request, "_ahora.html", {
-                "b": live.board(session, datetime.now(UTC)),
-                "tickers": tickers.Tickers(session, user),
-            }
-        )
-
-    @app.get("/mercado/metales")
-    def metals_now(
-        request: Request, user: User = Depends(current_user),
-        session: Session = Depends(get_session),
-    ):
+    @app.get("/mercado/directo")
+    def market_live(
+        desde: int | None = Query(None, ge=0, le=9_999_999_999_999),
+        user: User = Depends(current_user), session: Session = Depends(get_session),
+    ) -> dict:
+        """Los precios de la pantalla abierta. Con `desde`, solo lo llegado después."""
         metals.keep_fresh(session)
-        return renderers[i18n.language()].TemplateResponse(
-            request, "_metales.html", {"m": metals.board(session, datetime.now(UTC))}
-        )
+        quotes = prices.allowed(user)
+        if quotes:
+            prices.keep_fresh(session)
+            stream.keep_open()
+        since = datetime.fromtimestamp(desde / 1000, UTC) if desde is not None else None
+        return live.feed(session, datetime.now(UTC), quotes, since)
+
+    @app.get("/mercado/recorrido")
+    def market_path(
+        valor: str = Query(max_length=80), user: User = Depends(current_user),
+        session: Session = Depends(get_session),
+    ) -> list[list[float]]:
+        if not valor.startswith(metals.PREFIX) and not prices.allowed(user):
+            raise HTTPException(404)
+        return live.path(session, valor, datetime.now(UTC))
 
     def own_quotes(
         session: Session, user: User, held: list[panel.Position]
@@ -1255,10 +1360,23 @@ def create_app() -> FastAPI:
             found.setdefault(f.profile.key, (f.name, f.link))
         now = live_quotes(session, user)
         rows = [
-            {"key": key, "name": name, "link": link, "quote": now[key]}
+            {"key": key, "name": name, "link": link}
             for key, (name, link) in found.items() if key in now
         ]
         return sorted(rows, key=lambda r: r["name"].lower()), len(found) - len(rows)
+
+    @app.get("/sesion")
+    def floor(
+        request: Request, user: User = Depends(current_user),
+        session: Session = Depends(get_session),
+    ):
+        """La sesión, valor a valor. Los precios los pide la pantalla a `/mercado/directo`."""
+        now, off = datetime.now(UTC), prices.off(user)
+        found = mine.build(session, user, date.today())
+        return page(
+            request, "sesion.html", user=user, quotes_off=off, found=found,
+            feed=live.feed(session, now, not off), own=mine.payload(found, hides(request)),
+        )
 
     @app.get("/mercado")
     def pulse(
@@ -1269,11 +1387,12 @@ def create_app() -> FastAPI:
         items = market.indicators(session, today)
         held = panel.positions(portfolio.build(session, user, today))
         off = prices.off(user)
-        mine, unquoted = ([], 0) if off else own_quotes(session, user, held)
+        followed, unquoted = ([], 0) if off else own_quotes(session, user, held)
         return page(
-            request, "mercado.html", quotes_off=off, mine=mine, unquoted=unquoted,
-            b=None if off else live.board(session, datetime.now(UTC)),
+            request, "mercado.html", quotes_off=off, mine=followed, unquoted=unquoted,
+            feed=live.feed(session, datetime.now(UTC), not off),
             m=metals.board(session, datetime.now(UTC)),
+            clock=venues.clock(datetime.now(UTC), TIMEZONE), board=bourses.board(session, today),
             user=user, items=items, groups=market.groups(items),
             missing=market.missing(items),
             own=market.own(panel.Book(session, user), held), charts=market.payload(items),
@@ -1283,6 +1402,7 @@ def create_app() -> FastAPI:
     def entries(
         request: Request, valor: str = Query("", max_length=40), desde: str = "", hasta: str = "",
         revisar: str = "", pagina: int = Query(1, ge=1, le=100_000),
+        tipo: list[str] = Query([], max_length=50),
         user: User = Depends(current_user), session: Session = Depends(get_session),
     ):
         error = None
@@ -1292,15 +1412,16 @@ def create_app() -> FastAPI:
             until = manual.day(hasta) if hasta else None
         except manual.ManualError as exc:
             error = str(exc)
-        wanted = portfolio.EntryFilter(valor.strip(), since, until, bool(revisar), pagina)
+        chosen = tuple(k for k in ENTRY_KINDS if k in tipo)
+        wanted = portfolio.EntryFilter(valor.strip(), since, until, bool(revisar), pagina, chosen)
         query = {
-            "valor": wanted.symbol, "desde": since or "", "hasta": until or "",
-            "revisar": "1" if wanted.review else "",
+            "valor": wanted.symbol, "tipo": wanted.kinds, "desde": since or "",
+            "hasta": until or "", "revisar": "1" if wanted.review else "",
         }
         return page(
             request, "operaciones.html", user=user, today=date.today(), error=error, f=wanted,
             found=portfolio.list_entries(session, user, wanted),
-            query=urlencode({k: v for k, v in query.items() if v}),
+            query=urlencode({k: v for k, v in query.items() if v}, doseq=True),
             accounts=user_accounts(session, user, "manual"),
         )
 
@@ -1688,6 +1809,103 @@ def create_app() -> FastAPI:
             session.delete(edit)
         session.commit()
         return back_to(request, instrument, f"{instrument.symbol}: proyecto como estaba.")
+
+    def held_ids(session: Session, user: User) -> set[int]:
+        return {r.instrument.id for r in portfolio.build(session, user, date.today()).rows}
+
+    def own_targets(session: Session, user: User, key: str) -> list[locate.Target]:
+        found = locate.targets(session, user, held_ids(session, user), key)
+        if key and not found:
+            raise HTTPException(404)
+        return found
+
+    def places_page(key: str) -> str:
+        return "/ubicaciones" + (f"?{urlencode({'compania': key})}" if key else "")
+
+    @app.get("/ubicaciones")
+    def project_places(
+        request: Request, compania: str = Query("", max_length=80),
+        user: User = Depends(current_user), session: Session = Depends(get_session),
+    ):
+        """Los proyectos sin situar de sus compañías o, con una elegida, todos los suyos."""
+        found = own_targets(session, user, compania)
+        settings, problem = connection(user)
+        searching = settings if settings and ai.searcher(settings) else None
+        today = date.today()
+        return page(
+            request, "ubicaciones.html", user=user, key=compania, problem=problem, maps=links.maps,
+            groups=[
+                (t, [(p, places.at(t.profile, p), places.own_place(p),
+                      places.details(t.profile, p)) for p in shown])
+                for t in found if (shown := [
+                    p for p in t.profile.visible
+                    if compania or p in t.missing or places.own_place(p)
+                    or places.details(t.profile, p)])
+            ],
+            missing=sum(len(t.missing) for t in found),
+            pending=(pending := [(t, x) for t in found if (
+                x := t.wants(None if compania else today))]),
+            searching=searching, last=locate.last(session, user),
+            running=refresh.running(session, locate.LOCK),
+            cost=locate.expected(searching, locate.requests(pending)) if searching else None,
+        )
+
+    @app.post("/ubicaciones")
+    def save_place(
+        request: Request, compania: str = Form(max_length=80),
+        proyecto: str = Form(max_length=80), coordenadas: str = Form("", max_length=200),
+        volver: str = Form("", max_length=80), user: User = Depends(current_user),
+        session: Session = Depends(get_session),
+    ):
+        """Guarda la ubicación escrita. En blanco, vuelve a la que hubiera."""
+        [target] = own_targets(session, user, compania)
+        project = next((p for p in target.profile.visible if p.key == proyecto), None)
+        if project is None:
+            raise HTTPException(404)
+        to = places_page(compania if volver else "")
+        if not coordenadas.strip():
+            locate.forget(session, user, target.key, project.key)
+            session.commit()
+            return back(request, to, f"{project.name}: ubicación quitada.")
+        try:
+            point = coordinates.read(coordenadas, project.country)
+        except coordinates.PlaceError as exc:
+            return back(request, to, str(exc), False)
+        locate.save(session, user.id, target.key, project, point, companies.HAND)
+        session.commit()
+        return back(request, to, f"{project.name}: ubicación guardada.")
+
+    @app.post("/ubicaciones/dato")
+    def drop_finding(
+        request: Request, compania: str = Form(max_length=80),
+        proyecto: str = Form(max_length=80), dato: str = Form(max_length=8),
+        volver: str = Form("", max_length=80), user: User = Depends(current_user),
+        session: Session = Depends(get_session),
+    ):
+        """Quita un dato que copió la IA. No lo vuelve a buscar hasta dentro de tres meses."""
+        [target] = own_targets(session, user, compania)
+        if dato not in findings.GROUPS:
+            raise HTTPException(404)
+        findings.forget(session, user, target.key, proyecto, dato)
+        session.commit()
+        return back(request, places_page(compania if volver else ""), "Dato quitado.")
+
+    @app.post("/ubicaciones/buscar")
+    def search_places(
+        request: Request, compania: str = Form("", max_length=80),
+        user: User = Depends(current_user), session: Session = Depends(get_session),
+    ):
+        found = own_targets(session, user, compania)
+        settings, _ = connection(user)
+        to, today = places_page(compania), date.today()
+        if settings is None or ai.searcher(settings) is None:
+            return back(request, to, "Para buscar hace falta conectar Claude en Ajustes.", False)
+        chosen = [(t, x) for t in found if (x := t.wants(None if compania else today))]
+        if not chosen:
+            return back(request, to, "No queda nada por buscar.")
+        if locate.start(user, chosen, settings) is None:
+            return back(request, to, "Ya hay una búsqueda en marcha.", False)
+        return RedirectResponse(to, 303)
 
     @app.post("/valores/{instrument_id}/precio")
     def add_price(

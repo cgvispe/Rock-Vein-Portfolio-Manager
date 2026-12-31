@@ -120,6 +120,68 @@ def _find(company: str, sites: list[str], since: date | None, used: set[str]) ->
     )
 
 
+WANTS = {
+    "ubicacion": "coordenadas", "tipo": "tipo de depósito",
+    "geologia": "sistema geológico y rocas", "recursos": "recursos", "reservas": "reservas",
+}
+
+
+def projects(
+    name: str, wanted: list[tuple[companies.Project, tuple[str, ...]]], sites: list[str],
+) -> str:
+    """La petición de `locate`: qué falta de cada proyecto, copiado de un documento."""
+    listed = "\n".join(
+        f"{n}. {p.name} ({p.country}). Falta: {', '.join(WANTS[w] for w in what)}."
+        for n, (p, what) in enumerate(wanted, 1))
+    asked = {w for _, what in wanted for w in what}
+    text = (
+        f"Hoy es {date.today().isoformat()}. Busca en {', '.join(sites)} lo que falta de estos "
+        f"proyectos de {name}:\n{listed}\n\n"
+        "Suele estar en la página del proyecto, en la nota de prensa con la última estimación, en "
+        "la tabla anual de reservas y recursos, en el formulario anual y en el informe técnico (NI "
+        "43-101, S-K 1300 o JORC). Prefiere las páginas web y los documentos cortos: abre un "
+        "informe técnico completo solo si no hay otra cosa. Usa siempre la estimación más "
+        "reciente. No pongas nada de memoria: lo que no esté en un documento que hayas abierto se "
+        "deja sin poner.\n\n"
+        "Cita la frase o la fila de la que sale cada cosa y, al final, escribe las líneas que se "
+        "piden, sin nada más en ellas.\n"
+    )
+    if "ubicacion" in asked:
+        text += (
+            "\nCoordenadas: valen las del centro de la propiedad, la mina o la planta. No valen "
+            "las de un sondeo, una ciudad cercana ni la oficina. Si son UTM, copia también la "
+            "zona. Una línea por proyecto:\n"
+            "UBICACION | número | coordenadas copiadas tal cual del documento | dirección del "
+            "documento que abriste\n"
+        )
+    if asked - {"ubicacion"}:
+        text += (
+            "\nDatos: una línea por dato, con el JSON entero en esa línea.\n"
+            'DATO | {"n": 1, "dato": "INF", "toneladas": "58.9", "unidad": "Mt", "leyes": [["Au", '
+            '"1.07", "g/t"]], "contenido": [["Au", "2,030", "koz"]], "parte": false, "fecha": '
+            '"2025-12-31", "titulo": "…", "cabecera": "…", "frase": "…", "url": "https://…"}\n'
+            'DATO | {"n": 1, "dato": "tipo", "es": "Epitermal de baja sulfuración", "en": '
+            '"Low-sulphidation epithermal", "titulo": "…", "frase": "…", "url": "https://…"}\n'
+            "- dato: tipo (tipo de depósito), zona (cinturón, provincia o estructura geológica), "
+            "rocas (las que alojan el mineral), M, I, MI o INF (recursos medidos, indicados, su "
+            "suma e inferidos), P, PR o PP (reservas probadas, probables y su suma). No confundas "
+            "recursos con reservas. Si se publica la suma, pon MI o PP y no las partes.\n"
+            "- De recursos y reservas, solo el total del proyecto, una línea por clase. No sumes "
+            "ni conviertas nada: copia cada cifra como está escrita. unidad: t, kt o Mt, la que "
+            "corresponda a la cifra copiada; si la cabecera dice miles de toneladas, kt. leyes: "
+            "g/t, ppm o %. contenido: oz, koz, Moz, lb, klb, Mlb, t, kt o Mt. Deja fuera los "
+            "metales equivalentes, como AuEq.\n"
+            "- parte: true si las cifras son solo la parte de la compañía. fecha: la de la "
+            "estimación, no la del documento.\n"
+            "- es y en: el dato en español y en inglés, 12 palabras como mucho.\n"
+            "- titulo, cabecera y frase: texto literal del documento, sin puntos suspensivos ni "
+            "arreglos. frase es la fila o la oración con el dato; cabecera, los títulos de las "
+            "columnas; titulo, el de la tabla o el apartado. Uno de los tres tiene que nombrar el "
+            "proyecto. De un PDF, cita también el título y la cabecera.\n"
+        )
+    return text + "\nDe lo que no encuentres, no pongas ninguna línea."
+
+
 def allowed(url: str, sites: list[str]) -> bool:
     try:
         parts = urlsplit(url)

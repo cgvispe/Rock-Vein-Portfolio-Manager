@@ -40,7 +40,7 @@ def back_to_spanish():
 def test_covers_every_screen_and_connection(language, back_to_spanish):
     """Una pantalla nueva sin explicar haría que el asistente dijera que no existe."""
     base = (Path(web.__file__).parent / "templates" / "base.html").read_text(encoding="utf-8")
-    menu = set(re.findall(r'\("(/[a-z]*)", "', base)) | {"/alertas", "/ajustes"}
+    menu = set(re.findall(r'\("(/[a-z]*)", "', base)) | {"/alertas", "/ajustes", "/sesion"}
     menu |= {url for url, _ in tabs.TABS}
     assert menu == set(assistant.SCREENS)
     i18n.use(language)

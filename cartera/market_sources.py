@@ -52,6 +52,8 @@ COLUMNS = {
     # También sirven para valorar petroleras.
     "brent": ("Crude oil, Brent", "($/bbl)"), "gas_ue": ("Natural gas, Europe", "($/mmbtu)"),
     "gas_us": ("Natural gas, US", "($/mmbtu)"),
+    "aluminio": ("Aluminum", "($/mt)"), "zinc": ("Zinc", "($/mt)"), "plomo": ("Lead", "($/mt)"),
+    "hierro": ("Iron ore, cfr spot", "($/dmtu)"), "carbon": ("Coal, Australian", "($/mt)"),
 }
 COUNTRIES = {"CAN": "bolsa_ca", "USA": "bolsa_us", "AUS": "bolsa_au", "GBR": "bolsa_gb"}
 MAX_GOLD_DAYS = 92  # el banco polaco no admite periodos más largos
@@ -232,17 +234,22 @@ def store(session: Session, rows: Rows) -> None:
         ))
 
 
+def attempt(
+    session: Session, errors: dict[str, str], name: str, work: Callable[[], None],
+    describe: Callable[[Exception], str],
+) -> None:
+    """Una fuente. Si falla, se anota y se deshace lo suyo."""
+    try:
+        work()
+        session.commit()
+    except Exception as exc:
+        session.rollback()
+        errors[name] = str(exc) if isinstance(exc, SourceError) else describe(exc)
+
+
 def update(session: Session, today: date, describe: Callable[[Exception], str]) -> dict[str, str]:
     """Actualiza cada fuente por separado y devuelve los fallos: uno no impide las demás."""
-    errors = {}
-
-    def attempt(name: str, work: Callable[[], None]) -> None:
-        try:
-            work()
-            session.commit()
-        except Exception as exc:
-            session.rollback()
-            errors[name] = str(exc) if isinstance(exc, SourceError) else describe(exc)
+    errors: dict[str, str] = {}
 
     def download(fetch: Callable[[date, date], Rows], keys: tuple[str, ...]) -> None:
         since = _since(session, keys, today)
@@ -253,7 +260,10 @@ def update(session: Session, today: date, describe: Callable[[Exception], str]) 
             raise SourceError("Faltan series en la respuesta.")
         store(session, rows)
 
-    attempt("Divisas (Banco Central Europeo)", lambda: currencies(session, today))
+    attempt(session, errors, "Divisas (Banco Central Europeo)",
+            lambda: currencies(session, today), describe)
     for name, (fetch, keys) in SOURCES.items():
-        attempt(name, lambda fetch=fetch, keys=keys: download(fetch, keys))  # type: ignore[misc]
+        attempt(session, errors, name,
+                lambda fetch=fetch, keys=keys: download(fetch, keys),  # type: ignore[misc]
+                describe)
     return errors

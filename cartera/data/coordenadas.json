@@ -1,0 +1,3165 @@
+{
+"consultado": "2026-12-31",
+"puntos": {
+"29metals/capricorn-copper": [
+-19.694,
+139.364,
+"icmm2"
+],
+"abasca-resources/key-lake-south": [
+57.054,
+-105.842,
+"nrcan"
+],
+"abitibi-metals/b26": [
+49.752,
+-78.873,
+"nrcan"
+],
+"abrasilver-resource/diablillos": [
+-25.275,
+-66.79,
+"https://argentina.gob.ar/sites/default/files/portfolio_silver_2024_0.pdf"
+],
+"aeris-resources/cracow": [
+-25.287,
+150.272,
+"icmm2"
+],
+"aeris-resources/jaguar": [
+-28.445,
+121.155,
+"minedex"
+],
+"aeris-resources/tritton": [
+-31.396,
+146.721,
+"wikidata"
+],
+"agnico-eagle-mines/canadian-malartic": [
+48.117,
+-78.062,
+"nrcan"
+],
+"agnico-eagle-mines/detour-lake": [
+50.018,
+-79.718,
+"nrcan"
+],
+"agnico-eagle-mines/fosterville": [
+-36.711,
+144.502,
+"wikidata"
+],
+"agnico-eagle-mines/goldex": [
+48.042,
+-77.58,
+"nrcan"
+],
+"agnico-eagle-mines/hope-bay": [
+68.138,
+-106.609,
+"wikidata"
+],
+"agnico-eagle-mines/ikkari": [
+67.571,
+25.938,
+"icmm2"
+],
+"agnico-eagle-mines/kittila": [
+67.914,
+25.4,
+"wikidata"
+],
+"agnico-eagle-mines/laronde": [
+48.252,
+-78.428,
+"nrcan"
+],
+"agnico-eagle-mines/macassa": [
+48.143,
+-80.072,
+"nrcan"
+],
+"agnico-eagle-mines/marban": [
+48.155,
+-78.005,
+"nrcan"
+],
+"agnico-eagle-mines/meadowbank": [
+65.022,
+-96.073,
+"nrcan"
+],
+"agnico-eagle-mines/meliadine": [
+63.032,
+-92.22,
+"nrcan"
+],
+"agnico-eagle-mines/pinos-altos": [
+28.271,
+-108.298,
+"ofr20171079"
+],
+"agnico-eagle-mines/san-nicolas": [
+22.65,
+-102.0,
+"ofr20091034"
+],
+"aic-mines/eloise": [
+-20.953,
+140.979,
+"wikidata"
+],
+"aic-mines/mt-cuthbert": [
+-19.99,
+139.914,
+"icmm2"
+],
+"alamos-gold/island-gold": [
+48.286,
+-84.45,
+"nrcan"
+],
+"alamos-gold/mulatos": [
+28.651,
+-108.743,
+"wikidata"
+],
+"alamos-gold/qiqavik": [
+61.533,
+-75.409,
+"nrcan"
+],
+"alamos-gold/young-davidson": [
+47.947,
+-80.674,
+"nrcan"
+],
+"albion-resources/gidgee": [
+-27.251,
+119.416,
+"minedex"
+],
+"albion-resources/leinster": [
+-27.818,
+120.706,
+"minedex"
+],
+"alchemy-resources/bryah-basin": [
+-25.705,
+118.847,
+"minedex"
+],
+"aldebaran-resources/altar": [
+-31.481,
+-70.481,
+"ofr20171079"
+],
+"alkane-resources/bjorkdal": [
+64.935,
+20.606,
+"icmm2"
+],
+"alkane-resources/costerfield": [
+-36.888,
+144.798,
+"wikidata"
+],
+"alkane-resources/tomingley": [
+-32.587,
+148.212,
+"icmm2"
+],
+"allied-gold/sadiola": [
+13.883,
+-11.7,
+"wikidata"
+],
+"alphamin-resources/bisie": [
+-1.033,
+27.733,
+"wikidata"
+],
+"amarc-resources/duke": [
+55.25,
+-126.165,
+"nrcan"
+],
+"amarc-resources/joy": [
+57.279,
+-126.74,
+"nrcan"
+],
+"amaroq/black-angel": [
+71.126,
+-51.278,
+"ofr20091252"
+],
+"americas-gold-and-silver/cosala": [
+24.49,
+-106.641,
+"icmm2"
+],
+"americas-gold-and-silver/crescent": [
+47.506,
+-116.074,
+"wikidata"
+],
+"americas-gold-and-silver/galena": [
+47.478,
+-115.97,
+"wikidata"
+],
+"amerigo-resources/minera-valle-central": [
+-34.242,
+-70.68,
+"icmm2"
+],
+"amex-gold-mining/perron": [
+49.023,
+-79.449,
+"nrcan"
+],
+"andean-precious-metals/san-bartolome": [
+-19.63,
+-65.744,
+"ofr20171079"
+],
+"andean-precious-metals/soledad-mountain": [
+34.998,
+-118.18,
+"icmm2"
+],
+"andean-silver/cerro-bayo": [
+-46.543,
+-71.988,
+"ofr20171079"
+],
+"antofagasta/antucoya": [
+-22.63,
+-69.883,
+"ofr20171079"
+],
+"antofagasta/centinela": [
+-22.975,
+-69.061,
+"wikidata"
+],
+"antofagasta/los-pelambres": [
+-31.719,
+-70.491,
+"ofr20171079"
+],
+"antofagasta/zaldivar": [
+-24.221,
+-69.076,
+"ofr20171079"
+],
+"ardea-resources/kalgoorlie-nickel": [
+-30.183,
+121.456,
+"minedex"
+],
+"argenta-silver/el-quevar": [
+-24.364,
+-66.816,
+"wikidata"
+],
+"arianne-phosphate/lac-a-paul": [
+49.889,
+-70.731,
+"wikidata"
+],
+"aris-mining/marmato": [
+5.475,
+-75.596,
+"ofr20171079"
+],
+"aris-mining/segovia": [
+7.08,
+-74.699,
+"ofr20171079"
+],
+"arizona-metals/kay-mine": [
+34.06,
+-112.161,
+"wikidata"
+],
+"artemis-gold/blackwater": [
+53.211,
+-124.93,
+"nrcan"
+],
+"asante-gold/bibiani": [
+6.474,
+-2.307,
+"wikidata"
+],
+"asante-gold/chirano": [
+6.31,
+-2.383,
+"wikidata"
+],
+"asante-gold/kubi": [
+6.009,
+-1.727,
+"wikidata"
+],
+"astral-resources/mandilla": [
+-31.394,
+121.533,
+"minedex"
+],
+"atlantic-lithium/ewoyaa": [
+5.24,
+-1.053,
+"wikidata"
+],
+"aura-minerals/almas": [
+-11.699,
+-47.161,
+"icmm2"
+],
+"aura-minerals/apoena": [
+-15.329,
+-59.269,
+"icmm2"
+],
+"aura-minerals/aranzazu": [
+24.614,
+-101.425,
+"icmm2"
+],
+"aura-minerals/borborema": [
+-6.207,
+-36.288,
+"icmm2"
+],
+"aura-minerals/era-dorada": [
+14.344,
+-89.668,
+"https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1301/2025/06/Preliminary-Economic-Assessment-for-the-Era-Dorada-Project-.pdf"
+],
+"aura-minerals/serra-grande": [
+-14.573,
+-49.967,
+"ofr20171079"
+],
+"aurelia-metals/great-cobar": [
+-31.5,
+145.842,
+"wikidata"
+],
+"avalon-advanced-materials/east-kemptville": [
+44.202,
+-65.692,
+"icmm2"
+],
+"avino-silver-gold-mines/avino": [
+24.529,
+-104.309,
+"icmm2"
+],
+"aya-gold-silver/zgounder": [
+30.763,
+-7.743,
+"icmm2"
+],
+"azimut-exploration/wabamisk": [
+52.083,
+-75.388,
+"nrcan"
+],
+"b2gold/fekola": [
+12.54,
+-11.373,
+"icmm2"
+],
+"b2gold/goose-back-river": [
+65.55,
+-106.5,
+"nrcan"
+],
+"b2gold/masbate": [
+12.471,
+123.388,
+"icmm2"
+],
+"b2gold/otjikoto": [
+-19.992,
+17.097,
+"icmm2"
+],
+"ballard-mining/mt-ida-gold": [
+-29.099,
+120.463,
+"minedex"
+],
+"banyan-gold/aurmac": [
+63.848,
+-135.621,
+"nrcan"
+],
+"barrick-mining/bulyanhulu": [
+-3.233,
+32.483,
+"wikidata"
+],
+"barrick-mining/jabal-sayid": [
+23.844,
+40.943,
+"ofr20091034"
+],
+"barrick-mining/kibali": [
+3.113,
+29.585,
+"wikidata"
+],
+"barrick-mining/loulo-gounkoto": [
+13.046,
+-11.396,
+"icmm2"
+],
+"barrick-mining/lumwana": [
+-12.224,
+25.819,
+"wikidata"
+],
+"barrick-mining/north-mara": [
+-1.467,
+34.517,
+"wikidata"
+],
+"barrick-mining/porgera": [
+-5.465,
+143.105,
+"wikidata"
+],
+"barrick-mining/pueblo-viejo": [
+18.941,
+-70.18,
+"ofr20171079"
+],
+"barrick-mining/veladero": [
+-29.409,
+-69.895,
+"wikidata"
+],
+"barrick-mining/zaldivar": [
+-24.221,
+-69.076,
+"ofr20171079"
+],
+"barton-gold/challenger": [
+-29.877,
+133.587,
+"wikidata"
+],
+"beacon-minerals/jaurdi": [
+-30.689,
+120.925,
+"minedex"
+],
+"bellevue-gold/bellevue": [
+-27.636,
+120.558,
+"minedex"
+],
+"benz-mining/glenburgh": [
+-25.026,
+116.309,
+"minedex"
+],
+"big-ridge-gold/hope-brook": [
+47.74,
+-58.089,
+"wikidata"
+],
+"black-canyon/wandanya": [
+-22.275,
+121.199,
+"minedex"
+],
+"black-cat-syndicate/coyote": [
+-19.899,
+128.832,
+"minedex"
+],
+"black-cat-syndicate/mt-clement": [
+-22.831,
+116.11,
+"minedex"
+],
+"black-cat-syndicate/paulsens": [
+-22.579,
+116.243,
+"minedex"
+],
+"blackrock-silver/tonopah-west": [
+38.072,
+-117.259,
+"wikidata"
+],
+"blue-moon-metals/apex": [
+37.071,
+-113.802,
+"wikidata"
+],
+"blue-moon-metals/blue-moon": [
+37.566,
+-120.256,
+"wikidata"
+],
+"brightstar-resources/sandstone-hub": [
+-28.026,
+119.338,
+"minedex"
+],
+"brixton-metals/langis": [
+47.581,
+-79.581,
+"wikidata"
+],
+"brixton-metals/thorn": [
+58.546,
+-132.807,
+"nrcan"
+],
+"broken-hill-mines/pinnacles": [
+-32.05,
+141.33,
+"wikidata"
+],
+"broken-hill-mines/rasp": [
+-31.972,
+141.453,
+"icmm2"
+],
+"bunker-hill-mining/bunker-hill": [
+47.512,
+-116.144,
+"wikidata"
+],
+"burley-minerals/broad-flat-well": [
+-21.532,
+117.296,
+"minedex"
+],
+"c3-metals/bellas-gate": [
+18.07,
+-77.164,
+"ofr20171079"
+],
+"caledonia-mining/blanket": [
+-20.885,
+28.989,
+"wikidata"
+],
+"cameco/cigar-lake": [
+58.068,
+-104.541,
+"nrcan"
+],
+"cameco/crow-butte": [
+42.645,
+-103.357,
+"wikidata"
+],
+"cameco/inkai": [
+45.282,
+67.537,
+"wikidata"
+],
+"cameco/rabbit-lake": [
+58.198,
+-103.714,
+"wikidata"
+],
+"cameco/smith-ranch-highland": [
+43.054,
+-105.685,
+"wikidata"
+],
+"canada-nickel/crawford": [
+48.836,
+-81.354,
+"nrcan"
+],
+"canalaska-uranium/west-mcarthur": [
+57.736,
+-105.328,
+"nrcan"
+],
+"cannindah-resources/mount-cannindah": [
+-24.817,
+151.367,
+"ofr20081155"
+],
+"caprice-resources/comet": [
+-27.54,
+118.04,
+"minedex"
+],
+"caprice-resources/cuddingwarra": [
+-27.319,
+117.656,
+"minedex"
+],
+"caprice-resources/island-gold": [
+-27.635,
+117.882,
+"minedex"
+],
+"capricorn-metals/karlawinda": [
+-23.768,
+120.098,
+"icmm2"
+],
+"capricorn-metals/mt-gibson": [
+-29.782,
+117.168,
+"minedex"
+],
+"capstone-copper/cozamin": [
+22.814,
+-102.571,
+"icmm2"
+],
+"capstone-copper/mantoverde": [
+-26.557,
+-70.324,
+"wikidata"
+],
+"capstone-copper/pinto-valley": [
+33.432,
+-110.957,
+"wikidata"
+],
+"capstone-copper/santo-domingo": [
+-26.465,
+-70.006,
+"wikidata"
+],
+"caspin-resources/yarawindah-brook": [
+-31.09,
+116.262,
+"minedex"
+],
+"catalyst-metals/plutonic": [
+-25.318,
+119.446,
+"minedex"
+],
+"cazaly-resources/goongarrie": [
+-30.04,
+121.166,
+"minedex"
+],
+"cazaly-resources/halls-creek": [
+-18.066,
+127.86,
+"minedex"
+],
+"cazaly-resources/mt-venn": [
+-27.94,
+123.383,
+"minedex"
+],
+"centerra-gold/goldfield": [
+37.71,
+-117.21,
+"ofr20051294"
+],
+"centerra-gold/kemess": [
+56.997,
+-126.773,
+"nrcan"
+],
+"centerra-gold/mount-milligan": [
+55.118,
+-124.031,
+"nrcan"
+],
+"centerra-gold/oksut": [
+38.273,
+35.525,
+"wikidata"
+],
+"centerra-gold/thompson-creek": [
+44.316,
+-114.552,
+"wikidata"
+],
+"central-asia-metals/kounrad": [
+46.96,
+75.0,
+"ofr20101255"
+],
+"cerrado-gold/lagoa-salgada": [
+38.22,
+-8.461,
+"ofr20091034"
+],
+"cerrado-gold/minera-don-nicolas": [
+-47.934,
+-67.452,
+"https://www.argentina.gob.ar/sites/default/files/portfolio_gold_2025.pdf"
+],
+"cerrado-gold/mont-sorcier": [
+49.918,
+-74.128,
+"nrcan"
+],
+"challenger-gold/hualilan": [
+-30.735,
+-68.954,
+"https://www.argentina.gob.ar/sites/default/files/portfolio_gold_2025.pdf"
+],
+"charger-metals/lake-johnston": [
+-32.519,
+120.706,
+"minedex"
+],
+"chesapeake-gold/talapoosa": [
+39.454,
+-119.277,
+"wikidata"
+],
+"coeur-mining/kensington": [
+58.759,
+-135.304,
+"wikidata"
+],
+"coeur-mining/new-afton": [
+50.661,
+-120.514,
+"nrcan"
+],
+"coeur-mining/palmarejo": [
+27.391,
+-108.411,
+"ofr20171079"
+],
+"coeur-mining/rainy-river": [
+48.833,
+-94.012,
+"nrcan"
+],
+"coeur-mining/rochester": [
+40.286,
+-118.156,
+"wikidata"
+],
+"coeur-mining/wharf": [
+44.311,
+-103.822,
+"wikidata"
+],
+"copper-fox-metals/eaglehead": [
+58.484,
+-129.107,
+"ofr20081155"
+],
+"copper-fox-metals/schaft-creek": [
+57.367,
+-131.0,
+"nrcan"
+],
+"copper-giant-resources/mocoa": [
+1.242,
+-76.667,
+"ofr20081155"
+],
+"core-lithium/finniss": [
+-12.71,
+130.79,
+"wikidata"
+],
+"coyote-copper-mines/gibson": [
+33.334,
+-110.941,
+"wikidata"
+],
+"critica/jupiter": [
+-28.46,
+117.252,
+"minedex"
+],
+"critica/mt-lindsay": [
+-41.724,
+145.422,
+"wikidata"
+],
+"cyprium-metals/maroochydore": [
+-22.194,
+122.304,
+"minedex"
+],
+"cyprium-metals/nifty": [
+-21.657,
+121.571,
+"minedex"
+],
+"dakota-gold/richmond-hill": [
+44.396,
+-103.853,
+"wikidata"
+],
+"dateline-resources/colosseum": [
+35.57,
+-115.567,
+"wikidata"
+],
+"dateline-resources/colosseum-tierras-raras": [
+35.57,
+-115.567,
+"wikidata"
+],
+"delta-lithium/mt-ida": [
+-29.098,
+120.463,
+"wikidata"
+],
+"denison-mines/mcclean-lake": [
+58.261,
+-103.802,
+"wikidata"
+],
+"denison-mines/wheeler-river-phoenix-y-gryphon": [
+57.533,
+-105.416,
+"nrcan"
+],
+"discovery-mining/porcupine": [
+48.552,
+-81.108,
+"nrcan"
+],
+"dpm-metals/ada-tepe": [
+41.435,
+25.655,
+"icmm2"
+],
+"dpm-metals/chelopech": [
+42.696,
+24.075,
+"wikidata"
+],
+"eastern-platinum/crocodile-river": [
+-25.5,
+27.5,
+"wikidata"
+],
+"ecr-minerals/tuckanarra": [
+-27.102,
+118.342,
+"minedex"
+],
+"eldorado-gold/efemcukuru": [
+38.287,
+26.974,
+"wikidata"
+],
+"eldorado-gold/ksladag": [
+38.481,
+29.15,
+"wikidata"
+],
+"eldorado-gold/lamaque": [
+48.079,
+-77.74,
+"nrcan"
+],
+"eldorado-gold/olympias": [
+40.601,
+23.749,
+"wikidata"
+],
+"eldorado-gold/skouries": [
+40.472,
+23.703,
+"wikidata"
+],
+"elemental-royalty/caserones": [
+-28.167,
+-69.544,
+"wikidata"
+],
+"elemental-royalty/karlawinda": [
+-23.768,
+120.098,
+"icmm2"
+],
+"elemental-royalty/laverton": [
+-28.567,
+122.482,
+"minedex"
+],
+"elemental-royalty/ruby-hill": [
+39.491,
+-115.993,
+"wikidata"
+],
+"elemental-royalty/timok-cukaru-peki": [
+44.014,
+22.151,
+"wikidata"
+],
+"endeavour-mining/hounde": [
+11.418,
+-3.533,
+"wikidata"
+],
+"endeavour-mining/ity": [
+6.872,
+-8.11,
+"icmm2"
+],
+"endeavour-mining/kalana": [
+10.783,
+-8.2,
+"ofr20061135"
+],
+"endeavour-mining/mana": [
+11.994,
+-3.419,
+"icmm2"
+],
+"endeavour-mining/sabodala-massawa": [
+13.197,
+-12.122,
+"icmm2"
+],
+"energy-fuels/dubbo": [
+-32.5,
+148.6,
+"wikidata"
+],
+"energy-fuels/la-sal": [
+38.309,
+-109.218,
+"wikidata"
+],
+"eq-resources/barruecopardo": [
+41.047,
+-6.667,
+"icmm2"
+],
+"eq-resources/mt-carbine": [
+-16.519,
+145.128,
+"icmm2"
+],
+"equinox-gold/camino-rojo": [
+24.171,
+-101.513,
+"icmm2"
+],
+"equinox-gold/greenstone": [
+49.694,
+-86.959,
+"nrcan"
+],
+"equinox-gold/libertad": [
+12.237,
+-85.194,
+"ofr20171079"
+],
+"equinox-gold/mesquite": [
+33.06,
+-114.994,
+"wikidata"
+],
+"equinox-gold/musselwhite": [
+52.613,
+-90.364,
+"nrcan"
+],
+"equinox-gold/valentine": [
+48.393,
+-57.101,
+"nrcan"
+],
+"ero-copper/caraiba": [
+-10.51,
+-40.968,
+"wikidata"
+],
+"ero-copper/tucuma": [
+-6.866,
+-51.437,
+"icmm2"
+],
+"ero-copper/xavantina": [
+-14.638,
+-52.499,
+"icmm2"
+],
+"everest-metals/mt-dimer": [
+-30.396,
+119.831,
+"minedex"
+],
+"everest-metals/mt-edon": [
+-29.321,
+117.665,
+"wikidata"
+],
+"evolution-mining/cowal": [
+-33.637,
+147.405,
+"icmm2"
+],
+"evolution-mining/ernest-henry": [
+-20.448,
+140.714,
+"wikidata"
+],
+"evolution-mining/mt-rawdon": [
+-25.27,
+151.766,
+"icmm2"
+],
+"evolution-mining/mungari": [
+-30.67,
+121.062,
+"minedex"
+],
+"evolution-mining/northparkes": [
+-32.911,
+148.037,
+"wikidata"
+],
+"evolution-mining/red-lake": [
+51.051,
+-93.733,
+"nrcan"
+],
+"excellon-resources/mallay": [
+-10.676,
+-76.862,
+"ofr20171079"
+],
+"first-majestic-silver/la-encantada": [
+28.366,
+-102.578,
+"ofr20091252"
+],
+"first-majestic-silver/san-dimas": [
+24.11,
+-105.927,
+"ofr20171079"
+],
+"first-majestic-silver/santa-elena": [
+30.022,
+-110.159,
+"ofr20171079"
+],
+"first-mining-gold/duparquet": [
+48.51,
+-79.235,
+"nrcan"
+],
+"first-mining-gold/springpole": [
+51.396,
+-92.289,
+"nrcan"
+],
+"first-quantum-minerals/enterprise": [
+-12.186,
+25.22,
+"wikidata"
+],
+"first-quantum-minerals/guelb-moghrein": [
+19.751,
+-14.426,
+"icmm2"
+],
+"first-quantum-minerals/haquira": [
+-14.168,
+-72.359,
+"wikidata"
+],
+"first-quantum-minerals/kansanshi": [
+-12.143,
+26.386,
+"wikidata"
+],
+"first-quantum-minerals/la-granja": [
+-6.375,
+-79.133,
+"wikidata"
+],
+"first-quantum-minerals/pyhasalmi": [
+63.661,
+26.035,
+"wikidata"
+],
+"first-quantum-minerals/ravensthorpe": [
+-33.64,
+120.39,
+"wikidata"
+],
+"first-quantum-minerals/sentinel": [
+-12.26,
+25.302,
+"wikidata"
+],
+"first-quantum-minerals/taca-taca": [
+-24.558,
+-67.744,
+"wikidata"
+],
+"forrestania-resources/coolgardie": [
+-30.953,
+121.174,
+"minedex"
+],
+"forrestania-resources/forrestania": [
+-32.526,
+119.829,
+"minedex"
+],
+"forrestania-resources/mt-dimer": [
+-30.396,
+119.831,
+"minedex"
+],
+"forrestania-resources/southern-cross": [
+-31.281,
+119.364,
+"minedex"
+],
+"forrestania-resources/westonia": [
+-31.29,
+118.699,
+"minedex"
+],
+"fortuna-mining/caylloma": [
+-15.203,
+-71.862,
+"icmm2"
+],
+"fortuna-mining/lindero": [
+-25.1,
+-67.75,
+"wikidata"
+],
+"fpx-nickel/baptiste": [
+54.925,
+-125.356,
+"nrcan"
+],
+"freeport-mcmoran/bagdad": [
+34.585,
+-113.212,
+"wikidata"
+],
+"freeport-mcmoran/cerro-verde": [
+-16.535,
+-71.594,
+"ofr20171079"
+],
+"freeport-mcmoran/chino": [
+32.792,
+-108.067,
+"wikidata"
+],
+"freeport-mcmoran/climax": [
+39.37,
+-106.168,
+"wikidata"
+],
+"freeport-mcmoran/el-abra": [
+-21.933,
+-68.833,
+"wikidata"
+],
+"freeport-mcmoran/grasberg": [
+-4.05,
+137.12,
+"ofr20101254"
+],
+"freeport-mcmoran/henderson": [
+39.769,
+-105.852,
+"wikidata"
+],
+"freeport-mcmoran/miami": [
+33.42,
+-110.74,
+"ofr20051294"
+],
+"freeport-mcmoran/morenci": [
+33.091,
+-109.367,
+"wikidata"
+],
+"freeport-mcmoran/sierrita": [
+31.872,
+-111.142,
+"wikidata"
+],
+"freeport-mcmoran/tyrone": [
+32.626,
+-108.276,
+"wikidata"
+],
+"fresnillo/cienega": [
+25.046,
+-106.342,
+"ofr20171079"
+],
+"fresnillo/fresnillo": [
+23.152,
+-102.869,
+"ofr20171079"
+],
+"fresnillo/guanajuato": [
+21.032,
+-101.253,
+"ofr20171079"
+],
+"fresnillo/herradura": [
+31.145,
+-112.864,
+"ofr20171079"
+],
+"fresnillo/juanicipio": [
+23.131,
+-102.952,
+"icmm2"
+],
+"fresnillo/novador": [
+48.162,
+-77.535,
+"nrcan"
+],
+"fresnillo/san-julian": [
+26.033,
+-106.505,
+"icmm2"
+],
+"fresnillo/saucito": [
+23.125,
+-102.929,
+"ofr20171079"
+],
+"g-mining-ventures/tocantinzinho": [
+-6.059,
+-56.297,
+"icmm2"
+],
+"galiano-gold/asanko": [
+6.339,
+-1.988,
+"icmm2"
+],
+"galileo-mining/fraser-range": [
+-31.916,
+122.875,
+"minedex"
+],
+"galileo-mining/norseman": [
+-32.096,
+121.644,
+"minedex"
+],
+"galway-metals/clarence-stream": [
+45.37,
+-67.015,
+"nrcan"
+],
+"galway-metals/estrades": [
+49.587,
+-78.857,
+"ofr20091034"
+],
+"generation-mining/marathon": [
+48.868,
+-86.487,
+"nrcan"
+],
+"genesis-minerals/admiral": [
+-29.199,
+121.367,
+"minedex"
+],
+"genesis-minerals/bardoc": [
+-30.284,
+121.286,
+"minedex"
+],
+"genesis-minerals/gwalia": [
+-28.919,
+121.333,
+"wikidata"
+],
+"genesis-minerals/jupiter": [
+-28.807,
+122.219,
+"minedex"
+],
+"genesis-minerals/laverton": [
+-28.565,
+122.481,
+"minedex"
+],
+"genesis-minerals/redcliffe": [
+-28.421,
+121.553,
+"minedex"
+],
+"genesis-minerals/tower-hill": [
+-28.899,
+121.323,
+"minedex"
+],
+"genesis-minerals/ulysses": [
+-29.183,
+121.326,
+"minedex"
+],
+"getchell-gold/dixie-comstock": [
+39.861,
+-118.013,
+"wikidata"
+],
+"gogold-resources/los-ricos-south": [
+21.046,
+-103.936,
+"https://gogoldresources.com/images/uploads/files/Los_Ricos_South_FS_Feb27_2025.pdf"
+],
+"golden-horse-minerals/hopes-hill": [
+-31.18,
+119.28,
+"minedex"
+],
+"goldgroup-mining/san-francisco": [
+30.352,
+-111.119,
+"ofr20171079"
+],
+"goldmining/cachoeira": [
+-2.857,
+-47.069,
+"wikidata"
+],
+"goldmining/yellowknife": [
+62.58,
+-113.502,
+"nrcan"
+],
+"goliath-resources/golddigger-surebet": [
+55.611,
+-129.644,
+"nrcan"
+],
+"gorilla-gold-mines/comet-vale": [
+-29.946,
+121.116,
+"minedex"
+],
+"gorilla-gold-mines/lakeview": [
+-29.95,
+121.145,
+"minedex"
+],
+"gorilla-gold-mines/mulwarrie": [
+-29.992,
+120.557,
+"minedex"
+],
+"gorilla-gold-mines/vivien": [
+-27.976,
+120.569,
+"minedex"
+],
+"great-boulder-resources/peak-hill": [
+-25.639,
+118.717,
+"minedex"
+],
+"great-southern-mining/duketon": [
+-28.2,
+122.382,
+"minedex"
+],
+"great-southern-mining/east-laverton": [
+-28.623,
+122.703,
+"minedex"
+],
+"great-southern-mining/mon-ami": [
+-28.753,
+122.505,
+"minedex"
+],
+"greatland-resources/telfer": [
+-21.701,
+122.18,
+"minedex"
+],
+"greentech-metals/munni-munni": [
+-21.09,
+116.867,
+"minedex"
+],
+"greentech-metals/ruth-well": [
+-20.868,
+116.866,
+"minedex"
+],
+"greentech-metals/whundo": [
+-21.079,
+116.928,
+"minedex"
+],
+"greenvale-energy/douglas-river": [
+-13.729,
+131.597,
+"wikidata"
+],
+"guanajuato-silver/el-cubo": [
+21.008,
+-101.182,
+"ofr20171079"
+],
+"guanajuato-silver/san-ignacio": [
+21.053,
+-101.329,
+"icmm2"
+],
+"guanajuato-silver/topia": [
+25.214,
+-106.569,
+"icmm2"
+],
+"guanajuato-silver/valenciana": [
+21.044,
+-101.258,
+"wikidata"
+],
+"gunnison-copper/gunnison": [
+32.099,
+-110.061,
+"wikidata"
+],
+"gunnison-copper/johnson-camp": [
+32.111,
+-110.064,
+"wikidata"
+],
+"hastings-technology-metals/yangibana": [
+-23.864,
+116.214,
+"minedex"
+],
+"hawthorn-resources/anglo-saxon": [
+-30.077,
+122.732,
+"minedex"
+],
+"hecla-mining/greens-creek": [
+58.117,
+-134.768,
+"wikidata"
+],
+"hecla-mining/keno-hill": [
+63.917,
+-135.483,
+"nrcan"
+],
+"hecla-mining/lucky-friday": [
+47.472,
+-115.779,
+"wikidata"
+],
+"heliostar-metals/la-colorada": [
+28.801,
+-110.57,
+"ofr20171079"
+],
+"heliostar-metals/san-agustin": [
+24.788,
+-104.601,
+"icmm2"
+],
+"hemlo-mining/hemlo": [
+48.696,
+-85.916,
+"nrcan"
+],
+"highlander-silver/mercedes": [
+30.333,
+-110.492,
+"wikidata"
+],
+"hochschild-mining/inmaculada": [
+-14.949,
+-73.242,
+"icmm2"
+],
+"hochschild-mining/mara-rosa": [
+-13.973,
+-49.182,
+"icmm2"
+],
+"hochschild-mining/san-jose": [
+-46.67,
+-70.297,
+"ofr20171079"
+],
+"honey-badger-silver/clear-lake": [
+62.784,
+-135.143,
+"ofr20091252"
+],
+"honey-badger-silver/nanisivik": [
+73.044,
+-84.537,
+"wikidata"
+],
+"honey-badger-silver/sunrise-lake": [
+62.902,
+-112.375,
+"ofr20091034"
+],
+"horseshoe-metals/horseshoe-lights": [
+-25.362,
+118.621,
+"minedex"
+],
+"horseshoe-metals/kumarina": [
+-24.692,
+119.538,
+"minedex"
+],
+"hudbay-minerals/constancia": [
+-14.461,
+-71.766,
+"ofr20171079"
+],
+"hudbay-minerals/copper-mountain": [
+49.331,
+-120.533,
+"nrcan"
+],
+"hudbay-minerals/snow-lake": [
+54.857,
+-99.945,
+"nrcan"
+],
+"hycroft-mining/hycroft": [
+40.971,
+-118.376,
+"wikidata"
+],
+"i-80-gold/cove": [
+40.327,
+-117.213,
+"wikidata"
+],
+"i-80-gold/granite-creek-cielo-abierto": [
+41.137,
+-117.276,
+"wikidata"
+],
+"i-80-gold/granite-creek-subterranea": [
+41.137,
+-117.276,
+"wikidata"
+],
+"i-80-gold/lone-tree": [
+40.828,
+-117.22,
+"wikidata"
+],
+"iamgold/cote-gold": [
+47.55,
+-81.936,
+"nrcan"
+],
+"iamgold/essakane": [
+14.385,
+0.073,
+"wikidata"
+],
+"iamgold/nelligan": [
+49.416,
+-74.686,
+"nrcan"
+],
+"iamgold/westwood": [
+48.256,
+-78.502,
+"nrcan"
+],
+"iluka-resources/eneabba-refineria": [
+-29.858,
+115.3,
+"minedex"
+],
+"iluka-resources/jacinth-ambrosia": [
+-30.9,
+132.21,
+"wikidata"
+],
+"impact-silver/plomosas": [
+29.08,
+-105.244,
+"ofr20091252"
+],
+"imperial-metals/mount-polley": [
+52.545,
+-121.634,
+"nrcan"
+],
+"imperial-metals/red-chris": [
+57.7,
+-129.783,
+"nrcan"
+],
+"industrial-minerals/laverton": [
+-28.567,
+122.482,
+"minedex"
+],
+"industrial-minerals/pippingarra": [
+-20.573,
+118.763,
+"minedex"
+],
+"integra-resources/florida-canyon": [
+40.568,
+-118.214,
+"wikidata"
+],
+"international-tower-hill-mines/livengood": [
+65.503,
+-148.538,
+"wikidata"
+],
+"isoenergy/larocque-east": [
+58.623,
+-104.169,
+"nrcan"
+],
+"itafos/arraias": [
+-12.94,
+-46.752,
+"icmm2"
+],
+"itafos/conda": [
+42.729,
+-111.528,
+"wikidata"
+],
+"itafos/santana": [
+-9.337,
+-51.748,
+"ofr20171079"
+],
+"ivanhoe-electric/santa-cruz": [
+32.89,
+-111.86,
+"ofr20051294"
+],
+"ivanhoe-mines/kamoa-kakula": [
+-10.812,
+25.188,
+"wikidata"
+],
+"ivanhoe-mines/kipushi": [
+-11.766,
+27.237,
+"wikidata"
+],
+"ivanhoe-mines/platreef": [
+-23.96,
+28.903,
+"wikidata"
+],
+"jaguar-mining/caete": [
+-19.948,
+-43.627,
+"ofr20171079"
+],
+"k92-mining/kainantu": [
+-6.11,
+145.886,
+"icmm2"
+],
+"kaiser-reef/henty": [
+-41.874,
+145.551,
+"wikidata"
+],
+"kalgoorlie-gold-mining/la-mascotte": [
+-30.715,
+121.846,
+"minedex"
+],
+"kalgoorlie-gold-mining/lake-rebecca": [
+-30.377,
+122.578,
+"minedex"
+],
+"kalgoorlie-gold-mining/pinjin": [
+-30.08,
+122.733,
+"minedex"
+],
+"kantra-copper/kanmantoo": [
+-35.093,
+139.004,
+"wikidata"
+],
+"karnalyte-resources/wynyard": [
+51.781,
+-104.32,
+"nrcan"
+],
+"kgl-resources/jervois": [
+-22.653,
+136.264,
+"wikidata"
+],
+"kingfisher-metals/hwy-37": [
+57.217,
+-130.5,
+"nrcan"
+],
+"kingsland-minerals/lake-johnston": [
+-31.942,
+120.213,
+"minedex"
+],
+"kingston-resources/mineral-hill": [
+-32.577,
+146.986,
+"icmm2"
+],
+"kinross-gold/bald-mountain": [
+39.945,
+-115.616,
+"wikidata"
+],
+"kinross-gold/fort-knox": [
+65.0,
+-147.35,
+"wikidata"
+],
+"kinross-gold/great-bear": [
+50.851,
+-93.62,
+"nrcan"
+],
+"kinross-gold/la-coipa": [
+-26.834,
+-69.257,
+"wikidata"
+],
+"kinross-gold/lobo-marte": [
+-27.17,
+-69.027,
+"icmm2"
+],
+"kinross-gold/paracatu": [
+-17.193,
+-46.88,
+"wikidata"
+],
+"kinross-gold/round-mountain": [
+38.71,
+-117.066,
+"wikidata"
+],
+"kinross-gold/tasiast": [
+20.556,
+-15.512,
+"icmm2"
+],
+"koba-resources/blackpine": [
+45.047,
+-114.204,
+"wikidata"
+],
+"koryx-copper/haib": [
+-28.697,
+17.887,
+"wikidata"
+],
+"kula-gold/marvel-loch": [
+-31.47,
+119.498,
+"minedex"
+],
+"kula-gold/mt-palmer": [
+-31.409,
+119.688,
+"minedex"
+],
+"lahontan-gold/santa-fe": [
+38.591,
+-118.167,
+"wikidata"
+],
+"laramide-resources/la-sal": [
+38.309,
+-109.218,
+"wikidata"
+],
+"larvotto-resources/hillgrove": [
+-30.57,
+151.9,
+"ofr20101254"
+],
+"larvotto-resources/mt-isa": [
+-20.716,
+139.476,
+"wikidata"
+],
+"leeuwin-metals/marda": [
+-30.2,
+119.26,
+"minedex"
+],
+"leeuwin-metals/west-pilbara": [
+-21.576,
+115.961,
+"minedex"
+],
+"lefroy-exploration/lake-johnston": [
+-32.137,
+120.468,
+"minedex"
+],
+"lefroy-exploration/lefroy": [
+-31.29,
+121.479,
+"minedex"
+],
+"legacy-minerals/cobar": [
+-31.41,
+145.8,
+"ofr20101254"
+],
+"li-ft-power/adina": [
+53.3,
+-72.485,
+"nrcan"
+],
+"lightning-minerals/mt-turner": [
+-18.254,
+143.424,
+"ofr20081155"
+],
+"liontown/buldania": [
+-32.066,
+122.084,
+"minedex"
+],
+"liontown/kathleen-valley": [
+-27.536,
+120.557,
+"minedex"
+],
+"lithium-americas/thacker-pass": [
+41.703,
+-118.07,
+"wikidata"
+],
+"lithium-argentina/cauchari-olaroz": [
+-23.427,
+-66.647,
+"wikidata"
+],
+"lithium-argentina/pozuelos-pastos-grandes": [
+-24.58,
+-66.71,
+"https://argentina.gob.ar/sites/default/files/portfolio_lithium_2024.pdf"
+],
+"lord-resources/ilgarari": [
+-24.367,
+119.56,
+"minedex"
+],
+"lord-resources/jingjing": [
+-31.723,
+122.117,
+"minedex"
+],
+"luca-mining/campo-morado": [
+18.201,
+-100.157,
+"icmm2"
+],
+"lundin-gold/fruta-del-norte": [
+-3.834,
+-78.604,
+"wikidata"
+],
+"lundin-mining/candelaria": [
+-27.529,
+-70.301,
+"ofr20171079"
+],
+"lundin-mining/caserones": [
+-28.167,
+-69.544,
+"wikidata"
+],
+"lundin-mining/chapada": [
+-14.23,
+-49.374,
+"ofr20171079"
+],
+"lundin-mining/los-helados": [
+-28.34,
+-69.587,
+"ofr20171079"
+],
+"lundin-mining/vicuna-argentina": [
+-28.454,
+-69.594,
+"https://argentina.gob.ar/sites/default/files/portfolio_copper_2024.pdf"
+],
+"lunnon-metals/baker": [
+-31.344,
+121.799,
+"minedex"
+],
+"lunnon-metals/fisher": [
+-31.197,
+121.659,
+"minedex"
+],
+"lunnon-metals/foster": [
+-31.345,
+121.758,
+"minedex"
+],
+"lunnon-metals/jan": [
+-31.372,
+121.792,
+"minedex"
+],
+"lunnon-metals/lady-herial": [
+-31.36,
+121.769,
+"minedex"
+],
+"lynas-rare-earths/mt-weld": [
+-28.86,
+122.548,
+"wikidata"
+],
+"magna-mining/crean-hill": [
+46.43,
+-81.341,
+"icmm2"
+],
+"magna-mining/levack": [
+46.677,
+-81.339,
+"icmm2"
+],
+"magna-mining/mccreedy-west": [
+46.638,
+-81.399,
+"nrcan"
+],
+"mako-mining/moss": [
+35.1,
+-114.448,
+"wikidata"
+],
+"marimaca-copper/marimaca": [
+-23.188,
+-70.218,
+"ofr20171079"
+],
+"maritana-minerals/black-swan": [
+-30.468,
+121.724,
+"minedex"
+],
+"marquee-resources/mt-clement": [
+-22.831,
+116.11,
+"minedex"
+],
+"matsa-resources/lake-carey": [
+-29.264,
+122.392,
+"minedex"
+],
+"mayfair-gold/fenn-gib": [
+48.528,
+-80.208,
+"nrcan"
+],
+"mcewen/el-gallo": [
+25.631,
+-107.839,
+"icmm2"
+],
+"mcewen/fox-complex": [
+48.534,
+-80.341,
+"nrcan"
+],
+"mcewen/gold-bar": [
+39.77,
+-116.327,
+"wikidata"
+],
+"mcewen/los-azules": [
+-31.107,
+-70.224,
+"wikidata"
+],
+"mcewen/san-jose": [
+-46.67,
+-70.297,
+"ofr20171079"
+],
+"mclaren-minerals/mclaren": [
+-32.185,
+123.2,
+"minedex"
+],
+"medallion-metals/forrestania-gold": [
+-32.432,
+119.687,
+"minedex"
+],
+"medallion-metals/ravensthorpe-gold": [
+-33.565,
+120.05,
+"wikidata"
+],
+"meeka-metals/mt-holland": [
+-32.101,
+119.779,
+"minedex"
+],
+"meeka-metals/murchison": [
+-26.922,
+118.646,
+"minedex"
+],
+"metalla-royalty-streaming/aranzazu": [
+24.614,
+-101.425,
+"icmm2"
+],
+"metalla-royalty-streaming/castle-mountain": [
+35.284,
+-115.107,
+"wikidata"
+],
+"metalla-royalty-streaming/endeavor": [
+-31.163,
+145.655,
+"icmm2"
+],
+"metalla-royalty-streaming/fosterville": [
+-36.711,
+144.502,
+"wikidata"
+],
+"metalla-royalty-streaming/la-encantada": [
+28.363,
+-102.566,
+"icmm2"
+],
+"metalla-royalty-streaming/taca-taca": [
+-24.558,
+-67.744,
+"wikidata"
+],
+"metalla-royalty-streaming/tocantinzinho": [
+-6.059,
+-56.297,
+"icmm2"
+],
+"metalla-royalty-streaming/wharf": [
+44.311,
+-103.822,
+"wikidata"
+],
+"metals-exploration/runruno": [
+16.411,
+121.319,
+"wikidata"
+],
+"mila-resources/kathleen-valley": [
+-27.528,
+120.571,
+"minedex"
+],
+"minerals-260/bullabulling": [
+-31.056,
+120.931,
+"minedex"
+],
+"mining-americas/copperstone": [
+33.879,
+-114.3,
+"wikidata"
+],
+"mining-americas/santana": [
+28.367,
+-109.211,
+"ofr20171079"
+],
+"mirasol-resources/virginia": [
+-47.503,
+-69.951,
+"ofr20171079"
+],
+"monument-mining/murchison": [
+-26.922,
+118.646,
+"minedex"
+],
+"mp-materials/mountain-pass": [
+35.483,
+-115.533,
+"ofr20051294"
+],
+"nagambie-resources/nagambie": [
+-36.793,
+145.233,
+"icmm2"
+],
+"neometals/barrambie-gold": [
+-27.435,
+119.127,
+"minedex"
+],
+"new-age-exploration/wagyu": [
+-20.88,
+118.338,
+"minedex"
+],
+"new-found-gold/queensway": [
+48.979,
+-54.777,
+"nrcan"
+],
+"new-murchison-gold/garden-gully": [
+-26.415,
+118.464,
+"minedex"
+],
+"new-pacific-metals/silver-sand": [
+-19.372,
+-65.524,
+"wikidata"
+],
+"newmont/boddington": [
+-32.74,
+116.36,
+"ofr20101254"
+],
+"newmont/brucejack": [
+56.476,
+-130.218,
+"nrcan"
+],
+"newmont/cadia": [
+-33.461,
+149.001,
+"icmm2"
+],
+"newmont/cerro-negro": [
+-46.944,
+-70.179,
+"wikidata"
+],
+"newmont/galore-creek": [
+57.136,
+-131.454,
+"nrcan"
+],
+"newmont/lihir": [
+-3.132,
+152.641,
+"wikidata"
+],
+"newmont/merian": [
+5.126,
+-54.549,
+"icmm2"
+],
+"newmont/norte-abierto": [
+-27.769,
+-69.32,
+"icmm2"
+],
+"newmont/nuevaunion": [
+-28.515,
+-70.312,
+"icmm2"
+],
+"newmont/penasquito": [
+24.634,
+-101.699,
+"ofr20171079"
+],
+"newmont/pueblo-viejo": [
+18.94,
+-70.175,
+"wikidata"
+],
+"newmont/red-chris": [
+57.7,
+-129.783,
+"nrcan"
+],
+"newmont/tanami": [
+-19.96,
+129.72,
+"ofr20101254"
+],
+"newmont/wafi-golpu": [
+-6.968,
+146.425,
+"wikidata"
+],
+"newmont/yanacocha": [
+-6.975,
+-78.519,
+"wikidata"
+],
+"nexgold-mining/goldboro": [
+45.2,
+-61.64,
+"nrcan"
+],
+"nexgold-mining/goliath": [
+49.756,
+-92.549,
+"nrcan"
+],
+"nexgold-mining/niblack": [
+55.06,
+-132.137,
+"ofr20091034"
+],
+"nexmetals-mining/selebi": [
+-22.064,
+27.802,
+"icmm2"
+],
+"nexmetals-mining/selkirk": [
+-21.21,
+27.774,
+"icmm2"
+],
+"nexus-minerals/pinnacles": [
+-30.293,
+122.396,
+"minedex"
+],
+"nexus-minerals/wallbrook": [
+-29.868,
+122.315,
+"minedex"
+],
+"ngex-minerals/los-helados": [
+-28.34,
+-69.587,
+"ofr20171079"
+],
+"northern-dynasty-minerals/pebble": [
+59.897,
+-155.295,
+"wikidata"
+],
+"northern-star-resources/bronzewing": [
+-27.315,
+120.991,
+"minedex"
+],
+"northern-star-resources/carosue-dam": [
+-30.153,
+122.352,
+"wikidata"
+],
+"northern-star-resources/hemi": [
+-20.86,
+118.429,
+"minedex"
+],
+"northern-star-resources/jundee": [
+-26.373,
+120.604,
+"minedex"
+],
+"northern-star-resources/kanowna-belle": [
+-30.609,
+121.578,
+"minedex"
+],
+"northern-star-resources/kcgm": [
+-30.734,
+121.48,
+"minedex"
+],
+"northern-star-resources/pogo": [
+64.45,
+-144.94,
+"wikidata"
+],
+"northern-star-resources/south-kalgoorlie": [
+-31.039,
+121.615,
+"wikidata"
+],
+"northern-star-resources/thunderbox": [
+-28.196,
+121.007,
+"minedex"
+],
+"northisle-copper-and-gold/north-island": [
+50.676,
+-127.856,
+"nrcan"
+],
+"norwest-minerals/bulgera": [
+-25.11,
+119.823,
+"minedex"
+],
+"novagold-resources/donlin-gold": [
+62.038,
+-158.211,
+"wikidata"
+],
+"oceanagold/didipio": [
+16.327,
+121.453,
+"wikidata"
+],
+"oceanagold/haile": [
+34.577,
+-80.541,
+"wikidata"
+],
+"oceanagold/macraes": [
+-45.371,
+170.454,
+"wikidata"
+],
+"oceanagold/waihi": [
+-37.39,
+175.84,
+"ofr20101254"
+],
+"omai-gold-mines/omai": [
+5.446,
+-58.754,
+"icmm2"
+],
+"ora-banda-mining/davyhurst": [
+-30.15,
+120.65,
+"minedex"
+],
+"orezone-gold/bombore": [
+12.232,
+-0.9,
+"icmm2"
+],
+"orezone-gold/casa-berardi": [
+49.572,
+-79.231,
+"nrcan"
+],
+"oroco-resource/santo-tomas": [
+26.717,
+-108.233,
+"ofr20081155"
+],
+"orvana-minerals/don-mario": [
+-17.338,
+-59.68,
+"ofr20171079"
+],
+"osisko-gold-group/cariboo": [
+53.09,
+-121.561,
+"nrcan"
+],
+"osisko-metals/gaspe-copper": [
+48.971,
+-65.52,
+"wikidata"
+],
+"osisko-metals/pine-point": [
+60.872,
+-114.387,
+"nrcan"
+],
+"ozaurum-resources/patricia": [
+-29.856,
+122.628,
+"minedex"
+],
+"paladin-energy/langer-heinrich": [
+-22.811,
+15.329,
+"wikidata"
+],
+"paladin-energy/michelin": [
+54.647,
+-60.07,
+"nrcan"
+],
+"paladin-energy/mount-isa": [
+-20.716,
+139.476,
+"wikidata"
+],
+"paladin-energy/patterson-lake-south": [
+57.639,
+-109.364,
+"nrcan"
+],
+"pan-african-resources/consort": [
+-25.652,
+31.073,
+"wikidata"
+],
+"pan-african-resources/evander": [
+-26.503,
+29.11,
+"icmm2"
+],
+"pan-african-resources/fairview": [
+-25.738,
+31.078,
+"wikidata"
+],
+"pan-african-resources/sheba": [
+-25.714,
+31.133,
+"wikidata"
+],
+"pan-african-resources/warrego": [
+-19.445,
+133.821,
+"wikidata"
+],
+"pan-american-silver/cerro-moro": [
+-48.02,
+-66.577,
+"wikidata"
+],
+"pan-american-silver/dolores": [
+28.989,
+-108.536,
+"wikidata"
+],
+"pan-american-silver/el-penon": [
+-24.411,
+-69.496,
+"wikidata"
+],
+"pan-american-silver/escobal": [
+14.469,
+-90.165,
+"ofr20171079"
+],
+"pan-american-silver/huaron": [
+-11.005,
+-76.414,
+"ofr20171079"
+],
+"pan-american-silver/jacobina": [
+-11.258,
+-40.525,
+"wikidata"
+],
+"pan-american-silver/juanicipio": [
+23.131,
+-102.952,
+"icmm2"
+],
+"pan-american-silver/la-colorada": [
+23.783,
+-102.4,
+"ofr20061375"
+],
+"pan-american-silver/minera-florida": [
+-34.035,
+-71.026,
+"ofr20171079"
+],
+"pan-american-silver/navidad": [
+-42.415,
+-68.82,
+"wikidata"
+],
+"pan-american-silver/san-vicente": [
+-21.269,
+-66.317,
+"ofr20171079"
+],
+"pan-american-silver/shahuindo": [
+-7.622,
+-78.21,
+"icmm2"
+],
+"pan-american-silver/timmins": [
+48.555,
+-81.165,
+"icmm2"
+],
+"panoro-minerals/cotabambas": [
+-14.181,
+-72.348,
+"ofr20081155"
+],
+"pantoro-gold/norseman": [
+-32.2,
+121.799,
+"minedex"
+],
+"patronus-resources/cardinia": [
+-28.797,
+121.598,
+"minedex"
+],
+"patronus-resources/leonora": [
+-28.786,
+121.619,
+"minedex"
+],
+"patronus-resources/pine-creek": [
+-13.824,
+131.827,
+"wikidata"
+],
+"pc-gold/spring-hill": [
+-13.604,
+131.718,
+"wikidata"
+],
+"pdi-gold/nampala": [
+11.154,
+-6.217,
+"icmm2"
+],
+"pelangio-exploration/obuasi": [
+6.148,
+-1.692,
+"wikidata"
+],
+"perpetua-resources/stibnite": [
+44.898,
+-115.339,
+"wikidata"
+],
+"perseus-mining/edikan": [
+5.963,
+-1.935,
+"icmm2"
+],
+"perseus-mining/sissingue": [
+10.431,
+-6.183,
+"icmm2"
+],
+"perseus-mining/yaoure": [
+7.028,
+-5.539,
+"icmm2"
+],
+"pilbara-gold/mt-york": [
+-21.109,
+118.901,
+"minedex"
+],
+"pls-group/pilgangoora": [
+-21.051,
+118.879,
+"minedex"
+],
+"pmet-resources/shaakichiuwaanaan": [
+53.521,
+-73.938,
+"nrcan"
+],
+"power-metallic-mines/nisk": [
+51.705,
+-75.606,
+"nrcan"
+],
+"prince-silver/prince": [
+37.917,
+-114.475,
+"wikidata"
+],
+"q2-metals/cisco": [
+50.649,
+-77.466,
+"nrcan"
+],
+"qmines/mt-chalmers": [
+-23.3,
+150.652,
+"ofr20091034"
+],
+"radisson-mining-resources/douay": [
+49.542,
+-78.179,
+"nrcan"
+],
+"radisson-mining-resources/o-brien": [
+48.236,
+-78.4,
+"nrcan"
+],
+"ramelius-resources/cue": [
+-27.411,
+117.889,
+"minedex"
+],
+"ramelius-resources/dalgaranga": [
+-27.712,
+117.218,
+"wikidata"
+],
+"ramelius-resources/eridanus": [
+-28.075,
+117.782,
+"minedex"
+],
+"ramelius-resources/mt-magnet": [
+-28.045,
+117.823,
+"minedex"
+],
+"ramelius-resources/penny": [
+-28.852,
+118.806,
+"icmm2"
+],
+"rarex/cummins-range": [
+-19.285,
+127.167,
+"minedex"
+],
+"red-hill-minerals/sandstone": [
+-28.027,
+119.339,
+"minedex"
+],
+"redcastle-resources/redcastle": [
+-28.989,
+121.936,
+"minedex"
+],
+"regis-resources/duketon": [
+-27.963,
+122.313,
+"minedex"
+],
+"regis-resources/tropicana": [
+-29.246,
+124.554,
+"minedex"
+],
+"relevant-gold/bradley-peak": [
+42.164,
+-107.059,
+"wikidata"
+],
+"relevant-gold/lewiston": [
+42.429,
+-108.544,
+"wikidata"
+],
+"resolute-mining/mako": [
+12.846,
+-12.427,
+"icmm2"
+],
+"resolute-mining/syama": [
+10.79,
+-6.071,
+"wikidata"
+],
+"rio2/fenix-gold": [
+-27.006,
+-69.21,
+"icmm2"
+],
+"riversgold/northern-zone": [
+-30.794,
+121.761,
+"minedex"
+],
+"riversgold/tambourah": [
+-21.67,
+119.204,
+"minedex"
+],
+"riversgold/wodgina": [
+-21.181,
+118.675,
+"wikidata"
+],
+"rokmaster-resources/duncan-lake": [
+50.364,
+-116.951,
+"ofr20091252"
+],
+"rox-resources/mt-fisher-mt-eureka": [
+-26.846,
+121.485,
+"minedex"
+],
+"rox-resources/penny-south": [
+-28.856,
+118.812,
+"minedex"
+],
+"rox-resources/youanmi": [
+-28.611,
+118.84,
+"minedex"
+],
+"rpx-gold/wawa": [
+47.969,
+-84.758,
+"nrcan"
+],
+"rua-gold/reefton": [
+-42.09,
+171.9,
+"ofr20101254"
+],
+"rumble-resources/earaheedy": [
+-25.248,
+121.224,
+"minedex"
+],
+"rumble-resources/fraser-range": [
+-31.493,
+123.416,
+"minedex"
+],
+"rumble-resources/munarra-gully": [
+-26.96,
+118.168,
+"minedex"
+],
+"rumble-resources/western-queen": [
+-27.523,
+117.13,
+"minedex"
+],
+"sabre-resources/sherlock-bay": [
+-20.813,
+117.546,
+"minedex"
+],
+"santacruz-silver-mining/caballo-blanco": [
+-19.705,
+-65.681,
+"icmm2"
+],
+"santacruz-silver-mining/porco": [
+-19.822,
+-65.992,
+"wikidata"
+],
+"santacruz-silver-mining/zimapan": [
+20.738,
+-99.4,
+"ofr20091252"
+],
+"seabridge-gold/ksm": [
+56.468,
+-130.267,
+"nrcan"
+],
+"serabi-gold/coringa": [
+-7.543,
+-55.051,
+"icmm2"
+],
+"serabi-gold/palito": [
+-6.325,
+-55.781,
+"icmm2"
+],
+"silver-storm-mining/la-parrilla": [
+23.738,
+-104.11,
+"icmm2"
+],
+"silvercorp-metals/ying": [
+34.245,
+111.338,
+"icmm2"
+],
+"skeena-gold-silver/eskay-creek": [
+56.653,
+-130.43,
+"ofr20091034"
+],
+"sky-metals/kangiara": [
+-34.603,
+148.758,
+"ofr20091034"
+],
+"snowline-gold/rogue-valley": [
+63.63,
+-131.3,
+"nrcan"
+],
+"solitario-resources/florida-canyon": [
+-5.891,
+-78.059,
+"ofr20091252"
+],
+"solitario-resources/golden-crest": [
+44.331,
+-103.691,
+"wikidata"
+],
+"solitario-resources/lik": [
+68.167,
+-163.2,
+"ofr20051294"
+],
+"ssr-mining/cripple-creek-victor": [
+38.75,
+-105.18,
+"wikidata"
+],
+"ssr-mining/marigold": [
+40.445,
+-118.153,
+"wikidata"
+],
+"ssr-mining/puna": [
+-22.701,
+-66.495,
+"icmm2"
+],
+"ssr-mining/seabee": [
+55.667,
+-103.416,
+"nrcan"
+],
+"star-minerals/tumblegum-south": [
+-26.935,
+118.648,
+"minedex"
+],
+"starcore-international-mines/el-creston": [
+29.885,
+-110.66,
+"wikidata"
+],
+"stavely-minerals/hawkstone": [
+-17.058,
+124.692,
+"minedex"
+],
+"stllr-gold/colomac": [
+64.2,
+-116.02,
+"wikidata"
+],
+"stllr-gold/tower": [
+48.467,
+-80.083,
+"nrcan"
+],
+"sunshine-metals/liontown": [
+-20.396,
+146.062,
+"ofr20091034"
+],
+"surge-copper/berg": [
+53.804,
+-127.435,
+"ofr20081155"
+],
+"talisker-resources/bralorne": [
+50.783,
+-122.817,
+"wikidata"
+],
+"talon-metals/eagle": [
+46.746,
+-87.881,
+"wikidata"
+],
+"tartana-minerals/tartana": [
+-16.935,
+144.257,
+"icmm2"
+],
+"teck-resources/antamina": [
+-9.54,
+-77.062,
+"ofr20171079"
+],
+"teck-resources/carmen-de-andacollo": [
+-30.248,
+-71.091,
+"ofr20171079"
+],
+"teck-resources/highland-valley-copper": [
+50.486,
+-121.048,
+"nrcan"
+],
+"teck-resources/quebrada-blanca": [
+-21.002,
+-68.81,
+"ofr20171079"
+],
+"teck-resources/red-dog": [
+68.072,
+-162.876,
+"wikidata"
+],
+"terrain-minerals/lort-river": [
+-33.53,
+121.435,
+"minedex"
+],
+"tg-metals/lake-johnston": [
+-32.575,
+120.742,
+"minedex"
+],
+"tg-metals/van-uden": [
+-32.151,
+119.651,
+"minedex"
+],
+"thesis-gold/lawyers-ranch": [
+57.48,
+-127.357,
+"nrcan"
+],
+"thor-explorations/segilola": [
+7.518,
+4.827,
+"icmm2"
+],
+"titan-minerals/linderos": [
+-4.333,
+-80.0,
+"ofr20081155"
+],
+"titan-mining/empire-state": [
+44.517,
+-75.463,
+"wikidata"
+],
+"torque-metals/south-kalgoorlie": [
+-31.039,
+121.615,
+"wikidata"
+],
+"trekor-metals/florence-copper": [
+33.047,
+-111.428,
+"wikidata"
+],
+"trekor-metals/gibraltar": [
+52.528,
+-122.287,
+"nrcan"
+],
+"troilus-gold/troilus": [
+51.01,
+-74.466,
+"nrcan"
+],
+"tudor-gold/treaty-creek": [
+56.612,
+-130.16,
+"nrcan"
+],
+"venus-metals/sandstone": [
+-28.027,
+119.339,
+"minedex"
+],
+"venus-metals/youanmi": [
+-28.611,
+118.84,
+"wikidata"
+],
+"victory-metals/north-stanmore": [
+-27.363,
+117.885,
+"minedex"
+],
+"vizsla-copper/poplar": [
+54.017,
+-126.99,
+"ofr20081155"
+],
+"vizsla-silver/panuco": [
+23.399,
+-105.938,
+"https://wp-vizslaroyalties-2025.s3.ca-central-1.amazonaws.com/media/2025/10/Panuco-2025-43101-Technical-Report-including-update-MRE-for-Vizsla-Silver-25-02-20.pdf"
+],
+"wa1-resources/arunta-west": [
+-22.945,
+128.351,
+"minedex"
+],
+"wa1-resources/luni": [
+-22.238,
+128.375,
+"minedex"
+],
+"wesdome-gold-mines/eagle-river": [
+47.986,
+-85.462,
+"nrcan"
+],
+"wesdome-gold-mines/kiena": [
+48.12,
+-77.91,
+"nrcan"
+],
+"west-african-resources/sanbrado": [
+12.081,
+-0.782,
+"icmm2"
+],
+"west-coast-silver/binti-binti": [
+-30.144,
+121.959,
+"minedex"
+],
+"west-coast-silver/elizabeth-hill": [
+-21.09,
+116.875,
+"minedex"
+],
+"west-red-lake-gold-mines/madsen": [
+50.967,
+-93.918,
+"nrcan"
+],
+"western-copper-and-gold/casino": [
+62.733,
+-138.833,
+"nrcan"
+],
+"western-mines-group/jasper-hill": [
+-28.757,
+121.224,
+"minedex"
+],
+"western-mines-group/melita": [
+-29.198,
+121.361,
+"icmm2"
+],
+"western-mines-group/mulga-tank": [
+-29.93,
+123.209,
+"minedex"
+],
+"westgold-resources/beta-hunt": [
+-31.246,
+121.697,
+"minedex"
+],
+"westgold-resources/cue": [
+-27.411,
+117.889,
+"minedex"
+],
+"westgold-resources/fortnum": [
+-25.344,
+118.36,
+"minedex"
+],
+"westgold-resources/higginsville": [
+-31.729,
+121.73,
+"minedex"
+],
+"westgold-resources/meekatharra": [
+-26.605,
+118.509,
+"minedex"
+],
+"wheaton-precious-metals/antamina": [
+-9.537,
+-77.061,
+"wikidata"
+],
+"wheaton-precious-metals/constancia": [
+-14.462,
+-71.767,
+"ofr20081155"
+],
+"wheaton-precious-metals/goose": [
+65.55,
+-106.5,
+"nrcan"
+],
+"wheaton-precious-metals/marathon": [
+48.868,
+-86.487,
+"nrcan"
+],
+"wheaton-precious-metals/penasquito": [
+24.634,
+-101.699,
+"ofr20171079"
+],
+"wheaton-precious-metals/platreef": [
+-23.96,
+28.903,
+"wikidata"
+],
+"wheaton-precious-metals/salobo": [
+-5.79,
+-50.534,
+"ofr20171079"
+],
+"wildcat-resources/tabba-tabba": [
+-20.667,
+118.921,
+"minedex"
+],
+"win-metals/butchers-creek": [
+-18.347,
+127.815,
+"minedex"
+],
+"win-metals/mt-edwards": [
+-31.486,
+121.541,
+"minedex"
+],
+"win-metals/radio-gold": [
+-30.914,
+119.081,
+"minedex"
+]
+}
+}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "_partes.html" import unlock with context %}
+{% block title %}Tus valores en la sesión{% endblock %}
+{% block wide %} class="full"{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/panel.css"><link rel="stylesheet" href="/static/mercado.css"><script src="/static/panel.js" defer></script><script src="/static/precios.js" defer></script><script src="/static/sesion.js" defer></script>
+{% endblock %}
+{% block body %}
+<h1>Tus valores en la sesión</h1>
+<nav class="jump" aria-label="Otras pantallas"><a href="/">Cartera</a><a href="/seguimiento">Seguimiento</a><a href="/mercado">Mercado</a></nav>
+{% include "_franja.html" %}
+<script type="application/json" id="sesion">{{ own|tojson }}</script>
+{% if not found.live and not found.out %}<p class="note">Todavía no tienes acciones ni sigues ninguna compañía. <a href="/importar">Importa tu cartera</a> o <a href="/seguimiento">sigue una compañía</a> y aquí verás su sesión en vivo.</p>{% endif %}
+{% if quotes_off %}{{ unlock("finnhub") }}{% endif %}
+<section class="monitor" aria-label="Sesión en vivo" {% if quotes_off or not found.live %}hidden{% endif %}>
+  <div class="strip"><p id="bolsa"></p><p id="metales" hidden></p><button type="button" class="quiet" id="pausa" aria-pressed="false">Pausar</button></div>
+  <article class="pane wide" id="conjunto" data-divisa="{{ "€" if user.base_currency == "EUR" else user.base_currency }}" hidden>
+    <div class="between top"><div><h2 id="cuando">Tu cartera en esta sesión</h2><p class="figure"><b id="total"></b> <strong id="importe"></strong></p></div><p id="reparto"></p></div>
+    <div class="chart low" id="curva"></div>
+    <p class="hint">Cuenta el {{ found.covered|share }} de tu cartera: las acciones que tienen precio en directo. Usa el precio de EE. UU. aunque las hayas comprado en otra bolsa, y no cuenta lo que se muevan las divisas.</p>
+  </article>
+  <div class="tools between"><div class="seg" id="cuales" role="group" aria-label="Qué valores"></div><div class="seg" id="orden" role="group" aria-label="Orden"></div></div>
+  <div class="floor" id="valores"></div>
+</section>
+{% if found.out %}<section class="card" id="fuera">
+  <h2>Sin precio en directo</h2>
+  <p class="hint">No hay una fuente gratuita y permitida que dé el precio en directo de Canadá, Australia ni Londres. Aquí tienes su último cierre conocido.</p>
+  <div class="scroll"><table class="sortable"><thead><tr><th>Compañía</th><th>Por qué no está en directo</th><th class="n">Último cierre</th><th>Día</th><th>La tienes o la sigues</th></tr></thead>
+  <tbody>{% for v in found.out %}<tr><td><a href="{{ v.link }}"><strong>{{ v.name }}</strong></a><small class="ticker">{{ v.ticker }}</small></td>
+    <td>{% if "US" not in v.markets %}No cotiza en EE. UU.{% elif not v.asked %}No está en el catálogo, que es la lista que se consulta{% elif quotes_off %}Falta la clave de Finnhub{% else %}Finnhub todavía no ha dado su precio{% endif %}</td>
+    <td class="n">{% if v.last %}{{ v.last[0]|price }} {{ v.last[1] }}{% else %}Sin precio guardado{% endif %}</td><td>{% if v.last %}{{ v.last[2]|day }}{% endif %}</td>
+    <td>{{ "En cartera" if v.held else "En seguimiento" }}</td></tr>{% endfor %}</tbody></table></div>
+</section>{% endif %}
+{% endblock %}

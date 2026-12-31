@@ -52,7 +52,31 @@ Valor en euros, evolución, exposición por metal, país, fase y divisa, mapa de
 - Al pulsar un metal, un país, una fase o una divisa se filtra la pantalla. El filtro se quita arriba.
 - Al pulsar una compañía se abre su ficha: precio, operaciones, de dónde sale el resultado, tendencia, proyectos,
   análisis y noticias. Desde ahí se puede seguir o «Crear una alerta de precio».
+- «Dónde están los proyectos» tiene dos vistas. «Países» colorea los países y filtra al pulsar uno. «Proyectos» sitúa cada
+  proyecto: al pasar el ratón enseña fase, metales, tipo de depósito, sistema geológico, rocas, edad y recursos medidos, indicados
+  e inferidos, según lo que se conozca de cada uno, y las cifras del estudio económico si las encontró tu último análisis. Los recursos son los
+  que publica la compañía, con enlace a su web; algunas dan solo su parte, y se indica. Se acerca con los botones, con doble clic o, tras pulsar el mapa, con la rueda; un círculo con
+  un número junta varios. Viene la ubicación de dos de cada cinco del catálogo; los demás salen en la lista como «Sin ubicación conocida».
 - La tabla de posiciones se ordena al pulsar el título de una columna.
+
+### Completar un proyecto
+En «Completar ubicaciones y datos», junto al mapa, están los proyectos sin situar de las compañías en cartera y en seguimiento.
+También se llega desde la ficha de cada compañía.
+
+- **Ubicación a mano:** escribe la latitud y la longitud, por ejemplo copiadas de un mapa, y pulsa «Guardar». Valen los decimales, los grados,
+  minutos y segundos, y UTM con su zona. «Buscar en Google Maps» abre su web con el nombre y el país del proyecto; allí, el botón
+  derecho sobre el punto copia sus coordenadas. Si el punto cae fuera del país del proyecto, no se guarda. Déjalo en blanco para quitarlo.
+- **Con la IA:** es opcional, necesita Claude conectado y solo busca al pulsar «Buscar lo que falta»: ubicación, tipo de depósito, geología, recursos y
+  reservas. Antes enseña el coste estimado. Lee la web oficial de cada compañía y la SEC, no SEDAR+ ni ASX, que no admiten programas.
+- Cada dato se guarda solo si está escrito en el documento, con su frase, su enlace y su fecha si consta. Si las toneladas, la ley y el
+  contenido no cuadran entre sí, se descarta. Compruébalos: la IA puede haber cogido otra zona de la misma propiedad.
+  «Quitar» borra uno.
+- Los recursos son mineral estimado; las reservas, la parte que un estudio considera rentable extraer. Van separados y no se suman,
+  porque muchas compañías incluyen las reservas dentro de los recursos. Un proyecto en exploración no tiene reservas.
+- **Qué recibe la IA:** los nombres de tus compañías, en cartera y en seguimiento, con proyectos sin situar o con datos por completar, y los de esos
+  proyectos. No le dice cuáles tienes ni manda cantidades o importes. Desde la ficha de una compañía, solo va esa.
+- Lo que escribe la persona manda sobre el catálogo, y el catálogo sobre lo que encuentra la IA. Lo que no aparece se puede volver a
+  buscar a los tres meses, o antes desde la ficha de la compañía.
 
 ### Qué significa cada cifra
 - «Sin vender» está en la divisa de cada valor y no incluye dividendos. El resultado total suma ventas, dividendos y
@@ -80,6 +104,16 @@ Compañías que se vigilan sin tenerlas, con una nota propia. Enseña operacione
 - «Actualizar noticias» busca lo nuevo en todas. La primera descarga de la SEC puede tardar varios minutos. Las demás se
   leen solas mientras la aplicación está encendida, y si una web no responde, la pantalla lo dice.
 - Una nota de prensa de la SEC se puede leer con la IA: ábrela y busca «Analizar esta nota con la IA». Cuesta dinero.
+
+### Vídeos de YouTube
+- En la ficha de una compañía en cartera o en seguimiento, «Buscar vídeos» trae análisis, entrevistas y pódcast de YouTube,
+  también de terceros. Necesita una clave gratuita de Google en Ajustes.
+- La búsqueda propone el nombre y, si se sabe, el símbolo con su bolsa. El texto se puede cambiar. Si salen vídeos de otra compañía, añade una palabra, como su metal.
+- «Más recientes» y «Más relevantes» son los dos órdenes de YouTube. La estrella marca un favorito, y «Solo favoritos» deja
+  esos.
+- Las miniaturas se descargan al buscar. Los resultados se borran a los 30 días, porque lo exige YouTube. Los favoritos se quedan, pero sin título ni imagen hasta que se
+  vuelve a buscar.
+- Cada búsqueda gasta dos de las 100 consultas gratuitas al día.
 
 ### Varias carteras de seguimiento
 - «Nueva cartera» crea una; al abrirla, abajo se cambia su nombre o se borra. «Todas» las enseña juntas.
@@ -138,8 +172,19 @@ saber por dónde empezar, y sus puntos son un criterio sin comprobar con datos h
 Describe hacia dónde van metales, dólar, tipos, divisas y bolsas. No predice.
 
 ### Usarlo
-- Oro, plata, platino, paladio y cobre se renuevan cada minuto, sin clave. Los precios de EE. UU. en directo
-  necesitan la clave gratuita de Finnhub.
+- Arriba, los precios en directo: una gráfica grande, los últimos cambios y tablas de metales, energía, mineras, bolsas
+  y tus compañías. Pulsa una fila o una casilla del catálogo para verla en la gráfica, de 15 minutos, 1 hora o la sesión.
+- Una cifra se ilumina cuando su precio cambia. Cada una lleva su hora y nada se mueve sin un precio nuevo. «Pausar» lo
+  deja quieto.
+- Oro, plata, platino, paladio y cobre se renuevan cada 30 segundos, sin clave. Los precios de EE. UU. necesitan la clave
+  gratuita de Finnhub: hasta 50 valores fijos llegan en continuo y el resto, cada uno o dos minutos. Canadá, Australia y
+  el Reino Unido no tienen precio en directo.
+- Si la gráfica del día empieza tarde, la aplicación estaba apagada: el recorrido se guarda mientras está encendida.
+- En «Bolsas de metales», una franja por bolsa enseña cuándo abre y cierra hoy, en hora peninsular, y debajo están las
+  próximas subastas de Londres. Los festivos están revisados hasta el final de 2027; después, la pantalla avisa.
+- Debajo salen los cierres de Londres y el litio, el cobre guardado en los almacenes de tres bolsas y qué apuestan los
+  fondos en Nueva York. No necesitan clave: se renuevan una vez al día y con «Actualizar». Los cierres de cada día se
+  publican a primera hora de la tarde, y las posiciones de los fondos, una vez por semana.
 - Elige un indicador y un periodo para ver su gráfica con las dos medias. Cada bloque dice si va a favor o en contra
   de las mineras.
 - La tendencia de un valor propio necesita 200 sesiones de precios guardados.
@@ -149,6 +194,25 @@ Describe hacia dónde van metales, dólar, tipos, divisas y bolsas. No predice.
   de la larga; bajista, los dos por debajo; sin dirección, si no coinciden.
 - Impulso: cuánto ha cambiado en 1, 3, 6 y 12 meses. RSI: de 0 a 100, la rapidez del movimiento en unas 14 sesiones;
   más de 70 es una subida muy rápida y menos de 30, una caída muy rápida.
+- Inventarios: si bajan, suele faltar metal a corto plazo; si suben, suele sobrar. También cambian cuando el cobre se
+  traslada de un país a otro.
+- Diferencia: los contratos de fondos que apuestan a que sube menos los que apuestan a que baja. «Frente al último año»
+  la sitúa entre su mínimo y su máximo. Una posición extrema no dice hacia dónde irá el precio.
+
+## Tus valores en la sesión (/sesion)
+Lo que tienes y lo que sigues, en vivo, valor a valor. Se abre con «Sesión en vivo» en Cartera y en Seguimiento, o desde
+Mercado.
+
+### Usarla
+- Arriba, cuánto se mueve tu cartera en la sesión, en porcentaje y en dinero, con su gráfica. Solo cuenta las acciones con
+  precio en directo, y dice qué parte de la cartera son. No incluye los cambios de divisa.
+- Debajo, una ficha por valor: precio, variación, recorrido del día, mínimo y máximo, peso y lo que aporta. Se filtra por
+  cartera o seguimiento y se ordena por movimiento, subida, peso o nombre.
+- Solo hay precio en directo de lo que cotiza en EE. UU., con la clave gratuita de Finnhub. Si compraste la acción en
+  Canadá, enseña la de EE. UU., en dólares.
+- «En continuo» llega en segundos; «Por vueltas», cada uno o dos minutos.
+- «Sin precio en directo» lista lo demás, con su último cierre conocido y el motivo.
+- No hay volumen: la fuente gratuita no da el total del día.
 
 ## Análisis (/analisis)
 Un equipo de agentes de IA estudia una compañía. Hace falta conectar una IA en Ajustes. Hay un ejemplo que no la
@@ -249,7 +313,7 @@ Melilla), Navarra, Álava, Bizkaia o Gipuzkoa. Sin zona elegida no calcula nada.
   dividendos al año están exentos.
 
 ## Operaciones (/operaciones)
-Lista de movimientos, con filtros por valor, fecha y estado.
+Lista de movimientos, con filtros por valor, tipo, fecha y estado. En «Tipo» se pueden elegir varios a la vez.
 
 ### Añadir o quitar
 - Para apuntar algo a mano hace falta una cuenta manual, que se crea en Importar. Después abre «Añadir una
@@ -325,8 +389,8 @@ Idioma de las pantallas y de lo que escribe la IA, claves de las conexiones y co
 ### Conexiones y datos
 - Residencia fiscal: país y, en España, zona. De ella depende «Fiscalidad».
 - Conexiones, en tres grupos. Cada una dice dónde se consigue y su precio.
-  - Proveedores de datos: SEC (gratis, un correo de contacto), EODHD y Finnhub (clave gratuita para uso personal) y
-    los canales de noticias, que ya vienen encendidos.
+  - Proveedores de datos: SEC (gratis, un correo de contacto), EODHD y Finnhub (clave gratuita para uso personal),
+    YouTube (clave gratuita de Google) y los canales de noticias, que ya vienen encendidos.
   - Brókers: Interactive Brokers (clave Flex, solo lectura) y DeGiro, que no lleva clave y se importa con archivos.
   - Conectores de IA: inteligencia artificial, de pago por uso y con clave de API. Una suscripción de chat no sirve.
 - Las IA son una lista. La principal hace los análisis; con «Añadir una IA» se suman hasta diez para comparar. Pueden
@@ -368,12 +432,15 @@ cartera, los importes, los impuestos ni los demás análisis, y no puede cambiar
 - La cartera, los importes y los impuestos se guardan en tu instalación. La aplicación no lleva publicidad ni mide lo
   que haces.
 - La conexión con el bróker solo lee: no puede enviar órdenes.
-- A la IA le llegan documentos públicos de la compañía que pides y tus ajustes de análisis, nunca la cartera. No
+- A la IA le llegan documentos públicos de la compañía que pides y tus ajustes de análisis, nunca la cartera. Si le pides
+  situar proyectos en el mapa, recibe los nombres de tus compañías con proyectos sin situar, sin decir cuáles tienes. No
   escribas datos personales en tus instrucciones ni en una pregunta al asistente.
 - Las descargas automáticas de la SEC, Finnhub y EODHD piden datos del catálogo sin mirar cuáles tienes, para no
   revelarlo. Al preparar un análisis, EODHD sí puede recibir el símbolo de esa compañía.
 - Los canales de noticias se leen enteros, iguales para todos, y las compañías se buscan en tu equipo. Esas webs ven tu
   dirección de Internet, no qué compañías te interesan. Al abrir una noticia sí ven cuál abres.
+- YouTube solo recibe algo cuando pulsas «Buscar vídeos»: el texto que ves, tus favoritos de esa compañía, tu clave y tu
+  dirección de Internet. Google puede deducir así qué compañías te interesan, pero no si las tienes ni cuánto.
 - «Ver en X», «Ver fuente» y los demás enlaces abren otras webs en tu navegador, y esas webs sí ven tu visita.
 
 ## Si algo no sale [problemas]

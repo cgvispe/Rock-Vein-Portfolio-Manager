@@ -12,17 +12,18 @@ sugiere, y el usuario lo confirma.
 import json
 import re
 import unicodedata
-from dataclasses import dataclass
+from dataclasses import dataclass, field, replace
 from datetime import date
 from decimal import Decimal
 from functools import lru_cache
 from pathlib import Path
+from typing import Any
 from urllib.parse import urlsplit
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from .models import Analysis, Instrument, ProjectEdit, User
+from .models import Analysis, Instrument, ProjectEdit, ProjectFact, ProjectPlace, User
 
 CATALOG = Path(__file__).parent / "data" / "catalogo.json"
 # Compañías de las que solo consta la web oficial, sin proyectos comprobados.
@@ -115,6 +116,39 @@ class Project:
     stake_source: str = ""  # solo si la participación sale de otra página
     stage_source: str = ""  # registro público, si la fase no sale de la compañía. No es su web
     studied: bool = False  # sale de un análisis del usuario
+    place: "Place | None" = None  # la que aporta el usuario; la del catálogo la da `places`
+    found: "tuple[Finding, ...]" = ()  # lo que la IA copió de un documento
+
+
+HAND, AI = "mano", "ia"
+
+
+@dataclass(frozen=True)
+class Place:
+    """Ubicación que escribió el usuario o que encontró la IA. Sin `at`, se buscó y no apareció."""
+
+    at: tuple[float, float] | None
+    origin: str
+    source: str
+    quote: str
+    country: str
+    day: date
+
+
+SEEN = "visto"  # se buscó ese día, apareciera algo o no
+
+
+@dataclass(frozen=True)
+class Finding:
+    """Un dato de un proyecto que la IA copió de un documento. Las clases están en `findings`."""
+
+    kind: str
+    value: dict[str, Any]
+    dated: date | None
+    source: str
+    quote: str
+    country: str
+    day: date
 
 
 @dataclass(frozen=True)
@@ -222,6 +256,22 @@ def words(name: str) -> set[str]:
     return set(re.findall(r"[a-z0-9]+", plain(name).replace("'", "")))
 
 
+# Palabras que no distinguen un proyecto de otro, y las que se traducen.
+COMMON = {"mine", "mina", "project", "proyecto", "deposit", "property", "complex", "gold", "silver",
+          "copper", "de", "la", "el", "los", "las", "the", "of", "and"}
+SIDES = {"norte": "north", "sur": "south", "este": "east", "oeste": "west"}
+
+
+def names(project: Project, text: str) -> bool:
+    """¿Nombra ese texto al proyecto? «Los Ricos South» no es «Los Ricos North»."""
+    there = {SIDES.get(w, w) for w in words(text)}
+    for part in re.split(r"\s+(?:y|and|&)\s+|[/,()]", project.name):
+        own = {SIDES.get(w, w) for w in words(part)}
+        if own and (own - COMMON or own) <= there:
+            return True
+    return False
+
+
 def same_name(a: str, b: str) -> bool:
     """Comparte alguna palabra propia. Evita confundir compañías que reutilizan un símbolo."""
     first, second = words(a), words(b)
@@ -304,6 +354,8 @@ class Own:
 
     edits: dict[str, list[ProjectEdit]]
     studied: dict[str, tuple[Project, ...]]
+    places: dict[str, dict[str, Place]] = field(default_factory=dict)
+    found: dict[str, dict[str, tuple[Finding, ...]]] = field(default_factory=dict)
 
 
 def edits(session: Session, user: User) -> Own:
@@ -312,7 +364,19 @@ def edits(session: Session, user: User) -> Own:
         select(ProjectEdit).where(ProjectEdit.user_id == user.id).order_by(ProjectEdit.id)
     ):
         out.setdefault(edit.company_key, []).append(edit)
-    return Own(out, _studied(session, user))
+    where: dict[str, dict[str, Place]] = {}
+    for x in session.scalars(select(ProjectPlace).where(ProjectPlace.user_id == user.id)):
+        at = None if x.latitude is None or x.longitude is None else (x.latitude, x.longitude)
+        where.setdefault(x.company_key, {})[x.project_key] = Place(
+            at, x.origin, x.source, x.quote, x.country, x.updated_on)
+    facts: dict[str, dict[str, tuple[Finding, ...]]] = {}
+    for f in session.scalars(
+        select(ProjectFact).where(ProjectFact.user_id == user.id).order_by(ProjectFact.id)
+    ):
+        mine = facts.setdefault(f.company_key, {})
+        mine[f.project_key] = (*mine.get(f.project_key, ()), Finding(
+            f.kind, f.value, f.dated, f.source, f.quote, f.country, f.found_on))
+    return Own(out, _studied(session, user), where, facts)
 
 
 def _studied(session: Session, user: User) -> dict[str, tuple[Project, ...]]:
@@ -400,7 +464,10 @@ def _profile(
             e.project_key, e.name, tuple(e.metals), e.country, e.stage, e.stake, e.source,
             e.updated_on, edited=True, hidden=e.hidden,
         )
-    return Profile(key, company, tuple(projects.values()), chosen, base, by_name)
+    where, facts = own.places.get(key, {}), own.found.get(key, {})
+    found = tuple(replace(p, place=where.get(p.key), found=tuple(
+        f for f in facts.get(p.key, ()) if f.country == p.country)) for p in projects.values())
+    return Profile(key, company, found, chosen, base, by_name)
 
 
 @dataclass(frozen=True)

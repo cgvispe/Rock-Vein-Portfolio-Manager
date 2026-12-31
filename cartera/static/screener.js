@@ -37,16 +37,6 @@
     return `/screener?${query}`;
   }
 
-  // Lo mismo que escribe el servidor en cada desplegable.
-  function counts() {
-    for (const pick of form.querySelectorAll(".pick")) {
-      const on = [...pick.querySelectorAll("input:checked:not([name=principal])")];
-      const alone = on.length === 1 && on[0].name !== "mercado";
-      pick.querySelector("summary span").textContent =
-        alone ? T(on[0].value) : on.length ? T("{1} elegidos", on.length) : T("Todos");
-    }
-  }
-
   // Cuántas hay marcadas para comparar, y en el móvil, las primeras y un botón para el resto.
   function dress() {
     const all = document.querySelectorAll("[form=comparar]"), on = [...all].filter((x) => x.checked).length;
@@ -71,22 +61,15 @@
   });
   form.addEventListener("change", (e) => {
     if (!e.target.matches("[type=checkbox], select")) return;
-    counts();
     load(address());
   });
   form.addEventListener("submit", (e) => { e.preventDefault(); clearTimeout(timer); load(address()); });
 
   document.addEventListener("click", (e) => {
-    for (const pick of form.querySelectorAll(".pick[open]")) if (!pick.contains(e.target)) pick.open = false;
     const link = e.target.closest("a[data-swap]");
     if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
     e.preventDefault();
     load(link.href);
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key !== "Escape") return;
-    const pick = form.querySelector(".pick[open]");
-    if (pick) { pick.open = false; pick.querySelector("summary").focus(); }
   });
   document.addEventListener("submit", async (e) => {
     if (!e.target.matches("[data-follow]")) return;

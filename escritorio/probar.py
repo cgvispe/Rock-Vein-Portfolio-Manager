@@ -82,7 +82,8 @@ def attach(p):
     for _ in range(60):
         try:
             page = p.chromium.connect_over_cdp("http://127.0.0.1:9222").contexts[0].pages[0]
-            page.wait_for_load_state()
+            # Nace vacía y luego abre la aplicación: si se le pide otra página antes, chocan.
+            page.wait_for_url(re.compile(r"http://127\.0\.0\.1:"))
             return page
         except Exception:
             time.sleep(1)

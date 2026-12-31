@@ -1,5 +1,5 @@
 // Dibuja el panel con los datos que ya vienen en la página. No hace ninguna petición salvo el
-// mapa, que está en esta misma carpeta.
+// mapa, que está en esta misma carpeta. El de proyectos lo dibuja mapa.js.
 "use strict";
 
 const $ = (id) => document.getElementById(id);
@@ -157,7 +157,8 @@ function dashboard(data) {
     mode: saved("grafico", (v) => modes[v], "value"), dim: "Metal", filter: null,
   };
   const total = $("hero").textContent;
-  let countries = null;
+  const views = { countries: T("Países"), projects: T("Proyectos") };
+  let countries = null, spots = null, where = saved("mapa", (v) => views[v], "countries");
 
   const matches = (c) => !state.filter || c.labels[state.filter.dim].includes(state.filter.name);
   const inFilter = (p, c) => {
@@ -277,14 +278,19 @@ function dashboard(data) {
 
   function projects() {
     const list = data.companies.filter(matches).flatMap((c) => c.projects.filter((p) => inFilter(p, c)).map((p) => ({ ...p, c })));
-    const where = new Set(list.map((p) => p.country));
+    const lands = new Set(list.map((p) => p.country));
     const count = list.length === 1 ? T("1 proyecto") : T("{1} proyectos", list.length);
-    const note = (where.size === 1 ? T("{1} en 1 país.", count) : T("{1} en {2} países.", count, where.size)) + ` ${T("Pulsa un país para filtrar.")}`;
-    $("map-note").textContent = note;
+    const note = (lands.size === 1 ? T("{1} en 1 país.", count) : T("{1} en {2} países.", count, lands.size)) + ` ${T("Pulsa un país para filtrar.")}`;
+    put($("map-views"), Object.keys(views).map((k) => `<button data-k="${k}" aria-pressed="${k === where}">${views[k]}</button>`).join(""));
+    for (const b of $("map-views").children) b.onclick = () => { where = b.dataset.k; sessionStorage.setItem("mapa", where); projects(); };
+    $("map").hidden = where === "projects";
+    $("spot-map").hidden = where !== "projects";
     $("projects-note").textContent = state.filter ? T("Con el filtro «{1}».", T(state.filter.name)) : T("De todas tus compañías.");
+    if (where === "projects") return located(list);
+    $("map-note").textContent = note;
     put($("projects"), list.map((p) => `<a href="/compania/${p.c.id}"><strong>${esc(p.name)}</strong><small>${esc(T(p.country))} · ${esc(T(p.stage))} · ${esc(p.metals.map((m) => T(m)).join(", "))}</small><small>${esc(p.c.name)} · ${esc(p.c.ticker)}</small></a>`).join("") || `<p>${T("Ninguna de tus compañías tiene proyectos en el catálogo.")}</p>`);
     if (!countries) return;
-    const values = new Map([...where].map((n) => [n, data.companies.filter((c) => c.projects.some((p) => p.country === n)).reduce((a, c) => a + (c.value || 0), 0)]));
+    const values = new Map([...lands].map((n) => [n, data.companies.filter((c) => c.projects.some((p) => p.country === n)).reduce((a, c) => a + (c.value || 0), 0)]));
     const top = Math.max(...values.values());
     for (const [name, path] of countries) {
       const has = values.has(name);
@@ -302,6 +308,16 @@ function dashboard(data) {
       path.onclick = () => choose("País del proyecto", name);
       path.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); path.onclick(); } };
     }
+  }
+
+  function located(list) {
+    spots ??= projectMap($("spot-map"));
+    const shown = spots.show(list.map((p) => ({ ...p, company: p.c.name, ticker: p.c.ticker, url: `/compania/${p.c.id}` })));
+    $("map-note").textContent = T("{1} de {2} proyectos con ubicación conocida. Pasa el ratón por uno para ver sus datos.", shown.length, list.length);
+    const line = (p) => `<strong>${esc(p.name)}</strong><small>${esc(T(p.country))} · ${esc(T(p.stage))} · ${esc(p.metals.map((m) => T(m)).join(", "))}</small><small>${esc(p.c.name)} · ${esc(p.c.ticker)}</small>`;
+    put($("projects"), list.map((p, n) => (p.at ? `<button type="button" data-n="${n}">${line(p)}</button>`
+      : `<a href="/compania/${p.c.id}">${line(p)}<small>${T("Sin ubicación conocida")}</small></a>`)).join("") || `<p>${T("Ninguna de tus compañías tiene proyectos en el catálogo.")}</p>`);
+    for (const b of $("projects").querySelectorAll("button")) b.onclick = () => spots.find(list[b.dataset.n].name, list[b.dataset.n].c.name);
   }
 
   function table(p) {
@@ -383,3 +399,4 @@ const panel = read("datos"), one = read("compania");
 if (panel) dashboard(panel);
 if (one) company(one);
 if (!panel && $("map")) companyMap($("map"));
+if (!panel && $("spot-map")) projectMap($("spot-map")).show(read("spots"));

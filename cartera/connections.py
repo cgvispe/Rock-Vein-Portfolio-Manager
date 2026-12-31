@@ -59,6 +59,7 @@ class Service:
 MARKS = {
     "ia": "IA", ai.ANTHROPIC: "Cl", ai.OPENAI: "Oa", ai.GEMINI: "Ge", ai.COMPATIBLE: "Lo",
     "ibkr": "Ib", "degiro": "Dg", "sec": "SEC", "canales": "Nt", "eodhd": "Eo", "finnhub": "Fh",
+    "youtube": "Yt",
 }
 
 # En este orden se enseñan en Ajustes.
@@ -184,6 +185,19 @@ SERVICES = {s.key: s for s in (
         where="Crea una cuenta en su web y copia la clave que aparece en tu panel.",
         price="Basta el plan gratuito, de uso personal: 60 consultas por minuto.",
         tag="Gratis", site="https://finnhub.io/",
+    ),
+    Service(
+        "youtube", "YouTube",
+        "Vídeos sobre una compañía, en su ficha, cuando pulsas «Buscar vídeos».",
+        (Field("YOUTUBE_KEY", "Clave de API",
+               "En Google Cloud, limítala a «YouTube Data API v3».", secret=True),),
+        guide="docs/videos.md",
+        group="datos", feature="Análisis, entrevistas y pódcast de YouTube",
+        where="En Google Cloud, con una cuenta de Google. Crea un proyecto, activa «YouTube Data "
+              "API v3» y, en «Credenciales», crea una clave de API.",
+        price="Es gratis. Google permite 100 consultas de búsqueda al día, y cada vez que buscas "
+              "se gastan dos.",
+        tag="Gratis",
     ),
 )}
 
