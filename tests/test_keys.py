@@ -4,6 +4,7 @@ import json
 import stat
 from decimal import Decimal
 
+import httpx
 import pytest
 
 from cartera import ai, connections, keys, prices, quotes, refresh, sec, wires
@@ -126,14 +127,23 @@ def test_eodhd_coverage_is_shown_to_the_owner(store, client, session, user, monk
     ))
     _login(client)
     assert client.post("/ajustes/eodhd/comprobar").status_code == 404  # sin clave
+    assert client.post("/ajustes/eodhd/canada").status_code == 404
     _save(client, "eodhd", EODHD_KEY=SECRET)
     page = client.post("/ajustes/eodhd/comprobar").text
     assert "La cubre" in page and "12,50 CAD" in page and "no tiene este valor" in page
+    monkeypatch.setattr(quotes, "_tried", None)
+    monkeypatch.setattr(quotes.httpx, "get", lambda url, **kw: httpx.Response(200, json=[{
+        "code": "AEM.TO", "timestamp": 1_800_000_000, "close": 220, "previousClose": 200,
+        "volume": 5000,
+    }]))
+    page = client.post("/ajustes/eodhd/canada").text
+    assert "220,00 CAD" in page and "10,0 %" in page and "EODHD no da su precio" in page
     assert SECRET not in page
     session.add(User(email="b@example.com", password_hash=user.password_hash))
     session.commit()
     _login(client, "b@example.com")
     assert client.post("/ajustes/eodhd/comprobar").status_code == 404
+    assert client.post("/ajustes/eodhd/canada").status_code == 404
 
 
 def test_other_email_is_explained(store, client, user, monkeypatch):  # noqa: F811

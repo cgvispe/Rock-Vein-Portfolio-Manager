@@ -60,8 +60,8 @@ Valor en euros, evolución, exposición por metal, país, fase y divisa, mapa de
 - La tabla de posiciones se ordena al pulsar el título de una columna.
 
 ### Completar un proyecto
-En «Completar ubicaciones y datos», junto al mapa, están los proyectos sin situar de las compañías en cartera y en seguimiento.
-También se llega desde la ficha de cada compañía.
+«Buscar los datos que faltan» está encima del mapa, en el cuadro de cada proyecto y en la ficha de cada compañía. Lleva a
+«Completar proyectos», con los que están sin situar de las compañías en cartera y en seguimiento.
 
 - **Ubicación a mano:** escribe la latitud y la longitud, por ejemplo copiadas de un mapa, y pulsa «Guardar». Valen los decimales, los grados,
   minutos y segundos, y UTM con su zona. «Buscar en Google Maps» abre su web con el nombre y el país del proyecto; allí, el botón
@@ -71,12 +71,14 @@ También se llega desde la ficha de cada compañía.
 - Cada dato se guarda solo si está escrito en el documento, con su frase, su enlace y su fecha si consta. Si las toneladas, la ley y el
   contenido no cuadran entre sí, se descarta. Compruébalos: la IA puede haber cogido otra zona de la misma propiedad.
   «Quitar» borra uno.
+- Mientras busca, la pantalla dice por qué compañía va. Al terminar cuenta, en «Qué pasó con cada compañía», cuántos documentos abrió,
+  qué guardó y por qué descartó lo demás. Si se corta, lo que faltó se puede repetir al momento.
 - Los recursos son mineral estimado; las reservas, la parte que un estudio considera rentable extraer. Van separados y no se suman,
   porque muchas compañías incluyen las reservas dentro de los recursos. Un proyecto en exploración no tiene reservas.
 - **Qué recibe la IA:** los nombres de tus compañías, en cartera y en seguimiento, con proyectos sin situar o con datos por completar, y los de esos
   proyectos. No le dice cuáles tienes ni manda cantidades o importes. Desde la ficha de una compañía, solo va esa.
-- Lo que escribe la persona manda sobre el catálogo, y el catálogo sobre lo que encuentra la IA. Lo que no aparece se puede volver a
-  buscar a los tres meses, o antes desde la ficha de la compañía.
+- Lo que escribe la persona manda sobre el catálogo, y el catálogo sobre lo que encuentra la IA. Lo que no aparece se vuelve a
+  incluir a los tres meses, o antes con «Buscar otra vez».
 
 ### Qué significa cada cifra
 - «Sin vender» está en la divisa de cada valor y no incluye dividendos. El resultado total suma ventas, dividendos y
@@ -204,7 +206,7 @@ Lo que tienes y lo que sigues, en vivo, valor a valor. Se abre con «Sesión en 
 Mercado.
 
 ### Usarla
-- Arriba, cuánto se mueve tu cartera en la sesión, en porcentaje y en dinero, con su gráfica. Solo cuenta las acciones con
+- Arriba, cuánto se mueve en la sesión la parte de tu cartera que tiene precio en directo, en porcentaje y en dinero, con su gráfica. Solo cuenta las acciones con
   precio en directo, y dice qué parte de la cartera son. No incluye los cambios de divisa.
 - Debajo, una ficha por valor: precio, variación, recorrido del día, mínimo y máximo, peso y lo que aporta. Se filtra por
   cartera o seguimiento y se ordena por movimiento, subida, peso o nombre.
@@ -390,7 +392,8 @@ Idioma de las pantallas y de lo que escribe la IA, claves de las conexiones y co
 - Residencia fiscal: país y, en España, zona. De ella depende «Fiscalidad».
 - Conexiones, en tres grupos. Cada una dice dónde se consigue y su precio.
   - Proveedores de datos: SEC (gratis, un correo de contacto), EODHD y Finnhub (clave gratuita para uso personal),
-    YouTube (clave gratuita de Google) y los canales de noticias, que ya vienen encendidos.
+    YouTube (clave gratuita de Google) y los canales de noticias, que ya vienen encendidos. En EODHD, «Probar Canadá» enseña con qué retraso llega el precio
+    de Toronto durante la sesión; todavía no lo usa ninguna pantalla.
   - Brókers: Interactive Brokers (clave Flex, solo lectura) y DeGiro, que no lleva clave y se importa con archivos.
   - Conectores de IA: inteligencia artificial, de pago por uso y con clave de API. Una suscripción de chat no sirve.
 - Las IA son una lista. La principal hace los análisis; con «Añadir una IA» se suman hasta diez para comparar. Pueden

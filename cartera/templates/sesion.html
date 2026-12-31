@@ -14,9 +14,9 @@
 <section class="monitor" aria-label="Sesión en vivo" {% if quotes_off or not found.live %}hidden{% endif %}>
   <div class="strip"><p id="bolsa"></p><p id="metales" hidden></p><button type="button" class="quiet" id="pausa" aria-pressed="false">Pausar</button></div>
   <article class="pane wide" id="conjunto" data-divisa="{{ "€" if user.base_currency == "EUR" else user.base_currency }}" hidden>
-    <div class="between top"><div><h2 id="cuando">Tu cartera en esta sesión</h2><p class="figure"><b id="total"></b> <strong id="importe"></strong></p></div><p id="reparto"></p></div>
+    <div class="between top"><div><h2 id="cuando">El {{ found.covered|share }} de tu cartera en esta sesión</h2><p class="figure"><b id="total"></b> <strong id="importe"></strong></p></div><p id="reparto"></p></div>
     <div class="chart low" id="curva"></div>
-    <p class="hint">Cuenta el {{ found.covered|share }} de tu cartera: las acciones que tienen precio en directo. Usa el precio de EE. UU. aunque las hayas comprado en otra bolsa, y no cuenta lo que se muevan las divisas.</p>
+    <p class="hint">Solo cuenta las acciones que tienen precio en directo, no la cartera entera. Usa el precio de EE. UU. aunque las hayas comprado en otra bolsa, y no cuenta lo que se muevan las divisas.</p>
   </article>
   <div class="tools between"><div class="seg" id="cuales" role="group" aria-label="Qué valores"></div><div class="seg" id="orden" role="group" aria-label="Orden"></div></div>
   <div class="floor" id="valores"></div>

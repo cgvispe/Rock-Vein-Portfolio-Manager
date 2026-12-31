@@ -485,6 +485,11 @@ class Browsed:
     copy: Copy | None = None  # la última página o PDF que se abrió
     # Dirección de cada página abierta y su texto, que en un PDF va vacío.
     opened: dict[str, str] = field(default_factory=dict)
+    titles: dict[str, str] = field(default_factory=dict)
+    # Dirección que se pidió abrir y la que se abrió: una web puede redirigir a otra.
+    asked: dict[str, str] = field(default_factory=dict)
+    files: dict[str, str] = field(default_factory=dict, repr=False)  # PDF, en base64
+    complete: bool = True  # False si la respuesta se cortó antes de terminar
 
 
 def browse(
@@ -549,7 +554,8 @@ def browse(
     return Browsed(
         "".join(b.get("text") or "" for b in blocks if b.get("type") == "text"),
         _quotes(blocks), tokens_in, tokens_out, cost, "\n".join(_pages(blocks)), problem,
-        cache_write, cache_read, searched, _copy(blocks), _opened(blocks),
+        cache_write, cache_read, searched, _copy(blocks), _opened(blocks), _titles(blocks),
+        _asked(blocks), _files(blocks), reason in ("end_turn", "stop_sequence"),
     )
 
 
@@ -596,6 +602,39 @@ def _opened(blocks: list[dict]) -> dict[str, str]:
             source = (content.get("content") or {}).get("source") or {}
             out[str(url)] = str(source.get("data") or "") if source.get("type") == "text" else ""
     return out
+
+
+def _titles(blocks: list[dict]) -> dict[str, str]:
+    out = {}
+    for b in blocks:
+        content = b.get("content")
+        if b.get("type") == "web_fetch_tool_result" and isinstance(content, dict) and (
+            url := content.get("url")
+        ):
+            out[str(url)] = str((content.get("content") or {}).get("title") or "")
+    return out
+
+
+def _files(blocks: list[dict]) -> dict[str, str]:
+    out = {}
+    for b in blocks:
+        content = b.get("content")
+        if b.get("type") == "web_fetch_tool_result" and isinstance(content, dict):
+            source = (content.get("content") or {}).get("source") or {}
+            data = source.get("data")
+            if source.get("type") == "base64" and isinstance(data, str) and content.get("url"):
+                out[str(content["url"])] = data
+    return out
+
+
+def _asked(blocks: list[dict]) -> dict[str, str]:
+    wanted = {
+        b.get("id"): str(b["input"].get("url") or "") for b in blocks
+        if b.get("type") == "server_tool_use" and isinstance(b.get("input"), dict)}
+    return {
+        url: str(b["content"]["url"]) for b in blocks
+        if b.get("type") == "web_fetch_tool_result" and isinstance(b.get("content"), dict)
+        and b["content"].get("url") and (url := wanted.get(b.get("tool_use_id")))}
 
 
 def _quotes(blocks: list[dict]) -> list[Quote]:

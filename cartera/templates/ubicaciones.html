@@ -8,14 +8,24 @@
 {% if key %}<p><a href="/ubicaciones">Ver los de todas mis compañías</a></p>{% endif %}
 <section class="card">
   <h2>Buscar con la IA</h2>
-  {% if running %}<p aria-live="polite">Buscando en documentos oficiales. Puede tardar varios minutos y puedes salir de esta pantalla.</p>
+  {% set run = last.summary if last else {} %}
+  {% if running %}<p aria-live="polite"><strong>Buscando en documentos oficiales.</strong> {% if run.running and run.now %}Consulta {{ run.done + 1 }} de {{ run.total }}: {{ run.now }}. {% endif %}Puede tardar varios minutos y puedes salir de esta pantalla, que se actualiza sola.</p>
+  {% if run.running %}<progress max="{{ run.total }}" value="{{ run.done }}" aria-label="Consultas hechas"></progress>{% endif %}
   {% elif not searching %}<p>{% if problem %}{{ problem }}{% else %}Con Claude conectado en <a href="/ajustes?abrir=ia#ia">Ajustes</a>, puede buscar en documentos oficiales la ubicación, la geología, los recursos y las reservas. Es opcional: la ubicación también puedes escribirla tú.{% endif %}</p>
-  {% elif pending %}<p>Busca lo que falta de cada proyecto en la web oficial de su compañía y en la SEC: ubicación, tipo de depósito, geología, recursos y reservas. Solo se guarda lo que está escrito en un documento, con su frase y su enlace.</p>
-  <form method="post" action="/ubicaciones/buscar" class="row"><input type="hidden" name="compania" value="{{ key }}"><button>{{ "Buscar lo que falta" }}</button><span class="hint">{% if cost > searching.limit %}Buscarlo todo costaría unos {{ cost|num }} USD, aunque es una estimación. Cada búsqueda se para antes de pasar de {{ searching.limit|num }}, y la siguiente sigue con el resto.{% else %}Costará unos {{ cost|num }} USD, aunque es una estimación. Se para antes de pasar de {{ searching.limit|num }}.{% endif %}</span></form>
-  <p class="hint">{{ searching.name }} recibirá el nombre de {{ pending|length }} {{ "compañía" if pending|length == 1 else "compañías" }} y el de sus proyectos, lo que da una pista de qué te interesa. Nunca recibe cantidades ni importes.</p>
-  {% else %}<p>No queda nada por buscar. Lo que no apareció se puede volver a buscar a los tres meses, o antes desde la ficha de su compañía.</p>{% endif %}
-  {% if last and not running %}<p>Última búsqueda, {{ last.created_at|moment }}: {{ last.summary.found }} ubicaciones y {{ last.summary.facts or 0 }} datos de {{ last.summary.asked }} proyectos.{% if last.summary.left %} Sin buscar, {{ last.summary.left }}: falta la web oficial de su compañía o se paró antes.{% endif %}</p>
-  {% if last.summary.error %}<p class="warn"><span>{{ last.summary.error }}</span></p>{% endif %}{% endif %}
+  {% elif pending or again %}{% if pending %}<p>Busca lo que falta de cada proyecto en la web oficial de su compañía y en la SEC: ubicación, tipo de depósito, geología, recursos y reservas. Solo se guarda lo que está escrito en un documento, con su frase y su enlace.</p>{% else %}<p>Ya se ha buscado todo lo que falta. Lo que no apareció se vuelve a incluir a los tres meses, pero puedes repetirlo ahora.</p>{% endif %}
+  {% set some = pending or again %}<form method="post" action="/ubicaciones/buscar" class="row"><input type="hidden" name="compania" value="{{ key }}">{% if pending %}<button>{{ "Buscar lo que falta" }}</button>{% else %}<input type="hidden" name="otra" value="1"><button class="quiet">Buscar otra vez</button>{% endif %}<span class="hint">{% if cost > searching.limit %}Buscarlo todo costaría unos {{ cost|num }} USD, aunque es una estimación. Cada búsqueda se para antes de pasar de {{ searching.limit|num }}, y la siguiente sigue con el resto.{% else %}Costará unos {{ cost|num }} USD, aunque es una estimación. Se para antes de pasar de {{ searching.limit|num }}.{% endif %}</span></form>
+  <p class="hint">{{ searching.name }} recibirá el nombre de {{ some|length }} {{ "compañía" if some|length == 1 else "compañías" }} y el de sus proyectos, lo que da una pista de qué te interesa. Nunca recibe cantidades ni importes.</p>
+  {% elif groups %}<p>A estos proyectos no les falta ningún dato que se pueda buscar.</p>
+  {% else %}<p>No tienes compañías con proyectos conocidos.</p>{% endif %}
+  {% if last and not running %}
+  {% if run.running %}<p class="warn"><span>La última búsqueda se interrumpió, quizá porque se cerró la aplicación. Lo encontrado hasta entonces está guardado.</span></p>{% elif run.error %}<p class="warn"><span>{{ run.error }}</span></p>{% endif %}
+  <p>Última búsqueda, {{ last.created_at|moment }}: {{ run.found }} ubicaciones y {{ run.facts or 0 }} datos de {{ run.asked }} proyectos.{% if run.left %} Quedaron sin buscar {{ run.left }}.{% endif %}</p>
+  {% endif %}
+  {% if run.rows %}<details class="results"{% if not running %} open{% endif %}><summary>Qué pasó con cada compañía</summary><ul>{% for r in run.rows %}
+    <li><strong>{{ r.name|e }}</strong> {% if r.no_site %}No se conoce su web oficial, así que no se ha buscado.{% elif r.failed %}No se pudo completar. {{ r.problem }}{% else %}{{ r.found }} ubicaciones y {{ r.facts }} datos.
+      {% if r.opened %}Documentos abiertos: {{ r.opened }}.{% else %}No se abrió ningún documento. {{ r.problem }}{% endif %}
+      {% if r.cut %}La respuesta se cortó antes de terminar, y puedes repetirla.{% elif r.opened and not r.found and not r.facts and not r.lost %}La IA no encontró nada de lo que faltaba.{% endif %}
+      {% if r.lost %}<small>Descartado por no poder comprobarse:<span>{% for k, n in r.lost.items() %} {{ {"formato": "respuesta mal escrita", "pagina": "documento que no se abrió", "texto": "la frase no está en el documento", "proyecto": "no nombra el proyecto", "cifras": "las cifras no cuadran"}[k] }}, {{ n }}{{ ";" if not loop.last else "." }}{% endfor %}</span></small>{% endif %}{% endif %}</li>{% endfor %}</ul></details>{% endif %}
 </section>
 {% if groups %}<p class="hint">Escribe la latitud y la longitud, como «21.0460, -103.9360». También valen grados, minutos y segundos, y UTM con su zona. Déjalo en blanco para quitar la tuya.</p>
 <p class="hint">«Buscar en Google Maps» abre su web con el nombre del proyecto y su país, y Google ve esa búsqueda. Comprueba que lo que sale es la mina y no un sitio que se llama igual. Pulsa el punto con el botón derecho para copiar sus coordenadas y pégalas aquí.</p>{% endif %}

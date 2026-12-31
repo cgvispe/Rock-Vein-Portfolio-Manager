@@ -100,7 +100,8 @@ def _quotes(
     streaming = sum(1 for r in rows if r.heard_at and now - r.heard_at < prices.HEARD)
     status = prices.status(session)
     return values, {
-        "vivo": lively, "seguidos": streaming, "retraso": _lag(rows, now) if lively else None,
+        "vivo": lively, "seguidos": streaming, "pedidos": len(stream.SYMBOLS[:stream.LIMIT]),
+        "rechazados": stream.refused(), "retraso": _lag(rows, now) if lively else None,
         "abre": None if prices.in_session(now) else _ms(next_bell(now)),
         "bajando": status["running"],
         "aviso": i18n.tr(error) if (

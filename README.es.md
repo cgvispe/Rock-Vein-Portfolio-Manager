@@ -325,7 +325,7 @@ otro contenedor, `actualizar`, que solo se lanza a mano para repetir la tarea di
 |---|---|---|
 | Servidor web | FastAPI, Uvicorn, Jinja2 | Rutas, sesión, plantillas y permisos |
 | Datos | PostgreSQL 16, SQLAlchemy 2, Alembic | Tablas, consultas y migraciones |
-| Conexiones | httpx, websockets, defusedxml, pypdf | Descargas, lectura segura de XML y del boletín del cobre |
+| Conexiones | httpx, websockets, defusedxml, pypdf | Descargas, lectura segura de XML, del boletín del cobre y de los PDF que abre la IA |
 | Interfaz | HTML, CSS y JavaScript sin bibliotecas | Gráficos, mapa, buscador y precios en directo |
 | Datos incluidos | JSON y Markdown en `cartera/data` | Catálogo de compañías, traducción y ayuda |
 

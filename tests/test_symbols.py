@@ -2,14 +2,14 @@
 
 import json
 import logging
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from decimal import Decimal
 
 import httpx
 import pytest
 from sqlalchemy import select
 
-from cartera import agents, quotes, studies, symbols
+from cartera import agents, prices, quotes, studies, symbols
 from cartera.models import Analysis, Symbol, SymbolList
 from cartera.symbols import update
 
@@ -143,6 +143,7 @@ def eodhd(monkeypatch):
 
     monkeypatch.setattr(quotes.httpx, "get", get)
     monkeypatch.setattr(quotes, "_checked", None)
+    monkeypatch.setattr(quotes, "_tried", None)
     yield asked, answer
     quotes._seen.clear()
 
@@ -242,6 +243,39 @@ def test_check_stops_if_nothing_would_answer(eodhd, status):
     eodhd[1][0] = httpx.Response(status)
     quotes.check(TODAY)
     assert len(eodhd[0]) == 1 and len(quotes.checked()[1]) == 1
+
+
+OPEN = datetime(2027, 1, 5, 12, tzinfo=prices.NEW_YORK)  # martes
+
+
+def test_canada_during_the_session(eodhd):
+    asked, answer = eodhd
+    stamp = int((OPEN - timedelta(minutes=17)).timestamp())
+    answer[0] = httpx.Response(200, json=[
+        {"code": "AEM.TO", "timestamp": stamp, "close": 220, "previousClose": 200, "volume": 5000},
+        {"code": "AFM.V", "timestamp": "NA", "close": "NA", "previousClose": 1, "volume": "NA"},
+    ])
+    quotes.try_canada(OPEN)
+    trial = quotes.tried()
+    (url, params), = asked
+    assert url.endswith("/real-time/AEM.TO") and params["s"] == "AFM.V"  # siempre las mismas
+    big, small = trial.rows
+    assert trial.open and (big.place, big.minutes, big.volume) == ("TSX", 17, 5000)
+    assert (big.price, big.change) == (220, Decimal("0.1"))
+    assert small.place == "TSXV" and small.price is None
+
+
+@pytest.mark.parametrize("answer", [
+    httpx.Response(403), httpx.Response(402), httpx.Response(500), httpx.ConnectError("clave"),
+    httpx.Response(200, text="no es json"), httpx.Response(200, json={"code": "AEM.TO"}),
+])
+def test_a_failed_trial_is_explained(eodhd, monkeypatch, answer):
+    eodhd[1][0] = answer
+    quotes.try_canada(OPEN)
+    trial = quotes.tried()
+    assert "EODHD" in trial.problem and "clave-" not in trial.problem and not trial.rows
+    monkeypatch.setenv("EODHD_KEY", "otra")
+    assert quotes.tried() is None
 
 
 def test_httpx_does_not_log_the_key():

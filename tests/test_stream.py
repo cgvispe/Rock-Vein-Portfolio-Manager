@@ -93,6 +93,16 @@ def test_saves_each_trade_as_it_arrives(channel, session, caplog):
     assert KEY not in caplog.text
 
 
+def test_a_rejected_list_is_told_without_quoting(channel, session):
+    now = datetime.now(UTC)
+    _row(session, now - timedelta(minutes=5))
+    channel(_message(("GLD", 100.5, now)), '{"type":"error","msg":"too many symbols"}')
+    assert stream.run(session) is None and stream.refused() and stream.error() is None
+    channel(_message(("GLD", 100.6, now)))
+    stream.run(session)
+    assert not stream.refused()
+
+
 def test_new_day_and_old_trades(session):
     _row(session, NOON - timedelta(days=1))
     book = stream.Book({"GLD": GOLD})

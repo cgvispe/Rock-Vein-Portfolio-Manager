@@ -106,7 +106,7 @@ const Live = (() => {
       `<small>${m.aviso ? `${esc(m.aviso)} ${T("Se vuelve a intentar solo.")}` : m.abierto ? T("Un precio cada 30 segundos") : ""}</small>`);
     $("bolsa").hidden = !b;
     if (!b) return;
-    const how = b.seguidos ? T("{1} valores en continuo", b.seguidos) : b.vivo ? T("Por vueltas, cada uno o dos minutos") : "";
+    const how = b.seguidos ? T("Han llegado en continuo {1} de {2} valores en los dos últimos minutos", b.seguidos, b.pedidos) + (b.rechazados ? `. ${T("Finnhub no admite la lista entera")}` : "") : b.vivo ? T("Por vueltas, cada uno o dos minutos") : "";
     put($("bolsa"), name(b.vivo ? T("Bolsa de EE. UU. en directo") : b.abre ? T("Bolsa de EE. UU. cerrada") : T("Sin operaciones recientes en EE. UU."), b.vivo) +
       `<small>${[how, b.retraso !== null ? lasts(b.retraso) : "", b.abre && !b.vivo ? T("Próxima apertura prevista: {1}, hora local", new Date(b.abre).toLocaleString(LOCALE, { weekday: "long", hour: "2-digit", minute: "2-digit" })) : ""].filter(Boolean).join(". ")}</small>` +
       (b.aviso ? `<small class="warn">${esc(b.aviso)} ${T("Se vuelve a intentar solo.")}</small>` : ""));

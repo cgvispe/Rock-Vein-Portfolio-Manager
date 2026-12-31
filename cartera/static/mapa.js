@@ -70,6 +70,7 @@ function projectMap(el) {
       ${i.source ? `<a href="${esc(i.source)}" target="_blank" rel="noopener noreferrer">${T("Ver los recursos en su web")}</a>` : ""}
       ${/^https:\/\//.test(i.where) ? `<a href="${esc(i.where)}" target="_blank" rel="noopener noreferrer">${T("Ver de dónde sale la ubicación")}</a>` : ""}
       ${i.review ? `<a href="${esc(i.review)}">${T("Ver las frases y los documentos")}</a>` : ""}
+      ${i.fill ? `<a href="${esc(i.fill)}">${T("Buscar los datos que faltan")}</a>` : ""}
       ${i.url ? `<a href="${esc(i.url)}">${T("Abrir la ficha de la compañía")}</a>` : ""}</section>`;
   }
 

@@ -56,6 +56,7 @@ class _State:
     fails: int = 0
     retry_at: datetime | None = None
     error: str | None = None
+    refused: bool = False  # Finnhub ha rechazado parte de la lista en esta conexión
 
 
 _state = _State()
@@ -72,6 +73,8 @@ def trades(message: str | bytes) -> list[Trade]:
     """Las operaciones de un mensaje. Los avisos de Finnhub no llevan ninguna."""
     try:
         data = json.loads(message, parse_float=Decimal)
+        if data["type"] == "error":  # su texto no se enseña: solo pedimos suscripciones
+            _state.refused = True
         if data["type"] != "trade":
             return []
         found = [
@@ -158,6 +161,7 @@ def _open(key: str) -> ClientConnection:
 def listen(session: Session, channel: ClientConnection, key: str) -> bool:
     """Escucha hasta que cierra la bolsa o cambia la clave. Dice si ha llegado algo."""
     book = Book(listened())
+    _state.refused = False
     for symbol in book.keys:
         channel.send(json.dumps({"type": "subscribe", "symbol": symbol}))
     heard = saved = time.monotonic()
@@ -243,6 +247,11 @@ def keep_open(now: datetime | None = None) -> bool:
     if _state.retry_at and now < _state.retry_at:
         return False
     return start() is not None
+
+
+def refused() -> bool:
+    """Si Finnhub no admite la lista entera. Lo que falta sigue llegando por vueltas."""
+    return _state.refused
 
 
 def error() -> str | None:

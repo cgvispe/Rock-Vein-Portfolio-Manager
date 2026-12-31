@@ -330,7 +330,7 @@ container, `actualizar`, which is only started by hand to repeat the daily task.
 |---|---|---|
 | Web server | FastAPI, Uvicorn, Jinja2 | Routes, session, templates and permissions |
 | Data | PostgreSQL 16, SQLAlchemy 2, Alembic | Tables, queries and migrations |
-| Connections | httpx, websockets, defusedxml, pypdf | Downloads, safe XML parsing and reading the copper bulletin |
+| Connections | httpx, websockets, defusedxml, pypdf | Downloads, safe XML parsing and reading the copper bulletin and the PDFs the AI opens |
 | Interface | HTML, CSS and library-free JavaScript | Charts, map, search and live prices |
 | Bundled data | JSON and Markdown in `cartera/data` | Company catalogue, translation and help |
 

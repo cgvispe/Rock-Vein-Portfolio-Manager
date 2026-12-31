@@ -199,10 +199,13 @@ def _same(a: str, b: str) -> bool:
 
 def payload(
     profile: companies.Profile, sheet: australia.Sheet | None = None,
-    studies: list[dict[str, Any]] | None = None,
+    studies: list[dict[str, Any]] | None = None, mine: bool = True,
 ) -> list[dict[str, Any]]:
-    """Los proyectos de una compañía, como los dibuja static/mapa.js."""
-    out = []
+    """Los proyectos de una compañía, como los dibuja static/mapa.js.
+
+    Con `mine`, la tiene o la sigue, y puede completar lo que falta.
+    """
+    out, page = [], f"/ubicaciones?compania={quote(profile.key)}"
     for p in profile.visible:
         facts, source = geology_of(profile, p)
         for r in sheet.resources if sheet and not source and p.country == "Australia" else []:
@@ -219,10 +222,12 @@ def payload(
         used = own if own and spot == list(own.at or ()) else None
         if used:
             facts.append([i18n.tr("Ubicación"), i18n.tr(ORIGINS[used.origin])])
+        lacks = mine and (spot is None or bool(gaps(profile, p)))
         out.append({
             "name": p.name, "country": p.country, "stage": p.stage, "metals": list(p.metals),
             "at": spot, "facts": facts, "known": known, "source": source,
             "where": used.source if used else "",
-            "review": f"/ubicaciones?compania={quote(profile.key)}" if copied else "",
+            "review": page if copied else "",
+            "fill": page if lacks else "",
         })
     return out

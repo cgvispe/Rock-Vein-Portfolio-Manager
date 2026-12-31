@@ -16,10 +16,12 @@ import httpx
 
 from . import keys, technical
 from .models import Symbol
+from .prices import in_session
 from .studies import CURRENCIES
 from .symbols import EXCHANGES
 
 URL = "https://eodhd.com/api/eod/"
+LIVE_URL = "https://eodhd.com/api/real-time/"
 # La bolsa canadiense CSE no figura entre las que ofrece.
 SUFFIX = {"CV": "V", "CT": "TO", "AT": "AU", "LN": "LSE"} | {
     e.code: "US" for e in EXCHANGES.values() if e.market == "US"
@@ -114,6 +116,81 @@ def checked() -> tuple[datetime, list[Check]] | None:
     if _checked is None or _checked[0] != keys.get("EODHD_KEY"):
         return None
     return _checked[1:]
+
+
+@dataclass(frozen=True)
+class Live:
+    place: str
+    company: str
+    price: Decimal | None = None
+    at: datetime | None = None
+    minutes: int = 0  # lo que tenía el precio al llegar
+    change: Decimal | None = None  # respecto al cierre anterior, en tanto por uno
+    volume: int | None = None
+
+
+@dataclass(frozen=True)
+class Trial:
+    asked: datetime
+    open: bool  # con la bolsa cerrada, los minutos no dicen nada del retraso
+    problem: str = ""
+    rows: tuple[Live, ...] = ()
+
+
+_tried: tuple[str, Trial] | None = None
+
+
+def try_canada(now: datetime) -> None:
+    """Pide el precio de la sesión de dos canadienses conocidas. Gasta dos consultas."""
+    global _tried
+    samples = {f"{symbol}.{SUFFIX[code]}": (EXCHANGES[code].name, name)
+               for code, symbol, name in SAMPLES if EXCHANGES[code].market == "CA"}
+    first, *others = samples
+    problem, rows = "", []
+    try:
+        response = httpx.get(LIVE_URL + first, timeout=10, params={
+            "api_token": keys.get("EODHD_KEY"), "fmt": "json", "s": ",".join(others),
+        })
+        if response.status_code == 200:
+            found = {x["code"]: x for x in response.json()}
+            rows = [_live(found.get(code, {}), *who, now) for code, who in samples.items()]
+        elif response.status_code == 403:
+            problem = "EODHD no acepta la clave, o tu plan no incluye el precio de la sesión."
+        else:
+            problem = STATUS.get(
+                response.status_code, f"EODHD respondió con el error {response.status_code}."
+            )
+    except httpx.HTTPError:
+        problem = OFFLINE
+    except (ValueError, KeyError, TypeError, AttributeError):
+        problem = "No se entiende la respuesta de EODHD."
+    _tried = keys.get("EODHD_KEY"), Trial(now, in_session(now), problem, tuple(rows))
+
+
+def tried() -> Trial | None:
+    """La última prueba, mientras no cambie la clave ni se reinicie la aplicación."""
+    return _tried[1] if _tried and _tried[0] == keys.get("EODHD_KEY") else None
+
+
+def _live(row: dict[str, Any], place: str, company: str, now: datetime) -> Live:
+    """EODHD escribe «NA» en lo que no tiene."""
+    price, before = _positive(row.get("close")), _positive(row.get("previousClose"))
+    stamp, volume = _positive(row.get("timestamp")), _positive(row.get("volume"))
+    if price is None or stamp is None:
+        return Live(place, company)
+    at = datetime.fromtimestamp(int(stamp), UTC)
+    return Live(
+        place, company, price, at, max(0, round((now - at).total_seconds() / 60)),
+        price / before - 1 if before else None, int(volume) if volume else None,
+    )
+
+
+def _positive(value: object) -> Decimal | None:
+    try:
+        number = Decimal(str(value))
+    except InvalidOperation:
+        return None
+    return number if number.is_finite() and number > 0 else None
 
 
 def _ask(name: str, today: date, market: str) -> Quote:
