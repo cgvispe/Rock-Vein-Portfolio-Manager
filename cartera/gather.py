@@ -135,14 +135,15 @@ def projects(
         for n, (p, what) in enumerate(wanted, 1))
     asked = {w for _, what in wanted for w in what}
     text = (
-        f"Hoy es {date.today().isoformat()}. Busca en {', '.join(sites)} lo que falta de estos "
-        f"proyectos de {name}:\n{listed}\n\n"
+        f"Hoy es {date.today().isoformat()}. Busca en {', '.join(f'https://{x}' for x in sites)} "
+        f"lo que falta de estos proyectos de {name}:\n{listed}\n\n"
         "Suele estar en la página del proyecto, en la nota de prensa con la última estimación, en "
         "la tabla anual de reservas y recursos, en el formulario anual y en el informe técnico (NI "
         "43-101, S-K 1300 o JORC). Prefiere las páginas web y los documentos cortos: abre un "
         "informe técnico completo solo si no hay otra cosa. Usa siempre la estimación más "
         "reciente. No pongas nada de memoria: lo que no esté en un documento que hayas abierto se "
-        "deja sin poner.\n\n"
+        "deja sin poner. Guarda sitio para la respuesta: las líneas del final son lo único que se "
+        "aprovecha.\n\n"
         "Cita la frase o la fila de la que sale cada cosa y, al final, escribe las líneas que se "
         "piden, sin nada más en ellas.\n"
     )
@@ -177,7 +178,8 @@ def projects(
             "- titulo, cabecera y frase: texto literal del documento, sin puntos suspensivos ni "
             "arreglos. frase es la fila o la oración con el dato; cabecera, los títulos de las "
             "columnas; titulo, el de la tabla o el apartado. Uno de los tres tiene que nombrar el "
-            "proyecto. De un PDF, cita también el título y la cabecera.\n"
+            "proyecto, salvo que ya lo haga el título o la dirección de la página. De un PDF, cita "
+            "también el título y la cabecera. url: la del documento que abriste, sin cambiarla.\n"
         )
     return text + "\nDe lo que no encuentres, no pongas ninguna línea."
 

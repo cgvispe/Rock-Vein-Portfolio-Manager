@@ -12,10 +12,12 @@ Salen del equipo el nombre de la compañía y los de sus proyectos, nunca cantid
 import logging
 import re
 import threading
+from collections import Counter
 from collections.abc import Collection
 from dataclasses import dataclass
 from datetime import date, timedelta
 from decimal import Decimal
+from typing import Any
 
 from sqlalchemy import select
 from sqlalchemy.exc import SQLAlchemyError
@@ -150,10 +152,12 @@ def _flat(text: str) -> str:
 
 
 def found_in(
-    reply: ai.Browsed, wanted: list[companies.Project], sites: list[str]
+    reply: ai.Browsed, wanted: list[companies.Project], sites: list[str],
+    lost: Counter[str] | None = None,
 ) -> dict[str, tuple[coordinates.Point, str, str]]:
     """Punto, dirección y texto literal de cada proyecto, solo si se puede comprobar."""
     out: dict[str, tuple[coordinates.Point, str, str]] = {}
+    lost, texts = Counter() if lost is None else lost, dict(reply.opened)
     for number, literal, url in re.findall(
         r"^\W*UBICACION\s*\|\s*(\d{1,2})\s*\|\s*(.+?)\s*\|\s*<?(https://\S+?)>?\s*$",
         reply.text, re.M,
@@ -161,19 +165,26 @@ def found_in(
         if not 1 <= int(number) <= len(wanted):
             continue
         project = wanted[int(number) - 1]
-        if project.key in out or not findings.ours(reply, url, sites):
+        if project.key in out:
             continue
-        opened = reply.opened[url]
+        if not (url := findings.ours(reply, url, sites)):
+            lost[findings.PAGE] += 1
+            continue
+        texts[url] = opened = texts[url] or findings.pdf_text(reply.files.get(url, ""))
         wording = _flat(literal)
         quote = next((q.text for q in reply.quotes if wording in _flat(q.text)), "")
-        # De una web se tiene todo el texto. De un PDF, solo lo que la API cita de él.
-        if opened and not (wording in _flat(opened) and companies.names(project, opened)):
+        # De un PDF valen también los fragmentos que la API cita de él.
+        there = wording in _flat(opened)
+        if not there and (reply.opened[url] or not quote):
+            lost[findings.TEXT] += 1
             continue
-        if not opened and not quote:
+        if there and not companies.names(project, opened):
+            lost[findings.NAME] += 1
             continue
         try:
             point = coordinates.read(literal, project.country)
         except coordinates.PlaceError:
+            lost[findings.FIGURES] += 1
             continue
         out[project.key] = (point, url, quote or literal)
     return out
@@ -182,8 +193,8 @@ def found_in(
 def _one(
     session: Session, user: User, target: Target, wants: list[Want],
     settings: ai.Settings, sites: list[str],
-) -> tuple[int, int, Decimal]:
-    """Una petición. Devuelve cuántas ubicaciones y datos encontró y lo que ha costado."""
+) -> tuple[dict[str, Any], Decimal]:
+    """Una petición. Devuelve qué pasó, para contarlo en la pantalla, y lo que ha costado."""
     try:
         prompt = gather.projects(target.name, [(w.project, w.what) for w in wants], sites)
         reply = ai.browse(settings, gather.RULES, prompt, sites, SEARCHES, PAGES, gather.FILES)
@@ -195,7 +206,11 @@ def _one(
         raise
     usage.note(session, user.id, usage.PLACE, settings, reply)
     projects = [w.project for w in wants]
-    spots, facts = found_in(reply, projects, sites), findings.read(reply, projects, sites)
+    lost: Counter[str] = Counter()
+    spots = found_in(reply, projects, sites, lost)
+    facts = findings.read(reply, projects, sites, lost)
+    # Sin abrir nada, o con la respuesta cortada, no se puede decir que no esté publicado.
+    searched = reply.complete and bool(reply.opened)
     # Mientras buscaba, la persona ha podido escribir alguna: esa manda.
     typed = set(session.scalars(select(ProjectPlace.project_key).where(
         ProjectPlace.user_id == user.id, ProjectPlace.company_key == target.key,
@@ -205,43 +220,73 @@ def _one(
         p = w.project
         if findings.PLACE in w.what and p.key not in typed:
             point, url, quote = spots.get(p.key, (None, "", ""))
-            save(session, user.id, target.key, p, point, companies.AI, url, quote)
+            if point or searched:
+                save(session, user.id, target.key, p, point, companies.AI, url, quote)
             placed += point is not None
         if set(w.what) - {findings.PLACE}:
             got = {k: f for k, f in facts.get(p.key, {}).items() if findings.GROUPS[k] in w.what}
-            findings.save(session, user.id, target.key, p, got)
+            findings.save(session, user.id, target.key, p, got, searched)
             noted += len(got)
     session.commit()
-    return placed, noted, reply.cost
+    return {
+        "name": target.name, "asked": len(wants), "found": placed, "facts": noted,
+        "opened": len(reply.opened), "cut": not reply.complete, "lost": dict(lost),
+        "problem": "" if reply.opened else gather.PROBLEMS.get(reply.problem, ""),
+    }, reply.cost
 
 
 def run(session: Session, user: User, chosen: Chosen, settings: ai.Settings) -> None:
-    """Varias peticiones, sin pasar del gasto máximo, y al final deja escrito qué pasó."""
+    """Varias peticiones, sin pasar del gasto máximo. Va dejando escrito qué ha pasado."""
     s = ai.searcher(settings)
     if s is None:
         return
     worst = (ai.CONTEXT * s.price_in * ai.CACHE_WRITE + ai.SEARCH_OUTPUT * s.price_out) / ai.MILLION
-    spent, found, facts, asked, left, error = Decimal(0), 0, 0, 0, 0, ""
+    state: dict[str, Any] = {
+        "running": True, "done": 0, "total": requests(chosen), "now": "", "rows": [],
+        "found": 0, "facts": 0, "asked": 0, "left": 0, "error": ""}
+    row = ImportRun(user_id=user.id, source=SOURCE, ok=False, summary=dict(state))
+    session.add(row)
+
+    def note(**changes: Any) -> None:
+        state.update(changes)
+        row.summary = {**state, "rows": list(state["rows"])}
+        session.commit()
+
+    spent, failed = Decimal(0), 0
     for target, wants in chosen:
         sites = sites_of(session, user, target)
+        if not sites:
+            state["rows"].append({"name": target.name, "asked": len(wants), "no_site": True})
         for n in range(0, len(wants), MOST):
             some = wants[n:n + MOST]
-            if sites and not error and spent + worst > settings.limit:
-                error = "Se paró para no pasar del gasto máximo que fijaste en Ajustes."
-            if error or not sites:
-                left += len(some)
+            if sites and not state["error"] and spent + worst > settings.limit:
+                state["error"] = (
+                    "Se paró para no pasar del gasto máximo que fijaste en Ajustes. Vuelve a "
+                    "pulsar el botón para seguir con el resto." if spent else
+                    "No se ha buscado nada: una consulta puede costar hasta "
+                    f"{worst:.2f} USD, más que el gasto máximo que fijaste en Ajustes.")
+            if state["error"] or not sites:
+                note(left=state["left"] + len(some), done=state["done"] + 1)
                 continue
+            note(now=target.name)
             try:
-                placed, noted, cost = _one(
-                    session, user, target, some, s, [*sites, gather.SEC])
+                result, cost = _one(session, user, target, some, s, [*sites, gather.SEC])
             except ai.AIError as exc:
-                error, left = str(exc), left + len(some)
+                failed += 1
+                # Un corte suelto no impide seguir con las demás. Se cuenta lo que haya cobrado.
+                spent += Decimal(150_000) * s.price_in / ai.MILLION if exc.uncertain else 0
+                state["rows"].append(
+                    {"name": target.name, "asked": len(some), "problem": str(exc), "failed": True})
+                if not exc.uncertain or failed > 1:
+                    state["error"] = str(exc)
+                note(left=state["left"] + len(some), done=state["done"] + 1)
                 continue
-            spent, asked = spent + cost, asked + len(some)
-            found, facts = found + placed, facts + noted
-    session.add(ImportRun(user_id=user.id, source=SOURCE, ok=not error, summary={
-        "found": found, "facts": facts, "asked": asked, "left": left, "error": error}))
-    session.commit()
+            spent += cost
+            state["rows"].append(result)
+            note(done=state["done"] + 1, asked=state["asked"] + len(some),
+                 found=state["found"] + result["found"], facts=state["facts"] + result["facts"])
+    row.ok = not state["error"]
+    note(running=False, now="")
 
 
 def start(user: User, chosen: Chosen, settings: ai.Settings) -> threading.Thread | None:

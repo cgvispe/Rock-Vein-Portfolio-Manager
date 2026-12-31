@@ -14,7 +14,7 @@
   {% for key, (title, about) in groups.items() %}
   <h3>{{ title }}</h3><p class="hint">{{ about }}</p>
   {% for c in connections if c.service.group == key %}{% set s = c.service %}{% set again = typed if opened == s.key else none %}
-  <details class="link" id="{{ s.key }}" {{ "open" if opened == s.key or unfold == s.key or (s.key == "eodhd" and eodhd) }}><summary>{{ mark(c.mark) }}<strong>{{ c.name }}</strong>{% if key == "ia" and not s.slot %} <b class="cost">Principal</b>{% endif %}
+  <details class="link" id="{{ s.key }}" {{ "open" if opened == s.key or unfold == s.key or (s.key == "eodhd" and (eodhd or canada)) }}><summary>{{ mark(c.mark) }}<strong>{{ c.name }}</strong>{% if key == "ia" and not s.slot %} <b class="cost">Principal</b>{% endif %}
     {% if s.page %}<span class="soft-text">Con archivos</span>{% elif c.on %}<span class="good">Encendida</span>{% elif c.problem %}<span class="bad">Hay que revisarla</span>{% else %}<span class="soft-text">Apagada</span>{% endif %}
     <b class="cost">{{ s.tag }}</b>
     <small>{{ s.use }}</small></summary>
@@ -40,7 +40,13 @@
       {% for x in eodhd[1] %}<tr><td>{{ x.place }}</td><td>{{ x.company }}</td><td>{% if x.quote.close %}<span class="good">La cubre</span>. Cierre del {{ x.quote.day|day }}: {{ x.quote.close|num(2) }} {{ x.quote.currency }}{% else %}<span class="bad">{{ x.quote.problem }}</span>{% endif %}</td></tr>{% endfor %}</table></div>
       <p class="hint">Comprobado el {{ eodhd[0]|moment }}. La bolsa canadiense CSE no figura entre las que ofrece EODHD.</p>{% endif %}
     <form method="post" action="/ajustes/eodhd/comprobar"><button class="quiet">{{ "Comprobar otra vez" if eodhd else "Comprobar" }}</button>
-      <p class="hint">Pregunta por el último cierre de una compañía conocida de cada bolsa, siempre las mismas. No usa tus valores. Gasta hasta cinco de las 20 consultas diarias del plan gratuito.</p></form>{% endif %}
+      <p class="hint">Pregunta por el último cierre de una compañía conocida de cada bolsa, siempre las mismas. No usa tus valores. Gasta hasta cinco de las 20 consultas diarias del plan gratuito.</p></form>
+    <h3>Precio de Canadá durante la sesión</h3>
+    {% if canada %}{% if canada.problem %}<p class="note bad">{{ canada.problem }}</p>{% else %}<div class="scroll"><table><thead><tr><th>Bolsa</th><th>Compañía de prueba</th><th class="n">Precio</th><th class="n">Variación</th><th class="n">Volumen</th><th>Hora del precio</th></tr></thead>
+      {% for x in canada.rows %}<tr><td>{{ x.place }}</td><td>{{ x.company }}</td>{% if x.price %}<td class="n">{{ x.price|price }} CAD</td><td class="n">{% if x.change is not none %}{{ x.change|pct }}{% else %}Sin dato{% endif %}</td><td class="n">{% if x.volume %}{{ x.volume|num(0) }}{% else %}Sin dato{% endif %}</td><td>{{ x.at|moment }}{% if canada.open %}<br><small>{{ x.minutes }} min de retraso</small>{% endif %}</td>{% else %}<td colspan="4"><span class="bad">EODHD no da su precio.</span></td>{% endif %}</tr>{% endfor %}</table></div>{% endif %}
+      <p class="hint">Probado el {{ canada.asked|moment }}.{% if not canada.open %} La bolsa estaba cerrada: para ver el retraso, repite la prueba con ella abierta.{% endif %}</p>{% endif %}
+    <form method="post" action="/ajustes/eodhd/canada"><button class="quiet">Probar Canadá</button>
+      <p class="hint">Pregunta por el precio de la sesión de dos compañías conocidas, siempre las mismas. No usa tus valores. Gasta dos consultas. La bolsa de Toronto abre de 15:30 a 22:00, hora española.</p></form>{% endif %}
     </details>{% endfor %}
   {% if key == "ia" and new_ai %}{% set s = new_ai.service %}{% set again = typed if opened == s.key else none %}
   <details class="link add" id="nueva" {{ "open" if opened == s.key or unfold == "nueva" }}><summary><strong>Añadir una IA</strong>

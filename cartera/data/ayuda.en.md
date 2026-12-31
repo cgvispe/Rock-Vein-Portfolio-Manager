@@ -62,8 +62,8 @@ positions.
 - The table of positions is sorted by selecting a column heading.
 
 ### Completing a project
-“Complete locations and data”, next to the map, lists the projects not yet placed of the companies you hold and follow. You can also
-get there from each company's page.
+“Search for missing data” is above the map, in the box of each project and on each company's page. It opens
+“Complete projects”, with those not yet placed of the companies you hold and follow.
 
 - **Location by hand:** type the latitude and longitude, for example copied from a map, and select “Save”. Decimals, degrees, minutes and
   seconds, and UTM with its zone are accepted. “Search on Google Maps” opens its website with the project's name and country; there,
@@ -72,12 +72,14 @@ get there from each company's page.
   resources and reserves. It shows the estimated cost first. It reads each company's official website and the SEC, not SEDAR+ or ASX, which do not allow programs.
 - Each item is saved only if it is written in the document, with its sentence, its link and its date if stated. If the tonnes, grade and
   content do not agree, it is discarded. Check them: the AI may have picked another area of the same property. “Remove” deletes one.
+- While it searches, the screen says which company it is on. When it finishes, “What happened with each company” says how many documents it
+  opened, what it saved and why it discarded the rest. If it is cut off, what is missing can be repeated straight away.
 - Resources are estimated mineralisation; reserves are the part a study considers profitable to mine. They are shown separately and not
   added up, because many companies include reserves within resources. A project in exploration has no reserves.
 - **What the AI receives:** the names of the companies you hold or follow with projects not yet located or missing data, and the names of those
   projects. It is not told which you own, and no quantities or amounts are sent. From a company's page, only that one is sent.
-- What you type takes priority over the catalogue, and the catalogue over what the AI finds. What is not found can be
-  searched for again after three months, or sooner from the company's page.
+- What you type takes priority over the catalogue, and the catalogue over what the AI finds. What is not found is
+  included again after three months, or sooner with “Search again”.
 
 ### What each figure means
 - “Unrealised” is in the currency of each security and does not include dividends. The total result adds up sales, dividends
@@ -202,7 +204,7 @@ Describes where metals, the dollar, rates, currencies and stock markets are head
 What you own and what you follow, live, one by one. Open it with “Live session” in Portfolio and Watchlist, or from Market.
 
 ### Using it
-- At the top, how much your portfolio moves in the session, as a percentage and in money, with its chart. It only counts the
+- At the top, how much the part of your portfolio with a live price moves in the session, as a percentage and in money, with its chart. It only counts the
   shares with a live price, and says what part of the portfolio they are. Currency moves are left out.
 - Below, one card per security: price, change, path of the day, low and high, weight and contribution. Filter by portfolio or
   watchlist and order by move, gain, weight or name.
@@ -383,7 +385,8 @@ Language of the screens and of what the AI writes, connection keys and AI usage.
 - Tax residence: country and, in Spain, region. “Tax” depends on it.
 - Connections, in three groups. Each one says where to get it and its price.
   - Data providers: SEC (free, a contact email), EODHD and Finnhub (free key for personal use),
-    YouTube (free Google key) and the news feeds, which come switched on.
+    YouTube (free Google key) and the news feeds, which come switched on. In EODHD, “Test Canada” shows how late the Toronto price arrives
+    during the session; no screen uses it yet.
   - Brokers: Interactive Brokers (Flex key, read-only) and DeGiro, which has no key and is imported with files.
   - AI connectors: artificial intelligence, pay as you go and with an API key. A chat subscription does not work.
 - The AIs are a list. The main one makes the analyses; “Add an AI” lets you add up to ten to compare. They can be another model

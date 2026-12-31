@@ -1,6 +1,8 @@
 """Geología, recursos y reservas que copia la IA: qué se acepta, qué se descarta y qué se enseña."""
 
 import json
+from collections import Counter
+from dataclasses import replace
 from datetime import date, timedelta
 
 import pytest
@@ -11,7 +13,7 @@ from cartera.models import ProjectFact
 
 from .test_agents import connected, provider  # noqa: F401
 from .test_gather import _reply, _text
-from .test_locate import _follow, claude, lost  # noqa: F401
+from .test_locate import _answer, _follow, claude, lost  # noqa: F401
 from .test_web import _login, client  # noqa: F401
 
 SITE = "minera.example"
@@ -64,13 +66,72 @@ def test_copies_what_the_document_says(wanted):
     {"leyes": [["Au", "1.7", "g/t"]]},
     {"leyes": [["AuEq", "1.07", "g/t"]], "contenido": []},  # equivalente
     {"frase": "| Inferred | 58.9 | 1.07 | 2,030 | inventada"},
-    {"cabecera": "| Class | kt |"}, {"titulo": "Resource Estimate", "cabecera": ""},
+    {"cabecera": "| Class | kt |", "contenido": []},
+    {"titulo": "Resource Estimate", "cabecera": ""},
     {"titulo": ""},  # nada de lo citado nombra el proyecto
-    {"n": 2}, {"n": "1"}, {"dato": "otro"}, {"url": "https://foro.example/a"},
+    {"n": 2}, {"n": "uno"}, {"dato": "otro"}, {"url": "https://foro.example/a"},
     {"url": URL + "/otra"}, {"leyes": "x", "contenido": None}, {"leyes": [["Au", "1.07"]]},
 ])
 def test_discards_what_cannot_be_checked(wanted, change):
     assert _kinds(_said(GOOD | change), wanted) == set()
+
+
+@pytest.mark.parametrize("change", [
+    {"n": "1"}, {"toneladas": 58.9}, {"toneladas": "58.9 Mt"}, {"unidad": "MT"},
+    {"leyes": [["Gold", 1.07, "gpt"]], "contenido": [["gold", "2,030", "Koz"]]},
+    {"url": "https://minera.example/recursos/#tabla"},  # la misma página, escrita de otra forma
+    {"titulo": f"**{TITLE}**", "frase": "Inferred 58.9 1.07 2,030"},
+    {"cabecera": "Class, Tonnes and Gold"},  # no cuenta, pero la fila sí
+])
+def test_small_differences_do_not_lose_a_good_figure(wanted, change):
+    assert _kinds(_said(GOOD | change), wanted) == {"INF"}
+
+
+def test_spaces_between_figures_are_kept():
+    assert findings.flat("| 10 | 5.2 |") != findings.flat("105.2")
+
+
+def test_the_page_can_name_the_project_unless_the_quote_names_another(wanted):
+    other = companies.replace(wanted[0], key="y", name="La Loma")
+    item = GOOD | {"titulo": ""}
+    named = _said(item)
+    named.titles[URL] = "Los Pinos Project | Minera"
+    assert set(findings.read(named, [*wanted, other], [SITE])) == {"x"}
+    body = BODY.replace("Class", "La Loma")
+    crossed = _said(item | {"cabecera": HEAD.replace("Class", "La Loma")}, body=body)
+    crossed.titles[URL] = named.titles[URL]
+    dropped = Counter()
+    assert findings.read(crossed, [*wanted, other], [SITE], dropped) == {}
+    assert dropped == {findings.NAME: 1}
+
+
+def test_a_page_that_redirects_and_an_answer_in_several_lines(wanted):
+    reply = _said(GOOD)
+    asked = f"https://www.{SITE}/viejo"
+    moved = replace(reply, asked={asked: URL}, text="**DATO** |\n```json\n" + json.dumps(
+        GOOD | {"url": asked}, indent=2) + "\n```")
+    assert _kinds(moved, wanted) == {"INF"}
+    store = "https://static1.squarespace.com/a.pdf"  # otro alojamiento: solo si lo enlazan
+    outside = replace(reply, opened={store: BODY}, text="DATO | " + json.dumps(
+        GOOD | {"url": store}))
+    assert _kinds(outside, wanted) == set()
+    assert _kinds(replace(outside, asked={asked: store}), wanted) == {"INF"}
+
+
+def test_says_why_each_item_was_discarded(wanted):
+    dropped = Counter()
+    findings.read(_said(
+        GOOD | {"url": URL + "/otra"}, GOOD | {"frase": "Inferred 1 Mt"}, GOOD | {"n": 7},
+        GOOD | {"unidad": "kt"}), wanted, [SITE], dropped)
+    assert dropped == dict.fromkeys(
+        (findings.PAGE, findings.TEXT, findings.FORMAT, findings.FIGURES), 1)
+
+
+def test_the_text_of_a_pdf_is_read_here(wanted, monkeypatch):
+    reply = replace(_said(GOOD, body=""), files={URL: "JVBERi0="})
+    assert _kinds(reply, wanted) == set()  # un PDF roto no detiene la búsqueda
+    monkeypatch.setattr(findings, "pdf_text", lambda data: BODY)
+    assert _kinds(reply, wanted) == {"INF"}
 
 
 def test_only_the_figures_need_the_country_format_of_the_source(wanted):
@@ -136,7 +197,7 @@ def test_the_search_fills_the_map_and_can_be_undone(  # noqa: F811
         {"type": "web_fetch_tool_result", "tool_use_id": "1", "content": {
             "type": "web_fetch_result", "url": url, "content": {
                 "type": "document", "source": {"type": "text", "data": body}}}},
-        _text(lines)])] + [_reply([_text("Nada.")])] * 5
+        _text(lines)])] + [_answer(url, "Texto", "-")] * 5
     page = client.post("/ubicaciones/buscar").text
     assert "0 ubicaciones y 2 datos" in page and "Recursos inferidos" in page and url in page
     asked = str(claude.sent[0]["body"]["messages"])

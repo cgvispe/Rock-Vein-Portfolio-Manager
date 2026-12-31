@@ -29,6 +29,20 @@ La recomendación anterior, en dos pasos:
 2. Si las cubre, el plan de 19,99 USD al mes es la única opción estudiada que daría el cierre diario de todo el
    catálogo sin revelar qué valores interesan. Si no, mejor seguir sin precio que con uno de hace una semana.
 
+## Canadá durante la sesión
+
+Comparado el 31 de diciembre de 2026. El responsable eligió probar EODHD con la clave gratuita antes de pagar nada.
+
+| Fuente | TSX, TSXV y CSE | Retraso | Coste al mes | Condiciones |
+|---|---|---|---|---|
+| [EODHD](https://eodhd.com/financial-apis/live-realtime-stocks-api) | [Las dos primeras](https://eodhd.com/list-of-stock-markets) | 15 a 20 min. Su documentación no nombra Toronto | 19,99 USD. Una consulta por valor y 100.000 al día: cabe el catálogo canadiense entero cada 5 minutos, sin revelar valores | [Uso personal](https://eodhd.com/help/personal-use), [permite guardar](https://eodhd.com/help/storage) |
+| [Interactive Brokers](https://www.interactivebrokers.com/en/pricing/research-news-marketdata.php) | Las tres | En directo; 15 min gratis en TSX y TSXV | 9 CAD, 9 CAD y 2,50 USD | [Programa local con sesión iniciada](https://www.interactivebrokers.com/support/faq/articles/web-api-56690616). Trae [activado un modo de solo lectura](https://interactivebrokers.github.io/tws-api/initial_setup.html) |
+| [FMP](https://site.financialmodelingprep.com/api/pricing-md) | Canadá, sin detallar bolsas | Dice tiempo real | 69 USD | Uso personal |
+| [Twelve Data](https://twelvedata.com/exchanges?country=Canada) | Las tres | Solo el cierre | De pago | Uso personal |
+| Símbolo OTC con Finnhub | Según la compañía | Sin confirmar | 0 | Muchas se negocian poco: el precio puede ser viejo |
+
+La prueba está en «Ajustes», «EODHD», «Probar Canadá»: enseña el precio, el volumen y los minutos de retraso.
+
 ## Oro, plata, platino y cobre
 
 | Fuente | Metales | Retraso | Límite gratuito | Guardar y distribuir |

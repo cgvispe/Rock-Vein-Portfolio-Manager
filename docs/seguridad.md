@@ -29,7 +29,7 @@ casilla. Se borran con el análisis; un análisis actualizado lleva su propia co
 | Interactive Brokers (Flex) | La clave Flex, de solo lectura, y el número de consulta. Solo si se configura | Aprobado |
 | SEC de EE. UU. (`www.sec.gov` y `data.sec.gov`) | La dirección de Internet y el correo de contacto de `SEC_CONTACT`. Se le piden siempre los documentos y las cuentas de todo el catálogo, así que no ve qué valores se tienen o se siguen | Aprobado por el responsable el 27/12/2026. Apagado hasta configurarlo en «Ajustes» (`SEC_CONTACT`) |
 | OpenFIGI (`api.openfigi.com`) | Nada del usuario: se descargan enteras las listas de valores de las mismas bolsas, y se busca en local. No ve qué se busca | Aprobado por el responsable el 27/12/2026 |
-| EODHD (`eodhd.com`) | La clave y un símbolo por consulta: el de la compañía que se va a analizar, si no hay un precio guardado, y los de la vuelta al catálogo, 15 al día en un orden que no depende de la cartera, el seguimiento ni las búsquedas. Al pulsar «Comprobar» en Ajustes, cinco símbolos fijos. Nunca la lista de valores ni cantidades | Aprobado por el responsable el 27/12/2026. Apagado hasta configurarlo en «Ajustes» (`EODHD_KEY`) |
+| EODHD (`eodhd.com`) | La clave y un símbolo por consulta: el de la compañía que se va a analizar, si no hay un precio guardado, y los de la vuelta al catálogo, 15 al día en un orden que no depende de la cartera, el seguimiento ni las búsquedas. Al pulsar «Comprobar» en Ajustes, cinco símbolos fijos; con «Probar Canadá», dos de ellos. Nunca la lista de valores ni cantidades | Aprobado por el responsable el 27/12/2026. Apagado hasta configurarlo en «Ajustes» (`EODHD_KEY`) |
 | Finnhub (`finnhub.io` y, para el canal continuo, `ws.finnhub.io`) | La clave y, siempre, la misma lista: los símbolos de todas las compañías del catálogo que cotizan en EE. UU. y 19 fondos de referencia (`cartera/funds.py`), así que no ve cuáles interesan. Sí ve a qué horas está en uso la aplicación, porque los precios se renuevan mientras está encendida, aunque no haya ninguna pantalla abierta. Por el canal se escuchan 50 de esos símbolos, escritos en `cartera/stream.py` e iguales para todos | Aprobado por el responsable el 27/12/2026, y el canal, el 31/12/2026. Apagado hasta configurarlo en «Ajustes» (`FINNHUB_KEY`) |
 | gold-api.com (`api.gold-api.com`) | La dirección de Internet y siempre los mismos cinco metales, sin clave ni cuenta. No dice qué empresa la lleva. Ve a qué horas está encendida la aplicación, porque los precios se renuevan mientras lo está | Aprobado por el responsable el 28/12/2026 |
 | Newsfile (`feeds.newsfilecorp.com`) y Mining Weekly (`www.miningweekly.com`) | La dirección de Internet y siempre los mismos canales públicos enteros, sin clave ni cuenta. Las compañías se buscan en local, así que no ven cuáles interesan. Ven a qué horas está encendida la aplicación y, si se pulsa una noticia, cuál se abre | Aprobados por el responsable el 30/12/2026. Encendidos; se apagan en «Ajustes» (`NEWS_FEEDS`) |
@@ -64,8 +64,10 @@ datos, salvo la entrada en el propio ordenador, que mira si ya hay una cuenta, y
 El panel se dibuja en el navegador con `static/panel.js`, sin bibliotecas. Los datos van dentro de la
 propia página y las letras y el mapa se sirven desde `static/`: no se pide nada a otro servidor.
 
-El boletín de Cochilco es un PDF y se lee en local con `pypdf`, que está escrito en Python y no se conecta a nada. Solo se abre
+El boletín de Cochilco es un PDF y se lee en local con `pypdf`, que está escrito en Python y no se conecta a nada. De allí solo se abre
 ese archivo, con un límite de 5 MB y 5 páginas.
+Con `pypdf` se lee también el texto de los PDF que abre la IA al completar proyectos, para comprobar cada cifra: ya venían en su
+respuesta y no se descargan. Uno roto se descarta, y se leen 500 páginas o 45 segundos como mucho.
 
 FastAPI instala `opentelemetry-api`, que por sí sola no envía nada: haría falta añadir y configurar un
 exportador.

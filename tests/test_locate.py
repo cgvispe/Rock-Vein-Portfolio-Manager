@@ -151,7 +151,8 @@ def test_the_ai_only_provides_what_the_document_says(  # noqa: F811
     assert "Buscar lo que falta" in page and not claude.sent  # abrir la pantalla no envía nada
     url = f"https://www.{company.sites[0]}/proyecto"
     body = f"{project.name} is centred at 21°02’45” N,  103°56’10” W in Jalisco."
-    claude.answers = [_answer(url, body, "21°02’45” N, 103°56’10” W")]
+    claude.answers = [_answer(url, body, "21°02’45” N, 103°56’10” W")] + [
+        _answer(url, "Texto", "-")] * 5
     page = client.post("/ubicaciones/buscar").text
     session.expire_all()
     assert "La encontró la IA" in page and url in page
@@ -162,11 +163,12 @@ def test_the_ai_only_provides_what_the_document_says(  # noqa: F811
     assert fetch["allowed_domains"] == [*company.sites, "sec.gov", *gather.FILES]
     asked = str(sent["messages"])
     assert project.name in asked and "ana@example.com" not in asked and KEY not in asked
-    assert session.scalars(select(AiCall.step)).all() == [usage.PLACE]
+    assert set(session.scalars(select(AiCall.step))) == {usage.PLACE}
     # Los demás constan como buscados: no se vuelve a pagar por ellos.
     assert all(p.origin == companies.AI for p in session.scalars(select(ProjectPlace)))
+    count = len(claude.sent)
     client.post("/ubicaciones/buscar")
-    assert len(claude.sent) == 1
+    assert len(claude.sent) == count
 
 
 @pytest.fixture
@@ -209,6 +211,55 @@ def test_it_stops_at_the_limit_and_explains_errors(  # noqa: F811
     monkeypatch.setenv("AI_MAX_USD", "1")
     page = client.post("/ubicaciones/buscar").text
     assert "gasto máximo" in page and len(claude.sent) == 1
+
+
+def test_a_cut_answer_is_told_and_can_be_repeated(  # noqa: F811
+    client, session, user, claude, lost,  # noqa: F811
+):
+    _follow(session, user, lost[0])
+    _login(client)
+    url = f"https://www.{lost[0].sites[0]}/a"
+    cut = _answer(url, "Texto", "21.0458 N, 103.9361 W").json() | {"stop_reason": "max_tokens"}
+    claude.answers = [httpx.Response(200, json=cut)] * 9
+    page = client.post("/ubicaciones/buscar").text
+    assert "La respuesta se cortó" in page and "la frase no está en el documento" in page
+    assert "Documentos abiertos: 1" in page and "Buscar lo que falta" in page
+    assert session.scalars(select(ProjectPlace)).all() == []
+    claude.answers = [_reply([_text("Nada.")])] * 9
+    assert "No se abrió ningún documento" in client.post("/ubicaciones/buscar").text
+    claude.answers = [_answer(url, "Texto", "-")] * 9
+    page = client.post("/ubicaciones/buscar").text
+    sent = len(claude.sent)
+    assert "Buscar otra vez" in page and "Buscar lo que falta" not in page
+    client.post("/ubicaciones/buscar", data={"otra": "1"})
+    assert len(claude.sent) > sent
+
+
+def test_one_failure_does_not_stop_the_other_companies(  # noqa: F811
+    session, user, claude, lost, monkeypatch,  # noqa: F811
+):
+    _follow(session, user, lost[0])
+    other = next(c for c in companies.catalog().values() if c.sites and c.key != lost[0].key
+                 and 0 < len(c.projects) <= locate.MOST)
+    _follow(session, user, other)
+    found = locate.targets(session, user, set())
+    calls = []
+
+    def one(session, user, target, wants, *rest):
+        calls.append(target.name)
+        now = locate.last(session, user).summary
+        assert now["running"] and now["now"] == target.name
+        if len(calls) == 1:
+            raise ai.AIError("Se cortó la conexión con ia.example.", uncertain=True)
+        return {"name": target.name, "asked": len(wants), "found": 0, "facts": 2, "opened": 1,
+                "cut": False, "lost": {}, "problem": ""}, Decimal("0.1")
+
+    monkeypatch.setattr(locate, "_one", one)
+    s = ai.Settings("anthropic", "https://ia.example", "m", Decimal(1), Decimal(5), Decimal(5))
+    locate.run(session, user, [(t, t.wants()) for t in found], s)
+    done = locate.last(session, user).summary
+    assert len(calls) == done["total"] >= 2 and done["facts"] == 2 * (len(calls) - 1)
+    assert done["error"] == "" and not done["running"] and done["left"] > 0
 
 
 def test_what_was_not_found_waits_unless_asked_again(session, user, lost):

@@ -521,7 +521,8 @@ def create_app() -> FastAPI:
             past=studies.history(session, user, {key}, name),
             sec_data=sec_data(session, profile.key),
             australian=(sheet := australia.about(name, listings)),
-            spots=places.payload(profile, sheet, places.studied(session, user).get(key)),
+            spots=places.payload(
+                profile, sheet, places.studied(session, user).get(key), bool(followed)),
             links=links.official(name, listings) + links.ceo(listings)
             + [links.x(name, listings)],
             shelf=video_shelf(
@@ -695,7 +696,8 @@ def create_app() -> FastAPI:
                 else [(companies.market(instrument) or "", instrument.symbol)],
             ) if instrument.asset_class == "STK" else None),
             spots=places.payload(
-                profile, sheet, places.studied(session, user).get(profile.key)
+                profile, sheet, places.studied(session, user).get(profile.key),
+                instrument.asset_class == "STK",
             ),
             links=links.official(
                 name := profile.company.name if profile.company
@@ -1845,9 +1847,11 @@ def create_app() -> FastAPI:
             missing=sum(len(t.missing) for t in found),
             pending=(pending := [(t, x) for t in found if (
                 x := t.wants(None if compania else today))]),
+            again=(again := [] if pending else [(t, x) for t in found if (x := t.wants())]),
             searching=searching, last=locate.last(session, user),
             running=refresh.running(session, locate.LOCK),
-            cost=locate.expected(searching, locate.requests(pending)) if searching else None,
+            cost=locate.expected(
+                searching, locate.requests(pending or again)) if searching else None,
         )
 
     @app.post("/ubicaciones")
@@ -1893,14 +1897,16 @@ def create_app() -> FastAPI:
     @app.post("/ubicaciones/buscar")
     def search_places(
         request: Request, compania: str = Form("", max_length=80),
+        otra: str = Form("", max_length=1),
         user: User = Depends(current_user), session: Session = Depends(get_session),
     ):
+        """Lo que falta. Con `otra`, también lo que se buscó hace poco y no apareció."""
         found = own_targets(session, user, compania)
         settings, _ = connection(user)
         to, today = places_page(compania), date.today()
         if settings is None or ai.searcher(settings) is None:
             return back(request, to, "Para buscar hace falta conectar Claude en Ajustes.", False)
-        chosen = [(t, x) for t in found if (x := t.wants(None if compania else today))]
+        chosen = [(t, x) for t in found if (x := t.wants(None if compania or otra else today))]
         if not chosen:
             return back(request, to, "No queda nada por buscar.")
         if locate.start(user, chosen, settings) is None:
@@ -2605,6 +2611,7 @@ def create_app() -> FastAPI:
             "connections": connections.overview(user) if manages else [],
             "groups": connections.GROUPS,
             "eodhd": quotes.checked() if manages else None,
+            "canada": quotes.tried() if manages else None,
             "everything": everything, "month": month, "old_step": usage.OLD,
             "usage": usage.overview(session, user.id, None if everything else month),
             "step_names": STEP_NAMES, **residence_data(),
@@ -2730,6 +2737,16 @@ def create_app() -> FastAPI:
         if not connections.manages(session, user) or not quotes.configured():
             raise HTTPException(404)
         quotes.check(date.today())
+        return RedirectResponse("/ajustes#eodhd", 303)
+
+    @app.post("/ajustes/eodhd/canada")
+    def try_eodhd(
+        user: User = Depends(current_user), session: Session = Depends(get_session),
+    ):
+        """Con cuánto retraso llega Canadá. Siempre pregunta por las mismas compañías."""
+        if not connections.manages(session, user) or not quotes.configured():
+            raise HTTPException(404)
+        quotes.try_canada(datetime.now(UTC))
         return RedirectResponse("/ajustes#eodhd", 303)
 
     @app.get("/analisis/ejemplo")

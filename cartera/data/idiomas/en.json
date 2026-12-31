@@ -187,10 +187,11 @@
    "Condiciones de YouTube": "YouTube terms",
    "Privacidad de Google": "Google privacy",
    "Duración": "Length",
-   "Completar ubicaciones y datos": "Complete locations and data",
    "Geología, recursos y otros datos": "Geology, resources and other data",
    "Ver los recursos en su web": "See the resources on their website",
-   "Ver las frases y los documentos": "See the sentences and documents"
+   "Ver las frases y los documentos": "See the sentences and documents",
+   "Buscar los datos que faltan": "Search for missing data",
+   "Escribir o corregir ubicaciones": "Type or correct locations"
   },
   "ajustes.html": {
    "Idioma": "Language",
@@ -418,7 +419,7 @@
    "De cuándo son los datos": "How recent the data is",
    "Qué enseña el mapa": "What the map shows",
    "Sesión en vivo": "Live session",
-   "Completar ubicaciones y datos": "Complete locations and data"
+   "Buscar los datos que faltan": "Search for missing data"
   },
   "compania.html": {
    "Toda la cartera": "Whole portfolio",
@@ -1018,7 +1019,22 @@
    "Mientras la aplicación está abierta pregunta cada día por 15 compañías del catálogo, en un orden que no depende de tu cartera. Los análisis usan las otras cinco consultas gratuitas, si la inteligencia artificial está encendida.": "While the app is running it asks every day about 15 companies in the catalogue, in an order that does not depend on your portfolio. Analyses use the other five free requests, if artificial intelligence is on.",
    "Los pasos, con más detalle:": "The steps, in more detail:",
    "Con archivos": "With files",
-   "Importar archivos": "Import files"
+   "Importar archivos": "Import files",
+   "Precio de Canadá durante la sesión": "Canadian prices during the session",
+   "Precio": "Price",
+   "Variación": "Change",
+   "Volumen": "Volume",
+   "Hora del precio": "Time of the price",
+   "Sin dato": "No data",
+   "{1} min de retraso": "{1} min delay",
+   "min de retraso": "min delay",
+   "EODHD no da su precio.": "EODHD does not give its price.",
+   "Probado el {1}.": "Tested on {1}.",
+   "Probado el": "Tested on",
+   "La bolsa estaba cerrada: para ver el retraso, repite la prueba con ella abierta.": "The exchange was closed: to see the delay, run the test again while it is open.",
+   "Probar Canadá": "Test Canada",
+   "Pregunta por el precio de la sesión de dos compañías conocidas, siempre las mismas. No usa tus valores. Gasta dos consultas. La bolsa de Toronto abre de 15:30 a 22:00, hora española.": "Asks for the session price of two well-known companies, always the same ones. It does not use your securities. It spends two requests. The Toronto exchange opens from 15:30 to 22:00, Spanish time.",
+   "{1} CAD": "{1} CAD"
   },
   "_consumo.html": {
    "{1} de la caché": "{1} from the cache",
@@ -1582,11 +1598,9 @@
    "Todos los proyectos conocidos de tus compañías salen en el mapa.": "All known projects of your companies are on the map.",
    "Ver los de todas mis compañías": "See those of all my companies",
    "Buscar con la IA": "Search with the AI",
-   "Buscando en documentos oficiales. Puede tardar varios minutos y puedes salir de esta pantalla.": "Searching official documents. It can take several minutes and you can leave this screen.",
    "Con Claude conectado en": "With Claude connected in",
    "Costará unos {1} USD, aunque es una estimación. Se para antes de pasar de {2}.": "It will cost about {1} USD, although this is an estimate. It stops before exceeding {2}.",
    "{1} recibirá el nombre de {2} {3} y el de sus proyectos, lo que da una pista de qué te interesa. Nunca recibe cantidades ni importes.": "{1} will receive the names of {2} {3} and of their projects, which hints at what interests you. It never receives share counts or amounts.",
-   "Sin buscar, {1}: falta la web oficial de su compañía o se paró antes.": "Not searched, {1}: their company's official website is missing or the search stopped first.",
    "Escribe la latitud y la longitud, como «21.0460, -103.9360». También valen grados, minutos y segundos, y UTM con su zona. Déjalo en blanco para quitar la tuya.": "Type the latitude and longitude, such as “21.0460, -103.9360”. Degrees, minutes and seconds, and UTM with its zone are also accepted. Leave it blank to remove yours.",
    "Ver todos los suyos": "See all of theirs",
    "Guardar la ubicación de {1}": "Save the location of {1}",
@@ -1603,13 +1617,31 @@
    "Proyectos de tus compañías, en cartera o en seguimiento, sin situar en el mapa o con datos que encontró la IA.": "Projects of the companies you hold or follow that are not on the map or have data found by the AI.",
    ", puede buscar en documentos oficiales la ubicación, la geología, los recursos y las reservas. Es opcional: la ubicación también puedes escribirla tú.": ", it can search official documents for the location, geology, resources and reserves. It is optional: you can also type the location yourself.",
    "Busca lo que falta de cada proyecto en la web oficial de su compañía y en la SEC: ubicación, tipo de depósito, geología, recursos y reservas. Solo se guarda lo que está escrito en un documento, con su frase y su enlace.": "It looks for what each project is missing on its company's official website and at the SEC: location, deposit type, geology, resources and reserves. Only what is written in a document is saved, with its sentence and link.",
-   "No queda nada por buscar. Lo que no apareció se puede volver a buscar a los tres meses, o antes desde la ficha de su compañía.": "There is nothing left to search for. What was not found can be searched for again after three months, or sooner from its company's page.",
    "Última búsqueda, {1}: {2} ubicaciones y {3} datos de {4} proyectos.": "Last search, {1}: {2} locations and {3} items for {4} projects.",
    "Datos que copió la IA: {1}": "Data copied by the AI: {1}",
    "Solo la parte de la compañía": "Only the company's share",
    "Quitar": "Remove",
    "Quitar {1} de {2}": "Remove {1} from {2}",
-   "Buscarlo todo costaría unos {1} USD, aunque es una estimación. Cada búsqueda se para antes de pasar de {2}, y la siguiente sigue con el resto.": "Searching for everything would cost about {1} USD, although this is an estimate. Each search stops before exceeding {2}, and the next one continues with the rest."
+   "Buscarlo todo costaría unos {1} USD, aunque es una estimación. Cada búsqueda se para antes de pasar de {2}, y la siguiente sigue con el resto.": "Searching for everything would cost about {1} USD, although this is an estimate. Each search stops before exceeding {2}, and the next one continues with the rest.",
+   "Buscando en documentos oficiales.": "Searching official documents.",
+   "Consulta {1} de {2}: {3}.": "Query {1} of {2}: {3}.",
+   "Puede tardar varios minutos y puedes salir de esta pantalla, que se actualiza sola.": "It can take several minutes. You can leave this screen, which updates by itself.",
+   "Consultas hechas": "Queries completed",
+   "Ya se ha buscado todo lo que falta. Lo que no apareció se vuelve a incluir a los tres meses, pero puedes repetirlo ahora.": "Everything missing has already been searched for. What was not found is included again after three months, but you can repeat it now.",
+   "Buscar otra vez": "Search again",
+   "A estos proyectos no les falta ningún dato que se pueda buscar.": "These projects are not missing any data that can be searched for.",
+   "No tienes compañías con proyectos conocidos.": "You have no companies with known projects.",
+   "La última búsqueda se interrumpió, quizá porque se cerró la aplicación. Lo encontrado hasta entonces está guardado.": "The last search was interrupted, perhaps because the application was closed. What had been found by then is saved.",
+   "Quedaron sin buscar {1}.": "{1} were not searched.",
+   "Qué pasó con cada compañía": "What happened with each company",
+   "No se conoce su web oficial, así que no se ha buscado.": "Its official website is not known, so no search was made.",
+   "{1} ubicaciones y {2} datos.": "{1} locations and {2} items.",
+   "Documentos abiertos: {1}.": "Documents opened: {1}.",
+   "La respuesta se cortó antes de terminar, y puedes repetirla.": "The answer was cut off before the end, and you can repeat it.",
+   "La IA no encontró nada de lo que faltaba.": "The AI did not find anything that was missing.",
+   "Descartado por no poder comprobarse:": "Discarded because it could not be verified:",
+   "No se pudo completar. {1}": "It could not be completed. {1}",
+   "No se abrió ningún documento. {1}": "No document was opened. {1}"
   },
   "_franja.html": {
    "Los precios han dejado de actualizarse: la aplicación no contesta o tu sesión ha caducado. Vuelve a cargar la página.": "Prices have stopped updating: the application is not responding or your session has expired. Reload the page."
@@ -1625,8 +1657,6 @@
    "y aquí verás su sesión en vivo.": "and you will see their live session here.",
    "Sesión en vivo": "Live session",
    "Pausar": "Pause",
-   "Tu cartera en esta sesión": "Your portfolio in this session",
-   "Cuenta el {1} de tu cartera: las acciones que tienen precio en directo. Usa el precio de EE. UU. aunque las hayas comprado en otra bolsa, y no cuenta lo que se muevan las divisas.": "Covers {1} of your portfolio: the shares that have a live price. It uses the US price even if you bought them on another exchange, and leaves out currency moves.",
    "Qué valores": "Which securities",
    "Orden": "Order",
    "Sin precio en directo": "No live price",
@@ -1639,7 +1669,9 @@
    "No cotiza en EE. UU.": "Not listed in the US",
    "No está en el catálogo, que es la lista que se consulta": "Not in the catalogue, which is the list that is asked for",
    "Falta la clave de Finnhub": "The Finnhub key is missing",
-   "Finnhub todavía no ha dado su precio": "Finnhub has not given its price yet"
+   "Finnhub todavía no ha dado su precio": "Finnhub has not given its price yet",
+   "El {1} de tu cartera en esta sesión": "{1} of your portfolio in this session",
+   "Solo cuenta las acciones que tienen precio en directo, no la cartera entera. Usa el precio de EE. UU. aunque las hayas comprado en otra bolsa, y no cuenta lo que se muevan las divisas.": "It only counts the shares that have a live price, not the whole portfolio. It uses the US price even if you bought them on another exchange, and leaves out currency moves."
   },
   "_bolsas.html": {
    "desde el {1}": "since {1}",
@@ -1891,7 +1923,6 @@
   "hace {1} s": "{1} s ago",
   "{1} min de retraso": "{1} min delay",
   "{1} s de retraso": "{1} s delay",
-  "{1} valores en continuo": "{1} securities streaming",
   "{1}: recorrido de {2} a {3}": "{1}: path from {2} to {3}",
   "1 hora": "1 hour",
   "Sesión": "Session",
@@ -1923,7 +1954,10 @@
   "{1} días": "{1} days",
   "{1} h y {2} min": "{1} h {2} min",
   "{1} min": "{1} min",
-  "Ver las frases y los documentos": "See the sentences and documents"
+  "Ver las frases y los documentos": "See the sentences and documents",
+  "Han llegado en continuo {1} de {2} valores en los dos últimos minutos": "{1} of {2} securities streamed in the last two minutes",
+  "Finnhub no admite la lista entera": "Finnhub does not accept the whole list",
+  "Buscar los datos que faltan": "Search for missing data"
  },
  "mensajes": {
   "IA sin nombre": "Unnamed AI",
@@ -2886,7 +2920,15 @@
   "Reservas probadas y probables": "Proven and probable reserves",
   "Reservas probadas": "Proven reserves",
   "Reservas probables": "Probable reserves",
-  "Fecha de las reservas": "Reserves date"
+  "Fecha de las reservas": "Reserves date",
+  "EODHD no acepta la clave, o tu plan no incluye el precio de la sesión.": "EODHD does not accept the key, or your plan does not include session prices.",
+  "Se paró para no pasar del gasto máximo que fijaste en Ajustes. Vuelve a pulsar el botón para seguir con el resto.": "It stopped so as not to exceed the maximum spend you set in Settings. Select the button again to continue with the rest.",
+  "No se ha buscado nada: una consulta puede costar hasta {1} USD, más que el gasto máximo que fijaste en Ajustes.": "Nothing was searched for: one query can cost up to {1} USD, more than the maximum spend you set in Settings.",
+  "respuesta mal escrita": "badly formed answer",
+  "documento que no se abrió": "document that was not opened",
+  "la frase no está en el documento": "the sentence is not in the document",
+  "no nombra el proyecto": "does not name the project",
+  "las cifras no cuadran": "the figures do not agree"
  },
  "trozos": {
   "Una nota de prensa reciente parece anunciar un problema": "A recent press release seems to announce a problem",
