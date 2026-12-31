@@ -42,6 +42,26 @@ cinco metales, siempre los mismos. Como no dice quién la lleva, su oro se compa
 de Polonia, que ya se usa, y se avisaría si se separan. Para distribuir la aplicación habría que preguntar si se pueden
 guardar los datos.
 
+## Bolsas de metales
+
+Estudiadas el 31 de diciembre de 2026. Ninguna permite descargar sus precios con un programa y repartirlos gratis.
+
+| Fuente | Qué impide usarla |
+|---|---|
+| LME | Prohíbe la descarga automática. Distribuir cuesta 26.000 USD al año, o 4.000 una vez con el dato del día siguiente |
+| SHFE | Exige contrato, aunque la licencia con retraso está exenta de pago por ahora |
+| COMEX y NYMEX (CME) | Su web es de uso personal y sin programas |
+| LBMA y LPPM | Licencia de ICE |
+| SGX | Exige contrato |
+| DCE y GFEX | Sus webs no se pudieron abrir |
+| Metals.Dev | LBMA y LME, de pago desde el 1 de enero de 2027. Quedan 9 metales al contado y 100 consultas al mes: sirve de reserva |
+| Twelve Data | El plan gratuito no incluye materias primas |
+| FMP | El plan gratuito solo da 4 símbolos |
+| FRED | Prohíbe guardar los datos |
+
+El responsable eligió el boletín de Cochilco y las posiciones de la CFTC, con un reloj propio. Detalle en
+[mercado.md](mercado.md#bolsas-de-metales).
+
 ## Petróleo y gas
 
 | Fuente | Qué da | Retraso | Condiciones |

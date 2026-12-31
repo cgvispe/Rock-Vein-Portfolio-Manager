@@ -1,4 +1,5 @@
-from datetime import date
+import re
+from datetime import UTC, date, datetime
 from decimal import Decimal
 
 import pytest
@@ -21,6 +22,8 @@ from cartera.models import (
     SourceCopy,
     StudyNote,
     User,
+    Video,
+    VideoImage,
     Watch,
     Watchlist,
 )
@@ -43,7 +46,7 @@ def _login(client, email="ana@example.com", password=PASSWORD):
 
 @pytest.mark.parametrize(
     "path", ["/", "/operaciones", "/importar", "/cuadre", "/valores", "/fiscalidad", "/analisis",
-             "/mercado", "/seguimiento", "/ideas", "/alertas", "/guia",
+             "/mercado", "/sesion", "/seguimiento", "/ideas", "/alertas", "/guia",
              "/analisis/ejemplo", "/analisis/ejemplo/informe", "/ajustes"]
 )
 def test_private_pages(client, path):
@@ -131,7 +134,13 @@ def test_users_cannot_touch_each_other(client, session, monkeypatch):
     session.add_all([copy, paper])
     watch = Watch(user_id=account.user_id, company_key="cameco", name="Seguida")
     watchlist = Watchlist(user_id=account.user_id, name="Cartera privada", watches=[watch])
-    session.add_all([watch, watchlist])
+    video = Video(
+        user_id=account.user_id, company_key="cameco", youtube_id="a" * 11, title="Vídeo privado",
+        channel="", favorite=True, newest=0, fetched_at=datetime.now(UTC),
+    )
+    session.add_all([watch, watchlist, video])
+    session.flush()
+    session.add(VideoImage(video_id=video.id, body=b"privada", fetched_at=datetime.now(UTC)))
     note = SecFiling(
         accession="0000000000-26-000001", company_key="cameco", cik=1, form="6-K",
         filed_on=date(2026, 12, 1), title="", body="", cut=False, topics=[],
@@ -182,6 +191,13 @@ def test_users_cannot_touch_each_other(client, session, monkeypatch):
     assert client.post(f"{project}/ocultar", data={"clave": "x"}).status_code == 404
     assert client.post(f"{project}/restaurar", data={"clave": "x"}).status_code == 404
     assert client.post(f"/valores/{inst.id}/compania", data={}).status_code == 404
+    typed = {"proyecto": "mcarthur-river-y-key-lake", "coordenadas": "57.76, -105.05"}
+    for key in ("cameco", f"valor:{inst.id}"):
+        assert client.get(f"/ubicaciones?compania={key}").status_code == 404
+        assert client.post("/ubicaciones", data={"compania": key} | typed).status_code == 404
+        assert client.post("/ubicaciones/buscar", data={"compania": key}).status_code == 404
+        fact = {"compania": key, "proyecto": "mcarthur-river-y-key-lake", "dato": "tipo"}
+        assert client.post("/ubicaciones/dato", data=fact).status_code == 404
     assert client.post(
         f"/valores/{inst.id}/precio", data={"fecha": "2026-01-01", "precio": "1"}
     ).status_code == 404
@@ -190,6 +206,17 @@ def test_users_cannot_touch_each_other(client, session, monkeypatch):
     assert client.get(f"/seguimiento/{watch.id}").status_code == 404
     assert client.post(f"/seguimiento/{watch.id}/nota", data={"nota": "x"}).status_code == 404
     assert client.post(f"/seguimiento/{watch.id}/quitar").status_code == 404
+    monkeypatch.setenv("YOUTUBE_KEY", "x")
+    for path in (f"/seguimiento/{watch.id}/videos", f"/compania/{inst.id}/videos"):
+        assert client.post(path, data={"texto": "x"}).status_code == 404
+    assert client.post(f"/videos/{video.id}/favorito").status_code == 404
+    assert client.get(f"/videos/{video.id}/miniatura").status_code == 404
+    session.refresh(video)
+    assert video.favorite
+    client.post("/seguimiento", data={"clave": "cameco"})
+    mine = session.scalars(select(Watch.id).where(Watch.user_id != account.user_id)).one()
+    assert "Vídeo privado" not in client.get(f"/seguimiento/{mine}?favoritos=1").text
+    client.post(f"/seguimiento/{mine}/quitar")
     client.post("/seguimiento/carteras", data={"nombre": "De B"})
     own = session.scalars(select(Watchlist.id).where(Watchlist.name == "De B")).one()
     theirs = {"cartera": watchlist.id}
@@ -356,3 +383,21 @@ def test_emptying_the_last_page_shows_the_previous_one(client, session, monkeypa
         headers={"referer": "http://testserver/operaciones?revisar=1&pagina=3"},
     ).text
     assert "Página 2 de 2" in page and "No hay operaciones" not in page
+
+
+def test_entries_can_be_filtered_by_several_kinds(client, session, monkeypatch):
+    ids = _to_review(client, session, monkeypatch)
+    kinds = dict(session.execute(select(Entry.id, Entry.kind)).all())
+    for chosen in (["sell"], ["buy", "dividend"]):
+        monkeypatch.setattr(web.portfolio, "PAGE_SIZE", 200)
+        page = client.get("/operaciones", params={"tipo": chosen}).text
+        shown = {int(x) for x in re.findall(r'name="marcada" value="(\d+)"', page)}
+        assert shown == {i for i in ids if kinds[i] in chosen} != set()
+        ticked = re.findall(r'name="tipo" value="(\w+)" checked', page)
+        assert sorted(ticked) == sorted(chosen)
+    # Al pasar de página siguen todos los tipos.
+    monkeypatch.setattr(web.portfolio, "PAGE_SIZE", 1)
+    page = client.get("/operaciones?tipo=buy&tipo=dividend").text
+    assert "/operaciones?tipo=buy&amp;tipo=dividend&pagina=2" in page
+    # Un tipo que no existe no filtra nada.
+    assert "9 operaciones" in client.get("/operaciones?tipo=nada").text

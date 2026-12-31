@@ -28,11 +28,11 @@ tus datos se quedan en él. No envía órdenes de compra o venta.
 
 | Pantalla | Para qué sirve |
 |---|---|
-| Cartera | Valor en euros, evolución, rentabilidad y reparto por metal, país, fase y divisa, con una ficha por compañía |
-| Análisis | Un equipo de agentes de IA estudia una compañía: geología, finanzas, riesgos y valoración. El programa comprueba las citas y hace las cuentas |
-| Screener | Filtra un catálogo de más de 400 compañías por metal, país, fase, caja y otras señales |
+| Cartera | Valor en euros, evolución, rentabilidad y reparto por metal, país, fase y divisa, con un mapa de sus proyectos y una ficha por compañía, que puede traer vídeos de YouTube |
+| Análisis | Un equipo de agentes de IA estudia una compañía: geología, finanzas, riesgos y valoración. El programa comprueba las citas y hace las cuentas, y los documentos leídos se pueden consultar |
+| Screener | Filtra un catálogo de más de 500 compañías por metal, país, fase, caja y otras señales |
 | Ideas | Repasa el catálogo con reglas fijas, sin IA, y propone unas pocas compañías por donde empezar a investigar |
-| Mercado | Metales, dólar, tipos, divisas y bolsas, con sus medias y su impulso |
+| Mercado | Precios en directo de metales y de la bolsa de EE. UU., tus valores en la sesión, horarios de las bolsas de metales, inventarios y posiciones de los fondos, y la tendencia de metales, dólar, tipos, divisas y bolsas |
 | Seguimiento | Vigila compañías que no tienes, con sus noticias y las compras y ventas de sus directivos |
 | Fiscalidad | Estima el IRPF: ganancias por FIFO, recompras, compensaciones y simulación de ventas, con un informe en Excel y PDF |
 | Alertas | Avisa, dentro de la aplicación, de precios, noticias, caja y concentración |
@@ -120,16 +120,18 @@ Todas son opcionales. Se configuran en «Ajustes», que dice dónde se consigue 
 | Conexión | Para qué | Qué necesitas |
 |---|---|---|
 | Interactive Brokers | Descargar la cartera cada día y con el botón «Actualizar» | Ser cliente, una clave Flex, de solo lectura, y el número de consulta |
-| IA | Análisis, lectura de notas de prensa y asistente | Una clave de Claude, OpenAI o Gemini, o un modelo compatible o local |
+| IA | Análisis, lectura de notas de prensa, ubicación de proyectos y asistente | Una clave de Claude, OpenAI o Gemini, o un modelo compatible o local |
 | SEC de EE. UU. | Noticias, directivos y cuentas publicadas | Un correo de contacto; mejor uno que no sea el personal |
 | Canales de noticias | Titulares de Newsfile y Mining Weekly | Nada: vienen encendidos y se pueden apagar |
 | Finnhub | Precios de EE. UU. en directo | Una cuenta gratuita y su clave |
+| YouTube | Vídeos sobre cada compañía, al pulsar «Buscar vídeos» | Una cuenta de Google y una clave gratuita |
 | EODHD | Último cierre y dinero negociado de cada acción | Una cuenta gratuita y su clave |
 
 Las divisas, los metales y los demás datos de mercado no necesitan clave.
 
 La IA no recibe tu cartera. Recibe la compañía que pides analizar y sus documentos, y eso puede dar una pista de lo que tienes. La
-aplicación te enseña lo que va a enviar y te pide confirmarlo. Qué recibe cada servicio está en [docs/seguridad.md](docs/seguridad.md).
+aplicación te enseña lo que va a enviar y te pide confirmarlo. Si le pides situar proyectos en el mapa, recibe los nombres de tus compañías,
+en cartera y en seguimiento, que tienen proyectos sin situar, y los de esos proyectos, sin decir cuáles tienes y sin importes. Qué recibe cada servicio está en [docs/seguridad.md](docs/seguridad.md).
 
 ## Copias de seguridad
 
@@ -174,6 +176,7 @@ su contraseña. También se pueden poner en un archivo `.env` junto a `compose.y
 | `NEWS_FEEDS` | `no` deja de leer los canales de noticias |
 | `EODHD_KEY` | EODHD; ver [docs/agentes.md](docs/agentes.md#precio-de-la-acción) |
 | `FINNHUB_KEY` | Finnhub; ver [docs/ideas.md](docs/ideas.md#cotización) |
+| `YOUTUBE_KEY` | YouTube; ver [docs/videos.md](docs/videos.md) |
 | `COPIES_DIR` | Carpeta de las copias, para decir en «Ajustes» de cuándo es la última. `compose.yaml` ya lo pone |
 | `ALLOWED_HOSTS` | Dominio de la aplicación; obligatorio fuera de local |
 | `OWN_COMPUTER=1` | Deja crear la primera cuenta en pantalla y entrar de invitado. Solo para tu ordenador: en un servidor, la primera cuenta sería de quien llegase antes. Sin `INSECURE_HTTP=1` no tiene efecto |
@@ -245,6 +248,28 @@ Para añadir o revisar compañías:
 `cartera/data/australia.json` sale de las tablas de la [revisión de la exploración de 2025](https://www.ga.gov.au/amer2025) de Geoscience
 Australia, © Commonwealth of Australia (Geoscience Australia) 2026, con licencia CC BY 4.0. Viene con la aplicación, que no se conecta a esa web.
 
+### Mapa de proyectos
+
+`cartera/data/coordenadas.json` sitúa dos de cada cinco proyectos del catálogo: `compañía/proyecto`, latitud, longitud y registro. Las posiciones salen
+de USGS (dominio público), Wikidata (CC0), MINEDEX del Gobierno de Australia Occidental (CC BY 4.0), Recursos Naturales de Canadá
+([Licencia de Gobierno Abierto](https://open.canada.ca/en/open-government-licence-canada)) y el
+[ICMM Global Mining Dataset](https://www.icmm.com/global-datasets/mining-metals-facilities), versión 2 (noviembre de 2026), © ICMM, con licencia
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), del que se toma una selección con las coordenadas redondeadas. Un proyecto entra si coinciden el nombre, el país
+y el dueño; si el registro no nombra al dueño, se comprueba uno a uno. Algunos que no están en ningún registro salen del informe técnico de la
+compañía o de una publicación oficial, y llevan su dirección en lugar del registro. Lo que no consta sale como «Sin ubicación conocida», nunca en un sitio
+aproximado. El fondo, `cartera/static/mapa_detalle.json`, es de [Natural Earth](https://www.naturalearthdata.com), de dominio público.
+
+Cada persona puede añadir o corregir ubicaciones en `/ubicaciones` (`project_places`), escritas (`coordinates` lee decimales, grados y UTM) o, si lo
+pide, buscadas con Claude en la web oficial de cada compañía y en la SEC (`locate`). El programa guarda lo que encuentra la IA solo si las coordenadas
+aparecen escritas en un documento abierto en esa misma respuesta y caen en el país del proyecto. La misma petición completa el tipo de depósito, la
+geología, los recursos y las reservas que falten (`findings`, `project_facts`): cada cifra tiene que estar en la fila citada, y las toneladas, la ley
+y el contenido tienen que cuadrar. SEDAR+ y ASX no se leen: no admiten programas.
+
+`cartera/data/geologia.json` guarda lo que el mapa enseña de cada proyecto, si se conoce. El tipo de depósito, la edad y las rocas salen de tablas
+del USGS (Open-File Reports 2005-1294, 2008-1155, 2009-1034 y 2009-1252, de dominio público); el sistema geológico, de las unidades tectónicas de
+Australia Occidental (DMIRS-084, CC BY 4.0) o de la compañía; los recursos medidos, indicados e inferidos, de la página de cada compañía, con
+enlace y fecha. Nada se estima: lo que no está publicado no sale. Todo viene con la aplicación, que no se conecta a esas webs.
+
 ### Más documentación
 
 | Tema | Documento |
@@ -279,6 +304,7 @@ flowchart LR
     ia["<b>Proveedor de IA</b><br>El que elijas; apagado de inicio"]
     precios["<b>Cotizaciones</b><br>Finnhub y EODHD"]
     publicos["<b>Datos públicos</b><br>BCE, SEC, bancos centrales<br>y otras fuentes"]
+    youtube["<b>YouTube</b><br>Solo al pulsar «Buscar vídeos»;<br>apagado de inicio"]
     ibkr["<b>Interactive Brokers</b><br>Informe Flex, de solo lectura"]
   end
   nav <--> app
@@ -299,7 +325,7 @@ otro contenedor, `actualizar`, que solo se lanza a mano para repetir la tarea di
 |---|---|---|
 | Servidor web | FastAPI, Uvicorn, Jinja2 | Rutas, sesión, plantillas y permisos |
 | Datos | PostgreSQL 16, SQLAlchemy 2, Alembic | Tablas, consultas y migraciones |
-| Conexiones | httpx, defusedxml | Descargas y lectura segura de XML |
+| Conexiones | httpx, websockets, defusedxml, pypdf | Descargas, lectura segura de XML y del boletín del cobre |
 | Interfaz | HTML, CSS y JavaScript sin bibliotecas | Gráficos, mapa, buscador y precios en directo |
 | Datos incluidos | JSON y Markdown en `cartera/data` | Catálogo de compañías, traducción y ayuda |
 
@@ -312,11 +338,11 @@ módulos están juntos en `cartera/`.
 flowchart TD
   entrada["<b>Entrada, acceso y ajustes</b><br>web, asgi, jobs, auth,<br>local, tabs, i18n, links,<br>connections, keys,<br>config, copies, handbook"]
   fiscal["<b>Fiscalidad</b><br>tax, tax_es, tax_zones,<br>tax_report, xlsx"]
-  ideas["<b>Ideas y alertas</b><br>ideas, screener, watch,<br>alerts"]
+  ideas["<b>Ideas y alertas</b><br>ideas, screener, watch,<br>alerts, mine"]
   informe["<b>Informe del análisis</b><br>report, report_company,<br>chapters, remarks"]
-  cartera["<b>Cartera e importación</b><br>flex, importing, degiro,<br>manual, companies,<br>tickers, portfolio,<br>panel, refresh,<br>australia"]
-  mercado["<b>Mercado y datos</b><br>fx, market,<br>market_sources, metals,<br>prices, live, closes,<br>quotes, symbols, sec,<br>wires, accounts, funds,<br>technical"]
-  ia["<b>Análisis con IA</b><br>ai, gather, agents,<br>brief, notes, assistant,<br>studies, sources, usage, criteria,<br>guidance, versus"]
+  cartera["<b>Cartera e importación</b><br>flex, importing, degiro,<br>manual, companies,<br>tickers, portfolio,<br>panel, places,<br>coordinates, refresh,<br>australia"]
+  mercado["<b>Mercado y datos</b><br>fx, market,<br>market_sources, metals,<br>prices, stream, trail,<br>live, closes,<br>quotes, symbols, sec,<br>wires, accounts, funds,<br>technical, videos, venues,<br>bourses, cochilco, cftc"]
+  ia["<b>Análisis con IA</b><br>ai, gather, locate,<br>findings, agents,<br>brief, notes, assistant,<br>studies, sources, usage, criteria,<br>guidance, versus"]
   base[("<b>Base de datos</b><br>models, db")]
   cuentas["<b>Cuentas, sin IA</b><br>valuation, contrast,<br>venture, sensitivity,<br>supposition, geology,<br>assays, prospects,<br>outlook"]
   entrada --> fiscal & ideas & informe
@@ -348,14 +374,14 @@ flowchart LR
     hijas["analysis_sources<br>source_copies<br>ai_calls<br>study_notes"]
     reglas["alert_rules"]
     avisos["alerts"]
-    otras["watches, watchlists<br>watchlist_items, screens<br>idea_searches<br>project_edits<br>import_runs"]
+    otras["watches, watchlists<br>watchlist_items, screens<br>idea_searches<br>project_edits, project_places,<br>project_facts<br>import_runs<br>videos, video_searches,<br>video_images"]
     notas["note_reviews"]
   end
   subgraph publicas["Públicas, iguales para todos"]
     sec["<b>sec_filings</b><br>sec_companies<br>sec_accounts<br>insider_trades<br>sec_days, sec_runs"]
     canales["wire_notes<br>wire_feeds"]
     mercado["fx_rates, market_points<br>metal_prices"]
-    cotiza["company_prices<br>company_closes<br>price_runs"]
+    cotiza["company_prices<br>price_points<br>company_closes<br>price_runs"]
     listas["symbols, symbol_lists"]
   end
   users --> accounts & instruments & analyses & reglas & otras & notas
@@ -402,15 +428,18 @@ Repetir un archivo no duplica apuntes. Si uno ya guardado llega con otros import
 | Cartera | Interactive Brokers | Sí: ser cliente y crear una clave Flex | Al arrancar, cada día desde las 8:00 y con «Actualizar» |
 | Divisas | BCE | No | Al arrancar, cada día desde las 8:00 y con «Actualizar» |
 | Tipos, dólar, metales y bolsas | Banco de Polonia, Tesoro y Fed de EE. UU., Banco Mundial y OCDE | No | Al arrancar, cada día desde las 8:00 y con «Actualizar» |
-| Metales en directo | gold-api.com | No | Cada minuto; cada hora con el mercado cerrado |
-| Cotizaciones de EE. UU. | Finnhub | Sí: cuenta y clave gratuitas | Seguido con la bolsa abierta y una vez tras el cierre |
+| Cierres de metales en Londres, litio e inventarios de cobre | Cochilco (Comisión Chilena del Cobre), un PDF diario | No | Al arrancar, cada día desde las 8:00 y con «Actualizar» |
+| Posiciones de los fondos en futuros de metales | CFTC | No | Al arrancar, cada día desde las 8:00 y con «Actualizar» |
+| Metales en directo | gold-api.com | No | Cada 30 segundos con «Mercado» abierta, cada minuto sin ella y cada hora con el mercado cerrado |
+| Cotizaciones de EE. UU. | Finnhub | Sí: cuenta y clave gratuitas | Con la bolsa abierta, 50 valores en continuo y el resto por vueltas; una más tras el cierre |
 | Cierre del catálogo | EODHD | Sí: cuenta y clave gratuitas | 15 compañías al día |
 | Noticias, insiders y cuentas | SEC | No: basta un correo de contacto | Al arrancar y cada 6 horas |
 | Titulares de noticias | Newsfile y Mining Weekly | No | Newsfile cada 20 minutos; Mining Weekly cada 3 horas |
+| Vídeos | YouTube | Sí: cuenta de Google y clave gratuita | Solo al pulsar «Buscar vídeos» |
 | Lista de valores | OpenFIGI | No | Al arrancar y cada día, si tiene más de 30 días |
 
 Cada tarea reserva un bloqueo de PostgreSQL, así que la misma descarga no se hace dos veces a la vez. Ningún servicio recibe la
-cartera. Pedir a la IA un análisis de un valor propio da una pista de ella, y la pantalla lo avisa antes de enviar.
+cartera. Pedir a la IA que analice un valor propio o que sitúe tus proyectos da una pista de ella, y la pantalla lo avisa antes de enviar.
 
 ### Analizar una compañía con IA
 
@@ -449,7 +478,7 @@ El detalle, con los riesgos aceptados, está en [docs/seguridad.md](docs/segurid
 
 - La fiscalidad solo cubre España. Para otros países no calcula nada.
 - Los movimientos de directivos salen solo de la SEC. Las noticias, de la SEC, una agencia y una web de prensa: faltan muchos anuncios hechos solo en Canadá, Australia o el Reino Unido.
-- Los precios en directo son solo de EE. UU. Los demás son cierres.
+- Los precios en directo son solo de metales y de la bolsa de EE. UU. Los demás son cierres.
 - El catálogo no cubre todas las mineras y petroleras cotizadas ni todos sus proyectos menores.
 - La cartera de Interactive Brokers muestra las posiciones que declara el bróker. «Cuadre» avisa si las operaciones importadas no las explican.
 - La evolución de la cartera sale de los informes importados: con uno solo no hay línea que dibujar.

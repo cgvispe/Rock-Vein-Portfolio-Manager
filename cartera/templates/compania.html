@@ -1,9 +1,9 @@
 {% extends "base.html" %}
-{% from "_partes.html" import metals, project_list, reading_facts, watch_note, list_choice, company_news, company_studies, official_links, public_records, key_facts with context %}
+{% from "_partes.html" import metals, project_list, places, reading_facts, watch_note, list_choice, company_news, company_studies, official_links, public_records, key_facts, company_videos with context %}
 {% set name = profile.company.name if profile.company else (i.name or i.symbol) %}
 {% block title %}{{ name }}{% endblock %}
 {% block wide %} class="full"{% endblock %}
-{% block head %}<link rel="stylesheet" href="/static/panel.css"><script src="/static/panel.js" defer></script>{% if live %}<script src="/static/vivo.js" defer></script>{% endif %}
+{% block head %}<link rel="stylesheet" href="/static/panel.css"><script src="/static/mapa.js" defer></script><script src="/static/panel.js" defer></script>{% if live %}<script src="/static/vivo.js" defer></script>{% endif %}
 {% endblock %}
 {% block body %}
 {% set cur = "€" if user.base_currency == "EUR" else user.base_currency %}
@@ -72,13 +72,11 @@
 <section class="card big">
   <div class="between"><h2>Proyectos</h2><a href="/valores?valor={{ i.id }}#valor-{{ i.id }}">Corregir en Valores</a></div>
   {% if profile.visible %}
-  {{ project_list(profile.visible, track) }}
+  {{ project_list(profile.visible, track, spots) }}
   {% else %}<p>{% if i.asset_class == "STK" %}Esta compañía todavía no está en el catálogo. Si <a href="/analisis?clave={{ profile.key|urlencode }}">la analizas</a>, sus proyectos aparecerán aquí. También puedes <a href="/valores/{{ i.id }}/proyecto">añadir uno</a>.{% else %}Este valor no tiene proyectos.{% endif %}</p>{% endif %}
 </section>
 <section class="card side fit">
-  <h2>Países</h2>
-  {% if profile.countries %}<div id="map" class="map" data-countries="{{ profile.countries|tojson|forceescape }}"></div>
-  <p class="lead">{{ profile.countries|join(", ") }}</p>{% else %}<p>Sin datos.</p>{% endif %}
+  {{ places(profile, spots, i.asset_class == "STK") }}
 </section>
 </div>
 
@@ -86,6 +84,7 @@
 {{ public_records(australian) }}
 {% if i.asset_class == "STK" %}{{ company_studies(past, profile.key) }}{% endif %}
 {% if sec_data %}{{ company_news(sec_data) }}{% endif %}
+{% if i.asset_class == "STK" and (x or watch) %}{{ company_videos(shelf, "/compania/" ~ i.id ~ "/videos") }}{% endif %}
 {{ official_links(links) }}
 {% if entries %}
 <section class="card">

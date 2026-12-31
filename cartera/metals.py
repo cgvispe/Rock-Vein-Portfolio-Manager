@@ -2,8 +2,8 @@
 
 Se piden siempre los mismos cinco, así que la fuente no sabe nada del usuario. Como no dice qué
 empresa la lleva, cada precio se compara con el último dato oficial: si no se le parece, no se
-enseña. Solo se guardan el último precio y el último de la sesión anterior,
-para saber cuánto cambia.
+enseña. Se guardan el último precio, el último de la sesión anterior, para saber cuánto cambia, y
+el recorrido de unos días (`trail`).
 """
 
 import logging
@@ -20,20 +20,21 @@ from sqlalchemy import func, select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
-from . import market, refresh
+from . import market, refresh, trail
 from .db import describe, engine
 from .models import MetalPrice
 
 LOCK = 7_625_007
 URL = "https://api.gold-api.com/price/{}"
 SOURCE = "gold-api.com"
-EVERY = timedelta(minutes=1)  # la fuente lo renueva cada 30 segundos
+EVERY = timedelta(seconds=30)  # lo que tarda la fuente en renovarlo, y lo mínimo que pide esperar
 CLOSED = timedelta(hours=1)  # en fin de semana no cambia
 CAREFUL = timedelta(minutes=5)  # tras un fallo
 PAUSE = 0.5  # segundos entre metales: admite 6 consultas por segundo
 OLD = timedelta(minutes=15)
 FAR = Decimal("0.05")  # el oro oficial es de ayer: más diferencia que esta se avisa
 ABSURD = Decimal(2)  # el doble o la mitad del dato oficial es un error o un cambio de unidad
+PREFIX = "metal:"  # su clave en el recorrido
 NEW_YORK = ZoneInfo("America/New_York")
 # A las 17:00 de Nueva York termina una sesión y empieza la siguiente.
 SHIFT = timedelta(hours=7)
@@ -70,6 +71,12 @@ def session_day(at: datetime) -> date:
     return day - timedelta(days=max(0, day.weekday() - 4))
 
 
+def session_span(at: datetime) -> tuple[datetime, datetime]:
+    """Cuándo empieza y termina la sesión de ese momento."""
+    end = datetime.combine(session_day(at), datetime.min.time(), NEW_YORK) + timedelta(hours=17)
+    return end - timedelta(days=1), end
+
+
 def is_open(now: datetime) -> bool:
     return (now.astimezone(NEW_YORK).replace(tzinfo=None) + SHIFT).weekday() < 5
 
@@ -101,6 +108,7 @@ def _save(session: Session, symbol: str, price: Decimal, at: datetime) -> None:
     elif session_day(at) > session_day(row.at):
         row.previous, row.previous_at = row.price, row.at
     row.price, row.at, row.asked_at = price, at, datetime.now(UTC)
+    trail.note(session, PREFIX + symbol, price, at)
     session.commit()
 
 
@@ -123,6 +131,8 @@ def run(session: Session) -> str | None:
                 if i:
                     _pause(PAUSE)
                 _save(session, symbol, *_ask(client, symbol))
+        trail.tidy(session)
+        session.commit()
         _failed = None
         return None
     except Exception as exc:

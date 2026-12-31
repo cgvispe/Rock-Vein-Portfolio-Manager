@@ -1,5 +1,4 @@
 // Precios que se actualizan solos mientras la pestaña está a la vista.
-//   data-trozo="/ruta": se sustituye entero por lo que devuelva esa ruta.
 //   data-vivo="clave" con hijos data-campo="precio|cambio|hora": se cambia solo el texto.
 "use strict";
 
@@ -12,13 +11,6 @@
     // Si la sesión ha caducado, la respuesta es la pantalla de entrada.
     if (!response.ok || response.redirected) throw new Error("sin respuesta");
     return response;
-  }
-
-  async function pieces() {
-    for (const el of document.querySelectorAll("[data-trozo]")) {
-      const html = await (await get(el.dataset.trozo)).text();
-      if (el.innerHTML !== html) el.innerHTML = html;
-    }
   }
 
   async function cells() {
@@ -42,14 +34,10 @@
     clearTimeout(timer);
     if (document.hidden || busy) return;
     busy = true;
-    let failed = false;
     try {
-      await Promise.all([pieces(), cells()]);
-    } catch {
-      failed = true;
-    }
+      await cells();
+    } catch { /* la hora de cada precio ya dice que es viejo */ }
     busy = false;
-    for (const el of document.querySelectorAll("[data-parado]")) el.hidden = !failed;
     timer = setTimeout(update, EVERY);
   }
 

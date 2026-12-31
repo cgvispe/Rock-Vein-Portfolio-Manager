@@ -24,6 +24,8 @@
 {% else %}<p>Para añadir operaciones a mano, <a href="/importar">crea antes una cuenta manual</a>.</p>{% endif %}
 <form method="get" action="/operaciones" class="row">
   <label>Valor <input name="valor" maxlength="40" value="{{ f.symbol }}"></label>
+  <div class="field"><span id="l-tipo">Tipo</span><details class="pick"><summary aria-labelledby="l-tipo s-tipo"><span id="s-tipo">{% if not f.kinds %}Todos{% elif f.kinds|length == 1 %}{{ kinds[f.kinds[0]] }}{% else %}{{ f.kinds|length }} elegidos{% endif %}</span></summary><div class="options" role="group" aria-labelledby="l-tipo">
+    {% for k, v in kinds.items() %}<label><input type="checkbox" name="tipo" value="{{ k }}" {{ "checked" if k in f.kinds }}> {{ v }}</label>{% endfor %}</div></details></div>
   <label>Desde <input type="date" name="desde" value="{{ f.since or "" }}"></label>
   <label>Hasta <input type="date" name="hasta" value="{{ f.until or "" }}"></label>
   <label>Estado <select name="revisar"><option value="">Todas</option><option value="1" {{ "selected" if f.review }}>Por revisar</option></select></label>

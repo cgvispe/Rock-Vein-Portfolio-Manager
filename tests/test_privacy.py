@@ -16,6 +16,7 @@ from .test_web import ORIGIN, _login, client  # noqa: F401
 # Cada servicio nuevo que reciba peticiones debe estar aprobado en docs/seguridad.md.
 APPROVED_HOSTS = {
     "www.ecb.europa.eu", "ndcdyn.interactivebrokers.com", "www.sec.gov", "finnhub.io",
+    "ws.finnhub.io",  # su canal continuo, aprobado por el responsable el 31/12/2026
     "data.sec.gov",  # las cuentas publicadas en la SEC, aprobadas por el responsable el 27/12/2026
     # Datos públicos de mercado, aprobados por el responsable el 27/12/2026.
     "api.nbp.pl", "home.treasury.gov", "www.federalreserve.gov", "www.worldbank.org",
@@ -24,6 +25,11 @@ APPROVED_HOSTS = {
     "api.openfigi.com", "eodhd.com",
     # Canales RSS de noticias, aprobados por el responsable el 30/12/2026.
     "feeds.newsfilecorp.com", "www.miningweekly.com",
+    # Vídeos, solo al pulsar «Buscar vídeos». Aprobado por el responsable el 31/12/2026.
+    "youtube.googleapis.com",
+    "i.ytimg.com",  # sus miniaturas, pedidas ese mismo día y solo al buscar
+    # Bolsas de metales: boletín del cobre y posiciones, aprobados por el responsable el 31/12/2026.
+    "www.cochilco.cl", "publicreporting.cftc.gov",
     "api.gold-api.com",  # metales en directo, aprobado por el responsable el 28/12/2026
 }
 # Solo se enlazan para que los abra el usuario. Están en un módulo que no puede conectarse.
@@ -31,6 +37,9 @@ LINKED_HOSTS = {
     "www.sedarplus.ca", "www.sedi.ca", "www.asx.com.au", "www.londonstockexchange.com",
     "finance.yahoo.com", "ceo.ca",  # pedidos por el responsable el 27/12/2026, solo como enlaces
     "x.com", "juniorminingstocks.org",  # lo mismo, el 28/12/2026
+    # Los vídeos y las condiciones que YouTube obliga a enlazar, desde el 31/12/2026.
+    "www.youtube.com", "policies.google.com",
+    "www.google.com",  # buscar un proyecto en Google Maps, el 31/12/2026
 }
 # Nombres de formato XML, no direcciones: la aplicación no se conecta a ellas.
 XML_NAMESPACES = {"www.ecb.int", "schemas.openxmlformats.org"}
@@ -44,7 +53,7 @@ def test_only_approved_external_services():
         p.read_text() for p in source.rglob("*")
         if p.suffix in {".py", ".html", ".css", ".js"} and p.name != "links.py"
     )
-    hosts = set(re.findall(r"https?://([\w.-]+)", text)) - XML_NAMESPACES
+    hosts = set(re.findall(r"(?:http|ws)s?://([\w.-]+)", text)) - XML_NAMESPACES
     assert hosts == APPROVED_HOSTS
     linked = set(re.findall(r"https?://([\w.-]+)", (source / "links.py").read_text()))
     assert linked == LINKED_HOSTS

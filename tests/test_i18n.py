@@ -68,6 +68,11 @@ NOT_SHOWN = {
     "Norma Foral 13/2013", "Norma Foral 3/2014",
     "Cboe Canada", "NYSE American", "NYSE Arca",
     "SET NULL", "Crude oil, Brent", "Natural gas, Europe", "Natural gas, US",
+    # Lo que se busca en los boletines de Cochilco y en la consulta a la CFTC.
+    "Iron ore, cfr spot", "Coal, Australian", "(LME Apertura)", "Contado Feriado",
+    "Mercantile Exchange (COMEX Cierre)", "Bolsa Shanghai Future Exchange (SHFE",
+    "Carbonato de Litio", ") and report_date_as_yyyy_mm_dd >= '{}'",
+    "&$where=cftc_contract_market_code in(",
     "atención", "sin datos",  # tonos del semáforo, que se enseñan con un icono
     # Lo que se cuenta a los agentes.
     "Cuentas del programa con los tramos comprobados. Las longitudes son a lo largo del pozo, en "

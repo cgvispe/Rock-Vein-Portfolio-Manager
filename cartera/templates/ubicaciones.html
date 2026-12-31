@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Completar proyectos{% endblock %}
+{% block wide %} class="full"{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/panel.css">{% if running %}<meta http-equiv="refresh" content="10">{% endif %}{% endblock %}
+{% block body %}
+<h1>Completar proyectos</h1>
+<p class="lead">{% if key %}Los proyectos de esta compañía. Lo que escribas manda sobre lo demás.{% elif missing %}Proyectos de tus compañías, en cartera o en seguimiento, sin situar en el mapa o con datos que encontró la IA.{% else %}Todos los proyectos conocidos de tus compañías salen en el mapa.{% endif %}</p>
+{% if key %}<p><a href="/ubicaciones">Ver los de todas mis compañías</a></p>{% endif %}
+<section class="card">
+  <h2>Buscar con la IA</h2>
+  {% if running %}<p aria-live="polite">Buscando en documentos oficiales. Puede tardar varios minutos y puedes salir de esta pantalla.</p>
+  {% elif not searching %}<p>{% if problem %}{{ problem }}{% else %}Con Claude conectado en <a href="/ajustes?abrir=ia#ia">Ajustes</a>, puede buscar en documentos oficiales la ubicación, la geología, los recursos y las reservas. Es opcional: la ubicación también puedes escribirla tú.{% endif %}</p>
+  {% elif pending %}<p>Busca lo que falta de cada proyecto en la web oficial de su compañía y en la SEC: ubicación, tipo de depósito, geología, recursos y reservas. Solo se guarda lo que está escrito en un documento, con su frase y su enlace.</p>
+  <form method="post" action="/ubicaciones/buscar" class="row"><input type="hidden" name="compania" value="{{ key }}"><button>{{ "Buscar lo que falta" }}</button><span class="hint">{% if cost > searching.limit %}Buscarlo todo costaría unos {{ cost|num }} USD, aunque es una estimación. Cada búsqueda se para antes de pasar de {{ searching.limit|num }}, y la siguiente sigue con el resto.{% else %}Costará unos {{ cost|num }} USD, aunque es una estimación. Se para antes de pasar de {{ searching.limit|num }}.{% endif %}</span></form>
+  <p class="hint">{{ searching.name }} recibirá el nombre de {{ pending|length }} {{ "compañía" if pending|length == 1 else "compañías" }} y el de sus proyectos, lo que da una pista de qué te interesa. Nunca recibe cantidades ni importes.</p>
+  {% else %}<p>No queda nada por buscar. Lo que no apareció se puede volver a buscar a los tres meses, o antes desde la ficha de su compañía.</p>{% endif %}
+  {% if last and not running %}<p>Última búsqueda, {{ last.created_at|moment }}: {{ last.summary.found }} ubicaciones y {{ last.summary.facts or 0 }} datos de {{ last.summary.asked }} proyectos.{% if last.summary.left %} Sin buscar, {{ last.summary.left }}: falta la web oficial de su compañía o se paró antes.{% endif %}</p>
+  {% if last.summary.error %}<p class="warn"><span>{{ last.summary.error }}</span></p>{% endif %}{% endif %}
+</section>
+{% if groups %}<p class="hint">Escribe la latitud y la longitud, como «21.0460, -103.9360». También valen grados, minutos y segundos, y UTM con su zona. Déjalo en blanco para quitar la tuya.</p>
+<p class="hint">«Buscar en Google Maps» abre su web con el nombre del proyecto y su país, y Google ve esa búsqueda. Comprueba que lo que sale es la mina y no un sitio que se llama igual. Pulsa el punto con el botón derecho para copiar sus coordenadas y pégalas aquí.</p>{% endif %}
+{% for t, rows in groups %}
+<section class="card">
+  <div class="between"><h2>{{ t.name|e }} <small class="ticker">{{ tickers.all(t.listings) }}</small></h2>{% if not key %}<a href="/ubicaciones?compania={{ t.key|urlencode }}">Ver todos los suyos</a>{% endif %}</div>
+  <div class="where">{% for p, at, own, facts in rows %}<div>
+  <form method="post" action="/ubicaciones" class="row place">
+    <input type="hidden" name="compania" value="{{ t.key }}"><input type="hidden" name="proyecto" value="{{ p.key }}">{% if key %}<input type="hidden" name="volver" value="1">{% endif %}
+    <label class="grow"><span><strong>{{ p.name|e }}</strong> · {{ p.country }}</span><input name="coordenadas" maxlength="200" autocomplete="off" value="{{ at|join(', ') if at }}"></label><button class="quiet" aria-label="Guardar la ubicación de {{ p.name|e }}">Guardar</button>
+    <small>{% if own and at == own.at|list %}{% if own.origin == "ia" %}La encontró la IA el {{ own.day|day }}: «{{ own.quote|e }}» <a href="{{ own.source }}" target="_blank" rel="noopener noreferrer">Ver el documento</a>{% else %}La escribiste tú el {{ own.day|day }}.{% endif %}{% elif at %}Viene con la aplicación.{% elif p.place and p.place.at is none %}La IA la buscó el {{ p.place.day|day }} y no apareció.{% else %}Sin ubicación conocida{% endif %} <a href="{{ maps(p.name, p.country) }}" target="_blank" rel="noopener noreferrer" aria-label="Buscar {{ p.name|e }} en Google Maps">Buscar en Google Maps</a></small>
+  </form>
+  {% if facts %}<details class="copied" {% if key %}open{% endif %}><summary>Datos que copió la IA: {{ facts|length }}</summary><ul>{% for name, value, f in facts %}
+    <li><div><strong>{{ name }}</strong> {{ value|e }}{% if f.dated %} <span class="soft">({{ f.dated|day }})</span>{% endif %}{% if f.value.parte %} <span class="soft">Solo la parte de la compañía</span>{% endif %}
+      <small>«{{ f.quote|e }}» <a href="{{ f.source }}" target="_blank" rel="noopener noreferrer">Ver el documento</a></small></div>
+      <form method="post" action="/ubicaciones/dato"><input type="hidden" name="compania" value="{{ t.key }}"><input type="hidden" name="proyecto" value="{{ p.key }}"><input type="hidden" name="dato" value="{{ f.kind }}">{% if key %}<input type="hidden" name="volver" value="1">{% endif %}<button class="quiet" aria-label="Quitar {{ name }} de {{ p.name|e }}">Quitar</button></form></li>{% endfor %}</ul></details>{% endif %}
+  </div>{% endfor %}</div>
+</section>
+{% endfor %}
+{% endblock %}

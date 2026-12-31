@@ -28,11 +28,11 @@ there. It does not send buy or sell orders.
 
 | Screen | What it is for |
 |---|---|
-| Portfolio | Value in euros, history, return and breakdown by metal, country, stage and currency, with a page for each company |
-| Analysis | A team of AI agents studies a company: geology, finances, risks and valuation. The program checks the quotes and does the calculations |
-| Screener | Filters a catalogue of more than 400 companies by metal, country, stage, cash and other signals |
+| Portfolio | Value in euros, history, return and breakdown by metal, country, stage and currency, with a map of its projects and a page for each company, which can bring YouTube videos |
+| Analysis | A team of AI agents studies a company: geology, finances, risks and valuation. The program checks the quotes and does the calculations, and you can consult the documents it read |
+| Screener | Filters a catalogue of more than 500 companies by metal, country, stage, cash and other signals |
 | Ideas | Goes through the catalogue with fixed rules, without AI, and suggests a few companies to start researching |
-| Market | Metals, the dollar, interest rates, currencies and stock markets, with their averages and momentum |
+| Market | Live prices of metals and US stocks, your own shares during the session, metal exchange hours, stocks and fund positions, and the trend of metals, the dollar, interest rates, currencies and stock markets |
 | Watchlist | Follows companies you do not own, with their news and insider transactions |
 | Tax | Estimates Spanish income tax: FIFO gains, repurchases, loss offsetting and simulated sales, with a report in Excel and PDF |
 | Alerts | Warns you, inside the application, about prices, news, cash and concentration |
@@ -120,16 +120,19 @@ They are all optional. You set them up in "Settings", which says where to get ea
 | Connection | What for | What you need |
 |---|---|---|
 | Interactive Brokers | Downloading the portfolio every day and with the "Update" button | To be a client, a read-only Flex token and the query number |
-| AI | Analyses, reading press releases and the assistant | A Claude, OpenAI or Gemini key, or a compatible or local model |
+| AI | Analyses, reading press releases, locating projects and the assistant | A Claude, OpenAI or Gemini key, or a compatible or local model |
 | US SEC | News, insiders and published accounts | A contact email, preferably not your personal one |
 | News feeds | Headlines from Newsfile and Mining Weekly | Nothing: they come switched on and can be switched off |
 | Finnhub | Live US prices | A free account and its key |
+| YouTube | Videos about each company, when you press "Search videos" | A Google account and a free key |
 | EODHD | Last close and money traded for each share | A free account and its key |
 
 Currencies, metals and the other market data need no key.
 
 The AI does not receive your portfolio. It receives the company you ask it to analyse and its documents, which may hint at what you own. The
-application shows you what it is about to send and asks you to confirm. What each service receives is in
+application shows you what it is about to send and asks you to confirm. If you ask it to locate projects on the map, it receives the names of
+the companies you hold or follow that have projects not yet located, and the names of those projects, without saying which you own and
+without amounts. What each service receives is in
 [docs/seguridad.md](docs/seguridad.md), in Spanish.
 
 ## Backups
@@ -175,6 +178,7 @@ saved in "Settings" takes precedence over `.env`.
 | `NEWS_FEEDS` | `no` stops reading the news feeds |
 | `EODHD_KEY` | EODHD; see [docs/agentes.md](docs/agentes.md#precio-de-la-acción) |
 | `FINNHUB_KEY` | Finnhub; see [docs/ideas.md](docs/ideas.md#cotización) |
+| `YOUTUBE_KEY` | YouTube; see [docs/videos.md](docs/videos.md) |
 | `COPIES_DIR` | Backup folder, used to show in "Settings" the date of the latest one. `compose.yaml` already sets it |
 | `ALLOWED_HOSTS` | The application's domain; required outside your own computer |
 | `OWN_COMPUTER=1` | Allows creating the first account on screen and entering as a guest. Only for your own computer: on a server, the first account would go to whoever arrived first. It has no effect without `INSECURE_HTTP=1` |
@@ -247,6 +251,28 @@ To add or review companies:
 `cartera/data/australia.json` comes from the tables in Geoscience Australia's [2025 exploration review](https://www.ga.gov.au/amer2025),
 © Commonwealth of Australia (Geoscience Australia) 2026, under the CC BY 4.0 licence. It ships with the application, which does not connect to that site.
 
+### Map of projects
+
+`cartera/data/coordenadas.json` locates two in five projects of the catalogue: `company/project`, latitude, longitude and register. Positions come
+from the USGS (public domain), Wikidata (CC0), the Government of Western Australia's MINEDEX (CC BY 4.0), Natural Resources Canada
+([Open Government Licence](https://open.canada.ca/en/open-government-licence-canada)) and the
+[ICMM Global Mining Dataset](https://www.icmm.com/global-datasets/mining-metals-facilities) Version 2 (November 2026), © ICMM, licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), from which a selection is taken and coordinates are rounded. A project is included if its name, country and
+owner match; if the register does not name the owner, it is checked one by one. Some that no register lists come from the company's technical
+report or a government portfolio, and carry its address instead of a register. Anything not found is shown as “No known location”, never at an
+approximate place. The background, `cartera/static/mapa_detalle.json`, is from [Natural Earth](https://www.naturalearthdata.com), in the public
+domain.
+
+Each person can add or correct locations in `/ubicaciones` (`project_places`), typed (`coordinates` reads decimals, degrees and UTM) or, on request,
+searched for with Claude on each company's official website and the SEC (`locate`). The program saves what the AI finds only if the coordinates
+are written in a document opened in that same reply and fall in the project's country. The same request fills in missing deposit type, geology,
+resources and reserves (`findings`, `project_facts`): every figure must be in the quoted row, and tonnes, grade and content must agree. SEDAR+ and ASX are not read: they do not allow programs.
+
+`cartera/data/geologia.json` holds what the map shows about each project, where known. Deposit type, age and rocks come from USGS tables (Open-File
+Reports 2005-1294, 2008-1155, 2009-1034 and 2009-1252, public domain); the geological setting, from Western Australia's tectonic units (DMIRS-084,
+CC BY 4.0) or the company; measured, indicated and inferred resources, from each company's own page, linked and dated. Nothing is estimated: what
+is not published is left out. It all ships with the application, which does not connect to those sites.
+
 ### More documentation
 
 These documents are in Spanish.
@@ -283,6 +309,7 @@ flowchart LR
     ia["<b>AI provider</b><br>Your choice; off by default"]
     precios["<b>Quotes</b><br>Finnhub and EODHD"]
     publicos["<b>Public data</b><br>ECB, SEC, central banks<br>and other sources"]
+    youtube["<b>YouTube</b><br>Only when you press &quot;Search videos&quot;;<br>off by default"]
     ibkr["<b>Interactive Brokers</b><br>Flex report, read-only"]
   end
   nav <--> app
@@ -303,7 +330,7 @@ container, `actualizar`, which is only started by hand to repeat the daily task.
 |---|---|---|
 | Web server | FastAPI, Uvicorn, Jinja2 | Routes, session, templates and permissions |
 | Data | PostgreSQL 16, SQLAlchemy 2, Alembic | Tables, queries and migrations |
-| Connections | httpx, defusedxml | Downloads and safe XML parsing |
+| Connections | httpx, websockets, defusedxml, pypdf | Downloads, safe XML parsing and reading the copper bulletin |
 | Interface | HTML, CSS and library-free JavaScript | Charts, map, search and live prices |
 | Bundled data | JSON and Markdown in `cartera/data` | Company catalogue, translation and help |
 
@@ -316,11 +343,11 @@ together in `cartera/`.
 flowchart TD
   entrada["<b>Entry, access and settings</b><br>web, asgi, jobs, auth,<br>local, tabs, i18n, links,<br>connections, keys,<br>config, copies, handbook"]
   fiscal["<b>Tax</b><br>tax, tax_es, tax_zones,<br>tax_report, xlsx"]
-  ideas["<b>Ideas and alerts</b><br>ideas, screener, watch,<br>alerts"]
+  ideas["<b>Ideas and alerts</b><br>ideas, screener, watch,<br>alerts, mine"]
   informe["<b>Analysis report</b><br>report, report_company,<br>chapters, remarks"]
-  cartera["<b>Portfolio and import</b><br>flex, importing, degiro,<br>manual, companies,<br>tickers, portfolio,<br>panel, refresh,<br>australia"]
-  mercado["<b>Market and data</b><br>fx, market,<br>market_sources, metals,<br>prices, live, closes,<br>quotes, symbols, sec,<br>wires, accounts, funds,<br>technical"]
-  ia["<b>AI analysis</b><br>ai, gather, agents,<br>brief, notes, assistant,<br>studies, sources, usage, criteria,<br>guidance, versus"]
+  cartera["<b>Portfolio and import</b><br>flex, importing, degiro,<br>manual, companies,<br>tickers, portfolio,<br>panel, places,<br>coordinates, refresh,<br>australia"]
+  mercado["<b>Market and data</b><br>fx, market,<br>market_sources, metals,<br>prices, stream, trail,<br>live, closes,<br>quotes, symbols, sec,<br>wires, accounts, funds,<br>technical, videos, venues,<br>bourses, cochilco, cftc"]
+  ia["<b>AI analysis</b><br>ai, gather, locate,<br>findings, agents,<br>brief, notes, assistant,<br>studies, sources, usage, criteria,<br>guidance, versus"]
   base[("<b>Database</b><br>models, db")]
   cuentas["<b>Calculations, no AI</b><br>valuation, contrast,<br>venture, sensitivity,<br>supposition, geology,<br>assays, prospects,<br>outlook"]
   entrada --> fiscal & ideas & informe
@@ -352,14 +379,14 @@ flowchart LR
     hijas["analysis_sources<br>source_copies<br>ai_calls<br>study_notes"]
     reglas["alert_rules"]
     avisos["alerts"]
-    otras["watches, watchlists<br>watchlist_items, screens<br>idea_searches<br>project_edits<br>import_runs"]
+    otras["watches, watchlists<br>watchlist_items, screens<br>idea_searches<br>project_edits, project_places,<br>project_facts<br>import_runs<br>videos, video_searches,<br>video_images"]
     notas["note_reviews"]
   end
   subgraph publicas["Public, the same for everyone"]
     sec["<b>sec_filings</b><br>sec_companies<br>sec_accounts<br>insider_trades<br>sec_days, sec_runs"]
     canales["wire_notes<br>wire_feeds"]
     mercado["fx_rates, market_points<br>metal_prices"]
-    cotiza["company_prices<br>company_closes<br>price_runs"]
+    cotiza["company_prices<br>price_points<br>company_closes<br>price_runs"]
     listas["symbols, symbol_lists"]
   end
   users --> accounts & instruments & analyses & reglas & otras & notas
@@ -407,15 +434,18 @@ flagged for review.
 | Portfolio | Interactive Brokers | Yes: be a client and create a Flex token | On start, daily from 8:00 Madrid time and with the update button |
 | Currencies | ECB | No | On start, daily from 8:00 Madrid time and with the update button |
 | Rates, dollar, metals and stock markets | National Bank of Poland, US Treasury and Fed, World Bank and OECD | No | On start, daily from 8:00 Madrid time and with the update button |
-| Live metals | gold-api.com | No | Every minute; hourly while the market is closed |
-| US quotes | Finnhub | Yes: free account and key | Continuously while the market is open and once after the close |
+| London metal closes, lithium and copper stocks | Cochilco (Chilean Copper Commission), a daily PDF | No | On start, daily from 8:00 Madrid time and with the update button |
+| Fund positions in metals futures | CFTC | No | On start, daily from 8:00 Madrid time and with the update button |
+| Live metals | gold-api.com | No | Every 30 seconds with “Market” open, every minute without it, and hourly while the market is closed |
+| US quotes | Finnhub | Yes: free account and key | While the market is open, 50 securities streaming and the rest in rounds; once more after the close |
 | Catalogue closing prices | EODHD | Yes: free account and key | 15 companies a day |
 | News, insiders and accounts | SEC | No: a contact email is enough | On start and every 6 hours |
 | News headlines | Newsfile and Mining Weekly | No | Newsfile every 20 minutes; Mining Weekly every 3 hours |
+| Videos | YouTube | Yes: Google account and free key | Only when you press "Search videos" |
 | List of securities | OpenFIGI | No | On start and daily, if older than 30 days |
 
 Each task takes a PostgreSQL lock, so the same download never runs twice at once. No service receives the portfolio. Asking the AI to
-analyse a security you own does give a hint about it, and the screen says so before sending.
+analyse a security you own, or to locate your projects, does give a hint about it, and the screen says so before sending.
 
 ### Analysing a company with AI
 
@@ -454,7 +484,7 @@ More detail, including accepted risks, in Spanish, in [docs/seguridad.md](docs/s
 
 - Tax only covers Spain. For other countries it calculates nothing.
 - Insider transactions come only from the SEC. News comes from the SEC, one newswire and one press website: many announcements made only in Canada, Australia or the United Kingdom are missing.
-- Live prices are for the US only. The rest are closing prices.
+- Live prices cover only metals and the US stock market. The rest are closing prices.
 - The catalogue does not cover every listed mining and oil company, or all their minor projects.
 - The Interactive Brokers portfolio shows the positions the broker reports. "Reconciliation" warns if the imported transactions do not explain them.
 - The portfolio history comes from the imported reports: with only one there is no line to draw.

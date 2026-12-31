@@ -72,7 +72,9 @@ def test_other_accounts_do_not_learn_what_is_set(store, client, session, user): 
 
     def seen() -> list[str]:
         _login(client, "b@example.com")
-        return [client.get(url).text for url in SCREENS if url != "/seguimiento"]
+        # «Mercado» lleva la hora en que se pide.
+        return [re.sub(r'"ahora": ?\d+', "", client.get(url).text)
+                for url in SCREENS if url != "/seguimiento"]
 
     before = seen()
     assert not any("/ajustes?abrir=" in page for page in before)

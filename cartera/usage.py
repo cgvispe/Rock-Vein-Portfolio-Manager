@@ -18,6 +18,7 @@ from .models import AiCall, Analysis
 OLD = "anterior"  # lo gastado antes de anotar cada paso
 FRONT, TRANSLATION, NOTE, SEARCH, READING = "portada", "traduccion", "nota", "busqueda", "lectura"
 HELP = "ayuda"
+PLACE = "ubicacion"
 RECENT = 15
 
 

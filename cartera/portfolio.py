@@ -392,6 +392,7 @@ class EntryFilter:
     until: date | None = None
     review: bool = False
     page: int = 1
+    kinds: tuple[str, ...] = ()
 
 
 @dataclass
@@ -411,6 +412,8 @@ def list_entries(session: Session, user: User, wanted: EntryFilter) -> EntryPage
         where.append(Entry.trade_date >= wanted.since)
     if wanted.until:
         where.append(Entry.trade_date <= wanted.until)
+    if wanted.kinds:
+        where.append(Entry.kind.in_(wanted.kinds))
     if wanted.review:
         where += [Entry.review.is_not(None), Entry.voided_at.is_(None)]
     total, oldest = session.execute(

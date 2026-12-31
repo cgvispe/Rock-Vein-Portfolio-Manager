@@ -29,13 +29,15 @@ EXPECTED_OUTPUT = 1_500  # tokens que suele escribir, razonamiento incluido
 
 SCREENS = {
     "/": "Cartera", "/seguimiento": "Seguimiento", "/screener": "Screener", "/ideas": "Ideas",
-    "/mercado": "Mercado", "/analisis": "Análisis", "/fiscalidad": "Fiscalidad",
+    "/mercado": "Mercado", "/sesion": "Tus valores en la sesión",
+    "/analisis": "Análisis", "/fiscalidad": "Fiscalidad",
     "/operaciones": "Operaciones", "/valores": "Valores", "/importar": "Importar",
     "/cuadre": "Cuadre", "/alertas": "Alertas", "/ajustes": "Ajustes",
 }
 # De una ficha solo se dice que lo es, no de qué compañía.
 INSIDE = {
     "compania": "Cartera", "ficha": "Screener", "comparar": "Screener", "noticias": "Seguimiento",
+    "ubicaciones": "Cartera",
 }
 
 

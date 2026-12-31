@@ -1,5 +1,6 @@
 // Lo que comparten todas las pantallas: confirmar lo que no se puede deshacer, no enviar dos veces, seguir
-// donde se estaba al volver de un botón, cerrar los avisos, seleccionar varias filas y ordenar tablas.
+// donde se estaba al volver de un botón, cerrar los avisos, seleccionar varias filas, desplegables de
+// varias opciones y ordenar tablas.
 "use strict";
 
 (() => {
@@ -86,6 +87,23 @@
     addEventListener("pageshow", tell);  // al volver atrás, el navegador recuerda las casillas
     tell();
   }
+
+  // --- Desplegables de varias opciones: el resumen dice lo mismo que escribe el servidor ---
+  document.addEventListener("change", (e) => {
+    const pick = e.target.closest(".pick");
+    if (!pick) return;
+    const on = [...pick.querySelectorAll("label:not(.only) input:checked")];
+    pick.querySelector("summary span").textContent =
+      on.length === 1 && !("numero" in pick.dataset) ? on[0].parentElement.textContent.trim()
+        : on.length ? T("{1} elegidos", on.length) : T("Todos");
+  });
+  document.addEventListener("click", (e) => {
+    for (const pick of document.querySelectorAll(".pick[open]")) if (!pick.contains(e.target)) pick.open = false;
+  });
+  document.addEventListener("keydown", (e) => {
+    const pick = e.key === "Escape" && document.querySelector(".pick[open]");
+    if (pick) { pick.open = false; pick.querySelector("summary").focus(); }
+  });
 
   // --- Ordenar tablas por columnas. `data-v` manda sobre lo que se lee en la celda ---
   function value(cell) {

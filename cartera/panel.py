@@ -6,10 +6,11 @@ inventa nada. Si a una cifra le falta un precio, un tipo de cambio o una operaci
 
 from bisect import bisect_right
 from collections import defaultdict
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 from decimal import Decimal
+from types import MappingProxyType
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -610,12 +611,14 @@ def breakdown(book: Book, instrument: Instrument, today: date) -> Breakdown:
 
 
 def payload(
-    book: Book, panel: Panel, current: Portfolio, held: list[Position], hidden: bool = False
+    book: Book, panel: Panel, current: Portfolio, held: list[Position], hidden: bool = False,
+    projects: Mapping[int, list[dict]] = MappingProxyType({}),
 ) -> dict:
     """Lo que dibuja panel.js. Viaja dentro de la propia página, no a ningún otro sitio.
 
     Con los importes ocultos no van en la página, ni siquiera en su código: solo el signo, los
-    pesos y la forma de la línea, llevada a una escala de 0 a 1.
+    pesos y la forma de la línea, llevada a una escala de 0 a 1. `projects` va por valor y lo
+    prepara `places.payload`.
     """
     def number(value: Decimal | None) -> float | None:
         return None if value is None else float(value)
@@ -669,11 +672,7 @@ def payload(
                 "value": number(p.weight if hidden else p.value_base),
                 "weight": number(p.weight),
                 "labels": {name: labels(p.rows[0], attr) for name, attr in LABELS.items()},
-                "projects": [
-                    {"name": x.name, "country": x.country, "stage": x.stage,
-                     "metals": list(x.metals)}
-                    for x in (p.rows[0].profile.visible if p.rows[0].profile else [])
-                ],
+                "projects": projects.get(p.instrument.id, []),
             }
             for p in held
         ],

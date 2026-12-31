@@ -11,7 +11,7 @@ from sqlalchemy import Connection, select, text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
-from . import flex, fx, importing, keys, market_sources, portfolio
+from . import cftc, cochilco, flex, fx, importing, keys, market_sources, portfolio
 from .db import describe, engine
 from .models import Account, BrokerReport, Entry, ImportRun, User
 
@@ -97,7 +97,13 @@ def update_market(session: Session) -> dict[str, str]:
 
     No se guardan: la pantalla «Mercado» ya dice qué falta o qué se ha quedado antiguo.
     """
-    errors = market_sources.update(session, date.today(), _message)
+    today = date.today()
+    errors = market_sources.update(session, today, _message)
+    for source in (cochilco, cftc):
+        market_sources.attempt(
+            session, errors, source.SOURCE,
+            lambda source=source: source.update(session, today), _message,  # type: ignore[misc]
+        )
     for name, error in errors.items():
         log.warning("Mercado. %s: %s", name, error)
     return errors

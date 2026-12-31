@@ -39,12 +39,14 @@ GBR,SHARE,2026-12,,2015
 
 
 def _book(units=("($/troy oz)", "($/troy oz)", "($/mt)", "($/mt)", "($/mt)", "($/bbl)",
-                 "($/mmbtu)", "($/mmbtu)")):
+                 "($/mmbtu)", "($/mmbtu)", "($/mt)", "($/mt)", "($/mt)", "($/dmtu)", "($/mt)")):
     names = ("Silver", "Platinum", "Copper", "Nickel", "Tin ", "Crude oil, Brent",
-             "Natural gas, Europe", "Natural gas, US")
+             "Natural gas, Europe", "Natural gas, US", "Aluminum", "Zinc", "Lead",
+             "Iron ore, cfr spot", "Coal, Australian")
     lines = [("Aviso",), ("", *names), ("", *units),
-             ("2026M10", 57, 1620, 14500, 15430, 51700, 125, 28.5, 2.96),
-             ("2026M11", 47.4, 1421, 13109, "..", 44151, 95.3, 28.37, 2.94)]
+             ("2026M10", 57, 1620, 14500, 15430, 51700, 125, 28.5, 2.96, 3000, 3600, 1900, 99, 140),
+             ("2026M11", 47.4, 1421, 13109, "..", 44151, 95.3, 28.37, 2.94, 3093, 3735, 1837,
+              90.6, 146.4)]
     shared = [str(v) for line in lines for v in line if isinstance(v, str)]
 
     def cell(ref, v):
@@ -113,6 +115,7 @@ def test_each_source_is_read(session, web):
     assert ("dolar", date(2026, 12, 18)) not in stored
     assert (stored["plata", november], stored["cobre", november]) == (47.4, 13109)
     assert ("niquel", november) not in stored
+    assert (stored["hierro", november], stored["carbon", november]) == (90.6, 146.4)
     assert stored["bolsa_ca", november] == 245.6 and ("bolsa_gb", date(2026, 12, 1)) not in stored
 
 
@@ -144,7 +147,7 @@ def test_only_what_is_missing_is_asked_again(session, web):
 
 def test_one_failure_does_not_stop_the_rest(session, web):
     web.replies["home.treasury.gov"] = 503
-    web.replies["thedocs.worldbank.org"] = _book(units=("($/kg)",) * 8)
+    web.replies["thedocs.worldbank.org"] = _book(units=("($/kg)",) * 13)
     assert _update(session) == {
         "Tipos (Tesoro de EE. UU.)": "HTTPStatusError",
         "Metales (Banco Mundial)": "El Banco Mundial ha cambiado la columna de Plata.",

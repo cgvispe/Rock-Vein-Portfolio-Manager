@@ -14,6 +14,7 @@ No usamos los logotipos oficiales porque la aplicación se va a distribuir y, co
 | SEC | No permite a entidades privadas usar su sello ([aviso](https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-alerts/updated-13)) |
 | Interactive Brokers | Marcas registradas. El contenido de su web, solo para uso personal salvo permiso escrito ([aviso](https://www.interactivebrokers.com/en/general/homepage-disclosures.php)) |
 | DeGiro | Prohíbe reproducir el contenido de su web sin permiso escrito ([aviso](https://www.degiro.com/uk/disclaimer)) |
+| YouTube (Google) | No hemos consultado sus normas sobre el logotipo: solo se nombra en texto |
 | EODHD y Finnhub | No hemos encontrado normas sobre su logotipo, así que tampoco hay permiso |
 
 Nombrar el servicio en texto para decir con qué se conecta la aplicación es otra cosa, y es lo que hacemos.

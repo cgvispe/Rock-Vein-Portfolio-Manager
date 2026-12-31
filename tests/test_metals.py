@@ -102,8 +102,8 @@ def test_when_to_ask(session):
     assert metals.due(session, now)
     session.add(MetalPrice(symbol="XAU", price=1, at=now, asked_at=now))
     session.commit()
-    assert not metals.due(session, now + timedelta(seconds=30))
-    assert metals.due(session, now + timedelta(seconds=61))
+    assert not metals.due(session, now + timedelta(seconds=29))
+    assert metals.due(session, now + timedelta(seconds=30))
     saturday = _utc("2027-01-02T12:00")
     session.get(MetalPrice, "XAU").asked_at = saturday
     session.commit()
@@ -123,18 +123,29 @@ def test_compared_with_official_data(source, session, monkeypatch):
 
 
 def test_page_works_without_any_key(source, session, client, monkeypatch):  # noqa: F811
-    assert client.get("/mercado/metales").url.path == "/entrar"
+    assert client.get("/mercado/directo").url.path == "/entrar"
+    assert client.get("/mercado/recorrido?valor=metal:XAU").url.path == "/entrar"
     _login(client)
-    assert "Descargando los primeros precios" in client.get("/mercado").text
+    assert client.get("/mercado/directo").json()["valores"] == {}
+    source[1]["at"] = datetime.now(UTC).isoformat()
     metals.run(session)
     _spots(monkeypatch, oro=3500, cobre=0.4)
     page = client.get("/mercado").text
-    assert 'data-trozo="/mercado/metales"' in page and "4.150</b> <small>USD por onza" in page
-    assert "La variación saldrá en la próxima sesión" in page
-    session.get(MetalPrice, "XAU").previous = Decimal(4000)
-    session.get(MetalPrice, "XAU").previous_at = _utc("2026-12-25T21:00")
-    session.commit()
-    piece = client.get("/mercado/metales").text
-    assert "+3,8 %" in piece and "desde el 25/12/2026 a las 22:00" in piece and "—" not in piece
     assert "Desconfía del precio del oro" in page and "Cobre: no se enseña" in page
-    assert "<html" not in client.get("/mercado/metales").text
+    session.get(MetalPrice, "XAU").previous = Decimal(4000)
+    session.commit()
+    data = client.get("/mercado/directo").json()
+    assert "bolsa" not in data and "metal:HG" not in data["valores"]
+    gold = data["valores"]["metal:XAU"]
+    assert (gold["nombre"], gold["precio"], gold["previo"]) == ("Oro", 4150, 4000)
+    assert [p[1] for p in data["recorridos"]["metal:XAU"]] == [4150]
+    assert len(client.get("/mercado/recorrido?valor=metal:XAU").json()) == 1
+    # Los de la bolsa son solo para quien puso la clave.
+    assert client.get("/mercado/recorrido?valor=fondo:GLD").status_code == 404
+    later = client.get(f"/mercado/directo?desde={data['ahora'] + 60_000}").json()
+    assert later["valores"] == {} and "recorridos" not in later
+
+
+def test_session_span():
+    start, end = metals.session_span(_utc("2027-01-02T12:00"))  # sábado: la del viernes
+    assert (start, end) == (_utc("2026-12-31T22:00"), _utc("2027-01-01T22:00"))

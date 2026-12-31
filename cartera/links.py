@@ -1,8 +1,8 @@
 """Enlaces a los registros oficiales de Canadá, Australia y Reino Unido y a webs de inversores.
 
-La aplicación no los abre ni descarga nada de ellos: SEDAR+, SEDI, ASX, Yahoo, CEO.CA y X no
-admiten programas sin permiso. Solo los abre el usuario al pulsarlos, y la dirección no dice desde
-qué página llega.
+La aplicación no los abre ni descarga nada de ellos: SEDAR+, SEDI, ASX, Yahoo, CEO.CA, X y
+Google Maps no admiten programas sin permiso. Solo los abre el usuario al pulsarlos, y la dirección
+no dice desde qué página llega.
 """
 
 import re
@@ -13,6 +13,9 @@ from urllib.parse import quote
 # Mineras de la TSXV y la CSE que se negocian mucho más que de costumbre.
 UNUSUAL_VOLUME = "https://juniorminingstocks.org/unusual-volume/"
 YAHOO = "https://finance.yahoo.com/"
+# YouTube pide enlazar sus condiciones y la privacidad de Google donde se enseñan sus datos.
+YOUTUBE_TERMS = "https://www.youtube.com/t/terms"
+GOOGLE_PRIVACY = "https://policies.google.com/privacy"
 SUFFIXES = {"US": "", "AU": ".AX", "GB": ".L"}
 CANADA = {"CT": ".TO", "CV": ".V", "CF": ".CN"}  # por bolsa, con el código de OpenFIGI
 
@@ -76,6 +79,21 @@ def x(company: str, listings: Iterable[tuple[str, str]]) -> Link:
         f"Mensajes que nombran {text}. Son opiniones sin comprobar, y otro valor puede usar el "
         "mismo símbolo.",
     )
+
+
+def maps(project: str, country: str) -> str:
+    """La búsqueda de un proyecto en Google Maps. No nombra a la compañía: casi nunca ayuda.
+
+    Con «mine» encuentra antes la mina que el pueblo o la calle que se llaman igual.
+    """
+    kind = "" if re.search(r"\b(mine|mina|project|proyecto)\b", project, re.I) else " mine"
+    place = "" if country == "Sin dato" else f", {country}"
+    return "https://www.google.com/maps/search/?api=1&query=" + quote(
+        f"{project}{kind}{place}", safe="")
+
+
+def youtube(video: str) -> str:
+    return f"https://www.youtube.com/watch?v={quote(video, safe='')}"
 
 
 def yahoo(market: str, symbol: str, exchanges: Iterable[str] = ()) -> str:

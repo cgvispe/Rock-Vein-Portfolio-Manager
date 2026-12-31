@@ -128,7 +128,8 @@ def copy(url: str, name: str) -> None:
     part = COPIES / f".a-medias-{name}"
     try:
         need("pg_dump", "--format=custom", "--no-owner",
-             "--exclude-table-data=source_copies", f"--file={part}", *at, "rock",
+             "--exclude-table-data=source_copies", "--exclude-table-data=video_images",
+             f"--file={part}", *at, "rock",
              password=password)
         need("pg_restore", "--list", str(part))
         part.replace(COPIES / name)

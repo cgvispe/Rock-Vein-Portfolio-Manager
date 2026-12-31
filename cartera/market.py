@@ -81,6 +81,16 @@ SERIES = {s.key: s for s in (
     Series("estano", METALS, "Estaño", "USD/t", 0, WORLD_BANK, 1,
            "Es la soldadura de la electrónica. Mercado pequeño, con movimientos bruscos.",
            ta.MONTHLY),
+    Series("aluminio", METALS, "Aluminio", "USD/t", 0, WORLD_BANK, 1,
+           "Va a coches, envases y obra. Producirlo gasta mucha electricidad.", ta.MONTHLY),
+    Series("zinc", METALS, "Zinc", "USD/t", 0, WORLD_BANK, 1,
+           "Protege el acero del óxido. Muchas minas de plata lo producen a la vez.", ta.MONTHLY),
+    Series("plomo", METALS, "Plomo", "USD/t", 0, WORLD_BANK, 1,
+           "Casi todo va a baterías de coche. Suele salir de las mismas minas que el zinc y la "
+           "plata.", ta.MONTHLY),
+    Series("hierro", METALS, "Mineral de hierro", "USD/t", 1, WORLD_BANK, 1,
+           "Es la materia prima del acero, puesta en puerto chino. Depende sobre todo de China.",
+           ta.MONTHLY),
     Series("brent", ENERGY, "Petróleo Brent", "USD/barril", 1, WORLD_BANK, -1,
            "La referencia mundial del petróleo. Marca el precio del gasóleo de los camiones y la "
            "maquinaria.", ta.MONTHLY),
@@ -90,6 +100,9 @@ SERIES = {s.key: s for s in (
     Series("gas_us", ENERGY, "Gas en EE. UU.", "USD/MMBtu", 2, WORLD_BANK, -1,
            "Precio del gas natural en Estados Unidos, casi siempre más barato que el europeo.",
            ta.MONTHLY),
+    Series("carbon", ENERGY, "Carbón australiano", "USD/t", 1, WORLD_BANK, -1,
+           "Carbón para centrales eléctricas, no el del acero. Encarece la luz de muchas minas; a "
+           "quien lo produce le favorece.", ta.MONTHLY),
     Series("dolar", MONEY, "Dólar", "", 2, FED, -1,
            "El dólar frente a las monedas de los países con los que más comercia EE. UU. Si sube, "
            "los metales se encarecen para quien compra en otra moneda."),
